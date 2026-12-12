@@ -119,15 +119,6 @@ const HV_PICTURES = {
    "author": "Unknown author",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Corneliu_Zelea_Codreanu.jpg"
-  },
-  {
-   "src": "pictures/agrarian-fascism-2.png",
-   "kind": "p",
-   "caption": "Iron Guard emblem",
-   "title": "Sărbătorea studențimii, 10 decembrie 1940.png",
-   "author": "Mircea Mirescu",
-   "license": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:S%C4%83rb%C4%83torea_studen%C8%9Bimii,_10_decembrie_1940.png"
   }
  ],
  "Strasserism": [
@@ -148,15 +139,6 @@ const HV_PICTURES = {
    "author": "Emil Stumpp",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Otto_Strasser_by_Emil_Stumpp,_1932.jpg"
-  },
-  {
-   "src": "pictures/strasserism-3.jpg",
-   "kind": "p",
-   "caption": "Black Front Germany emblem",
-   "title": "Deutsches Historisches Museum 2019-10-13 lowres Nazi Germany uniform service cap Schirmmütze Dienstanzug eines Rottenführers der Deutschen Arbeitsfront (DAF) German Labour Front 1939-1945 3862.jpg",
-   "author": "Wolfmann",
-   "license": "CC BY-SA 4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Deutsches_Historisches_Museum_2019-10-13_lowres_Nazi_Germany_uniform_service_cap_Schirmm%C3%BCtze_Dienstanzug_eines_Rottenf%C3%BChrers_der_Deutschen_Arbeitsfront_(DAF)_German_Labour_Front_1939-1945_3862.jpg"
   }
  ],
  "Falangism": [
@@ -177,15 +159,6 @@ const HV_PICTURES = {
    "author": "Williamsongate",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Falange_Espa%C3%B1ola_Independiente_(logo).jpg"
-  },
-  {
-   "src": "pictures/falangism-3.jpg",
-   "kind": "n",
-   "caption": "Flag of the Falange",
-   "title": "Francisco Franco 1930.jpg",
-   "author": "Jalón Ángel",
-   "license": "CC0",
-   "page": "https://commons.wikimedia.org/wiki/File:Francisco_Franco_1930.jpg"
   }
  ],
  "Sansepolcrismo": [
@@ -368,15 +341,6 @@ const HV_PICTURES = {
    "author": "Unknown author",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Pasternak_fedorov.jpg"
-  },
-  {
-   "src": "pictures/cosmist-vanguardism-2.jpg",
-   "kind": "f",
-   "caption": "Konstantin Tsiolkovsky portrait",
-   "title": "The Soyuz MS-22 crew poses in front of the spacecraft.jpg",
-   "author": "NASA/Victor Zelentsov",
-   "license": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:The_Soyuz_MS-22_crew_poses_in_front_of_the_spacecraft.jpg"
   }
  ],
  "Duginism": [
@@ -452,17 +416,7 @@ const HV_PICTURES = {
    "page": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Party_of_the_Reconstruction_of_the_National_Order.png"
   }
  ],
- "Social Nationalism": [
-  {
-   "src": "pictures/social-nationalism-1.jpg",
-   "kind": "p",
-   "caption": "National Social Nationalism emblem",
-   "title": "IDN 1965 MiNr0492 mt B002.jpg",
-   "author": "Postal admninistration of the government of the Republic of Indonesia (\"PTT Indonesia\" (= \"Post, Telegraph, and Telephone Service\"))",
-   "license": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:IDN_1965_MiNr0492_mt_B002.jpg"
-  }
- ],
+ "Social Nationalism": [],
  "Ethnocacerismo": [
   {
    "src": "pictures/ethnocacerismo-1.jpg",
@@ -572,15 +526,6 @@ const HV_PICTURES = {
    "author": "François Gérard",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Marechal_Ney.jpg"
-  },
-  {
-   "src": "pictures/national-collectivism-2.jpg",
-   "kind": "p",
-   "caption": "Strasserism emblem",
-   "title": "US Army 51706 Welcome Warriors.jpg",
-   "author": "Mike Strasser, Fort Lee Public Affairs",
-   "license": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:US_Army_51706_Welcome_Warriors.jpg"
   }
  ],
  "Nazi-Maoism": [
@@ -714,15 +659,6 @@ const HV_PICTURES = {
    "author": "Studio Harcourt",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_Charles_Maurras_by_Studio_Harcourt_1937.jpg"
-  },
-  {
-   "src": "pictures/integralism-2.jpg",
-   "kind": "p",
-   "caption": "Action Française emblem",
-   "title": "LePetitJournal SupplémentIllustré Dimanche24Juillet1904.jpg",
-   "author": "Le Petit Journal.",
-   "license": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:LePetitJournal_Suppl%C3%A9mentIllustr%C3%A9_Dimanche24Juillet1904.jpg"
   }
  ],
  "National Capitalism": [
@@ -902,17 +838,7 @@ const HV_PICTURES = {
    "page": "https://commons.wikimedia.org/wiki/File:%D0%A3%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%B8_%D1%82%D1%80%D1%91%D1%85%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D0%BD%D0%B5%D0%B9_%D0%BA%D0%BE%D0%BD%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D0%B8_%D0%B2_%D0%91%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B5_(1933_%D0%B3.).JPG"
   }
  ],
- "National Social Capitalism": [
-  {
-   "src": "pictures/national-social-capitalism-1.jpg",
-   "kind": "p",
-   "caption": "Social Market Economy symbol",
-   "title": "Dülmen, Coesfelder Straße, COVID-19-Hinweis -- 2021 -- 5314.jpg",
-   "author": "Dietmar Rabich",
-   "license": "CC BY-SA 4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Coesfelder_Stra%C3%9Fe,_COVID-19-Hinweis_--_2021_--_5314.jpg"
-  }
- ],
+ "National Social Capitalism": [],
  "Monarquia Syndicalista": [
   {
    "src": "pictures/monarquia-syndicalista-1.jpg",
@@ -1190,15 +1116,6 @@ const HV_PICTURES = {
    "author": "Christian Lambiotte",
    "license": "CC BY 4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Jacques_Chirac_(1997)_(cropped).jpg"
-  },
-  {
-   "src": "pictures/neo-gaullism-2.jpg",
-   "kind": "p",
-   "caption": "Rally for the Republic logo",
-   "title": "The campaign rally of Han Kuo-yu in Fengshan, Kaohsiung.jpg",
-   "author": "​许宁",
-   "license": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:The_campaign_rally_of_Han_Kuo-yu_in_Fengshan,_Kaohsiung.jpg"
   }
  ],
  "Bonapartist Gaullism": [
@@ -1374,15 +1291,6 @@ const HV_PICTURES = {
    "author": "Пресс-служба Президента Российской Федерации",
    "license": "CC BY 4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Vladimir_Putin_(2018-03-19).jpg"
-  },
-  {
-   "src": "pictures/putinism-2.jpg",
-   "kind": "p",
-   "caption": "United Russia emblem",
-   "title": "City Lights of the United States 2012.jpg",
-   "author": "NASA Earth Observatory",
-   "license": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:City_Lights_of_the_United_States_2012.jpg"
   },
   {
    "src": "pictures/putinism-3.png",
@@ -2020,17 +1928,7 @@ const HV_PICTURES = {
    "page": "https://commons.wikimedia.org/wiki/File:John_Rawls_(1937_senior_portrait).jpg"
   }
  ],
- "Bleeding-Heart Libertarianism": [
-  {
-   "src": "pictures/bleeding-heart-libertarianism-1.png",
-   "kind": "f",
-   "caption": "Matt Zwolinski",
-   "title": "Brazil states.png",
-   "author": "siaromyer",
-   "license": "CC BY-SA 4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Brazil_states.png"
-  }
- ],
+ "Bleeding-Heart Libertarianism": [],
  "Geo-Liberalism": [
   {
    "src": "pictures/geo-liberalism-1.jpg",
@@ -2698,15 +2596,6 @@ const HV_PICTURES = {
    "author": "John Jabez Edwin Mayall",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png"
-  },
-  {
-   "src": "pictures/marxism-leninism-3.jpg",
-   "kind": "n",
-   "caption": "Flag of the Soviet Union",
-   "title": "Alexei Leonov.jpg",
-   "author": "This image or video was catalogued by Lyndon B. Johnson Space Center of the United States National Aeronautics and Space Administration (NASA) under Photo ID: S74-20824.",
-   "license": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:Alexei_Leonov.jpg"
   }
  ],
  "Stalinism": [
@@ -2718,15 +2607,6 @@ const HV_PICTURES = {
    "author": "Unknown, presumably by a government employee as part of official duties",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Joseph_Stalin,_circa_1942_(cropped).jpg"
-  },
-  {
-   "src": "pictures/stalinism-2.jpg",
-   "kind": "n",
-   "caption": "Flag of the Soviet Union",
-   "title": "Alexei Leonov.jpg",
-   "author": "This image or video was catalogued by Lyndon B. Johnson Space Center of the United States National Aeronautics and Space Administration (NASA) under Photo ID: S74-20824.",
-   "license": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:Alexei_Leonov.jpg"
   }
  ],
  "Titoism": [
@@ -3392,15 +3272,6 @@ const HV_PICTURES = {
    "author": "Frank P. Meyer",
    "license": "CC BY-SA 3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Meyer_Frank.jpg"
-  },
-  {
-   "src": "pictures/fusionism-2.jpg",
-   "kind": "f",
-   "caption": "William F. Buckley Jr. portrait",
-   "title": "James Rossant Ada Louise Huxtable PBS 1971.jpg",
-   "author": "PBS",
-   "license": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:James_Rossant_Ada_Louise_Huxtable_PBS_1971.jpg"
   }
  ],
  "Libertarian Helveticism": [
@@ -3689,15 +3560,6 @@ const HV_PICTURES = {
    "author": "Cast",
    "license": "CC BY 3.0",
    "page": "https://commons.wikimedia.org/wiki/File:John_Zerzan,_2010_(cropped).jpg"
-  },
-  {
-   "src": "pictures/anarcho-primitivism-2.png",
-   "kind": "f",
-   "caption": "Fredy Perlman",
-   "title": "2026 Upstate Anarchist Bookfair — The Anarchist Library stall (1).png",
-   "author": "The Anarchist Library",
-   "license": "CC0",
-   "page": "https://commons.wikimedia.org/wiki/File:2026_Upstate_Anarchist_Bookfair_%E2%80%94_The_Anarchist_Library_stall_(1).png"
   }
  ],
  "Post-Anarchism": [
@@ -3722,15 +3584,6 @@ const HV_PICTURES = {
  ],
  "Post-left": [
   {
-   "src": "pictures/post-left-1.jpg",
-   "kind": "f",
-   "caption": "Hakim Bey",
-   "title": "Pirate Utopias, autographed.jpg",
-   "author": "Jay Dobkin",
-   "license": "CC BY-SA 4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Pirate_Utopias,_autographed.jpg"
-  },
-  {
    "src": "pictures/post-left-2.jpg",
    "kind": "f",
    "caption": "Bob Black",
@@ -3751,17 +3604,7 @@ const HV_PICTURES = {
    "page": "https://commons.wikimedia.org/wiki/File:Digitization_of_the_portrait_of_Max_Stirner.png"
   }
  ],
- "National-Anarchism": [
-  {
-   "src": "pictures/national-anarchism-1.jpg",
-   "kind": "f",
-   "caption": "Troy Southgate",
-   "title": "N-AM Book.jpg",
-   "author": "WikiIsBiasAndLies",
-   "license": "CC BY-SA 3.0",
-   "page": "https://commons.wikimedia.org/wiki/File:N-AM_Book.jpg"
-  }
- ],
+ "National-Anarchism": [],
  "Ego-Mutualism": [
   {
    "src": "pictures/ego-mutualism-1.jpg",

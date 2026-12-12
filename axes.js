@@ -171,7 +171,7 @@ const HVAxes = (function () {
                 const q = filter.value.trim().toLowerCase();
                 select.innerHTML = '';
                 categories.forEach(cat => {
-                    const group = el('optgroup'); group.label = categoryTitles[cat] || cat;
+                    const group = el('optgroup'); group.label = typeof HVLocale !== 'undefined' ? HVLocale.category(cat, categoryTitles[cat]) : categoryTitles[cat] || cat;
                     Object.keys(resultsMapping[cat] || {}).filter(id => !(id in axis.weights) && valueName(id).toLowerCase().includes(q)).forEach(id => {
                         const o = el('option', '', valueName(id)); o.value = id; group.append(o);
                     });

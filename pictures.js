@@ -26,8 +26,9 @@ const HVPictures = (function () {
             const cap = document.createElement('figcaption');
             const link = document.createElement('a');
             link.href = p.page; link.target = '_blank'; link.rel = 'noopener'; link.textContent = cleanName(p);
-            link.title = `${p.author}, ${p.license}`;
-            cap.append((KIND[p.kind] || '') + ': ', link);
+            link.title = `${p.title} · ${p.author} · ${p.license}`;
+            cap.append((typeof HVLocale !== 'undefined' ? HVLocale.t(KIND[p.kind] || '') : (KIND[p.kind] || '')) + ': ', link);
+            const source = document.createElement('small'); source.className = 'hv-picture-source'; source.textContent = p.author + ' · ' + p.license; cap.append(document.createElement('br'), source);
             fig.append(img, cap);
             container.appendChild(fig);
         });

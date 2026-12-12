@@ -1,0 +1,71 @@
+// Real browser checks on a project-subpath server, matching GitHub Pages routing.
+const { chromium } = require('playwright');
+const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
+const root=path.join(__dirname,'..'), prefix='/HyperValuesForked/';
+const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.md':'text/plain; charset=utf-8'};
+const server=http.createServer((req,res)=>{
+ let pathname;try{pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);}catch(e){res.writeHead(400).end();return;}
+ if(!pathname.startsWith(prefix)){res.writeHead(404).end();return;}
+ const file=path.resolve(root,pathname.slice(prefix.length)||'index.html');
+ if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
+ res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res);
+});
+async function run(){
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port, base=origin+prefix;
+ const browser=await chromium.launch({headless:true});
+ const errors=[];
+ try{
+  const context=await browser.newContext({viewport:{width:1280,height:800},reducedMotion:'reduce'});
+  await context.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
+  function watch(page){page.on('pageerror',err=>errors.push(page.url()+': '+err.message));page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)errors.push(r.status()+' '+r.url());});page.on('dialog',d=>d.accept());}
+  const page=await context.newPage();watch(page);
+  async function visit(p,file){await p.goto(base+file,{waitUntil:'domcontentloaded'});await p.locator('.hv-topbar').waitFor({state:'visible'});}
+  await visit(page,'index.html');
+  assert(await page.locator('#hv-language').count(),'Language control missing');
+  await page.locator('.hv-search').click();await page.locator('.hv-palette-input').fill('Legionarism');
+  await page.locator('.hv-palette-list').getByText('Legionarism',{exact:true}).waitFor();
+  await page.keyboard.press('Escape');
+  await visit(page,'Instruction.html?mode=custom');
+  await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.waitForURL(/results\.html\?mode=custom/);
+  await page.locator('#cat-territorial_organization a').last().click();await page.waitForURL(/pick\.html/);
+  await page.locator('a.result-item').filter({has:page.locator('img[src="icons/territorial_organization/regionalism.svg"]')}).click();
+  await page.waitForURL(/results\.html/);
+  assert.strictEqual(await page.evaluate(()=>HV.getMode()),'custom');
+  assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().territorial_organization[0].value),'regionalism');
+  await page.locator('#profile-name').fill('Browser test');await page.locator('#save-profile').click();
+  assert((await page.locator('#saved-profiles-list').innerText()).includes('Browser test'));
+  const second=await context.newPage();watch(second);await visit(second,'results.html?mode=quiz');
+  assert.strictEqual(await second.evaluate(()=>HV.getMode()),'quiz');assert.strictEqual(await page.evaluate(()=>HV.getMode()),'custom');
+  assert.strictEqual(await second.evaluate(()=>HV.loadAnswers().territorial_organization),undefined);
+  await page.locator('#cat-territorial_organization a').filter({has:page.locator('img[src="icons/territorial_organization/regionalism.svg"]')}).click();
+  await page.locator('input[type=range]').waitFor();await page.locator('input[type=range]').fill('70');await page.locator('input[type=range]').dispatchEvent('input');
+  assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().territorial_organization[0].agree),.7);
+  await visit(page,'description.html?id=Legionarism&type=ideology');
+  assert.strictEqual(await page.locator('#stance-filter').inputValue(),'stated');
+  assert(await page.locator('a[data-basis="S"]').count()>0);assert.strictEqual(await page.locator('a[data-basis="E"]').count(),0);
+  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),195);
+  const central=page.locator('a[data-basis="N"]').filter({has:page.locator('img[src="icons/territorial_organization/centralism.svg"]')});
+  assert.strictEqual(await central.count(),1);
+  await visit(page,'results.html?mode=custom');
+  const shared=await page.evaluate(()=>HVShare.link('shared.html',HV.loadAnswers()));await page.goto(shared,{waitUntil:'domcontentloaded'});await page.locator('.hv-topbar').waitFor();
+  for(const file of ['compare.html#m=i','tensions.html','axes.html','values.html','ideologies.html','licpage.html','changelog.html'])await visit(page,file);
+  await page.locator('#hv-language').selectOption('de');await page.waitForFunction(()=>document.documentElement.lang==='de');
+  await visit(page,'values.html');assert.strictEqual(await page.locator('#hv-language').inputValue(),'de');
+  await page.locator('#hv-language').selectOption('en');await page.waitForFunction(()=>document.documentElement.lang==='en');
+  await second.close();
+  await page.setViewportSize({width:375,height:812});
+  for(const file of ['index.html','results.html?mode=custom','values.html','compare.html#m=i','axes.html','description.html?id=Legionarism&type=ideology']){
+    await visit(page,file);
+    const geometry=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,header:[...document.querySelectorAll('.hv-brand,.hv-search,.hv-language-control,.theme-toggle-corner,.hv-burger')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.right]})}));
+    assert(geometry.scroll<=geometry.width+3,file+' has horizontal overflow '+JSON.stringify(geometry));
+    assert(geometry.header.every(([l,r])=>l>=-1&&r<=geometry.width+1),file+' toolbar overflows '+JSON.stringify(geometry));
+  }
+  await visit(page,'index.html');await page.locator('.hv-burger').click();await page.locator('.hv-nav a').first().waitFor({state:'visible'});await page.keyboard.press('Escape');
+  assert.deepStrictEqual(errors,[],'Browser errors or broken local assets');
+  console.log('Chromium: navigation, custom editor, saved profiles, independent tabs, stance filters, share links, languages and mobile widths passed.');
+  await context.close();
+ }finally{await browser.close();server.close();}
+}
+run().catch(err=>{console.error(err);server.close();process.exitCode=1;});

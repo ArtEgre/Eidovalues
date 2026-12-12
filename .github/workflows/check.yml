@@ -38,3 +38,16 @@ jobs:
         run: node tools/check_integration.js
       - name: Saved profiles
         run: node tools/check_profiles.js
+
+      - name: Language catalog and score export parity
+        run: node tools/check_locale.js
+      - name: Regenerated matrix is current
+        run: |
+          node tools/build_matrix.js
+          git diff --exit-code -- ideology_matrix.js
+      - name: Install browser test dependency
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.55.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser integration and mobile smoke tests
+        run: node tools/check_browser.js

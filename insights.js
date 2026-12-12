@@ -396,7 +396,7 @@ const HVInsights = (function () {
             const [lx, ly] = at(k, R + 18);
             const cos = Math.cos(angleOf(k));
             const anchor = Math.abs(cos) < 0.2 ? 'middle' : (cos > 0 ? 'start' : 'end');
-            const words = (categoryTitles[cat] || cat).split(' ');
+            const words = ((typeof HVLocale !== 'undefined' ? HVLocale.category(cat, categoryTitles[cat]) : categoryTitles[cat] || cat)).split(' ');
             const text = svgEl('text', { x: lx, y: ly, 'text-anchor': anchor, class: 'ins-axis-label', 'dominant-baseline': 'middle' });
             const lines = words.length > 1 ? [words[0], words.slice(1).join(' ')] : words;
             lines.forEach((line, i) => {
@@ -424,7 +424,7 @@ const HVInsights = (function () {
         });
         categories.forEach(cat => {
             const row = el('tr');
-            row.append(el('th', '', categoryTitles[cat] || cat));
+            row.append(el('th', '', (typeof HVLocale !== 'undefined' ? HVLocale.category(cat, categoryTitles[cat]) : categoryTitles[cat] || cat)));
             fits.forEach(f => row.append(el('td', '', f[cat] === null ? 'no data' : HV.signed(f[cat]))));
             table.append(row);
         });
@@ -543,7 +543,7 @@ const HVInsights = (function () {
             const list = answers[category];
             if (!list || !list.length) return;
             const section = el('div', 'category-section');
-            section.append(el('h2', 'category-title', categoryTitles[category] || category));
+            section.append(el('h2', 'category-title', (typeof HVLocale !== 'undefined' ? HVLocale.category(category, categoryTitles[category]) : categoryTitles[category] || category)));
             const flex = el('div', 'values-flex-container');
             list.slice().sort((a, b) => b.agree - a.agree).forEach(item => {
                 const tile = el('a', 'result-item');
@@ -599,7 +599,7 @@ const HVInsights = (function () {
                     pill.style.setProperty('--pill-ink-light', hvInk.forLight(colorOf(match.label)));
                 }
                 const name = el('span', 'cp-name');
-                putName(name, match.label);
+                putName(name, typeof HVLocale !== 'undefined' ? HVLocale.ideology(match.label) : match.label);
                 pill.append(el('span', 'cp-rank', `${index + 1}.`), ' ', name, ' ', el('span', 'cp-score', `(${pct(match.probability)})`));
                 list.append(pill);
             });

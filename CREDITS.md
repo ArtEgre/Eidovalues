@@ -196,3 +196,7 @@ The following records reproduce the source links supplied in the upstream iconSo
 ## Image metadata audit
 
 The active image catalog omits three entries whose supplied Commons file title conflicts with the caption. Original files and attribution notices are retained for provenance pending verification. See [image audit](pictures/REVIEW.md).
+
+## 5.0.2 localization and image quality review
+
+The display-label catalog reuses translations from the preserved 4.1 release and [NeoValues 4.2 (b8dce4ef)](https://github.com/neomediavalist/neovalues/tree/b8dce4ef53d507763baddd7bcb634bcccd31eb88), with additional UI and value-name translations. Changed source definitions and question text are not silently replaced by older translations. Further linguistic and historical review is needed. The image review records caption/source-title mismatches; it does not certify every image license or identification.

@@ -28,7 +28,7 @@ const extra = Object.keys(M.ideologies).filter(l => !labels.includes(l));
 check(missing.length === 0, `every one of the ${labels.length} ideologies has a row` + (missing.length ? '' : ''), missing.map(l => 'missing: ' + l));
 check(extra.length === 0, 'no row belongs to an ideology that no longer exists', extra.map(l => 'extra: ' + l));
 
-const shape = [], range = [], basisBad = [], stated = [], estimated = [], none = [];
+const shape = [], range = [], basisBad = [], stated = [], estimated = [], none = [], stale = [];
 let pairs = 0;
 labels.forEach(label => {
     const row = M.ideologies[label];
@@ -45,6 +45,12 @@ labels.forEach(label => {
         if (b === 'S' && !(byValue[v] && byValue[v].listed && Math.abs(byValue[v].stance - s) < 0.005)) stated.push(`${label} / ${v}: ${s} is not the stance in data.js`);
         if (b !== 'S' && byValue[v] && byValue[v].listed) stated.push(`${label} / ${v}: data.js states ${byValue[v].stance} but the matrix says ${b}`);
         if (b === 'E' && Math.abs(s) > 0.5 + 1e-9) estimated.push(`${label} / ${v}: estimate ${s} is larger than 0.5`);
+        if (b === 'E' || b === 'N') {
+            const guess = byValue[v] ? Math.max(-.5, Math.min(.5, Math.round(byValue[v].stance*100)/100)) : 0;
+            const expectedBasis = Math.abs(guess) >= .05 ? 'E' : 'N';
+            const expectedScore = expectedBasis === 'E' ? guess : 0;
+            if (b !== expectedBasis || Math.abs(s-expectedScore) > 1e-9) stale.push(label+' / '+v+': '+b+' '+s+' vs '+expectedBasis+' '+expectedScore);
+        }
         if (b === 'N' && s !== 0) none.push(`${label} / ${v}: basis N must be 0, found ${s}`);
     });
 });
@@ -54,6 +60,7 @@ check(basisBad.length === 0, 'every basis letter is S, E, N or M', basisBad);
 check(stated.length === 0, 'stated scores (S) are exactly the stances in data.js, and every stance in data.js is there', stated);
 check(estimated.length === 0, 'estimated scores (E) stay within +-0.5, so a guess is never as strong as a stated position', estimated);
 check(none.length === 0, 'no-information scores (N) are exactly 0', none);
+check(stale.length === 0, 'all estimated and unassigned entries match the current model', stale);
 
 console.log(failures ? `\n${failures} check(s) failed` : '\nall checks passed');
 process.exit(failures ? 1 : 0);
