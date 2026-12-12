@@ -379,6 +379,9 @@ const HV = (function () {
             return row;
         });
         const listed = stance.map(row => row.reduce((count, s) => count + (s !== 0 ? 1 : 0), 0));
+        // The questionnaire may include a value with no profile data. Keep it in saved answers
+        // and the catalog, but omit it from the likelihood calculation.
+        const hasProfileData = values.map((value, i) => stance.some(row => row[i] !== 0));
         const isExpanded = values.map(value => expandedValueIds.has(value));
         const listedExpanded = stance.map(row => row.reduce((count, s, i) => count + (s !== 0 && isExpanded[i] ? 1 : 0), 0));
 
@@ -408,7 +411,7 @@ const HV = (function () {
         const logFactorial = [0];
         for (let k = 1; k <= V; k++) logFactorial[k] = logFactorial[k - 1] + Math.log(k);
 
-        return { labels, values, valueIndex, N, V, stance, listed, isExpanded, listedExpanded, plus, minus, typicalPlus, typicalMinus, guessing, logFactorial };
+        return { labels, values, valueIndex, N, V, stance, hasProfileData, listed, isExpanded, listedExpanded, plus, minus, typicalPlus, typicalMinus, guessing, logFactorial };
     })();
 
     // Every ideology, best first. rankScore: ln of the average likelihood; probability: its share among all
@@ -418,7 +421,7 @@ const HV = (function () {
         Object.keys(answers).forEach(cat => (answers[cat] || []).forEach(item => {
             const i = model.valueIndex[item.value];
             const level = Number(item.agree);
-            if (i === undefined || item.agree === null || item.agree === undefined || !Number.isFinite(level)) return;
+            if (i === undefined || !model.hasProfileData[i] || item.agree === null || item.agree === undefined || !Number.isFinite(level)) return;
             given.push([i, Math.max(-1, Math.min(1, level))]);
         }));
         const { labels, N, stance, listed, isExpanded, listedExpanded, plus, minus, typicalPlus, typicalMinus, logFactorial } = model;

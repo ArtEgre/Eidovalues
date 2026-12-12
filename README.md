@@ -1,4 +1,4 @@
-# HyperValuesForked 5.2.0
+# HyperValuesForked 5.3.0
 
 This branch imports the full [Kia Hypervalues 4.21.1 snapshot](https://github.com/kiatheprogrammr/Hypervalues/tree/448d6f86671851178686b3c17c88296f589f447f), matching the uploaded archive's Git tree, while keeping the complete preceding release under [legacy-4.1/](legacy-4.1/index.html).
 
@@ -27,6 +27,12 @@ Integrates the user-supplied NeoValues.app exports of 12 December 2026: 9 new va
 
 ## NeoBetterValues expansion (5.2)
 
-The main quiz and [Values catalog](values.html) now include 60 Philosophical Values, 25 Ethical Values, and 23 Praxis Ideologies. The catalog has 290 unique values across 12 categories. Existing value IDs and artwork carry forward. Utilitarianism and Deontology appear under Ethical Values, and saved answers follow them there. Ethical Statism, Individualism, and Counter-Economics stay in their existing categories because each value has a single scoring ID.
+The 5.2 release expanded the main quiz and [Values catalog](values.html) with 60 Philosophical Values, 25 Ethical Values, and 23 Praxis Ideologies. Existing value IDs and artwork carry forward. Utilitarianism and Deontology appear under Ethical Values, and saved answers follow them there. Ethical Statism, Individualism, and Counter-Economics stay in their existing categories because each value has a single scoring ID.
 
 The expansion keeps existing signed scores and adds NeoBetterValues associations for the new entries. Associations added to existing profiles count as support at +0.60, and the scoring model counts the expansion separately when measuring how many choices a profile offers. Five donor profiles provide coverage for values absent from the existing ideology profiles. Donor questions and translations are used where supplied, with English fallback. [NeoBetterValues credits](NEOBETTERVALUES_ARTWORK.md).
+
+## NeoBetterValues questionnaire and ideologies (5.3)
+
+The main quiz uses NeoBetterValues questions across all 12 categories. The additional HyperValues branches preserve paths to fork-specific positions, and the Authority questionnaire directs constitutional republic answers to the existing parliamentary, semi-presidential, and presidential choices. The catalog has 320 unique values and 412 ideology profiles.
+
+The update adds 95 profiles and 30 values, keeping existing signed stances and using donor associations for the added values. The donor’s Legionarianism corresponds to the existing custom Legionarism profile. Slavery System is retained as a questionnaire option with no ranking effect because the source assigns it to no profile. Donor translations are used where supplied, with English fallback.

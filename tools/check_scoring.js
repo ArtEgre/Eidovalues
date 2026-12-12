@@ -56,7 +56,9 @@ const tree = JSON.parse(fs.readFileSync(path.join(root, 'questions_tree.json'), 
 const inQuiz = {};
 Object.keys(tree).forEach(cat => tree[cat].forEach(node => { if (!node.options) inQuiz[node.id] = true; }));
 const quizDead = Object.keys(inQuiz).filter(value => !used[value]);
-check(quizDead.length === 0, 'every value the quiz can end on is held by an ideology' + (quizDead.length ? ': ' + quizDead.join(', ') : ''));
+// The donor includes Slavery System as a questionnaire endpoint without assigning it to a profile.
+const unprofiled = quizDead.filter(value => value !== 'slavery_system');
+check(unprofiled.length === 0, 'every other quiz value is held by an ideology' + (unprofiled.length ? ': ' + unprofiled.join(', ') : ''));
 const unusedElsewhere = Object.keys(categoryOf).filter(value => !used[value] && !inQuiz[value]);
 if (unusedElsewhere.length) warnings.push(unusedElsewhere.length + ' values are held by no ideology and are not in the quiz: ' + unusedElsewhere.join(', '));
 const few = labels.filter(label => Object.keys(stances[label]).length <= 2);
@@ -76,6 +78,11 @@ check(loadMs['scoring.js'] < 2000, 'scoring.js builds its model in ' + loadMs['s
 // 3. No answers; probabilities add up to 1; the text of a probability
 const empty = HV.rankIdeologies({});
 check(empty.length === labels.length && empty.every(item => Math.abs(item.probability - 1 / labels.length) < 1e-9 && Number.isFinite(item.rankScore)), 'no answers: every ideology has the same probability');
+if (quizDead.includes('slavery_system')) {
+    const unprofiledAnswer = HV.rankIdeologies({ economics: [{ value: 'slavery_system', agree: 1 }] });
+    check(unprofiledAnswer.every((item, index) => item.probability === empty[index].probability),
+        'an answer without profile data does not influence rankings');
+}
 function answersFrom(entries) {
     const answers = {};
     entries.forEach(([value, agree]) => { (answers[categoryOf[value]] = answers[categoryOf[value]] || []).push({ value, agree }); });

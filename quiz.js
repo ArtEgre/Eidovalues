@@ -18,7 +18,7 @@ function showError(message) {
   buttonsDiv.appendChild(makeButton('Back', backToList));
 }
 
-fetch('questions_tree.json?v=nbv-values-1')
+fetch('questions_tree.json?v=nbv-content-1')
   .then(res => {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return res.json();
