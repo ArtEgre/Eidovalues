@@ -4,14 +4,14 @@
  * Needs scoring.js (HV.signed).
  */
 function sliderWord(value) {
-  if (value <= -0.75) return I18n.t('opposite');
-  if (value <= -0.375) return I18n.t('moderatelyOpposite');
-  if (value <= -0.125) return I18n.t('slightlyOpposite');
-  if (value < 0.125) return I18n.t('neutral');
-  if (value < 0.375) return I18n.t('slightlyMatch');
-  if (value < 0.625) return I18n.t('moderatelyMatch');
-  if (value < 0.875) return I18n.t('stronglyMatch');
-  return I18n.t('match');
+  if (value <= -0.75) return 'Opposite';
+  if (value <= -0.375) return 'Moderately opposite';
+  if (value <= -0.125) return 'Slightly opposite';
+  if (value < 0.125) return 'Neutral';
+  if (value < 0.375) return 'Slightly match';
+  if (value < 0.625) return 'Moderately match';
+  if (value < 0.875) return 'Strongly match';
+  return 'Match';
 }
 
 function makeSlider(initial, onChange) {
@@ -42,10 +42,13 @@ function makeSlider(initial, onChange) {
   input.max = 100;
   input.step = 1;
   input.value = Math.round(initial * 100);
-  input.setAttribute('aria-label', I18n.t('sliderLabel'));
+  input.setAttribute('aria-label', 'How much this value matches you, from -1 (opposite) to +1 (match)');
+  const speak = value => input.setAttribute('aria-valuetext', `${HV.signed(value)}, ${sliderWord(value)}`);
+  speak(initial);
   input.oninput = () => {
     const value = Number(input.value) / 100;
     show(value);
+    speak(value);
     onChange(value);
   };
   slider.appendChild(bar);
@@ -53,9 +56,9 @@ function makeSlider(initial, onChange) {
 
   const labels = document.createElement('div');
   labels.className = 'slider-labels';
-  ['opposite', 'neutral', 'match'].forEach(text => {
+  ['Opposite', 'Neutral', 'Match'].forEach(text => {
     const label = document.createElement('span');
-    label.textContent = I18n.t(text);
+    label.textContent = text;
     labels.appendChild(label);
   });
 

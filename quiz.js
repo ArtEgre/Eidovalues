@@ -1,32 +1,3 @@
-function getLocalizedQuestionText(node) {
-    if (!node) return "";
-    const lang = (typeof I18n !== 'undefined') ? I18n.currentLanguage : 'en';
-    const defaultLang = (typeof I18n !== 'undefined') ? I18n.defaultLanguage : 'en';
-
-    if (typeof node[lang] === 'string' && node[lang].trim() !== "") {
-        return node[lang];
-    }
-    if (typeof node[defaultLang] === 'string' && node[defaultLang].trim() !== "") {
-        return node[defaultLang];
-    }
-    return node.text || "";
-}
-
-function getLocalizedOptionText(opt) {
-    if (!opt) return "";
-    const lang = (typeof I18n !== 'undefined') ? I18n.currentLanguage : 'en';
-    const defaultLang = (typeof I18n !== 'undefined') ? I18n.defaultLanguage : 'en';
-
-    if (typeof opt[lang] === 'string' && opt[lang].trim() !== "") {
-        return opt[lang];
-    }
-    if (typeof opt[defaultLang] === 'string' && opt[defaultLang].trim() !== "") {
-        return opt[defaultLang];
-    }
-    return opt.text || "";
-}
-
-
 // The questions of one category (quiz.html?cat=economics). Getting a value saves it and goes back to
 // the list of categories (results.html).
 const params = new URLSearchParams(window.location.search);
@@ -44,7 +15,8 @@ function showError(message) {
   document.getElementById('question').innerText = message;
   const buttonsDiv = document.getElementById('buttons');
   buttonsDiv.innerHTML = '';
-  buttonsDiv.appendChild(makeButton(I18n.t('back'), backToList));
+  buttonsDiv.classList.remove('cards', 'locked', 'multi-column');
+  buttonsDiv.appendChild(makeButton('Back', backToList));
 }
 
 fetch('questions_tree.json')
@@ -62,7 +34,7 @@ fetch('questions_tree.json')
     renderNode(currentQuestions[tree[category][0].id]);
   })
   .catch(() => {
-    showError(I18n.t('questionsError'));
+    showError('Could not load the questions. Check your connection and try again.');
   });
 
 function makeButton(text, onClick) {
@@ -72,33 +44,77 @@ function makeButton(text, onClick) {
   return btn;
 }
 
+// an answer is a card: hover or focus lifts it forward in white, a click confirms it and the others fade
+function makeCard(text, index, color, onChoose) {
+  const btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'answer-card'; btn.style.setProperty('--i', index);
+  if (color) btn.style.setProperty('--card-accent', color);
+  const key = document.createElement('span'); key.className = 'card-key'; key.textContent = String(index + 1); key.setAttribute('aria-hidden', 'true');
+  const label = document.createElement('span'); label.className = 'card-text'; label.textContent = text;
+  btn.append(key, label);
+  btn.onclick = () => {
+    const wrap = btn.parentElement;
+    if (wrap.classList.contains('locked')) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { onChoose(); return; }
+    wrap.classList.add('locked'); btn.classList.add('chosen');
+    wrap.querySelectorAll('.answer-card').forEach(other => { if (other !== btn) other.classList.add('faded'); });
+    setTimeout(onChoose, 420);
+  };
+  return btn;
+}
+
 function renderNode(node) {
   currentNodeId = node.id;
   const buttonsDiv = document.getElementById('buttons');
   buttonsDiv.innerHTML = '';
-  document.getElementById('question').innerText = getLocalizedQuestionText(node);
+  const questionEl = document.getElementById('question');
+  questionEl.innerText = node.text || "";
+  questionEl.tabIndex = -1;
+  ensureKeyboardHint(buttonsDiv);
 
-  if (node.options && node.options.length > 3) {
-    buttonsDiv.classList.add('multi-column');
-  } else {
-    buttonsDiv.classList.remove('multi-column');
-  }
+  buttonsDiv.classList.add('cards');
+  buttonsDiv.classList.remove('locked', 'multi-column');
 
-  node.options.forEach(opt => {
-    const btn = makeButton(getLocalizedOptionText(opt), () => selectOption(opt.next));
-    if (opt.color) btn.style.backgroundColor = opt.color;
+  node.options.forEach((opt, index) => {
+    const btn = makeCard(opt.text, index, opt.color, () => selectOption(opt.next));
+    if (index < 9) btn.setAttribute('aria-keyshortcuts', String(index + 1));
     buttonsDiv.appendChild(btn);
   });
 
-  buttonsDiv.appendChild(makeButton(I18n.t(nodeStack.length ? 'prevQuestion' : 'back'), previousQuestion));
+  const back = makeButton(nodeStack.length ? 'Previous Question' : 'Back', previousQuestion);
+  back.setAttribute('aria-keyshortcuts', 'ArrowLeft Backspace');
+  buttonsDiv.appendChild(back);
+  questionEl.focus({ preventScroll: true });   // the new question is read out
 }
+
+// a line under the answers that tells keyboard users about the shortcuts (hidden on touch screens)
+function ensureKeyboardHint(buttonsDiv) {
+  if (document.getElementById('keyboard-hint')) return;
+  const hint = document.createElement('p');
+  hint.id = 'keyboard-hint';
+  hint.className = 'kb-hint';
+  hint.textContent = 'Keyboard: press 1 to 9 to choose an answer, Left arrow or Backspace to go back.';
+  buttonsDiv.insertAdjacentElement('afterend', hint);
+}
+
+document.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.metaKey || event.altKey || !currentQuestions[currentNodeId]) return;
+  const buttons = document.querySelectorAll('#buttons button');
+  const options = (currentQuestions[currentNodeId].options || []).length;
+  if (/^[1-9]$/.test(event.key)) {
+    const number = Number(event.key);
+    if (number <= options && buttons[number - 1]) { event.preventDefault(); buttons[number - 1].click(); }
+  } else if (event.key === 'ArrowLeft' || event.key === 'Backspace') {
+    if (buttons.length) { event.preventDefault(); buttons[buttons.length - 1].click(); }
+  }
+});
 
 function selectOption(nextId) {
   nodeStack.push(currentNodeId);
   const node = currentQuestions[nextId];
   if (!node) {
     nodeStack.pop();
-    showError(I18n.t('missingQuestion'));
+    showError('This question is missing. Please go back.');
     return;
   }
   if (!node.options) {
@@ -128,5 +144,3 @@ function previousQuestion() {
     backToList();
   }
 }
-
-window.addEventListener("languageChanged", () => { if (currentQuestions[currentNodeId]) renderNode(currentQuestions[currentNodeId]); });

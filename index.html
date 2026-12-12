@@ -2,48 +2,75 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>HyperValuesForked</title>
+    <meta name="description" content="An original political ideology test that uses a decision tree to find the ideology behind your unique combination of values.">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-hv.css?v=4.21.1">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="theme.js"></script>
-    <script src="translations.js"></script>
-    <script src="i18n.js"></script>
-    <script src="hyper-i18n.js"></script>
 </head>
 <body>
-    <button class="theme-toggle-corner" onclick="toggleTheme()" aria-label="Toggle light/dark mode">
-        <svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true">
-            <path d="M0,0 L250,250 L250,0 Z"></path>
-            <g class="icon-sun" transform="translate(142, 52) scale(2.2)">
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </g>
-            <g class="icon-moon" transform="translate(142, 52) scale(2.2)">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-            </g>
-        </svg>
-    </button>
+    <main class="main-container home-main">
+        <section class="home-hero">
+            <div class="home-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> A political values explorer</p>
+                <h1 aria-label="Politics is more than one label."><span class="w" style="--w:0">Politics</span> <span class="w" style="--w:1">is</span> <span class="w" style="--w:2">more</span> <span class="w" style="--w:3">than</span> <span class="w accent" style="--w:4">one</span> <span class="w accent" style="--w:5">label.</span></h1>
+                <p class="home-intro">Build a profile that keeps your views distinct. See how your values connect to ideologies, and where they pull in different directions.</p>
+                <div class="home-actions">
+                    <a class="button-link button-primary" href="Instruction.html" onclick="try{localStorage.removeItem('hv5_mode')}catch(e){}">Take the test <span aria-hidden="true">&#8599;</span></a>
+                    <a class="button-link button-secondary" href="ideologies.html">Browse ideologies</a>
+                </div>
+                <ul class="proof-points" aria-label="About the test">
+                    <li><span aria-hidden="true">&#10003;</span> Free to explore</li>
+                    <li><span aria-hidden="true">&#10003;</span> No account needed</li>
+                    <li><span aria-hidden="true">&#10003;</span> Results update as you answer</li>
+                </ul>
+            </div>
+            <aside class="profile-preview" aria-label="Example of a multi-dimensional result">
+                <div class="preview-topline"><span class="preview-kicker">A fuller picture</span><span class="preview-number">01 / 03</span></div>
+                <h2>Your views have more than one direction.</h2>
+                <p class="preview-copy">A sample profile can be market-friendly and socially progressive, while still valuing local authority.</p>
+                <div class="preview-axis">
+                    <div class="preview-axis-head"><span>Economics</span><span>Market</span></div>
+                    <div class="preview-track"><span style="--position:72%"></span></div>
+                </div>
+                <div class="preview-axis">
+                    <div class="preview-axis-head"><span>Authority</span><span>Libertarian</span></div>
+                    <div class="preview-track"><span style="--position:35%"></span></div>
+                </div>
+                <div class="preview-axis">
+                    <div class="preview-axis-head"><span>Social values</span><span>Progressive</span></div>
+                    <div class="preview-track"><span style="--position:27%"></span></div>
+                </div>
+                <div class="preview-foot"><span class="preview-spark" aria-hidden="true">&#10035;</span><span>Distinct values. A more nuanced result.</span></div>
+            </aside>
+        </section>
 
-    <div class="main-container">
-        <h1 class="brand-title">HyperValuesForked</h1>
-        <div id="buttons">
-            <button onclick="location.href='Instruction.html'">Start</button>
-            <button onclick="location.href='custom.html'" data-i18n="customResults">Custom results</button>
-            <button onclick="location.href='values.html'">Values</button>
-            <button onclick="location.href='ideologies.html'">Ideologies</button>
-            <button onclick="location.href='changelog.html'">Changelog</button>
-            <button onclick="location.href='contact.html'" data-i18n="contact">Contact</button>
-            <button onclick="location.href='licpage.html#credits'" data-i18n="creditsTitle">Credits</button>
-            <button onclick="location.href='licpage.html'">License</button>
-        </div>
+        <section class="home-discover" aria-labelledby="discover-heading">
+            <div class="section-heading-row">
+                <div><p class="eyebrow">Explore HyperValuesForked</p><h2 id="discover-heading">A better way to read your politics.</h2></div>
+                <p>Take the test, follow your closest ideologies, and see where your own values pull in different directions.</p>
+            </div>
+            <div class="discover-grid">
+                <a class="discover-card" href="Instruction.html" onclick="try{localStorage.removeItem('hv5_mode')}catch(e){}"><span class="discover-index">01</span><span class="discover-icon" aria-hidden="true">&#8599;</span><h3>Take the test</h3><p>Choose the answers that fit you and see which ideology they lead to.</p><span class="discover-link">Start <span aria-hidden="true">&#8594;</span></span></a>
+                <a class="discover-card discover-card-red" href="ideologies.html"><span class="discover-index">02</span><span class="discover-icon" aria-hidden="true">&#10035;</span><h3>Explore ideologies</h3><p>Browse every ideology by family, with the values each one holds.</p><span class="discover-link">Browse <span aria-hidden="true">&#8594;</span></span></a>
+                <a class="discover-card discover-card-dark" href="tensions.html"><span class="discover-index">03</span><span class="discover-icon" aria-hidden="true">&#8596;</span><h3>Find your tensions</h3><p>See which of your own values pull against each other.</p><span class="discover-link">Open <span aria-hidden="true">&#8594;</span></span></a>
+                <a class="discover-card" href="values.html"><span class="discover-index">04</span><span class="discover-icon" aria-hidden="true">&#9679;</span><h3>Values</h3><p>Every value in the test, grouped by category, with its definition.</p><span class="discover-link">Open <span aria-hidden="true">&#8594;</span></span></a>
+                <a class="discover-card" href="compare.html#m=i"><span class="discover-index">05</span><span class="discover-icon" aria-hidden="true">&#8644;</span><h3>Compare</h3><p>Put two ideologies, or yourself and an ideology, side by side.</p><span class="discover-link">Open <span aria-hidden="true">&#8594;</span></span></a>
+                <a class="discover-card" href="axes.html"><span class="discover-index">06</span><span class="discover-icon" aria-hidden="true">&#9998;</span><h3>Custom axes</h3><p>Build your own axes from the values and place ideologies on them.</p><span class="discover-link">Open <span aria-hidden="true">&#8594;</span></span></a>
+                <a class="discover-card" href="Instruction.html?mode=custom"><span class="discover-index">07</span><span class="discover-icon" aria-hidden="true">&#9776;</span><h3>Custom results</h3><p>Set your values directly with sliders instead of answering questions.</p><span class="discover-link">Open <span aria-hidden="true">&#8594;</span></span></a>
+                <a class="discover-card" href="changelog.html"><span class="discover-index">08</span><span class="discover-icon" aria-hidden="true">&#9201;</span><h3>Changelog</h3><p>What changed in every version of HyperValuesForked.</p><span class="discover-link">Read <span aria-hidden="true">&#8594;</span></span></a>
+            </div>
+        </section>
 
-        <div class="footer-icons">
-            <a href="support.html" title="Support Ukraine" class="footer-icon-link"><img src="support.svg" alt="Support Ukraine" class="footer-icon"></a>
-            <a href="https://github.com/ArtEgre/HyperValuesForked" target="_blank" rel="noopener noreferrer" title="GitHub" class="footer-icon-link">
-                <img src="github.svg" alt="GitHub" class="footer-icon">
-            </a>
-        </div>
-    </div>
+        <footer class="home-footer">
+            <span>HyperValuesForked &middot; A richer picture of political values · <a href="legacy-4.1/index.html">Classic multilingual version</a> · <a href="licpage.html">Credits &amp; license</a> · <a href="legacy-4.1/support.html">Support Ukraine</a></span>
+            <div class="footer-icons">
+                <a href="legacy-4.1/contact.html" title="Contact" aria-label="Contact" class="footer-icon-link"><img src="discord.svg" alt="" class="footer-icon"></a>
+                <a href="https://github.com/ArtEgre/HyperValuesForked" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub" class="footer-icon-link"><img src="github.svg" alt="" class="footer-icon"></a>
+            </div>
+        </footer>
+    </main>
 </body>
 </html>

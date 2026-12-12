@@ -9,7 +9,6 @@ const HVImage = (function () {
     const FALLBACK_FAMILY = '"Quicksand", sans-serif';
     const REGULAR = 500;
     const BOLD = 700;
-    const CLOSEST_COUNT = 3;
 
     // sizes at scale 1: icon, space between icon and text, font of the names
     const ICON = 72, GAP_TEXT = 14, NAME_SIZE = 24;
@@ -26,7 +25,11 @@ const HVImage = (function () {
             text: read('--text-primary', '#f2f2f2'),
             dim: read('--text-dim', '#9aa0a6'),
             card: read('--card-bg', '#23262d'),
-            border: read('--card-border', '#3a3e47')
+            border: read('--card-border', '#3a3e47'),
+            green: read('--hv-green', '#a9d1b8'),
+            red: read('--hv-red', '#f07b86'),
+            onBrand: read('--on-brand', '#101b17'),
+            soft: read('--accent-soft', '#263c32')
         };
     }
 
@@ -54,7 +57,7 @@ const HVImage = (function () {
         return tokens;
     }
 
-    // Wrap at spaces and hyphens; split an oversized word to keep translated headings inside their column.
+    // Lines of text for a fixed font size; a piece wider than maxWidth stays on its own line
     function wrapFixed(ctx, text, maxWidth, px, weight) {
         ctx.font = font(weight, px);
         const lines = [];
@@ -66,13 +69,6 @@ const HVImage = (function () {
                 current = token.text;
             } else {
                 current = test;
-            }
-            while (ctx.measureText(current).width > maxWidth && Array.from(current).length > 1) {
-                const letters = Array.from(current);
-                let end = 1;
-                while (end < letters.length && ctx.measureText(letters.slice(0, end + 1).join('')).width <= maxWidth) end++;
-                lines.push(letters.slice(0, end).join(''));
-                current = letters.slice(end).join('');
             }
         });
         if (current) lines.push(current);
@@ -107,7 +103,6 @@ const HVImage = (function () {
         return (0.299 * r + 0.587 * g + 0.114 * b) > 160 ? '#111111' : '#ffffff';
     }
 
-    const nameOf = (category, value) => I18n.getValueName(category, value);
 
     function loadIcon(category, value) {
         return new Promise(resolve => {
@@ -124,11 +119,11 @@ const HVImage = (function () {
             .filter(category => (answers[category] || []).length > 0)
             .map(category => ({
                 category,
-                title: I18n.getCategoryTitle(category),
+                title: categoryTitles[category] || category,
                 items: answers[category].slice().sort((a, b) => b.agree - a.agree).map(item => ({
                     value: item.value,
                     agree: item.agree,
-                    name: nameOf(category, item.value)
+                    name: HV.nameOf(category, item.value)
                 }))
             }));
     }
@@ -161,20 +156,19 @@ const HVImage = (function () {
                 maxLines = Math.max(maxLines, wrapFixed(ctx, item.name, textW, fName, BOLD).length);
             }));
             const fTitle = fName * 1.3;
+            const titleH = fTitle + 22 * s;
             const textH = maxLines * fName * 1.15 + fName * 1.25;
             const rowH = Math.max((ICON + 14) * s, textH) + 12 * s;
             const heights = new Array(columns).fill(0);
             const placed = blocks.map(block => {
-                const titleLines = wrapFixed(ctx, block.title, colW, fTitle, BOLD);
-                const titleH = fTitle + (titleLines.length - 1) * fTitle * 1.15 + 22 * s;
                 let col = 0;
                 heights.forEach((h, i) => { if (h < heights[col]) col = i; });
                 const rows = Math.ceil(block.items.length / perRow);
                 const y = heights[col];
                 heights[col] += titleH + rows * rowH + BLOCK_GAP * s;
-                return { block, col, y, titleLines, titleH };
+                return { block, col, y };
             });
-            result = { s, columns, perRow, colW, cell, side, textW, fName, fTitle, maxLines, rowH, placed,
+            result = { s, columns, perRow, colW, cell, side, textW, fName, fTitle, titleH, maxLines, rowH, placed,
                 height: Math.max.apply(null, heights) - BLOCK_GAP * s };
             if (result.height <= region.h) break;
         }
@@ -231,19 +225,17 @@ const HVImage = (function () {
         plan.placed.forEach(p => {
             const x0 = region.x + p.col * (plan.colW + gap);
             const y0 = region.y + p.y;
-            ctx.fillStyle = th.text;
+            ctx.fillStyle = th.green;
             ctx.textAlign = 'left';
             ctx.textBaseline = 'alphabetic';
             ctx.font = font(BOLD, plan.fTitle);
-            p.titleLines.forEach((line, index) => {
-                ctx.fillText(line, x0, y0 + plan.fTitle + index * plan.fTitle * 1.15);
-            });
+            ctx.fillText(p.block.title, x0, y0 + plan.fTitle);
             ctx.fillStyle = th.border;
-            ctx.fillRect(x0, y0 + p.titleH - 14 * plan.s, plan.colW, Math.max(1, 2 * plan.s));
+            ctx.fillRect(x0, y0 + plan.fTitle + 8 * plan.s, plan.colW, Math.max(1, 2 * plan.s));
             p.block.items.forEach((item, i) => {
                 const col = i % plan.perRow;
                 const row = Math.floor(i / plan.perRow);
-                drawTile(ctx, th, icons, p.block.category, item, x0 + col * plan.cell, y0 + p.titleH + row * plan.rowH, plan);
+                drawTile(ctx, th, icons, p.block.category, item, x0 + col * plan.cell, y0 + plan.titleH + row * plan.rowH, plan);
             });
         });
     }
@@ -254,24 +246,50 @@ const HVImage = (function () {
         const version = (document.querySelector('.version-text') || {}).textContent || '';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
-        ctx.fillStyle = th.text;
-        ctx.font = font(REGULAR, 28);
-        const versionW = ctx.measureText(version).width;
-        fit(ctx, 'HyperValuesForked', w - versionW - 14, compact ? 60 : 64, BOLD);
-        ctx.fillText('HyperValuesForked', x, y + (compact ? 50 : 54));
+        const markR = compact ? 30 : 33, mid = y + markR + 4;
+        ctx.beginPath(); ctx.arc(x + markR, mid, markR, 0, Math.PI * 2); ctx.fillStyle = th.green; ctx.fill();
+        ctx.fillStyle = th.onBrand; ctx.font = font(BOLD, markR * 1.05); ctx.textAlign = 'center';
+        ctx.fillText('H', x + markR, mid + markR * 0.36); ctx.textAlign = 'left';
+        const nameX = x + markR * 2 + 18;
+        ctx.fillStyle = th.text; ctx.font = font(BOLD, compact ? 52 : 58);
+        ctx.fillText('HyperValuesForked', nameX, mid + (compact ? 18 : 20));
         const titleW = ctx.measureText('HyperValuesForked').width;
-        ctx.fillStyle = th.dim;
-        ctx.font = font(REGULAR, 28);
-        ctx.fillText(version, x + titleW + 14, y + (compact ? 50 : 54));
+        let after = nameX + titleW + 16;
+        if (version) {
+            ctx.font = font(BOLD, 21);
+            const pillW = ctx.measureText(version).width + 28;
+            roundRect(ctx, after, mid - 18, pillW, 36, 18);
+            ctx.lineWidth = 2; ctx.strokeStyle = th.border; ctx.stroke();
+            ctx.fillStyle = th.dim; ctx.textAlign = 'center'; ctx.fillText(version, after + pillW / 2, mid + 7); ctx.textAlign = 'left';
+            after += pillW + 14;
+        }
+        if (localStorage.getItem('hv5_mode') === 'custom') {
+            const badgeX = after;
+            const badgeY = mid - 17;
+            roundRect(ctx, badgeX, badgeY, 112, 34, 17);
+            ctx.fillStyle = th.card;
+            ctx.fill();
+            ctx.strokeStyle = th.border;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = th.text;
+            ctx.font = font(BOLD, 18);
+            ctx.textAlign = 'center';
+            ctx.fillText('CUSTOM', badgeX + 56, badgeY + 23);
+            ctx.textAlign = 'left';
+        }
         y += compact ? 96 : 100;
 
+        ctx.fillStyle = th.red; ctx.font = font(BOLD, 22); ctx.textAlign = 'left';
+        ctx.fillText('YOUR CLOSEST IDEOLOGY', x + 4, y + 22);
+        y += 42;
         const best = ranked[0];
         const color = best ? ((labelColors[best.label] || '#7a7a7a').slice(0, 7)) : '#7a7a7a';
-        const name = best ? wrapShrink(ctx, I18n.getIdeologyName(best.label), w - 80, 2, compact ? 58 : 64, BOLD) : null;
+        const name = best ? wrapShrink(ctx, best.label, w - 80, 2, compact ? 48 : 64, BOLD) : null;
         const lineH = name ? name.px * 1.15 : 0;
         const scoreSize = 34;
         const blockH = name ? (name.lines.length - 1) * lineH + name.px * 0.8 + 16 + scoreSize : 40;
-        const bubbleH = Math.max(150, Math.round(blockH + 80));
+        const bubbleH = Math.max(compact ? 130 : 150, Math.round(blockH + (compact ? 64 : 80)));
         roundRect(ctx, x, y, w, bubbleH, 36);
         ctx.fillStyle = color;
         ctx.fill();
@@ -285,26 +303,21 @@ const HVImage = (function () {
             ctx.fillText(`(${HV.percent(best.probability)})`, x + w / 2, baseline - lineH + 16 + scoreSize);
         } else {
             ctx.font = font(BOLD, 56);
-            ctx.fillText(I18n.t('noExactMatch'), x + w / 2, y + bubbleH / 2 + 20);
+            ctx.fillText('No match', x + w / 2, y + bubbleH / 2 + 20);
         }
         y += bubbleH + 34;
 
         const closest = ranked.slice(1);
         if (closest.length) {
-            ctx.fillStyle = th.dim;
-            ctx.font = font(REGULAR, 28);
-            ctx.textAlign = 'left';
-            ctx.fillText(I18n.t('nextMatches'), x, y + 24);
-            y += 46;
             closest.forEach((match, index) => {
                 const pill = (labelColors[match.label] || '#7a7a7a').slice(0, 7);
-                const h = 66;
-                roundRect(ctx, x + 2, y + 2, w - 4, h - 4, 33);
+                const h = compact ? 58 : 66;
+                roundRect(ctx, x + 2, y + 2, w - 4, h - 4, (h - 4) / 2);
                 ctx.lineWidth = 4;
                 ctx.strokeStyle = pill;
                 ctx.stroke();
                 ctx.fillStyle = th.text;
-                const label = `${index + 1}.  ${I18n.getIdeologyName(match.label)}`;
+                const label = `${index + 1}.  ${match.label}`;
                 const score = `(${HV.percent(match.probability)})`;
                 ctx.font = font(REGULAR, 28);
                 const scoreW = ctx.measureText(score).width;
@@ -316,10 +329,83 @@ const HVImage = (function () {
                 ctx.font = font(REGULAR, 28);
                 ctx.textAlign = 'right';
                 ctx.fillText(score, x + w - 30, y + h / 2 + 10);
-                y += h + 14;
+                y += h + (compact ? 10 : 14);
             });
         }
         return y;
+    }
+
+    // The 2D political map: every ideology placed by how similar its stances are (the same map as on the results
+    // page), with the best matches and the person marked. Needs insights.js; returns false when it is not there.
+    function drawMap(ctx, th, x, y, w, h, ranked, answers) {
+        if (typeof HVInsights === 'undefined') return false;
+        let m, you;
+        try { m = HVInsights.map(); you = HVInsights.place(answers); } catch (e) { return false; }
+        const hidden = typeof secretIdeologies !== 'undefined' ? secretIdeologies : [];
+        const top = ranked.slice(0, 3).map(r => r.label);
+        roundRect(ctx, x, y, w, h, 30);
+        ctx.fillStyle = th.card; ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = th.border; ctx.stroke();
+        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = th.red; ctx.beginPath(); ctx.arc(x + 36, y + 44, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = th.text; ctx.font = font(BOLD, 30); ctx.fillText('Political map', x + 54, y + 55);
+        ctx.fillStyle = th.dim; ctx.font = font(REGULAR, 21);
+        const note = 'Ideologies that hold alike values sit close together';
+        ctx.fillText(fit(ctx, note, w - 60, 21, REGULAR) < 21 ? 'Alike ideologies sit close together' : note, x + 30, y + 92);
+        const pad = 30, px = x + pad, py = y + 112, pw = w - 2 * pad, ph = h - 112 - pad;
+        const xs = m.points.map(p => p[0]).concat([you[0]]), ys = m.points.map(p => p[1]).concat([you[1]]);
+        const lo = [Math.min.apply(null, xs), Math.min.apply(null, ys)], hi = [Math.max.apply(null, xs), Math.max.apply(null, ys)];
+        const sx = v => px + (v - lo[0]) / ((hi[0] - lo[0]) || 1) * pw;
+        const sy = v => py + ph - (v - lo[1]) / ((hi[1] - lo[1]) || 1) * ph;
+        ctx.save();
+        roundRect(ctx, px, py, pw, ph, 20); ctx.clip();
+        ctx.fillStyle = th.bg; ctx.fillRect(px, py, pw, ph);
+        ctx.strokeStyle = th.border; ctx.lineWidth = 1.5; ctx.setLineDash([6, 8]);
+        [[sx(0), py, sx(0), py + ph], [px, sy(0), px + pw, sy(0)]].forEach(([x1, y1, x2, y2]) => {
+            if (x1 >= px && x1 <= px + pw && y1 >= py && y1 <= py + ph) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); }
+        });
+        ctx.setLineDash([]);
+        const dot = Math.max(3.5, Math.min(w, h) / 120);
+        HVInsights.labels.forEach((label, j) => {
+            if (top.indexOf(label) >= 0 || hidden.indexOf(label) >= 0) return;
+            ctx.globalAlpha = 0.78; ctx.fillStyle = (labelColors[label] || '#7a7a7a').slice(0, 7);
+            ctx.beginPath(); ctx.arc(sx(m.points[j][0]), sy(m.points[j][1]), dot, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        const tags = [];
+        top.forEach((label, rank) => {
+            const j = HVInsights.labels.indexOf(label);
+            if (j < 0) return;
+            const cx = sx(m.points[j][0]), cy = sy(m.points[j][1]), r = dot * (rank === 0 ? 2.5 : 2);
+            ctx.beginPath(); ctx.arc(cx, cy, r + 3, 0, Math.PI * 2); ctx.fillStyle = th.bg; ctx.fill();
+            ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = (labelColors[label] || '#7a7a7a').slice(0, 7); ctx.fill();
+            if (rank === 0) tags.push({ text: label, cx, cy, color: th.text });
+        });
+        const ux = sx(you[0]), uy = sy(you[1]), d = dot * 3.4;
+        ctx.beginPath(); ctx.moveTo(ux, uy - d); ctx.lineTo(ux + d, uy); ctx.lineTo(ux, uy + d); ctx.lineTo(ux - d, uy); ctx.closePath();
+        ctx.fillStyle = th.red; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = th.bg; ctx.stroke();
+        tags.push({ text: 'You', cx: ux, cy: uy, color: th.red, bold: true });
+        const placed = [];
+        const overlaps = (a, b) => a.x < b.x + b.w + 6 && b.x < a.x + a.w + 6 && a.y < b.y + b.h + 6 && b.y < a.y + a.h + 6;
+        tags.forEach(tag => {
+            ctx.font = font(BOLD, 22);
+            const tw = ctx.measureText(tag.text).width + 24, th2 = 36;
+            const spots = [[16, -th2 - 8], [16, 12], [-16 - tw, -th2 - 8], [-16 - tw, 12]];     // above right, below right, above left, below left
+            let box = null;
+            for (const [dx, dy] of spots) {
+                const c = { x: tag.cx + dx, y: tag.cy + dy, w: tw, h: th2 };
+                if (c.x < px + 6 || c.x + tw > px + pw - 6 || c.y < py + 6 || c.y + th2 > py + ph - 6) continue;
+                if (!placed.some(o => overlaps(c, o))) { box = c; break; }
+            }
+            if (!box) box = { x: Math.max(px + 6, Math.min(tag.cx + 16, px + pw - tw - 6)), y: Math.max(py + 6, Math.min(tag.cy + 12, py + ph - th2 - 6)), w: tw, h: th2 };
+            placed.push(box);
+            roundRect(ctx, box.x, box.y, tw, th2, 18); ctx.fillStyle = th.card; ctx.fill();
+            ctx.lineWidth = 2; ctx.strokeStyle = tag.bold ? th.red : th.border; ctx.stroke();
+            ctx.fillStyle = tag.color; ctx.textAlign = 'center'; ctx.fillText(tag.text, box.x + tw / 2, box.y + 25);
+        });
+        ctx.restore();
+        ctx.textAlign = 'left';
+        return true;
     }
 
     // The address of the page, with a capital letter at the start of its folder: host.github.io/Hypervalues/
@@ -343,16 +429,25 @@ const HVImage = (function () {
         const th = theme();
         ctx.fillStyle = th.bg;
         ctx.fillRect(0, 0, w, h);
+        // a soft ring in the corner, like the home page
+        ctx.save(); ctx.strokeStyle = th.border; ctx.lineWidth = 2; ctx.globalAlpha = 0.55;
+        [260, 340, 420].forEach(r => { ctx.beginPath(); ctx.arc(w - 40, 40, r, 0, Math.PI * 2); ctx.stroke(); });
+        ctx.restore();
         const blocks = valueBlocks(answers);
         const pad = 60;
         if (kind === 'phone') {
             const y = drawSummary(ctx, th, ranked, pad, pad, w - 2 * pad, kind);
-            const region = { x: pad, y: y + 16, w: w - 2 * pad, h: h - (y + 16) - pad - 30 };
-            drawBlocks(ctx, th, icons, blocks, region, [1, 2, 3], 36);
+            const mapH = 470;
+            const mapped = drawMap(ctx, th, pad, y + 6, w - 2 * pad, mapH, ranked, answers);
+            const top = mapped ? y + 6 + mapH + 26 : y + 16;
+            const region = { x: pad, y: top, w: w - 2 * pad, h: h - top - pad - 30 };
+            drawBlocks(ctx, th, icons, blocks, region, [1, 2, 3], 30);
             drawFooter(ctx, th, pad, h - pad + 4);
         } else {
             const left = 600;
-            drawSummary(ctx, th, ranked, pad, pad, left, kind);
+            const y = drawSummary(ctx, th, ranked, pad, pad, left, kind);
+            const mapH = Math.min(440, h - pad - 40 - (y + 4));
+            if (mapH > 260) drawMap(ctx, th, pad, h - pad - 40 - mapH, left, mapH, ranked, answers);
             drawFooter(ctx, th, pad, h - pad + 4);
             const x = pad + left + 56;
             drawBlocks(ctx, th, icons, blocks, { x, y: pad, w: w - x - pad, h: h - 2 * pad }, [2, 3, 4], 40);
@@ -383,6 +478,76 @@ const HVImage = (function () {
 
     const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+    const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    // iPhones and iPads, the browsers inside apps (TikTok, Reddit, Instagram, ...) and browsers without the download
+    // attribute do not save a file that a script creates, and several files in a row are blocked. There the pictures are
+    // shown in a window: press and hold to save, or the share sheet.
+    function needsViewer() {
+        const ua = navigator.userAgent || '';
+        const inApp = /FBAN|FBAV|Instagram|Line\/|TikTok|musical_ly|BytedanceWebview|Snapchat|Reddit|; wv\)/i.test(ua);
+        return isIOS() || inApp || !('download' in document.createElement('a'));
+    }
+
+    // iOS refuses canvases bigger than about 16.7 million pixels (it gives a blank or empty picture)
+    const IOS_MAX_PIXELS = 16000000;
+    function factorLimit(kind, factor) {
+        if (!isIOS()) return factor;
+        const size = SIZES[kind];
+        while (factor > 1 && size.w * size.h * factor * factor > IOS_MAX_PIXELS) factor -= 1;
+        return factor;
+    }
+
+    function present(items) {
+        const old = document.getElementById('hv-image-viewer');
+        if (old) old.remove();
+        const urls = items.map(item => URL.createObjectURL(item.blob));
+        let files = [];
+        try { files = items.map(item => new File([item.blob], item.name, { type: 'image/png' })); } catch (e) { files = []; }
+
+        const box = document.createElement('div');
+        box.id = 'hv-image-viewer';
+        Object.assign(box.style, {
+            position: 'fixed', top: '0', right: '0', bottom: '0', left: '0', zIndex: '10000', overflowY: 'auto',
+            background: 'rgba(0, 0, 0, 0.88)', padding: '16px', boxSizing: 'border-box', color: '#fff',
+            textAlign: 'center', WebkitOverflowScrolling: 'touch', fontFamily: 'inherit'
+        });
+        const close = () => { box.remove(); urls.forEach(url => URL.revokeObjectURL(url)); };
+
+        const hint = document.createElement('p');
+        hint.textContent = 'Press and hold a picture, then choose Save Image or Add to Photos.';
+        hint.style.margin = '4px 0 12px';
+        box.appendChild(hint);
+
+        const bar = document.createElement('div');
+        bar.style.cssText = 'display: flex; gap: 10px; justify-content: center; margin-bottom: 8px;';
+        const button = (text, onclick) => {
+            const element = document.createElement('button');
+            element.type = 'button';
+            element.textContent = text;
+            element.onclick = onclick;
+            element.style.cssText = 'padding: 10px 18px; font: inherit; border-radius: 8px; border: 0; cursor: pointer;';
+            return element;
+        };
+        if (files.length && navigator.canShare && navigator.share && navigator.canShare({ files })) {
+            bar.appendChild(button('Save / Share', async () => {
+                try { await navigator.share({ files }); } catch (e) { /* closed by the person, or not allowed */ }
+            }));
+        }
+        bar.appendChild(button('Close', close));
+        box.appendChild(bar);
+
+        items.forEach((item, i) => {
+            const img = document.createElement('img');
+            img.src = urls[i];
+            img.alt = 'Your HyperValuesForked result';
+            img.style.cssText = 'display: block; max-width: 100%; margin: 12px auto; border-radius: 10px; -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto;';
+            box.appendChild(img);
+        });
+        document.body.appendChild(box);
+    }
+
     // Creates the picture of one kind; icons that taint the canvas (opened from a file) are left out
     async function render(kind, answers, ranked, icons, makeCanvas, factor) {
         try {
@@ -411,7 +576,7 @@ const HVImage = (function () {
             await document.fonts.load(`${BOLD} 30px ${probe}`);
             await document.fonts.load(`${REGULAR} 30px ${probe}`);
         } catch (e) { /* the page font is only nice to have */ }
-        const ranked = HV.closestIdeologies(answers, null, 1 + CLOSEST_COUNT);
+        const ranked = HV.closestIdeologies(answers, null, 1 + HV.CLOSEST_COUNT);
         const icons = await loadIcons(answers);
         const makeCanvas = (w, h) => {
             const canvas = document.createElement('canvas');
@@ -421,8 +586,9 @@ const HVImage = (function () {
         };
         const kinds = Object.keys(SIZES);
         const used = {};
+        const items = [];
         for (let i = 0; i < kinds.length; i++) {
-            let k = wanted;
+            let k = factorLimit(kinds[i], wanted);
             let blob = null;
             while (!blob) {
                 try {
@@ -433,8 +599,15 @@ const HVImage = (function () {
                 }
             }
             used[kinds[i]] = k;
-            save(blob, `hypervaluesforked-${kinds[i]}-${SIZES[kinds[i]].w * k}x${SIZES[kinds[i]].h * k}.png`);
-            if (i < kinds.length - 1) await wait(700);
+            items.push({ blob, name: `hypervalues-${kinds[i]}-${SIZES[kinds[i]].w * k}x${SIZES[kinds[i]].h * k}.png` });
+        }
+        if (needsViewer()) {
+            present(items);
+        } else {
+            for (let i = 0; i < items.length; i++) {
+                save(items[i].blob, items[i].name);
+                if (i < items.length - 1) await wait(700);
+            }
         }
         return used;
     }

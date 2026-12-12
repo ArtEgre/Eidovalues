@@ -7,9 +7,6 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="theme.js"></script>
-    <script src="translations.js"></script>
-    <script src="i18n.js"></script>
-    <script src="hyper-i18n.js"></script>
 </head>
 <body>
     <div class="main-container">
@@ -23,12 +20,10 @@
     </div>
     </div>
     <script>
-        // a new quiz starts with an empty list
+        const customMode = new URLSearchParams(location.search).get('mode') === 'custom';
+        if (customMode) document.getElementById('question').innerText = 'Pick values directly and adjust their signed weights. Your custom profile is saved separately from your quiz.';
         function startQuiz() {
-            try {
-                localStorage.removeItem('quizAnswers');
-                localStorage.removeItem('quizResults');
-            } catch (e) { /* storage is not available */ }
+            try { localStorage.setItem('hv5_mode', customMode ? 'custom' : 'quiz'); } catch (e) { /* storage unavailable */ }
             location.href = 'results.html';
         }
     </script>
