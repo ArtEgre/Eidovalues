@@ -1,10 +1,10 @@
-# HyperValuesForked 5.0 integration preview
+# HyperValuesForked 5.0.2
 
 This branch imports the full [Kia Hypervalues 4.21.1 snapshot](https://github.com/kiatheprogrammr/Hypervalues/tree/448d6f86671851178686b3c17c88296f589f447f), matching the uploaded archive's Git tree, while keeping the complete preceding release under [legacy-4.1/](legacy-4.1/index.html).
 
 The new application includes the philosophy category, expanded political data, Bayesian ranking, ideology matrix, 3D map, custom axes, comparison and tension analysis, share links, image downloads, historical imagery and mobile interface. The original signed Legionarism profile is retained (Regionalism +1.00, no explicit Centralism stance). Its old Representative Democracy opposition is migrated to the three replacement democratic values. Other ideology profiles follow the donor's dataset; the complete original profiles remain in legacy-4.1. The complete scoring matrix is regenerated from the current model. Stated stances, bounded estimates and unassigned values remain distinct. The custom profile's excluded Centralism and Disciplinarianism are not inferred back into that profile.
 
-Quiz and custom answers use independent versioned storage keys and a tab-local mode; valid legacy value IDs migrate by their current category, and obsolete values stay in the untouched classic storage. Named saved sets can be restored or deleted locally; clearing the active result first saves a backup. The new interface is primarily English; the previous multilingual version remains accessible. This is a draft integration, not a production release.
+Quiz and custom answers use independent versioned storage keys and a tab-local mode; valid legacy value IDs migrate by their current category, and obsolete values stay in the untouched classic storage. Named saved sets can be restored or deleted locally; clearing the active result first saves a backup. English, Ukrainian, Russian, German and Spanish are selectable. All 195 value labels are covered; previously translated definitions are used only when their English source still matches. Reworded quiz questions, many definitions and parts of the advanced tools remain in English; the previous multilingual version remains accessible. The 5.0.2 release adds tab-local mode, a regenerated matrix, visible score provenance, and additional regression checks.
 
 ## Attribution
 - [NeoValues by neomediavalist](https://github.com/neomediavalist/neovalues)
