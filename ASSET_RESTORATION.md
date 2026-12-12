@@ -184,3 +184,7 @@ No obsolete paths are reintroduced. Historical photographs are not included in t
 - `legal_moralism`: https://philosophyball.miraheze.org/wiki/Moralism
 - `retributivism`: ai
 - `suzerainty`: ai
+
+## Browser cache handling
+
+The active application uses `?v=nv40-047c9ea` on value-icon requests and affected script URLs to avoid stale cached copies. The browser regression test requests the restored Conservatism SVG and verifies its original Git blob hash.

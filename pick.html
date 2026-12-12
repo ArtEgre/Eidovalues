@@ -22,7 +22,7 @@
         <div id="buttons"></div>
     </div>
 
-    <script src="data.js"></script>
+    <script src="data.js?v=nv40-047c9ea"></script>
     <script src="scoring.js"></script>
     <script>
         // Custom Results: the same step as quiz.html (one category, one value added), but the value is picked
@@ -58,7 +58,7 @@
                 };
 
                 const img = document.createElement('img');
-                img.src = `icons/${category}/${id}.svg`;
+                img.src = `icons/${category}/${id}.svg?v=nv40-047c9ea`;
                 img.className = 'result-icon';
                 img.alt = '';
                 img.onerror = () => { img.style.display = 'none'; };

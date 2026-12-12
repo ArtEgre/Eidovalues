@@ -21,6 +21,15 @@ async function run(){
   function watch(page){page.on('pageerror',err=>errors.push(page.url()+': '+err.message));page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)errors.push(r.status()+' '+r.url());});page.on('dialog',d=>d.accept());}
   const page=await context.newPage();watch(page);
   async function visit(p,file){await p.goto(base+file,{waitUntil:'domcontentloaded'});await p.locator('.classic-tools').waitFor({state:'visible'});}
+  await visit(page,'values.html');
+  const restored=page.locator('img[src="icons/culture/conservatism.svg?v=nv40-047c9ea"]');
+  await restored.scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>[...document.images].some(img=>img.getAttribute('src')==='icons/culture/conservatism.svg?v=nv40-047c9ea'&&img.complete&&img.naturalWidth>0));
+  const iconResponse=await page.request.get(base+'icons/culture/conservatism.svg?v=nv40-047c9ea');
+  assert.strictEqual(iconResponse.status(),200);
+  const bytes=await iconResponse.body();
+  const sha=require('crypto').createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+  assert.strictEqual(sha,'6fd8424b6e1db8b7fff867e740eb8ac742df6748');
   await visit(page,'index.html');
   assert(await page.locator('#hv-language').count(),'Language control missing');
   assert.strictEqual(await page.locator('h1').innerText(),'HyperValuesForked');
@@ -37,7 +46,7 @@ async function run(){
   await page.getByRole('button',{name:'Continue',exact:true}).click();
   await page.waitForURL(/results\.html\?mode=custom/);
   await page.locator('#cat-territorial_organization a').last().click();await page.waitForURL(/pick\.html/);
-  await page.locator('a.result-item').filter({has:page.locator('img[src="icons/territorial_organization/regionalism.svg"]')}).click();
+  await page.locator('a.result-item').filter({has:page.locator('img[src="icons/territorial_organization/regionalism.svg?v=nv40-047c9ea"]')}).click();
   await page.waitForURL(/results\.html/);
   assert.strictEqual(await page.evaluate(()=>HV.getMode()),'custom');
   assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().territorial_organization[0].value),'regionalism');
@@ -46,14 +55,14 @@ async function run(){
   const second=await context.newPage();watch(second);await visit(second,'results.html?mode=quiz');
   assert.strictEqual(await second.evaluate(()=>HV.getMode()),'quiz');assert.strictEqual(await page.evaluate(()=>HV.getMode()),'custom');
   assert.strictEqual(await second.evaluate(()=>HV.loadAnswers().territorial_organization),undefined);
-  await page.locator('#cat-territorial_organization a').filter({has:page.locator('img[src="icons/territorial_organization/regionalism.svg"]')}).click();
+  await page.locator('#cat-territorial_organization a').filter({has:page.locator('img[src="icons/territorial_organization/regionalism.svg?v=nv40-047c9ea"]')}).click();
   await page.locator('input[type=range]').waitFor();await page.locator('input[type=range]').evaluate(el=>{el.value='70';el.dispatchEvent(new Event('input',{bubbles:true}));});
   assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().territorial_organization[0].agree),.7);
   await visit(page,'description.html?id=Legionarism&type=ideology');
   assert.strictEqual(await page.locator('#stance-filter').inputValue(),'stated');
   assert(await page.locator('a[data-basis="S"]').count()>0);assert.strictEqual(await page.locator('a[data-basis="E"]').count(),0);
   await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),195);
-  const central=page.locator('a[data-basis="N"]').filter({has:page.locator('img[src="icons/territorial_organization/centralism.svg"]')});
+  const central=page.locator('a[data-basis="N"]').filter({has:page.locator('img[src="icons/territorial_organization/centralism.svg?v=nv40-047c9ea"]')});
   assert.strictEqual(await central.count(),1);
   await visit(page,'results.html?mode=custom');
   const shared=await page.evaluate(()=>HVShare.link('shared.html',HV.loadAnswers()));await page.goto(shared,{waitUntil:'domcontentloaded'});await page.locator('.classic-tools').waitFor();

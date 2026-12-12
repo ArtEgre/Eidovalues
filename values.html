@@ -21,7 +21,7 @@
         </div>
     </div>
 
-    <script src="data.js"></script>
+    <script src="data.js?v=nv40-047c9ea"></script>
 
     <script>
         const container = document.getElementById('values-container');
@@ -47,7 +47,7 @@
                 wrapper.style.color = 'inherit';
 
                 const img = document.createElement('img');
-                img.src = `icons/${category}/${id}.svg`;
+                img.src = `icons/${category}/${id}.svg?v=nv40-047c9ea`;
                 img.className = 'result-icon'; 
                 img.alt = HVLocale.value(category, id, resultsMapping[category][id]);
 
