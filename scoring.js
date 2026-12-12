@@ -81,14 +81,27 @@ const HV = (function () {
         return result;
     }
 
-    function answerKey() {
-        try { return localStorage.getItem('hv5_mode') === 'custom' ? 'hv5_customAnswers' : 'hv5_quizAnswers'; }
-        catch (e) { return 'hv5_quizAnswers'; }
-    }
+    // The selected mode belongs to this tab, not to the entire browser.
+    let mode = 'quiz';
+    try {
+        const explicit = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('mode') : null;
+        const previous = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('hv5_mode') : null;
+        const fallback = localStorage.getItem('hv5_mode');
+        mode = (explicit === 'custom' || explicit === 'quiz' ? explicit : previous || fallback) === 'custom' ? 'custom' : 'quiz';
+        if (typeof sessionStorage !== 'undefined') sessionStorage.setItem('hv5_mode', mode);
+    } catch (e) { /* default to quiz if storage is unavailable */ }
 
-    function loadAnswers() {
+    function getMode() { return mode; }
+    function setMode(next) {
+        mode = next === 'custom' ? 'custom' : 'quiz';
+        try { if (typeof sessionStorage !== 'undefined') sessionStorage.setItem('hv5_mode', mode); } catch (e) { /* tab-local fallback */ }
+        return mode;
+    }
+    function answerKey(selected = mode) { return selected === 'custom' ? 'hv5_customAnswers' : 'hv5_quizAnswers'; }
+
+    function loadAnswers(selected = mode) {
         try {
-            const key = answerKey(), stored = localStorage.getItem(key);
+            const key = answerKey(selected), stored = localStorage.getItem(key);
             if (stored !== null) return cleanAnswers(JSON.parse(stored));
             const custom = key === 'hv5_customAnswers';
             const old = localStorage.getItem(custom ? 'customQuizAnswers' : 'quizAnswers') || localStorage.getItem(custom ? 'customQuizResults' : 'quizResults') || '{}';
@@ -98,8 +111,8 @@ const HV = (function () {
         } catch (e) { return {}; }
     }
 
-    function saveAnswers(answers) {
-        try { localStorage.setItem(answerKey(), JSON.stringify(cleanAnswers(answers))); } catch (e) { /* storage unavailable */ }
+    function saveAnswers(answers, selected = mode) {
+        try { localStorage.setItem(answerKey(selected), JSON.stringify(cleanAnswers(answers))); return true; } catch (e) { return false; }
     }
 
     // The value you agreed with most in a category (the first one if tied), or null if you agreed with none
@@ -376,6 +389,17 @@ const HV = (function () {
 
         // The guesses (see above), for every value an ideology does not list: the chance that it supports / opposes it
         const { plus, minus } = pooledGuesses(labels, V, stance);
+        // Maintainer exclusions are unassigned, not negative or zero-valued explicit stances.
+        // Do not infer the excluded positions back into the custom profile.
+        const exclusions = { Legionarism: ['centralism', 'disciplinarianism'] };
+        Object.entries(exclusions).forEach(([label, ids]) => {
+            const j = labels.indexOf(label);
+            if (j < 0) return;
+            ids.forEach(id => {
+                const i = valueIndex[id];
+                if (i !== undefined && stance[j][i] === 0) { plus[j][i] = 0; minus[j][i] = 0; }
+            });
+        });
         const guessing = true;
 
         const logFactorial = [0];
@@ -477,7 +501,7 @@ const HV = (function () {
     }
 
     return {
-        categoryOf, loadAnswers, saveAnswers, primaryOf, signed, percent, stancesByCategory, valueOrder, nameOf, CLOSEST_COUNT, rankIdeologies, closestIdeologies,
+        categoryOf, cleanAnswers, getMode, setMode, loadAnswers, saveAnswers, primaryOf, signed, percent, stancesByCategory, valueOrder, nameOf, CLOSEST_COUNT, rankIdeologies, closestIdeologies,
         guessedValues, valueScore, ringColor
     };
 })();

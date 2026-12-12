@@ -192,3 +192,7 @@ The following records reproduce the source links supplied in the upstream iconSo
 | Hypercentralism | [hypercentralism.svg](./icons/territorial_organization/hypercentralism.svg) | [Source](https://www.reddit.com/r/vexillology/comments/1h5uzl8/created_flags_for_my_fictional_totalitarian/) |
 | Subsidiarity | [subsidiarity.svg](./icons/territorial_organization/subsidiarity.svg) | Marked AI-generated upstream; no artist attribution supplied. |
 | Suzerainty | [suzerainty.svg](./icons/territorial_organization/suzerainty.svg) | Marked AI-generated upstream; no artist attribution supplied. |
+
+## Image metadata audit
+
+The active image catalog omits three entries whose supplied Commons file title conflicts with the caption. Original files and attribution notices are retained for provenance pending verification. See [image audit](pictures/REVIEW.md).
