@@ -6,6 +6,8 @@
     <title>Ideology Description</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <script src="locale-data.js"></script>
+    <script src="locale.js"></script>
     <script src="theme.js"></script>
     <script src="linebreak.js"></script>
 </head>
@@ -41,7 +43,7 @@
     <script>
         const urlParams = new URLSearchParams(window.location.search);
         const itemId = urlParams.get('id') === 'Legionarianism' ? 'Legionarism' : urlParams.get('id');
-        const category = urlParams.get('cat');
+        const category = Object.hasOwn(HV.categoryOf, itemId || '') ? HV.categoryOf[itemId] : null;
         const type = urlParams.get('type');
 
         const titleEl = document.getElementById('ideology-title');
@@ -50,18 +52,18 @@
         const sourceBtn = document.getElementById('icon-source-btn');
         const originalSign = document.getElementById('original-work-sign');
 
-        if (!itemId) {
+        if (!itemId || (type === 'ideology' ? !Object.hasOwn(ideologyScores, itemId) : !category)) {
             titleEl.innerText = "NOT FOUND";
-            descEl.innerText = "No item specified.";
+            descEl.innerText = "The requested value or ideology does not exist.";
             iconEl.style.display = 'none';
             sourceBtn.style.display = 'none';
             originalSign.style.display = 'none';
         } else if (type === 'ideology') {
-            titleEl.innerText = itemId.toUpperCase();
+            titleEl.innerText = HVLocale.ideology(itemId).toLocaleUpperCase(HVLocale.lang);
             iconEl.style.display = 'none';
             sourceBtn.style.display = 'none';
             originalSign.style.display = 'none';
-            descEl.innerText = descriptions[itemId] || "Description coming soon!";
+            descEl.innerText = HVLocale.description(itemId, descriptions[itemId] || "Description coming soon!");
             buildViewer(itemId);
             HVPictures.mount(document.getElementById('ideology-pictures'), itemId);
             const map = document.getElementById('ideology-map');
@@ -72,10 +74,10 @@
                                 ? resultsMapping[category][itemId]
                                 : itemId.replace(/_/g, ' ');
 
-            titleEl.innerText = prettyName.toUpperCase();
+            titleEl.innerText = HVLocale.value(category, itemId, prettyName).toLocaleUpperCase(HVLocale.lang);
             iconEl.src = `icons/${category}/${itemId}.svg`;
             iconEl.onerror = () => { iconEl.style.display = 'none'; };
-            descEl.innerText = descriptions[itemId] || "Description coming soon!";
+            descEl.innerText = HVLocale.description(itemId, descriptions[itemId] || "Description coming soon!");
 
             if (iconSources[itemId] === "ai") {
                 sourceBtn.style.display = 'none';
@@ -107,78 +109,63 @@
             if (!Object.keys(stances).length) return;
 
 
-            const list = document.createElement('div');
-            list.id = 'values-container';
-            list.className = 'category-list';
-            viewer.appendChild(list);
-            viewer.style.display = 'flex';
-
-            function ringText(answered, value) {
-                if (!answered) return 'No value of yours in this category';
-                const chosen = answered.find(item => item.value === value);
-                return chosen ? `You gave this ${HV.signed(chosen.agree)}` : 'Not among your values';
-            }
-
-            categories.forEach(cat => {
-                const section = document.createElement('div');
-                section.className = 'category-section';
-                const title = document.createElement('h2');
-                title.className = 'category-title';
-                title.textContent = categoryTitles[cat] || cat;
-                const flex = document.createElement('div');
-                flex.className = 'values-flex-container';
-
-                // listed values first (matching to opposing), then the unlisted ones at 75% transparency
-                const items = order[cat] || [];
-                items.forEach(item => {
-                    const value = item.value;
-                    const tile = document.createElement('a');
-                    tile.className = 'result-item';
-                    tile.href = `description.html?id=${value}&cat=${cat}`;
-                    tile.style.textDecoration = 'none';
-                    tile.style.color = 'inherit';
-
-                    const img = document.createElement('img');
-                    img.src = `icons/${cat}/${value}.svg`;
-                    img.className = 'result-icon';
-                    img.alt = '';
-                    img.style.borderRadius = '50%';
-                    img.onerror = () => { img.style.display = 'none'; };
-
-                    const name = document.createElement('p');
-                    name.className = 'result-text';
-                    setName(name, HV.nameOf(cat, value));
-
-                    tile.appendChild(img);
-                    tile.appendChild(name);
-
-                    const stance = document.createElement('p');
-                    stance.className = 'result-agree';
-                    stance.textContent = HV.signed(item.stance);
-                    tile.appendChild(stance);
-
-                    let hint = `${HV.nameOf(cat, value)}: this ideology ${item.stance > 0 ? 'matches' : 'opposes'} it (${HV.signed(item.stance)})`;
-                    if (!item.listed) {
-                        tile.style.opacity = '0.75';
-                        hint = `${HV.nameOf(cat, value)}: its definition does not mention this value (the model guesses ${HV.signed(item.stance)})`;
-                    }
-                    if (hasResults) {                     // the ring works the same for listed and unlisted values
-                        const score = HV.valueScore(value, answers, item.stance);
-                        img.style.boxShadow = `0 0 0 3px var(--bg-color), 0 0 0 6px ${HV.ringColor(score)}`;
-                        hint += `. ${ringText(answers[cat], value)}; fit ${HV.signed(score)}`;
-                    }
-                    tile.title = hint;
-                    flex.appendChild(tile);
-                });
-                section.appendChild(title);
-                section.appendChild(flex);
-                list.appendChild(section);
+            const matrix = typeof IDEOLOGY_MATRIX !== 'undefined' ? IDEOLOGY_MATRIX : null;
+            const row = matrix?.ideologies[label];
+            const index = new Map((matrix?.values || []).map((value, i) => [value, i]));
+            const control = document.createElement('div');
+            control.className = 'hv-stance-filter';
+            const filterLabel = document.createElement('label');
+            filterLabel.htmlFor = 'stance-filter'; filterLabel.textContent = HVLocale.t('Show');
+            const filter = document.createElement('select'); filter.id = 'stance-filter';
+            [['stated','Stated stances only'], ['all','All values'], ['estimated','Estimated stances'], ['unassigned','Unassigned values']].forEach(([value, name]) => {
+                const option = document.createElement('option'); option.value = value; option.textContent = HVLocale.t(name); filter.appendChild(option);
             });
-            fitNames(list);
+            const note = document.createElement('p'); note.className = 'hv-stance-note';
+            note.textContent = HVLocale.t('Stated positions are from the quiz profile. Estimates are model inferences, not historical facts. Unassigned values have no explicit position.');
+            control.append(filterLabel, filter, note);
+            const list = document.createElement('div');
+            list.id = 'values-container'; list.className = 'category-list';
+            viewer.append(control, list); viewer.style.display = 'flex';
+
+            function renderStances() {
+                list.replaceChildren();
+                categories.forEach(cat => {
+                    const section = document.createElement('section'); section.className = 'category-section';
+                    const title = document.createElement('h2'); title.className = 'category-title'; title.textContent = HVLocale.category(cat, categoryTitles[cat]);
+                    const flex = document.createElement('div'); flex.className = 'values-flex-container';
+                    const items = (order[cat] || []).map(item => {
+                        const i = index.get(item.value), b = i === undefined || !row ? (item.listed ? 'S' : 'N') : row.b[i];
+                        return {value:item.value, stance:i === undefined || !row ? (item.listed ? item.stance : 0) : row.s[i], basis:b};
+                    }).sort((a,b) => ('SMEN'.indexOf(a.basis)-'SMEN'.indexOf(b.basis)) || b.stance-a.stance);
+                    const visible = items.filter(item => filter.value === 'all' || filter.value === 'stated' && ['S','M'].includes(item.basis) || filter.value === 'estimated' && item.basis === 'E' || filter.value === 'unassigned' && item.basis === 'N');
+                    visible.forEach(item => {
+                        const value = item.value, tile = document.createElement('a');
+                        tile.className = 'result-item'; tile.href = 'description.html?id=' + encodeURIComponent(value) + '&cat=' + encodeURIComponent(cat);
+                        tile.style.textDecoration = 'none'; tile.style.color = 'inherit'; tile.dataset.basis = item.basis;
+                        const img = document.createElement('img'); img.src = 'icons/' + cat + '/' + value + '.svg'; img.className = 'result-icon'; img.alt = ''; img.style.borderRadius = '50%'; img.onerror = () => { img.style.display = 'none'; };
+                        const name = document.createElement('p'); name.className = 'result-text'; setName(name, HV.nameOf(cat, value));
+                        const stance = document.createElement('p'); stance.className = 'result-agree'; stance.textContent = item.basis === 'N' ? '—' : HV.signed(item.stance);
+                        const basis = document.createElement('p'); basis.className = 'hv-basis'; basis.textContent = HVLocale.t(item.basis === 'N' ? 'Unassigned' : item.basis === 'E' ? 'Estimated' : 'Stated');
+                        if (hasResults && item.basis !== 'N') {
+                            const score = HV.valueScore(value, answers, item.stance);
+                            img.style.boxShadow = '0 0 0 3px var(--bg-color), 0 0 0 6px ' + HV.ringColor(score);
+                        }
+                        tile.title = HV.nameOf(cat,value) + ': ' + basis.textContent + (item.basis === 'N' ? '' : ' (' + HV.signed(item.stance) + ')');
+                        tile.append(img,name,stance,basis); flex.appendChild(tile);
+                    });
+                    if (!visible.length) {
+                        const empty = document.createElement('p'); empty.className = 'hv-stance-note'; empty.textContent = HVLocale.t('No values in this category for the selected filter.'); flex.appendChild(empty);
+                    }
+                    section.append(title, flex); list.appendChild(section);
+                });
+                fitNames(list);
+            }
+            filter.addEventListener('change', renderStances);
+            renderStances();
         }
 
         // opened from the list of your values: a slider from -1 to +1 and a button to remove the value
-        if (itemId && type !== 'ideology' && urlParams.get('edit') === '1') {
+        if (itemId && category && type !== 'ideology' && urlParams.get('edit') === '1') {
             const answers = HV.loadAnswers();
             const list = answers[category] || [];
             const item = list.find(entry => entry.value === itemId);

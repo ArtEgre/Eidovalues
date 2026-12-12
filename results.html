@@ -6,6 +6,8 @@
     <title>HyperValuesForked</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <script src="locale-data.js"></script>
+    <script src="locale.js"></script>
     <script src="theme.js"></script>
     <script src="linebreak.js"></script>
 </head>
@@ -13,7 +15,7 @@
     <div class="main-container">
         <div class="title-container">
             <h1>HyperValuesForked</h1>
-            <span class="version-text">v5.0.1</span>
+            <span class="version-text">v5.0.2</span>
             <span id="custom-badge" style="display:none; margin-left:8px; padding:5px 10px; border-radius:999px; background:var(--accent-soft); color:var(--text-primary); font-size:0.75rem; font-weight:700; letter-spacing:1px;">CUSTOM</span>
         </div>
 
@@ -105,7 +107,7 @@
 
                 const title = document.createElement('h2');
                 title.className = 'category-title';
-                title.innerText = categoryTitles[category] || category;
+                title.innerText = HVLocale.category(category, categoryTitles[category]);
                 section.appendChild(title);
 
                 const flex = document.createElement('div');
@@ -186,7 +188,7 @@
                 labelLink.style.cssText = 'color: inherit; text-decoration: none; display: block;';
                 labelLink.title = `Probability ${HV.percent(best.probability)}`;
                 const labelName = document.createElement('span');
-                setName(labelName, best.label);
+                setName(labelName, HVLocale.ideology(best.label));
                 const labelScore = document.createElement('span');
                 labelScore.className = 'label-score';
                 labelScore.textContent = `(${HV.percent(best.probability)})`;
@@ -194,7 +196,7 @@
                 labelDiv.appendChild(labelLink);
 
             } else {
-                setName(labelDiv, 'No match');
+                setName(labelDiv, HVLocale.t('No match'));
             }
 
             if (closestMatches.length > 0) {
@@ -216,7 +218,7 @@
                     rank.textContent = `${index + 1}.`;
                     const name = document.createElement('span');
                     name.className = 'cp-name';
-                    setName(name, match.label);
+                    setName(name, HVLocale.ideology(match.label));
                     const score = document.createElement('span');
                     score.className = 'cp-score';
                     score.textContent = `(${HV.percent(match.probability)})`;

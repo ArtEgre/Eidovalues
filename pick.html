@@ -6,6 +6,8 @@
     <title>Pick a value</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <script src="locale-data.js"></script>
+    <script src="locale.js"></script>
     <script src="theme.js"></script>
     <script src="linebreak.js"></script>
 </head>
@@ -37,7 +39,7 @@
         if (!category || !Object.prototype.hasOwnProperty.call(resultsMapping, category)) {
             window.location.replace('results.html');
         } else {
-            document.getElementById('question').innerText = `Pick a value: ${categoryTitles[category] || category}`;
+            document.getElementById('question').innerText = `${HVLocale.t('Pick a value')}: ${HVLocale.category(category, categoryTitles[category])}`;
 
             const list = document.getElementById('pick-list');
             Object.keys(resultsMapping[category]).forEach(id => {

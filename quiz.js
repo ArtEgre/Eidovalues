@@ -69,7 +69,7 @@ function renderNode(node) {
   const buttonsDiv = document.getElementById('buttons');
   buttonsDiv.innerHTML = '';
   const questionEl = document.getElementById('question');
-  questionEl.innerText = node.text || "";
+  questionEl.innerText = HVLocale.question(node.text || '');
   questionEl.tabIndex = -1;
   ensureKeyboardHint(buttonsDiv);
 
@@ -77,7 +77,7 @@ function renderNode(node) {
   buttonsDiv.classList.remove('locked', 'multi-column');
 
   node.options.forEach((opt, index) => {
-    const btn = makeCard(opt.text, index, opt.color, () => selectOption(opt.next));
+    const btn = makeCard(HVLocale.question(opt.text), index, opt.color, () => selectOption(opt.next));
     if (index < 9) btn.setAttribute('aria-keyshortcuts', String(index + 1));
     buttonsDiv.appendChild(btn);
   });
