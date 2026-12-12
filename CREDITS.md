@@ -204,3 +204,7 @@ The display-label catalog reuses translations from the preserved 4.1 release and
 ## Classic UI restoration
 
 Original NeoValues 4.0 interface and stylesheet by neomediavalist, from [commit 7587312](https://github.com/neomediavalist/neovalues/tree/758731216547ae66ae7259309cb791305778e315), under the existing CC BY-NC-SA 4.0 license. The archived stylesheet is kept unmodified; the fork adds compatible visual styles for its newer tools.
+
+## NeoValues 4.0 original icon restoration
+
+Coinciding assets now use the original NeoValues 4.0 files, including values subsequently moved to Philosophy. Original icon-source notices in `data.js` are restored where the archived source supplies them. The preceding 4.1 credit tables describe that older release; see [asset restoration manifest](ASSET_RESTORATION.md) for active restorations. Newer-only assets and the historical picture collection are unchanged.
