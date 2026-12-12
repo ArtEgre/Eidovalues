@@ -1,13 +1,3 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg width="1000" height="1000" viewBox="0 0 264.58333 264.58333" version="1.1" xmlns="http://www.w3.org/2000/svg">
-  <g id="layer1">
-    <circle style="fill:#0b0b0b;fill-opacity:1;stroke:none" cx="132.29167" cy="132.29167" r="125.37917" />
-    <circle style="fill:none;stroke:#8a5a2a;stroke-width:5.2916666;stroke-opacity:1" cx="132.29167" cy="132.29167" r="125.37917" />
-    <!-- bulb glass: white inside, brown outline -->
-    <path style="fill:#ffffff;stroke:#8a5a2a;stroke-width:7;stroke-linejoin:round" d="M 132.29,42 C 99,42 80,68 80,98 C 80,122 95,136 103,150 L 103,160 H 161.6 L 161.6,150 C 169.6,136 184.6,122 184.6,98 C 184.6,68 165.6,42 132.29,42 Z" />
-    <!-- screw base -->
-    <rect style="fill:#8a5a2a" x="106" y="167" width="52.6" height="11" rx="4" />
-    <rect style="fill:#8a5a2a" x="108" y="183" width="48.6" height="11" rx="4" />
-    <rect style="fill:#8a5a2a" x="120" y="199" width="24.6" height="9" rx="4" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="actual idealism"><defs><clipPath id="d"><circle cx="256" cy="256" r="232"/></clipPath></defs>
+<circle cx="256" cy="256" r="256" fill="#f2c230"/><circle cx="256" cy="256" r="238" fill="#623210"/><g clip-path="url(#d)"><polygon points="256,256 553.8,219.6 553.8,292.4" fill="#c4631f"/><polygon points="256,256 545.1,336.3 517.2,403.6" fill="#c4631f"/><polygon points="256,256 492.3,440.8 440.8,492.3" fill="#c4631f"/><polygon points="256,256 403.6,517.2 336.3,545.1" fill="#c4631f"/><polygon points="256,256 292.4,553.8 219.6,553.8" fill="#c4631f"/><polygon points="256,256 175.7,545.1 108.4,517.2" fill="#c4631f"/><polygon points="256,256 71.2,492.3 19.7,440.8" fill="#c4631f"/><polygon points="256,256 -5.2,403.6 -33.1,336.3" fill="#c4631f"/><polygon points="256,256 -41.8,292.4 -41.8,219.6" fill="#c4631f"/><polygon points="256,256 -33.1,175.7 -5.2,108.4" fill="#c4631f"/><polygon points="256,256 19.7,71.2 71.2,19.7" fill="#c4631f"/><polygon points="256,256 108.4,-5.2 175.7,-33.1" fill="#c4631f"/><polygon points="256,256 219.6,-41.8 292.4,-41.8" fill="#c4631f"/><polygon points="256,256 336.3,-33.1 403.6,-5.2" fill="#c4631f"/><polygon points="256,256 440.8,19.7 492.3,71.2" fill="#c4631f"/><polygon points="256,256 517.2,108.4 545.1,175.7" fill="#c4631f"/></g><circle cx="256" cy="256" r="146" fill="#582d0e" stroke="#f2c230" stroke-width="7"/><g fill="#fff" stroke="#fff" stroke-width="0" transform="translate(151.00 151.00) scale(0.8203)"><path d="M176,232a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,232Zm40-128a87.55,87.55,0,0,1-33.64,69.21A16.24,16.24,0,0,0,176,186v6a16,16,0,0,1-16,16H96a16,16,0,0,1-16-16v-6a16,16,0,0,0-6.23-12.66A87.59,87.59,0,0,1,40,104.49C39.74,56.83,78.26,17.14,125.88,16A88,88,0,0,1,216,104Zm-32.11-9.34a57.6,57.6,0,0,0-46.56-46.55,8,8,0,0,0-2.66,15.78c16.57,2.79,30.63,16.85,33.44,33.45A8,8,0,0,0,176,104a9,9,0,0,0,1.35-.11A8,8,0,0,0,183.89,94.66Z"></path></g>
 </svg>

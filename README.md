@@ -25,6 +25,6 @@ The default UI restores the original NeoValues 4.0 (commit `758731216547ae66ae72
 
 Integrates the user-supplied NeoValues.app exports of 12 December 2026: 9 new values, 24 new profiles, 29 profiles with newly listed values, eight original new SVGs, and seven language dictionaries. All existing weights (including the custom Legionarism profile) and the original 4.0 UI remain. New upstream unweighted assignments are converted to +1, not independently verified historical positions. See [integration notes](LIVE_INTEGRATION.md) and [source questionnaire](upstream/neovalues-live-2026-12-12/README.md).
 
-## NeoBetterValues companion edition
+## NeoBetterValues artwork
 
-The complete user-supplied NeoBetterValues static distribution is available at [neobettervalues/](neobettervalues/index.html). Its 12 dimensions, matching rules, languages, artwork and documentation are preserved in an isolated edition with separate local-storage keys. The existing HyperValues Bayesian model, custom profiles, tools, icons and legacy release are unchanged. Source: [incelibate/NeoBetterValues](https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197). See [integration notes](NEOBETTERVALUES_INTEGRATION.md).
+The main HyperValues site uses 35 updated NeoBetterValues value icons. Browse them in [Values](values.html), in the quiz results, and in the manual value picker. See the [artwork credits](NEOBETTERVALUES_ARTWORK.md).

@@ -1,6 +1,6 @@
 # HyperValuesForked 5.0 integration credits
 
-The 5.0 preview incorporates [kiatheprogrammr/Hypervalues at 448d6f86671851178686b3c17c88296f589f447f](https://github.com/kiatheprogrammr/Hypervalues/tree/448d6f86671851178686b3c17c88296f589f447f) under CC BY-NC-SA 4.0. Its [changelog](changelog.html) retains contributor acknowledgments including work from BetterValues and other forks. See [picture attribution](pictures/ATTRIBUTION.md) for per-image sources and licenses. Donor value-icon source metadata remains in data.js.
+The 5.0 preview incorporates [kiatheprogrammr/Hypervalues at 448d6f86671851178686b3c17c88296f589f447f](https://github.com/kiatheprogrammr/Hypervalues/tree/448d6f86671851178686b3c17c88296f589f447f) under CC BY-NC-SA 4.0. Its [changelog](changelog.html) retains contributor acknowledgments including work from BetterValues and other forks. See [picture attribution](pictures/ATTRIBUTION.md) for per-image sources and licenses. Donor value-icon references remain in data.js. See [NeoBetterValues artwork credits](NEOBETTERVALUES_ARTWORK.md) for the subsequent refresh.
 
 The original 4.1 credits and asset notices are retained in full below and at [legacy-4.1/CREDITS.md](legacy-4.1/CREDITS.md). They describe the previous release, not every asset in the 5.0 preview. Legionarism retains the prior custom Regionalism alignment, and the obsolete Representative Democracy opposition maps to Parliamentary, Semi-Presidential and Presidential Democracy, each −1.00. The custom profile describes quiz data, not a complete historical account.
 
