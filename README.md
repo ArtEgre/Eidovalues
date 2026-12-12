@@ -1,4 +1,4 @@
-# HyperValuesForked 5.3.0
+# HyperValuesForked 5.3.1
 
 This branch imports the full [Kia Hypervalues 4.21.1 snapshot](https://github.com/kiatheprogrammr/Hypervalues/tree/448d6f86671851178686b3c17c88296f589f447f), matching the uploaded archive's Git tree, while keeping the complete preceding release under [legacy-4.1/](legacy-4.1/index.html).
 
@@ -36,3 +36,7 @@ The expansion keeps existing signed scores and adds NeoBetterValues associations
 The main quiz uses NeoBetterValues questions across all 12 categories. The additional HyperValues branches preserve paths to fork-specific positions, and the Authority questionnaire directs constitutional republic answers to the existing parliamentary, semi-presidential, and presidential choices. The catalog has 320 unique values and 412 ideology profiles.
 
 The update adds 95 profiles and 30 values, keeping existing signed stances and using donor associations for the added values. The donor’s Legionarianism corresponds to the existing custom Legionarism profile. Slavery System is retained as a questionnaire option with no ranking effect because the source assigns it to no profile. Donor translations are used where supplied, with English fallback.
+
+## Positive-first ranking (5.3.1)
+
+When you answer with positive ratings, ranking starts with how strongly an ideology shares that support. Its unanswered opposition positions stay out of the positive-fit calculation. Matching explicit opposition, conflicts, and neutral ratings refine close matches. Together these adjustments can scale an ideology's likelihood by at most a factor of two in either direction. If you enter only negative or neutral ratings, the signed probability model uses those ratings as the available evidence.

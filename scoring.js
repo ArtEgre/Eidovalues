@@ -3,31 +3,18 @@
 // Your answers (see loadAnswers) map a category to the values you added in it, each with how much it matches you,
 // from -1 (opposite) through 0 (neutral) to +1 (match). A category you did not touch is missing.
 //
-// The ideologies are ranked by a Bayesian model of how a person holding an ideology would answer. Its stances
-// (ideologyScores in data.js, from -1 for "opposes the value" to +1 for "matches it") are the expected answers.
-// Every value you added counts as an answer, including one you left at 0 (neutral); a value you did not add is not an answer.
-// For an ideology j:
-//   - a value j has a stance on: your answer is that stance plus noise (normal, width tau);
-//   - a value j has no stance on: you added something it never mentions, which is less likely (probability
-//     epsilon_eff = epsilon ^ (m0 / max(m, m0)), where m is how many values you answered and m0 = 10, so up to
-//     10 answers it is plain epsilon and with more answers each such value costs less; otherwise a detailed
-//     answer set would be punished again for every value, by a factor that compounds with m, and an ideology
-//     with few listed stances would lose to one with many). The stances in data.js are not complete, so for every value j does not list the page works out how
-//     likely j is to support or oppose it, and how strongly (see "Guesses" below); an answer close to a likely guess
-//     costs less. A neutral answer on such a value costs nothing: an ideology that never mentions a value is not
-//     contradicted by someone who is neutral about it;
-//   - which of j's stances you chose to answer: an ideology that lists few values and matches all of them
-//     explains your answers better than one that lists many (the log of the number of possible choices).
-//     Count the optional NeoBetterValues expansion separately so its associations do not add choices
-//     to the original questionnaire for people who only answer the original values.
-// How wide your noise is, and how often you add values, are not known, so the model averages over several
-// tau and epsilon (BAYES below) instead of picking one. The ideologies are ranked by that average likelihood,
-// from the best to the worst. Adding an ideology or a value to data.js is enough: the guesses are worked out from
-// the definitions and the table every time the page loads, so there is nothing to train.
-// The number shown is each ideology's probability: its likelihood divided by the sum over all ideologies, with equal chances
-// to start with. It is relative to the other ideologies: answers that fit none of them still give the best one a share.
-// Ties go to the ideology with more values you picked that it holds, then with more values listed, then to the
-// order in data.js. closestIdeologies keeps only ideologies that hold at least one value you picked.
+// Rankings start with the stated support that matches a user's positive answers. The
+// Bayesian model accounts for the strength of the match, uncertainty, and unlisted
+// values. The positive pass counts only stated support and halves the profile-size
+// penalty so longer lists of support do not outweigh agreement too quickly.
+// Original and expanded values have separate choice
+// counts because respondents can skip the expansion.
+// Explicit opposition, rejection of a supported value, and neutral ratings refine
+// this first score with a bounded adjustment. With no positive answers, the signed
+// Bayesian model considers the available negative and neutral ratings on their own.
+// The displayed probability is the normalized likelihood across the catalog.
+// Ties go to the ideology with more positive matches, then more listed stances,
+// then to the order in data.js.
 
 const HV = (function () {
     const categoryOf = {};
@@ -384,6 +371,8 @@ const HV = (function () {
         const hasProfileData = values.map((value, i) => stance.some(row => row[i] !== 0));
         const isExpanded = values.map(value => expandedValueIds.has(value));
         const listedExpanded = stance.map(row => row.reduce((count, s, i) => count + (s !== 0 && isExpanded[i] ? 1 : 0), 0));
+        const supported = stance.map(row => row.reduce((count, s) => count + (s > 0 ? 1 : 0), 0));
+        const supportedExpanded = stance.map(row => row.reduce((count, s, i) => count + (s > 0 && isExpanded[i] ? 1 : 0), 0));
 
         // Typical size of a stance that supports / opposes
         let plusSum = 0, plusCount = 0, minusSum = 0, minusCount = 0;
@@ -411,7 +400,7 @@ const HV = (function () {
         const logFactorial = [0];
         for (let k = 1; k <= V; k++) logFactorial[k] = logFactorial[k - 1] + Math.log(k);
 
-        return { labels, values, valueIndex, N, V, stance, hasProfileData, listed, isExpanded, listedExpanded, plus, minus, typicalPlus, typicalMinus, guessing, logFactorial };
+        return { labels, values, valueIndex, N, V, stance, hasProfileData, listed, isExpanded, listedExpanded, supported, supportedExpanded, plus, minus, typicalPlus, typicalMinus, guessing, logFactorial };
     })();
 
     // Every ideology, best first. rankScore: ln of the average likelihood; probability: its share among all
@@ -424,10 +413,16 @@ const HV = (function () {
             if (i === undefined || !model.hasProfileData[i] || item.agree === null || item.agree === undefined || !Number.isFinite(level)) return;
             given.push([i, Math.max(-1, Math.min(1, level))]);
         }));
-        const { labels, N, stance, listed, isExpanded, listedExpanded, plus, minus, typicalPlus, typicalMinus, logFactorial } = model;
+        const { labels, N, stance, listed, isExpanded, listedExpanded, supported, supportedExpanded, plus, minus, typicalPlus, typicalMinus, logFactorial } = model;
+        const positiveAnswers = given.filter(([, answer]) => answer > 0);
+        const positiveFirst = positiveAnswers.length > 0;
+        const primary = positiveFirst ? positiveAnswers : given;
+        const choiceCounts = positiveFirst ? supported : listed;
+        const expandedChoiceCounts = positiveFirst ? supportedExpanded : listedExpanded;
+        const choiceWeight = positiveFirst ? 0.5 : 1;
         const taus = BAYES.taus;
         // epsilon_eff = epsilon ^ (m0 / max(m, m0)): unchanged for up to m0 answers, softer for more
-        const exponent = BAYES.epsilonBase / Math.max(given.length, BAYES.epsilonBase);
+        const exponent = BAYES.epsilonBase / Math.max(primary.length, BAYES.epsilonBase);
         const epsilons = BAYES.epsilons.map(epsilon => Math.pow(epsilon, exponent));
         const widths = taus.map(tau => tau * tau + BAYES.guessWidth * BAYES.guessWidth);
         const rank = new Array(N);
@@ -439,17 +434,17 @@ const HV = (function () {
             let matchedExpanded = 0;
             let squares = 0;
             silent.fill(0);
-            for (let g = 0; g < given.length; g++) {
-                const i = given[g][0];
-                const x = given[g][1];
+            for (let g = 0; g < primary.length; g++) {
+                const i = primary[g][0];
+                const x = primary[g][1];
                 const s = stance[j][i];
-                if (s !== 0) {
+                if (positiveFirst ? s > 0 : s !== 0) {
                     matched++;
                     if (isExpanded[i]) matchedExpanded++;
                     squares += (x - s) * (x - s);
                 } else if (x !== 0) {
                     const p = plus[j][i];
-                    const q = minus[j][i];
+                    const q = positiveFirst ? 0 : minus[j][i];
                     for (let t = 0; t < taus.length; t++) {
                         let guess = 0;
                         if (p > 0 || q > 0) {
@@ -462,10 +457,11 @@ const HV = (function () {
                 }
             }
             let likelihood = 0;
-            if (given.length) {
-                const originalListed = listed[j] - listedExpanded[j];
+            if (primary.length) {
+                const originalListed = choiceCounts[j] - expandedChoiceCounts[j];
                 const originalMatched = matched - matchedExpanded;
-                const choice = logChoice(originalListed, originalMatched) + logChoice(listedExpanded[j], matchedExpanded);
+                const choice = choiceWeight * (logChoice(originalListed, originalMatched) +
+                    logChoice(expandedChoiceCounts[j], matchedExpanded));
                 const terms = [];
                 taus.forEach((tau, t) => {
                     const perMatch = -Math.log(tau) - 0.5 * Math.log(2 * Math.PI) + Math.log(2);
@@ -475,6 +471,17 @@ const HV = (function () {
                 });
                 const top = Math.max.apply(null, terms);
                 likelihood = top + Math.log(terms.reduce((sum, t) => sum + Math.exp(t - top), 0)) - Math.log(terms.length);
+            }
+            // The adjustment can at most double or halve the likelihood. Accumulating
+            // more anti positions cannot swamp a stronger positive fit.
+            let opposition = 0;
+            if (positiveFirst) {
+                for (const [i, answer] of given) {
+                    const score = stance[j][i];
+                    if (answer === 0) opposition -= score * score;
+                    else if (answer < 0 || score < 0) opposition += answer * score;
+                }
+                likelihood += Math.LN2 * opposition / (1 + Math.abs(opposition));
             }
             rank[j] = { label: labels[j], rankScore: likelihood };
         }
