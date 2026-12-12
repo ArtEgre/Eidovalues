@@ -2,7 +2,6 @@
 // the list of categories (results.html).
 const params = new URLSearchParams(window.location.search);
 const category = params.get('cat');
-const answers = HV.loadAnswers();
 let currentQuestions = {};
 let currentNodeId = null;
 let nodeStack = [];        // questions already answered, for the back button
@@ -57,6 +56,7 @@ function makeCard(text, index, color, onChoose) {
     if (wrap.classList.contains('locked')) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { onChoose(); return; }
     wrap.classList.add('locked'); btn.classList.add('chosen');
+    wrap.querySelectorAll('button').forEach(button => { button.disabled = true; });
     wrap.querySelectorAll('.answer-card').forEach(other => { if (other !== btn) other.classList.add('faded'); });
     setTimeout(onChoose, 420);
   };
@@ -64,6 +64,7 @@ function makeCard(text, index, color, onChoose) {
 }
 
 function renderNode(node) {
+  if (!node) { showError('This question is missing. Please go back.'); return; }
   currentNodeId = node.id;
   const buttonsDiv = document.getElementById('buttons');
   buttonsDiv.innerHTML = '';
@@ -98,7 +99,7 @@ function ensureKeyboardHint(buttonsDiv) {
 }
 
 document.addEventListener('keydown', event => {
-  if (event.ctrlKey || event.metaKey || event.altKey || !currentQuestions[currentNodeId]) return;
+  if (event.ctrlKey || event.metaKey || event.altKey || !currentQuestions[currentNodeId] || document.querySelector('.hv-palette, #buttons.locked') || event.target?.matches?.('input, textarea, select, [contenteditable=true]')) return;
   const buttons = document.querySelectorAll('#buttons button');
   const options = (currentQuestions[currentNodeId].options || []).length;
   if (/^[1-9]$/.test(event.key)) {
@@ -125,6 +126,7 @@ function selectOption(nextId) {
 }
 
 function addValue(valueId) {
+  const answers = HV.loadAnswers();
   const list = answers[category] || (answers[category] = []);
   const existing = list.find(item => item.value === valueId);
   if (!existing) {
@@ -133,7 +135,7 @@ function addValue(valueId) {
     // picked again after being marked neutral or opposite: it now matches
     existing.agree = 1;
   }
-  HV.saveAnswers(answers);
+  if (!HV.saveAnswers(answers)) { showError('Could not save your changes. Browser storage may be unavailable.'); return; }
   backToList();
 }
 

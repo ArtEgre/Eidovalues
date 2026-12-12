@@ -77,7 +77,7 @@
     <script src="share_image.js"></script>
     <script>
         let answers = HV.loadAnswers();
-        const isCustomResult = () => { try { return localStorage.getItem('hv5_mode') === 'custom'; } catch (e) { return false; } };
+        const isCustomResult = () => HV.getMode() === 'custom';
         document.getElementById('custom-badge').style.display = isCustomResult() ? 'inline-flex' : 'none';
 
         const byId = id => document.getElementById(id);
@@ -85,7 +85,9 @@
         function makeTile(href, title) {
             const tile = document.createElement('a');
             tile.className = 'result-item';
-            tile.href = href;
+            const destination = new URL(href, location.href);
+            destination.searchParams.set('mode', HV.getMode());
+            tile.href = destination.href;
             tile.style.textDecoration = 'none';
             tile.style.color = 'inherit';
             if (title) tile.title = title;
@@ -274,12 +276,13 @@
         };
 
         byId('clear-button').onclick = () => {
+            answers = HV.loadAnswers();
             if (!confirm('Clear all your values?')) return;
             if (Object.values(answers).some(list => list.length) && !HVProfiles.save('Before clearing ' + new Date().toLocaleString(), answers)) {
                 if (!confirm('Could not back up your values. Clear anyway?')) return;
             }
+            if (!HV.saveAnswers({})) { alert('Could not save your changes. Browser storage may be unavailable.'); return; }
             answers = {};
-            HV.saveAnswers(answers);
             renderSavedProfiles();
             render();
         };
@@ -293,8 +296,10 @@
                 const restore = document.createElement('button'); restore.type = 'button'; restore.textContent = 'Restore';
                 restore.onclick = () => {
                     if (!confirm('Restore this saved profile and replace the active values in its quiz or custom mode?')) return;
-                    try { localStorage.setItem('hv5_mode', row.mode === 'custom' ? 'custom' : 'quiz'); } catch (e) { return; }
-                    HV.saveAnswers(row.answers); location.reload();
+                    const mode = row.mode === 'custom' ? 'custom' : 'quiz';
+                    if (!HV.saveAnswers(row.answers, mode)) { alert('Could not restore this profile. Browser storage may be unavailable.'); return; }
+                    HV.setMode(mode);
+                    location.href = 'results.html?mode=' + mode;
                 };
                 const del = document.createElement('button'); del.type = 'button'; del.textContent = 'Delete';
                 del.onclick = () => { if (confirm('Delete this saved profile?') && HVProfiles.remove(row.id)) renderSavedProfiles(); };
@@ -303,6 +308,7 @@
         }
         byId('save-profile').onclick = () => {
             const name = byId('profile-name').value;
+            answers = HV.loadAnswers();
             const ok = HVProfiles.save(name, answers);
             byId('profiles-status').textContent = ok ? 'Profile saved on this browser.' : 'Enter a name and add values first. If you have 100 saved profiles, delete one before saving; otherwise check browser storage.';
             if (ok) { byId('profile-name').value = ''; renderSavedProfiles(); }
@@ -316,6 +322,11 @@
             const target = document.getElementById(location.hash.slice(1));
             if (target) target.scrollIntoView();
         }
+
+        window.addEventListener('storage', event => {
+            if (event.key === 'hv5_' + (isCustomResult() ? 'customAnswers' : 'quizAnswers') || event.key === null) { answers = HV.loadAnswers(); render(); }
+            if (event.key === 'hv5_savedProfiles' || event.key === null) renderSavedProfiles();
+        });
 
         // coming back with the browser's back button can show an old copy of the page
         window.addEventListener('pageshow', event => {

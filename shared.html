@@ -85,7 +85,7 @@
                 const mine = HV.loadAnswers();
                 const hasValues = categories.some(cat => mine[cat] && mine[cat].length);
                 if (hasValues && !confirm('This replaces the active quiz or custom result with the shared values. Saved profiles and classic results are unaffected. Continue?')) return;
-                HV.saveAnswers(shared);
+                if (!HV.saveAnswers(shared)) { alert('Could not import the shared values. Browser storage may be unavailable.'); return; }
                 location.href = 'results.html';
             };
             byId('copy-button').onclick = async () => {

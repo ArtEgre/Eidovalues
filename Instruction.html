@@ -23,8 +23,9 @@
         const customMode = new URLSearchParams(location.search).get('mode') === 'custom';
         if (customMode) document.getElementById('question').innerText = 'Pick values directly and adjust their signed weights. Your custom profile is saved separately from your quiz.';
         function startQuiz() {
-            try { localStorage.setItem('hv5_mode', customMode ? 'custom' : 'quiz'); } catch (e) { /* storage unavailable */ }
-            location.href = 'results.html';
+            const mode = customMode ? 'custom' : 'quiz';
+            try { sessionStorage.setItem('hv5_mode', mode); } catch (e) { /* URL carries the selected mode */ }
+            location.href = 'results.html?mode=' + mode;
         }
     </script>
 </body>

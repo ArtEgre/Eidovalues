@@ -89,14 +89,15 @@
 
         // same rule as quiz.js: a new value matches you (+1); one picked again after being neutral or opposite matches again
         function addValue(valueId) {
-            const items = answers[category] || (answers[category] = []);
+            const fresh = HV.loadAnswers();
+            const items = fresh[category] || (fresh[category] = []);
             const existing = items.find(item => item.value === valueId);
             if (!existing) {
                 items.push({ value: valueId, agree: 1 });
             } else if (!(existing.agree > 0)) {
                 existing.agree = 1;
             }
-            HV.saveAnswers(answers);
+            if (!HV.saveAnswers(fresh)) { alert('Could not save your changes. Browser storage may be unavailable.'); return; }
             backToList();
         }
     </script>

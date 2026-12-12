@@ -186,16 +186,20 @@
                 const holder = document.getElementById('value-edit');
                 holder.style.display = 'flex';
                 holder.appendChild(makeSlider(item.agree, value => {
-                    item.agree = value;
-                    HV.saveAnswers(answers);
+                    const fresh = HV.loadAnswers();
+                    const entry = (fresh[category] || []).find(x => x.value === itemId);
+                    if (!entry) { alert('This value was removed in another tab. Reopen your results to edit it.'); return; }
+                    entry.agree = value;
+                    if (!HV.saveAnswers(fresh)) alert('Could not save your changes. Browser storage may be unavailable.');
                 }));
 
                 const remove = document.getElementById('remove-value-btn');
                 remove.style.display = '';
                 remove.onclick = () => {
-                    list.splice(list.indexOf(item), 1);
-                    if (!list.length) delete answers[category];
-                    HV.saveAnswers(answers);
+                    const fresh = HV.loadAnswers();
+                    if (fresh[category]) fresh[category] = fresh[category].filter(x => x.value !== itemId);
+                    if (!fresh[category]?.length) delete fresh[category];
+                    if (!HV.saveAnswers(fresh)) { alert('Could not save your changes. Browser storage may be unavailable.'); return; }
                     window.location.href = `results.html#cat-${category}`;
                 };
                 document.getElementById('back-btn').innerText = 'Done';

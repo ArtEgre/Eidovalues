@@ -10,14 +10,13 @@ const HVProfiles = (function () {
     function write(rows) {
         try { localStorage.setItem(key, JSON.stringify(rows.slice(0,100))); return true; } catch (e) { return false; }
     }
-    function save(name, answers) {
+    function save(name, answers, mode = typeof HV !== 'undefined' ? HV.getMode() : 'quiz') {
         name = String(name || '').trim().slice(0,80);
         if (!name || !answers || !Object.values(answers).some(list => Array.isArray(list) && list.length)) return false;
         const rows = load();
         if (rows.length >= 100) return false;
         const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
-        let mode = 'quiz';
-        try { if (localStorage.getItem('hv5_mode') === 'custom') mode = 'custom'; } catch (e) { return false; }
+        mode = mode === 'custom' ? 'custom' : 'quiz';
         return write([{ id, name, answers: JSON.parse(JSON.stringify(answers)), mode }, ...rows]);
     }
     function remove(id) { return write(load().filter(row => row.id !== id)); }

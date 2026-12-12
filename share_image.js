@@ -263,7 +263,7 @@ const HVImage = (function () {
             ctx.fillStyle = th.dim; ctx.textAlign = 'center'; ctx.fillText(version, after + pillW / 2, mid + 7); ctx.textAlign = 'left';
             after += pillW + 14;
         }
-        if ((() => { try { return localStorage.getItem('hv5_mode') === 'custom'; } catch (e) { return false; } })()) {
+        if (typeof HV !== 'undefined' && HV.getMode() === 'custom') {
             const badgeX = after;
             const badgeY = mid - 17;
             roundRect(ctx, badgeX, badgeY, 112, 34, 17);
