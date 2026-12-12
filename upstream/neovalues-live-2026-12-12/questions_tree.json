@@ -1,0 +1,1865 @@
+{
+  "economics": [
+    {
+      "id": "e1",
+      "options": [
+        {
+          "key": "e1_o1",
+          "next": "e_market"
+        },
+        {
+          "key": "e1_o2",
+          "next": "e_social"
+        },
+        {
+          "key": "e1_o3",
+          "next": "e_distrib"
+        },
+        {
+          "key": "e1_o4",
+          "next": "e_corp_trad"
+        }
+      ]
+    },
+    {
+      "id": "e_market",
+      "options": [
+        {
+          "key": "e_market_o1",
+          "next": "e_free"
+        },
+        {
+          "key": "e_market_o2",
+          "next": "e_welfare"
+        },
+        {
+          "key": "e_market_o3",
+          "next": "e_managed"
+        }
+      ]
+    },
+    {
+      "id": "e_free",
+      "options": [
+        {
+          "key": "e_free_o1",
+          "next": "laissez_faire"
+        },
+        {
+          "key": "e_free_o2",
+          "next": "countereconomics"
+        }
+      ]
+    },
+    {
+      "id": "e_welfare",
+      "options": [
+        {
+          "key": "e_welfare_o1",
+          "next": "e_welfare_univ"
+        },
+        {
+          "key": "e_welfare_o2",
+          "next": "e_welfare_targ"
+        }
+      ]
+    },
+    {
+      "id": "e_welfare_univ",
+      "options": [
+        {
+          "key": "e_welfare_univ_o1",
+          "next": "social_market"
+        },
+        {
+          "key": "e_welfare_univ_o2",
+          "next": "rhine_capitalism"
+        },
+        {
+          "key": "e_welfare_univ_o3",
+          "next": "paternalistic_capitalism"
+        },
+        {
+          "key": "e_welfare_univ_o4",
+          "next": "social_solidarity_economy"
+        }
+      ]
+    },
+    {
+      "id": "e_welfare_targ",
+      "options": [
+        {
+          "key": "e_welfare_targ_o1",
+          "next": "ordnungspolitik"
+        },
+        {
+          "key": "e_welfare_targ_o2",
+          "next": "residualism"
+        },
+        {
+          "key": "e_welfare_targ_o3",
+          "next": "basic_income_capitalism"
+        },
+        {
+          "key": "e_welfare_targ_o4",
+          "next": "ghent_system"
+        }
+      ]
+    },
+    {
+      "id": "e_managed",
+      "options": [
+        {
+          "key": "e_managed_o1",
+          "next": "e_macro"
+        },
+        {
+          "key": "e_managed_o2",
+          "next": "e_state_biz"
+        }
+      ]
+    },
+    {
+      "id": "e_macro",
+      "options": [
+        {
+          "key": "e_macro_o1",
+          "next": "keynesianism"
+        },
+        {
+          "key": "e_macro_o2",
+          "next": "third_way"
+        }
+      ]
+    },
+    {
+      "id": "e_state_biz",
+      "options": [
+        {
+          "key": "e_state_biz_o1",
+          "next": "dirigisme"
+        },
+        {
+          "key": "e_state_biz_o2",
+          "next": "neo_corporatism"
+        },
+        {
+          "key": "e_state_biz_o3",
+          "next": "corporatocracy"
+        }
+      ]
+    },
+    {
+      "id": "e_social",
+      "options": [
+        {
+          "key": "e_social_o1",
+          "next": "e_soc_state"
+        },
+        {
+          "key": "e_social_o2",
+          "next": "e_soc_coop"
+        },
+        {
+          "key": "e_social_o3",
+          "next": "e_soc_synd"
+        },
+        {
+          "key": "e_social_o4",
+          "next": "e_soc_comm"
+        }
+      ]
+    },
+    {
+      "id": "e_soc_state",
+      "options": [
+        {
+          "key": "e_soc_state_o1",
+          "next": "state_capitalism"
+        },
+        {
+          "key": "e_soc_state_o2",
+          "next": "state_socialism"
+        },
+        {
+          "key": "e_soc_state_o3",
+          "next": "cybernetic_socialism"
+        }
+      ]
+    },
+    {
+      "id": "e_soc_coop",
+      "options": [
+        {
+          "key": "e_soc_coop_o1",
+          "next": "market_socialism"
+        },
+        {
+          "key": "e_soc_coop_o2",
+          "next": "utopian_socialism"
+        },
+        {
+          "key": "e_soc_coop_o3",
+          "next": "mutualism"
+        }
+      ]
+    },
+    {
+      "id": "e_soc_synd",
+      "options": [
+        {
+          "key": "e_soc_synd_o1",
+          "next": "syndicalism"
+        },
+        {
+          "key": "e_soc_synd_o2",
+          "next": "guild_socialism"
+        }
+      ]
+    },
+    {
+      "id": "e_soc_comm",
+      "options": [
+        {
+          "key": "e_soc_comm_o1",
+          "next": "free_socialism"
+        },
+        {
+          "key": "e_soc_comm_o2",
+          "next": "parecon"
+        },
+        {
+          "key": "e_soc_comm_o3",
+          "next": "communization"
+        }
+      ]
+    },
+    {
+      "id": "e_distrib",
+      "options": [
+        {
+          "key": "e_distrib_o1",
+          "next": "e_dist_social"
+        },
+        {
+          "key": "e_distrib_o2",
+          "next": "e_dist_trad"
+        },
+        {
+          "key": "e_distrib_o3",
+          "next": "e_dist_ethical"
+        }
+      ]
+    },
+    {
+      "id": "e_dist_social",
+      "options": [
+        {
+          "key": "e_dist_social_o1",
+          "next": "agrarian_socialism"
+        },
+        {
+          "key": "e_dist_social_o2",
+          "next": "social_distributism"
+        },
+        {
+          "key": "e_dist_social_o3",
+          "next": "mutual_distributism"
+        }
+      ]
+    },
+    {
+      "id": "e_dist_trad",
+      "options": [
+        {
+          "key": "e_dist_trad_o1",
+          "next": "distributism"
+        },
+        {
+          "key": "e_dist_trad_o2",
+          "next": "free_market_distributism"
+        },
+        {
+          "key": "e_dist_trad_o3",
+          "next": "national_distributism"
+        }
+      ]
+    },
+    {
+      "id": "e_dist_ethical",
+      "options": [
+        {
+          "key": "e_dist_ethical_o1",
+          "next": "integral_humanism"
+        },
+        {
+          "key": "e_dist_ethical_o2",
+          "next": "social_credit"
+        }
+      ]
+    },
+    {
+      "id": "e_corp_trad",
+      "options": [
+        {
+          "key": "e_corp_trad_o1",
+          "next": "e_corporatist"
+        },
+        {
+          "key": "e_corp_trad_o2",
+          "next": "e_premod"
+        }
+      ]
+    },
+    {
+      "id": "e_corporatist",
+      "options": [
+        {
+          "key": "e_corporatist_o1",
+          "next": "corporatism"
+        },
+        {
+          "key": "e_corporatist_o2",
+          "next": "social_corporatism"
+        },
+        {
+          "key": "e_corporatist_o3",
+          "next": "yellow_socialism"
+        },
+        {
+          "key": "e_corporatist_o4",
+          "next": "hierarchical_communism"
+        }
+      ]
+    },
+    {
+      "id": "e_premod",
+      "options": [
+        {
+          "key": "e_premod_o1",
+          "next": "cameralism"
+        },
+        {
+          "key": "e_premod_o2",
+          "next": "feudalism"
+        },
+        {
+          "key": "e_premod_o3",
+          "next": "barter_trade"
+        }
+      ]
+    },
+    {
+      "id": "social_market"
+    },
+    {
+      "id": "rhine_capitalism"
+    },
+    {
+      "id": "paternalistic_capitalism"
+    },
+    {
+      "id": "social_solidarity_economy"
+    },
+    {
+      "id": "ordnungspolitik"
+    },
+    {
+      "id": "residualism"
+    },
+    {
+      "id": "basic_income_capitalism"
+    },
+    {
+      "id": "laissez_faire"
+    },
+    {
+      "id": "countereconomics"
+    },
+    {
+      "id": "state_capitalism"
+    },
+    {
+      "id": "state_socialism"
+    },
+    {
+      "id": "dirigisme"
+    },
+    {
+      "id": "keynesianism"
+    },
+    {
+      "id": "third_way"
+    },
+    {
+      "id": "neo_corporatism"
+    },
+    {
+      "id": "corporatism"
+    },
+    {
+      "id": "social_corporatism"
+    },
+    {
+      "id": "yellow_socialism"
+    },
+    {
+      "id": "mutualism"
+    },
+    {
+      "id": "guild_socialism"
+    },
+    {
+      "id": "syndicalism"
+    },
+    {
+      "id": "market_socialism"
+    },
+    {
+      "id": "free_socialism"
+    },
+    {
+      "id": "communization"
+    },
+    {
+      "id": "utopian_socialism"
+    },
+    {
+      "id": "mutual_distributism"
+    },
+    {
+      "id": "social_distributism"
+    },
+    {
+      "id": "agrarian_socialism"
+    },
+    {
+      "id": "distributism"
+    },
+    {
+      "id": "feudalism"
+    },
+    {
+      "id": "cameralism"
+    },
+    {
+      "id": "free_market_distributism"
+    },
+    {
+      "id": "parecon"
+    },
+    {
+      "id": "corporatocracy"
+    },
+    {
+      "id": "hierarchical_communism"
+    },
+    {
+      "id": "cybernetic_socialism"
+    },
+    {
+      "id": "ghent_system"
+    },
+    {
+      "id": "national_distributism"
+    },
+    {
+      "id": "barter_trade"
+    },
+    {
+      "id": "social_credit"
+    },
+    {
+      "id": "integral_humanism"
+    }
+  ],
+  "resource_management": [
+    {
+      "id": "r1",
+      "options": [
+        {
+          "key": "r1_o1",
+          "next": "r_income"
+        },
+        {
+          "key": "r1_o2",
+          "next": "r_indirect"
+        },
+        {
+          "key": "r1_o3",
+          "next": "r_public"
+        },
+        {
+          "key": "r1_o4",
+          "next": "r_extractive_vol"
+        }
+      ]
+    },
+    {
+      "id": "r_income",
+      "options": [
+        {
+          "key": "r_income_o1",
+          "next": "flat_taxation"
+        },
+        {
+          "key": "r_income_o2",
+          "next": "Progressive_Taxation"
+        },
+        {
+          "key": "r_income_o3",
+          "next": "negative_income_taxation"
+        },
+        {
+          "key": "r_income_o4",
+          "next": "Confiscatory_Taxation"
+        }
+      ]
+    },
+    {
+      "id": "r_indirect",
+      "options": [
+        {
+          "key": "r_indirect_o1",
+          "next": "lvt"
+        },
+        {
+          "key": "r_indirect_o2",
+          "next": "mixed_lvt"
+        },
+        {
+          "key": "r_indirect_o3",
+          "next": "fair_tax"
+        },
+        {
+          "key": "r_indirect_o4",
+          "next": "tariff_funding"
+        }
+      ]
+    },
+    {
+      "id": "r_public",
+      "options": [
+        {
+          "key": "r_public_o1",
+          "next": "state_enterprise_revenue"
+        },
+        {
+          "key": "r_public_o2",
+          "next": "collective_distribution"
+        },
+        {
+          "key": "r_public_o3",
+          "next": "circulus"
+        }
+      ]
+    },
+    {
+      "id": "r_extractive_vol",
+      "options": [
+        {
+          "key": "r_extractive_vol_o1",
+          "next": "regressive_taxation"
+        },
+        {
+          "key": "r_extractive_vol_o2",
+          "next": "tributary_system"
+        },
+        {
+          "key": "r_extractive_vol_o3",
+          "next": "Voluntaryism"
+        }
+      ]
+    },
+    {
+      "id": "Voluntaryism"
+    },
+    {
+      "id": "lvt"
+    },
+    {
+      "id": "mixed_lvt"
+    },
+    {
+      "id": "tariff_funding"
+    },
+    {
+      "id": "fair_tax"
+    },
+    {
+      "id": "flat_taxation"
+    },
+    {
+      "id": "Progressive_Taxation"
+    },
+    {
+      "id": "Confiscatory_Taxation"
+    },
+    {
+      "id": "collective_distribution"
+    },
+    {
+      "id": "regressive_taxation"
+    },
+    {
+      "id": "state_enterprise_revenue"
+    },
+    {
+      "id": "negative_income_taxation"
+    },
+    {
+      "id": "tributary_system"
+    },
+    {
+      "id": "circulus"
+    }
+  ],
+  "culture": [
+    {
+      "id": "c1",
+      "options": [
+        {
+          "key": "c1_o1",
+          "next": "c_prog"
+        },
+        {
+          "key": "c1_o2",
+          "next": "c_con"
+        },
+        {
+          "key": "c1_o3",
+          "next": "c_trad"
+        },
+        {
+          "key": "c1_o4",
+          "next": "c_deconstruct"
+        }
+      ]
+    },
+    {
+      "id": "c_prog",
+      "options": [
+        {
+          "key": "c_prog_o1",
+          "next": "civil_liberalism"
+        },
+        {
+          "key": "c_prog_o2",
+          "next": "progressivism"
+        },
+        {
+          "key": "c_prog_o3",
+          "next": "social_progressivism"
+        },
+        {
+          "key": "c_prog_o4",
+          "next": "secular_humanism"
+        }
+      ]
+    },
+    {
+      "id": "c_con",
+      "options": [
+        {
+          "key": "c_con_o1",
+          "next": "conservatism"
+        },
+        {
+          "key": "c_con_o2",
+          "next": "progressive_conservatism"
+        },
+        {
+          "key": "c_con_o3",
+          "next": "liberal_conservatism"
+        },
+        {
+          "key": "c_con_o4",
+          "next": "conservative_liberalism"
+        }
+      ]
+    },
+    {
+      "id": "c_trad",
+      "options": [
+        {
+          "key": "c_trad_o1",
+          "next": "c_trad_heritage"
+        },
+        {
+          "key": "c_trad_o2",
+          "next": "c_trad_sacred"
+        },
+        {
+          "key": "c_trad_o3",
+          "next": "c_trad_radical"
+        }
+      ]
+    },
+    {
+      "id": "c_trad_heritage",
+      "options": [
+        {
+          "key": "c_trad_heritage_o1",
+          "next": "traditionalist_conservatism"
+        },
+        {
+          "key": "c_trad_heritage_o2",
+          "next": "paleoconservatism"
+        }
+      ]
+    },
+    {
+      "id": "c_trad_sacred",
+      "options": [
+        {
+          "key": "c_trad_sacred_o1",
+          "next": "religious_traditionalism"
+        },
+        {
+          "key": "c_trad_sacred_o2",
+          "next": "perennial_traditionalism"
+        }
+      ]
+    },
+    {
+      "id": "c_trad_radical",
+      "options": [
+        {
+          "key": "c_trad_radical_o1",
+          "next": "reactionaryism"
+        },
+        {
+          "key": "c_trad_radical_o2",
+          "next": "neoreactionaryism"
+        },
+        {
+          "key": "c_trad_radical_o3",
+          "next": "reactionary_modernism"
+        },
+        {
+          "key": "c_trad_radical_o4",
+          "next": "alternative_modernism"
+        }
+      ]
+    },
+    {
+      "id": "c_deconstruct",
+      "options": [
+        {
+          "key": "c_deconstruct_o1",
+          "next": "postmodernism"
+        },
+        {
+          "key": "c_deconstruct_o2",
+          "next": "amoralism"
+        }
+      ]
+    },
+    {
+      "id": "postmodernism"
+    },
+    {
+      "id": "civil_liberalism"
+    },
+    {
+      "id": "progressivism"
+    },
+    {
+      "id": "social_progressivism"
+    },
+    {
+      "id": "conservative_liberalism"
+    },
+    {
+      "id": "liberal_conservatism"
+    },
+    {
+      "id": "progressive_conservatism"
+    },
+    {
+      "id": "conservatism"
+    },
+    {
+      "id": "traditionalist_conservatism"
+    },
+    {
+      "id": "reactionaryism"
+    },
+    {
+      "id": "paleoconservatism"
+    },
+    {
+      "id": "neoreactionaryism"
+    },
+    {
+      "id": "reactionary_modernism"
+    },
+    {
+      "id": "alternative_modernism"
+    },
+    {
+      "id": "religious_traditionalism"
+    },
+    {
+      "id": "perennial_traditionalism"
+    },
+    {
+      "id": "secular_humanism"
+    },
+    {
+      "id": "amoralism"
+    }
+  ],
+  "authority": [
+    {
+      "id": "a1",
+      "options": [
+        {
+          "key": "a1_o1",
+          "next": "a_dem"
+        },
+        {
+          "key": "a1_o2",
+          "next": "a_elite"
+        },
+        {
+          "key": "a1_o3",
+          "next": "a_auth"
+        },
+        {
+          "key": "a1_o4",
+          "next": "a_minimal"
+        }
+      ]
+    },
+    {
+      "id": "a_dem",
+      "options": [
+        {
+          "key": "a_dem_o1",
+          "next": "a_rep"
+        },
+        {
+          "key": "a_dem_o2",
+          "next": "a_direct_mass"
+        },
+        {
+          "key": "a_dem_o3",
+          "next": "a_council_synd"
+        }
+      ]
+    },
+    {
+      "id": "a_rep",
+      "options": [
+        {
+          "key": "a_rep_o1",
+          "next": "a_rep_mon"
+        },
+        {
+          "key": "a_rep_o2",
+          "next": "a_rep_pub"
+        }
+      ]
+    },
+    {
+      "id": "a_rep_mon",
+      "options": [
+        {
+          "key": "a_rep_mon_o1",
+          "next": "constitutional"
+        },
+        {
+          "key": "a_rep_mon_o2",
+          "next": "semi_constitutional"
+        }
+      ]
+    },
+    {
+      "id": "a_rep_pub",
+      "options": [
+        {
+          "key": "a_rep_pub_o1",
+          "next": "parliamentary_republic"
+        },
+        {
+          "key": "a_rep_pub_o2",
+          "next": "presidential"
+        },
+        {
+          "key": "a_rep_pub_o3",
+          "next": "semi_presidential"
+        }
+      ]
+    },
+    {
+      "id": "a_direct_mass",
+      "options": [
+        {
+          "key": "a_direct_mass_o1",
+          "next": "referendum_democracy"
+        },
+        {
+          "key": "a_direct_mass_o2",
+          "next": "digital_democracy"
+        },
+        {
+          "key": "a_direct_mass_o3",
+          "next": "demarchy"
+        },
+        {
+          "key": "a_direct_mass_o4",
+          "next": "ochlocracy"
+        }
+      ]
+    },
+    {
+      "id": "a_council_synd",
+      "options": [
+        {
+          "key": "a_council_synd_o1",
+          "next": "councilism"
+        },
+        {
+          "key": "a_council_synd_o2",
+          "next": "communalism"
+        },
+        {
+          "key": "a_council_synd_o3",
+          "next": "syndicracy"
+        }
+      ]
+    },
+    {
+      "id": "a_elite",
+      "options": [
+        {
+          "key": "a_elite_o1",
+          "next": "a_epistemic"
+        },
+        {
+          "key": "a_elite_o2",
+          "next": "a_status"
+        }
+      ]
+    },
+    {
+      "id": "a_epistemic",
+      "options": [
+        {
+          "key": "a_epistemic_o1",
+          "next": "technocracy"
+        },
+        {
+          "key": "a_epistemic_o2",
+          "next": "scientocracy"
+        },
+        {
+          "key": "a_epistemic_o3",
+          "next": "meritocracy"
+        },
+        {
+          "key": "a_epistemic_o4",
+          "next": "noocracy"
+        }
+      ]
+    },
+    {
+      "id": "a_status",
+      "options": [
+        {
+          "key": "a_status_o1",
+          "next": "aristocracy"
+        },
+        {
+          "key": "a_status_o2",
+          "next": "stratocracy"
+        },
+        {
+          "key": "a_status_o3",
+          "next": "oligarchy"
+        }
+      ]
+    },
+    {
+      "id": "a_auth",
+      "options": [
+        {
+          "key": "a_auth_o1",
+          "next": "a_sacred_mon"
+        },
+        {
+          "key": "a_auth_o2",
+          "next": "a_state_auth"
+        },
+        {
+          "key": "a_auth_o3",
+          "next": "a_hybrid_force"
+        }
+      ]
+    },
+    {
+      "id": "a_sacred_mon",
+      "options": [
+        {
+          "key": "a_sacred_mon_o1",
+          "next": "absolute"
+        },
+        {
+          "key": "a_sacred_mon_o2",
+          "next": "theocracy"
+        },
+        {
+          "key": "a_sacred_mon_o3",
+          "next": "religious_authoritarianism"
+        }
+      ]
+    },
+    {
+      "id": "a_state_auth",
+      "options": [
+        {
+          "key": "a_state_auth_o1",
+          "next": "autocracy"
+        },
+        {
+          "key": "a_state_auth_o2",
+          "next": "partocracy"
+        },
+        {
+          "key": "a_state_auth_o3",
+          "next": "ethical_statism"
+        }
+      ]
+    },
+    {
+      "id": "a_hybrid_force",
+      "options": [
+        {
+          "key": "a_hybrid_force_o1",
+          "next": "anocracy"
+        },
+        {
+          "key": "a_hybrid_force_o2",
+          "next": "neocameralism"
+        },
+        {
+          "key": "a_hybrid_force_o3",
+          "next": "kratocracy"
+        }
+      ]
+    },
+    {
+      "id": "a_minimal",
+      "options": [
+        {
+          "key": "a_minimal_o1",
+          "next": "minarchism"
+        },
+        {
+          "key": "a_minimal_o2",
+          "next": "anarchism"
+        },
+        {
+          "key": "a_minimal_o3",
+          "next": "anarcho_monarchism"
+        },
+        {
+          "key": "a_minimal_o4",
+          "next": "polycentrism"
+        }
+      ]
+    },
+    {
+      "id": "theocracy"
+    },
+    {
+      "id": "absolute"
+    },
+    {
+      "id": "constitutional"
+    },
+    {
+      "id": "ethical_statism"
+    },
+    {
+      "id": "religious_authoritarianism"
+    },
+    {
+      "id": "autocracy"
+    },
+    {
+      "id": "anarchism"
+    },
+    {
+      "id": "minarchism"
+    },
+    {
+      "id": "partocracy"
+    },
+    {
+      "id": "meritocracy"
+    },
+    {
+      "id": "technocracy"
+    },
+    {
+      "id": "parliamentary_republic"
+    },
+    {
+      "id": "presidential"
+    },
+    {
+      "id": "semi_presidential"
+    },
+    {
+      "id": "referendum_democracy"
+    },
+    {
+      "id": "councilism"
+    },
+    {
+      "id": "communalism"
+    },
+    {
+      "id": "digital_democracy"
+    },
+    {
+      "id": "stratocracy"
+    },
+    {
+      "id": "aristocracy"
+    },
+    {
+      "id": "anarcho_monarchism"
+    },
+    {
+      "id": "neocameralism"
+    },
+    {
+      "id": "syndicracy"
+    },
+    {
+      "id": "demarchy"
+    },
+    {
+      "id": "polycentrism"
+    },
+    {
+      "id": "oligarchy"
+    },
+    {
+      "id": "semi_constitutional"
+    },
+    {
+      "id": "ochlocracy"
+    },
+    {
+      "id": "kratocracy"
+    },
+    {
+      "id": "noocracy"
+    },
+    {
+      "id": "anocracy"
+    },
+    {
+      "id": "scientocracy"
+    }
+  ],
+  "nation": [
+    {
+      "id": "n1",
+      "options": [
+        {
+          "key": "n1_o1",
+          "next": "n_non_national"
+        },
+        {
+          "key": "n1_o2",
+          "next": "n_civic_comm"
+        },
+        {
+          "key": "n1_o3",
+          "next": "n_cultural"
+        },
+        {
+          "key": "n1_o4",
+          "next": "n_ancestral"
+        }
+      ]
+    },
+    {
+      "id": "n_non_national",
+      "options": [
+        {
+          "key": "n_non_national_o1",
+          "next": "egoism"
+        },
+        {
+          "key": "n_non_national_o2",
+          "next": "Cosmopolitanism"
+        },
+        {
+          "key": "n_non_national_o3",
+          "next": "dynastic_loyalty"
+        }
+      ]
+    },
+    {
+      "id": "n_civic_comm",
+      "options": [
+        {
+          "key": "n_civic_comm_o1",
+          "next": "civic_nationalism"
+        },
+        {
+          "key": "n_civic_comm_o2",
+          "next": "communitarianism"
+        },
+        {
+          "key": "n_civic_comm_o3",
+          "next": "multiculturalism"
+        }
+      ]
+    },
+    {
+      "id": "n_cultural",
+      "options": [
+        {
+          "key": "n_cultural_o1",
+          "next": "cultural_nationalism"
+        },
+        {
+          "key": "n_cultural_o2",
+          "next": "religious_nationalism"
+        },
+        {
+          "key": "n_cultural_o3",
+          "next": "romantic_nationalism"
+        },
+        {
+          "key": "n_cultural_o4",
+          "next": "civilizationism"
+        }
+      ]
+    },
+    {
+      "id": "n_ancestral",
+      "options": [
+        {
+          "key": "n_ancestral_o1",
+          "next": "Tribalism"
+        },
+        {
+          "key": "n_ancestral_o2",
+          "next": "ethnic_nationalism"
+        },
+        {
+          "key": "n_ancestral_o3",
+          "next": "pan_nationalism"
+        },
+        {
+          "key": "n_ancestral_o4",
+          "next": "racial_nationalism"
+        }
+      ]
+    },
+    {
+      "id": "Cosmopolitanism"
+    },
+    {
+      "id": "civic_nationalism"
+    },
+    {
+      "id": "cultural_nationalism"
+    },
+    {
+      "id": "religious_nationalism"
+    },
+    {
+      "id": "ethnic_nationalism"
+    },
+    {
+      "id": "pan_nationalism"
+    },
+    {
+      "id": "racial_nationalism"
+    },
+    {
+      "id": "Tribalism"
+    },
+    {
+      "id": "egoism"
+    },
+    {
+      "id": "communitarianism"
+    },
+    {
+      "id": "romantic_nationalism"
+    },
+    {
+      "id": "civilizationism"
+    },
+    {
+      "id": "multiculturalism"
+    },
+    {
+      "id": "dynastic_loyalty"
+    }
+  ],
+  "foreign": [
+    {
+      "id": "f1",
+      "options": [
+        {
+          "key": "f1_o1",
+          "next": "f_restraint"
+        },
+        {
+          "key": "f1_o2",
+          "next": "f_interest"
+        },
+        {
+          "key": "f1_o3",
+          "next": "f_hegemony"
+        },
+        {
+          "key": "f1_o4",
+          "next": "f_global"
+        }
+      ]
+    },
+    {
+      "id": "f_restraint",
+      "options": [
+        {
+          "key": "f_restraint_o1",
+          "next": "Isolationism"
+        },
+        {
+          "key": "f_restraint_o2",
+          "next": "Non_Interventionism"
+        },
+        {
+          "key": "f_restraint_o3",
+          "next": "armed_neutrality"
+        },
+        {
+          "key": "f_restraint_o4",
+          "next": "pacifism"
+        }
+      ]
+    },
+    {
+      "id": "f_interest",
+      "options": [
+        {
+          "key": "f_interest_o1",
+          "next": "Realpolitik"
+        },
+        {
+          "key": "f_interest_o2",
+          "next": "irredentism"
+        },
+        {
+          "key": "f_interest_o3",
+          "next": "mercantilism"
+        }
+      ]
+    },
+    {
+      "id": "f_hegemony",
+      "options": [
+        {
+          "key": "f_hegemony_o1",
+          "next": "Imperialism"
+        },
+        {
+          "key": "f_hegemony_o2",
+          "next": "settlerism"
+        },
+        {
+          "key": "f_hegemony_o3",
+          "next": "neo_colonialism"
+        }
+      ]
+    },
+    {
+      "id": "f_global",
+      "options": [
+        {
+          "key": "f_global_o1",
+          "next": "Globalism"
+        },
+        {
+          "key": "f_global_o2",
+          "next": "Interventionism"
+        },
+        {
+          "key": "f_global_o3",
+          "next": "Internationalism"
+        },
+        {
+          "key": "f_global_o4",
+          "next": "alter_globalism"
+        }
+      ]
+    },
+    {
+      "id": "Isolationism"
+    },
+    {
+      "id": "Non_Interventionism"
+    },
+    {
+      "id": "armed_neutrality"
+    },
+    {
+      "id": "Realpolitik"
+    },
+    {
+      "id": "Imperialism"
+    },
+    {
+      "id": "Interventionism"
+    },
+    {
+      "id": "Globalism"
+    },
+    {
+      "id": "Internationalism"
+    },
+    {
+      "id": "alter_globalism"
+    },
+    {
+      "id": "irredentism"
+    },
+    {
+      "id": "pacifism"
+    },
+    {
+      "id": "mercantilism"
+    },
+    {
+      "id": "settlerism"
+    },
+    {
+      "id": "neo_colonialism"
+    }
+  ],
+  "technology": [
+    {
+      "id": "t1",
+      "options": [
+        {
+          "key": "t1_o1",
+          "next": "t_lowtech"
+        },
+        {
+          "key": "t1_o2",
+          "next": "t_eco_mod"
+        },
+        {
+          "key": "t1_o3",
+          "next": "t_industry"
+        },
+        {
+          "key": "t1_o4",
+          "next": "t_transcend"
+        }
+      ]
+    },
+    {
+      "id": "t_lowtech",
+      "options": [
+        {
+          "key": "t_lowtech_o1",
+          "next": "agrarianism"
+        },
+        {
+          "key": "t_lowtech_o2",
+          "next": "neoluddism"
+        },
+        {
+          "key": "t_lowtech_o3",
+          "next": "primitivism"
+        },
+        {
+          "key": "t_lowtech_o4",
+          "next": "convivialism"
+        }
+      ]
+    },
+    {
+      "id": "t_eco_mod",
+      "options": [
+        {
+          "key": "t_eco_mod_o1",
+          "next": "conservationism"
+        },
+        {
+          "key": "t_eco_mod_o2",
+          "next": "environmentalism"
+        },
+        {
+          "key": "t_eco_mod_o3",
+          "next": "ecomodernism"
+        }
+      ]
+    },
+    {
+      "id": "t_industry",
+      "options": [
+        {
+          "key": "t_industry_o1",
+          "next": "industrialism"
+        },
+        {
+          "key": "t_industry_o2",
+          "next": "post_industrialism"
+        },
+        {
+          "key": "t_industry_o3",
+          "next": "instrumentalism"
+        }
+      ]
+    },
+    {
+      "id": "t_transcend",
+      "options": [
+        {
+          "key": "t_transcend_o1",
+          "next": "t_bio_eco"
+        },
+        {
+          "key": "t_transcend_o2",
+          "next": "t_mastery"
+        },
+        {
+          "key": "t_transcend_o3",
+          "next": "t_runaway"
+        }
+      ]
+    },
+    {
+      "id": "t_bio_eco",
+      "options": [
+        {
+          "key": "t_bio_eco_o1",
+          "next": "transhumanism"
+        },
+        {
+          "key": "t_bio_eco_o2",
+          "next": "posthumanism"
+        },
+        {
+          "key": "t_bio_eco_o3",
+          "next": "technogaianism"
+        }
+      ]
+    },
+    {
+      "id": "t_mastery",
+      "options": [
+        {
+          "key": "t_mastery_o1",
+          "next": "prometheanism"
+        },
+        {
+          "key": "t_mastery_o2",
+          "next": "extropianism"
+        }
+      ]
+    },
+    {
+      "id": "t_runaway",
+      "options": [
+        {
+          "key": "t_runaway_o1",
+          "next": "technocapitalism"
+        },
+        {
+          "key": "t_runaway_o2",
+          "next": "techno_fatalism"
+        }
+      ]
+    },
+    {
+      "id": "agrarianism"
+    },
+    {
+      "id": "neoluddism"
+    },
+    {
+      "id": "primitivism"
+    },
+    {
+      "id": "conservationism"
+    },
+    {
+      "id": "environmentalism"
+    },
+    {
+      "id": "industrialism"
+    },
+    {
+      "id": "post_industrialism"
+    },
+    {
+      "id": "instrumentalism"
+    },
+    {
+      "id": "ecomodernism"
+    },
+    {
+      "id": "transhumanism"
+    },
+    {
+      "id": "posthumanism"
+    },
+    {
+      "id": "technogaianism"
+    },
+    {
+      "id": "prometheanism"
+    },
+    {
+      "id": "extropianism"
+    },
+    {
+      "id": "technocapitalism"
+    },
+    {
+      "id": "techno_fatalism"
+    },
+    {
+      "id": "convivialism"
+    }
+  ],
+  "social_control": [
+    {
+      "id": "sc1",
+      "options": [
+        {
+          "key": "sc1_o1",
+          "next": "sc_freedom"
+        },
+        {
+          "key": "sc1_o2",
+          "next": "sc_guidance"
+        },
+        {
+          "key": "sc1_o3",
+          "next": "sc_justice"
+        },
+        {
+          "key": "sc1_o4",
+          "next": "sc_authority"
+        }
+      ]
+    },
+    {
+      "id": "sc_freedom",
+      "options": [
+        {
+          "key": "sc_freedom_o1",
+          "next": "civil_libertarianism"
+        },
+        {
+          "key": "sc_freedom_o2",
+          "next": "permissivism"
+        },
+        {
+          "key": "sc_freedom_o3",
+          "next": "reputationalism"
+        }
+      ]
+    },
+    {
+      "id": "sc_guidance",
+      "options": [
+        {
+          "key": "sc_guidance_o1",
+          "next": "civic_paternalism"
+        },
+        {
+          "key": "sc_guidance_o2",
+          "next": "legal_moralism"
+        }
+      ]
+    },
+    {
+      "id": "sc_justice",
+      "options": [
+        {
+          "key": "sc_justice_o1",
+          "next": "retributivism"
+        },
+        {
+          "key": "sc_justice_o2",
+          "next": "rehabilitationism"
+        }
+      ]
+    },
+    {
+      "id": "sc_authority",
+      "options": [
+        {
+          "key": "sc_authority_o1",
+          "next": "securitism"
+        },
+        {
+          "key": "sc_authority_o2",
+          "next": "disciplinarianism"
+        },
+        {
+          "key": "sc_authority_o3",
+          "next": "regimentalism"
+        },
+        {
+          "key": "sc_authority_o4",
+          "next": "totalism"
+        }
+      ]
+    },
+    {
+      "id": "civil_libertarianism"
+    },
+    {
+      "id": "permissivism"
+    },
+    {
+      "id": "civic_paternalism"
+    },
+    {
+      "id": "legal_moralism"
+    },
+    {
+      "id": "securitism"
+    },
+    {
+      "id": "disciplinarianism"
+    },
+    {
+      "id": "regimentalism"
+    },
+    {
+      "id": "totalism"
+    },
+    {
+      "id": "retributivism"
+    },
+    {
+      "id": "reputationalism"
+    },
+    {
+      "id": "rehabilitationism"
+    }
+  ],
+  "territorial_organization": [
+    {
+      "id": "to1",
+      "options": [
+        {
+          "key": "to1_o1",
+          "next": "to_decentralized"
+        },
+        {
+          "key": "to1_o2",
+          "next": "to_shared"
+        },
+        {
+          "key": "to1_o3",
+          "next": "to_unitary"
+        }
+      ]
+    },
+    {
+      "id": "to_decentralized",
+      "options": [
+        {
+          "key": "to_decentralized_o1",
+          "next": "anti_organizationalism"
+        },
+        {
+          "key": "to_decentralized_o2",
+          "next": "patchwork"
+        },
+        {
+          "key": "to_decentralized_o3",
+          "next": "municipalism"
+        },
+        {
+          "key": "to_decentralized_o4",
+          "next": "confederalism"
+        }
+      ]
+    },
+    {
+      "id": "to_shared",
+      "options": [
+        {
+          "key": "to_shared_o1",
+          "next": "federalism"
+        },
+        {
+          "key": "to_shared_o2",
+          "next": "regionalism"
+        },
+        {
+          "key": "to_shared_o3",
+          "next": "subsidiarity"
+        },
+        {
+          "key": "to_shared_o4",
+          "next": "suzerainty"
+        }
+      ]
+    },
+    {
+      "id": "to_unitary",
+      "options": [
+        {
+          "key": "to_unitary_o1",
+          "next": "centralism"
+        },
+        {
+          "key": "to_unitary_o2",
+          "next": "hypercentralism"
+        }
+      ]
+    },
+    {
+      "id": "municipalism"
+    },
+    {
+      "id": "confederalism"
+    },
+    {
+      "id": "federalism"
+    },
+    {
+      "id": "regionalism"
+    },
+    {
+      "id": "centralism"
+    },
+    {
+      "id": "hypercentralism"
+    },
+    {
+      "id": "subsidiarity"
+    },
+    {
+      "id": "suzerainty"
+    },
+    {
+      "id": "anti_organizationalism"
+    },
+    {
+      "id": "patchwork"
+    }
+  ]
+}
