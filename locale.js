@@ -1,0 +1,55 @@
+/* Display-only localization. IDs, scores, share codes and user-entered names remain unchanged. */
+const HVLocale = (() => {
+    const languages = { en:'English', uk:'Українська', ru:'Русский', de:'Deutsch', es:'Español' };
+    let lang='en';
+    try { const saved=localStorage.getItem('hv_lang') || localStorage.getItem('nv_lang'); if (Object.hasOwn(languages,saved)) lang=saved; } catch(e) {}
+    const data=typeof HV_LOCALE_DATA!=='undefined' ? HV_LOCALE_DATA[lang] || {} : {};
+    const t = text => typeof text==='string' ? data.ui?.[text] || text : text;
+    const value=(category,id,fallback)=>data.values?.[id] || fallback || id;
+    const category=(id,fallback)=>data.categories?.[id] || fallback || id;
+    const ideology=name=>data.ideologies?.[name] || name;
+    const group=name=>data.groups?.[name] || name;
+    const description=(id,english)=>data.descriptions?.[id] || english;
+    const question=text=>data.questions?.[text] || text;
+    const notice='Some new questions, descriptions and advanced tools remain in English; unchanged source translations are used where available.';
+    function switcher(){
+        const label=document.createElement('label');
+        label.className='hv-language-control';
+        const title=document.createElement('span'); title.className='hv-language-label'; title.textContent=t('Language');
+        const select=document.createElement('select'); select.id='hv-language'; select.setAttribute('aria-label',t('Language'));
+        Object.entries(languages).forEach(([code,name])=>{const option=document.createElement('option');option.value=code;option.textContent=name;option.lang=code;select.appendChild(option);});
+        select.value=lang;
+        select.addEventListener('change',()=>{try{localStorage.setItem('hv_lang',select.value);}catch(e){select.value=lang;return;}location.reload();});
+        label.append(title,select); return label;
+    }
+    function translate(root=document){
+        if(lang==='en')return;
+        // Exact text on interface elements only. Never translate user input, saved names, scores or data IDs.
+        const selectors='button, .hv-nav a, .hv-search-text, .slider-word, .slider-labels span, .result-text, .home-footer a, .discover-card h3, .discover-link, .home-actions a, label, legend, option, h1, h2, #question, #saved-profiles-title, #profiles-status, #original-work-sign';
+        const elements=[];
+        if(root.nodeType===1&&root.matches(selectors))elements.push(root);
+        if(root.querySelectorAll)elements.push(...root.querySelectorAll(selectors));
+        elements.forEach(el=>{
+            if(el.closest('#saved-profiles-list') && !el.matches('button'))return;
+            if(el.closest('svg, .hv-language-control, [data-name]') || el.matches('option') && el.closest('#ideology-list'))return;
+            for(const node of el.childNodes){if(node.nodeType!==3)continue;const raw=node.textContent, key=raw.trim();const replacement=t(key);if(key&&replacement!==key)node.textContent=raw.replace(key,replacement);}
+        });
+        if(root.querySelectorAll)root.querySelectorAll('[aria-label], [title], [placeholder]').forEach(el=>{
+            if(el.closest('.hv-language-control'))return;
+            ['aria-label','title','placeholder'].forEach(attr=>{const key=el.getAttribute(attr);if(key&&t(key)!==key)el.setAttribute(attr,t(key));});
+        });
+    }
+    function init(){
+        document.documentElement.lang=lang;
+        if(lang==='en')return;
+        const main=document.querySelector('.main-container, main');
+        if(main && !document.getElementById('hv-locale-note')){
+            const note=document.createElement('p');note.className='hv-locale-note';note.id='hv-locale-note';note.textContent=t(notice);main.prepend(note);
+        }
+        translate(document);
+        let pending=false;
+        new MutationObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;translate(document);});}}).observe(document.body,{subtree:true,childList:true,characterData:true});
+    }
+    return {lang,languages,t,value,category,ideology,group,description,question,switcher,init};
+})();
+document.addEventListener('DOMContentLoaded',()=>HVLocale.init());
