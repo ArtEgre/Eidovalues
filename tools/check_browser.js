@@ -143,8 +143,8 @@ async function run(){
   await visit(page,'quiz.html?cat=economics&mode=quiz');await page.locator('#question').getByText('Cili duhet të jetë themeli i ekonomisë?',{exact:true}).waitFor();
   await page.locator('#hv-language').selectOption('en');await page.waitForFunction(()=>document.documentElement.lang==='en');
   await visit(page,'quiz.html?cat=resource_management&mode=quiz');await page.locator('#buttons .answer-card').first().waitFor();
-  await page.getByText('Explore other HyperValues positions in this category',{exact:true}).click();
-  await page.getByText('Tax unimproved land values, retail consumption, or foreign imports',{exact:true}).click();
+  await page.getByText('Use sales taxes or import tariffs',{exact:true}).click();
+  await page.getByRole('heading',{name:'What role should sales taxes and tariffs play?',exact:true}).waitFor();
   await page.getByText('Protect domestic industries and producers through tariffs, import restrictions, subsidies and other trade barriers',{exact:true}).click();
   await page.getByRole('button',{name:'Match',exact:true}).click();
   await page.waitForURL(/results\.html/);assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().resource_management[0].value),'protectionism');

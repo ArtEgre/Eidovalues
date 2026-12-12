@@ -19,10 +19,6 @@
         {
           "text": "A more specific or alternative model",
           "next": "nbv_e_more"
-        },
-        {
-          "text": "Explore other HyperValues positions in this category",
-          "next": "hv_e1"
         }
       ]
     },
@@ -37,6 +33,11 @@
         {
           "text": "Combine private enterprise with government regulation, public services, and oversight",
           "next": "nbv_e_market_mixed"
+        },
+        {
+          "key": "e_free_o2",
+          "text": "Use grey and black markets to bypass, starve, and replace the state",
+          "next": "countereconomics"
         }
       ]
     },
@@ -227,6 +228,11 @@
         {
           "text": "Self-governing craft and trade guilds coordinating production with the public",
           "next": "guild_socialism"
+        },
+        {
+          "key": "fork_value_cyberunionism",
+          "text": "Local planning with computers and artificial intelligence, run by unions",
+          "next": "cyberunionism"
         }
       ]
     },
@@ -295,6 +301,16 @@
         {
           "text": "Local credit unions, mutual-aid banks, and voluntary cooperatives",
           "next": "mutual_distributism"
+        },
+        {
+          "key": "e_dist_ethical_o1",
+          "text": "Subordinate commerce to moral duty, decentralized self-reliance, and worker co-partnership",
+          "next": "integral_humanism"
+        },
+        {
+          "key": "e_dist_ethical_o2",
+          "text": "Issue debt-free national dividends and compensated price discounts to close purchasing-power gaps",
+          "next": "social_credit"
         }
       ]
     },
@@ -309,6 +325,11 @@
         {
           "text": "Remove all state privileges so small businesses naturally outcompete monopolies in a free market",
           "next": "free_market_distributism"
+        },
+        {
+          "key": "e_dist_trad_o3",
+          "text": "Protective tariffs, limits on foreign ownership, and national aid for domestic smallholders",
+          "next": "national_distributism"
         }
       ]
     },
@@ -335,6 +356,11 @@
         {
           "text": "Having state officials manage the national economy like a household to grow the public treasury",
           "next": "cameralism"
+        },
+        {
+          "key": "fork_value_state_corporatism",
+          "text": "Compulsory corporations created and controlled by the state, one per trade, directing business and labor from above and banning independent unions and strikes",
+          "next": "state_corporatism"
         }
       ]
     },
@@ -361,157 +387,11 @@
         {
           "text": "An economy where some people are owned as property and forced to work",
           "next": "slavery_system"
-        }
-      ]
-    },
-    {
-      "id": "hv_e_free",
-      "text": "How should an unregulated free market relate to the state?",
-      "options": [
-        {
-          "key": "e_free_o2",
-          "text": "Use grey and black markets to bypass, starve, and replace the state",
-          "next": "countereconomics"
-        }
-      ]
-    },
-    {
-      "id": "hv_e_market",
-      "text": "What role should the state play in a market economy?",
-      "options": [
-        {
-          "key": "e_market_o1",
-          "text": "Stay out completely and let unregulated markets operate freely",
-          "next": "hv_e_free"
-        }
-      ]
-    },
-    {
-      "id": "hv_e_soc_synd",
-      "text": "How should organized producers manage industry?",
-      "options": [
-        {
-          "key": "fork_value_cyberunionism",
-          "text": "Local planning with computers and artificial intelligence, run by unions",
-          "next": "cyberunionism"
-        }
-      ]
-    },
-    {
-      "id": "hv_e_social",
-      "text": "How should a socialized or worker-led economy be organized?",
-      "options": [
-        {
-          "key": "e_social_o3",
-          "text": "Through industrial labor unions or self-governing craft guilds",
-          "next": "hv_e_soc_synd"
-        }
-      ]
-    },
-    {
-      "id": "hv_e_dist_trad",
-      "text": "How should widespread family ownership be protected?",
-      "options": [
-        {
-          "key": "e_dist_trad_o3",
-          "text": "Protective tariffs, limits on foreign ownership, and national aid for domestic smallholders",
-          "next": "national_distributism"
-        }
-      ]
-    },
-    {
-      "id": "hv_e_dist_ethical",
-      "text": "How should ethical or monetary reform correct market imbalances?",
-      "options": [
-        {
-          "key": "e_dist_ethical_o1",
-          "text": "Subordinate commerce to moral duty, decentralized self-reliance, and worker co-partnership",
-          "next": "integral_humanism"
         },
-        {
-          "key": "e_dist_ethical_o2",
-          "text": "Issue debt-free national dividends and compensated price discounts to close purchasing-power gaps",
-          "next": "social_credit"
-        }
-      ]
-    },
-    {
-      "id": "hv_e_distrib",
-      "text": "How should property and purchasing power be broadly distributed?",
-      "options": [
-        {
-          "key": "e_distrib_o2",
-          "text": "Through traditional, free-market, or nationally protected family smallholdings",
-          "next": "hv_e_dist_trad"
-        },
-        {
-          "key": "e_distrib_o3",
-          "text": "Through ethical duty with small-scale self-reliance or debt-free national dividends",
-          "next": "hv_e_dist_ethical"
-        }
-      ]
-    },
-    {
-      "id": "hv_e_corporatist",
-      "text": "What should be the primary role of corporate industrial bodies?",
-      "options": [
-        {
-          "key": "fork_value_state_corporatism",
-          "text": "Compulsory corporations created and controlled by the state, one per trade, directing business and labor from above and banning independent unions and strikes",
-          "next": "state_corporatism"
-        }
-      ]
-    },
-    {
-      "id": "hv_e_premod",
-      "text": "Which traditional or non-monetary system should govern exchange?",
-      "options": [
         {
           "key": "e_premod_o3",
           "text": "Direct exchange of goods and services without currency or financial intermediaries",
           "next": "barter_trade"
-        }
-      ]
-    },
-    {
-      "id": "hv_e_corp_trad",
-      "text": "Which corporate or pre-modern economic order should organize society?",
-      "options": [
-        {
-          "key": "e_corp_trad_o1",
-          "text": "State-chartered industrial corporations uniting employers and workers",
-          "next": "hv_e_corporatist"
-        },
-        {
-          "key": "e_corp_trad_o2",
-          "text": "State-managed treasury cameralism, feudal land hierarchies, or direct barter",
-          "next": "hv_e_premod"
-        }
-      ]
-    },
-    {
-      "id": "hv_e1",
-      "text": "Which of these additional positions fits your view?",
-      "options": [
-        {
-          "key": "e1_o1",
-          "text": "Private enterprise operating in a free or regulated market",
-          "next": "hv_e_market"
-        },
-        {
-          "key": "e1_o2",
-          "text": "Publicly planned industries or worker-run cooperatives and communes",
-          "next": "hv_e_social"
-        },
-        {
-          "key": "e1_o3",
-          "text": "Widespread small family property, ethical stewardship, or consumer credit reform",
-          "next": "hv_e_distrib"
-        },
-        {
-          "key": "e1_o4",
-          "text": "Corporate-guild coordination, traditional feudal estates, or direct barter",
-          "next": "hv_e_corp_trad"
         }
       ]
     },
@@ -674,11 +554,11 @@
           "next": "nbv_r_land"
         },
         {
-          "text": "Replace income taxes with sales taxes or import tariffs",
+          "text": "Use sales taxes or import tariffs",
           "next": "nbv_r_non_income"
         },
         {
-          "text": "Rely on state-owned enterprises or collective public ownership to fund society",
+          "text": "Use public enterprises, collective distribution, or in-kind contributions",
           "next": "nbv_r_public"
         },
         {
@@ -690,8 +570,9 @@
           "next": "nbv_r_more"
         },
         {
-          "text": "Explore other HyperValues positions in this category",
-          "next": "hv_r1"
+          "key": "r_extractive_vol_o2",
+          "text": "Collect tribute in wealth, goods, and manpower passed up a chain of vassals and imperial rulers",
+          "next": "tributary_system"
         }
       ]
     },
@@ -714,6 +595,11 @@
         {
           "text": "Place a higher effective tax burden on lower earners through fixed head taxes, income caps, or levies on basic goods",
           "next": "regressive_taxation"
+        },
+        {
+          "key": "r_income_o3",
+          "text": "Pay cash subsidies below an income threshold and collect standard taxes above it",
+          "next": "negative_income_taxation"
         }
       ]
     },
@@ -733,7 +619,7 @@
     },
     {
       "id": "nbv_r_non_income",
-      "text": "How should the state fund itself without taxing income or investment?",
+      "text": "What role should sales taxes and tariffs play?",
       "options": [
         {
           "text": "Charge a single national sales tax on retail purchases instead of income and payroll taxes",
@@ -742,6 +628,11 @@
         {
           "text": "Fund the government through import tariffs and customs duties instead of domestic taxes",
           "next": "tariff_funding"
+        },
+        {
+          "key": "fork_value_protectionism",
+          "text": "Protect domestic industries and producers through tariffs, import restrictions, subsidies and other trade barriers",
+          "next": "protectionism"
         }
       ]
     },
@@ -756,6 +647,11 @@
         {
           "text": "Abolish taxes, money, and wages completely and distribute goods directly by need",
           "next": "collective_distribution"
+        },
+        {
+          "key": "r_public_o3",
+          "text": "Collect human waste as an in-kind tax to produce fertilizer and fund public welfare",
+          "next": "circulus"
         }
       ]
     },
@@ -774,76 +670,6 @@
         {
           "text": "A public wealth fund that invests resource and state revenues for citizens",
           "next": "sovereign_wealth_fund"
-        }
-      ]
-    },
-    {
-      "id": "hv_r_income",
-      "text": "How should income and wealth taxation be structured?",
-      "options": [
-        {
-          "key": "r_income_o3",
-          "text": "Pay cash subsidies below an income threshold and collect standard taxes above it",
-          "next": "negative_income_taxation"
-        }
-      ]
-    },
-    {
-      "id": "hv_r_indirect",
-      "text": "Which land, sales, or trade tax base should fund the state?",
-      "options": [
-        {
-          "key": "fork_value_protectionism",
-          "text": "Protect domestic industries and producers through tariffs, import restrictions, subsidies and other trade barriers",
-          "next": "protectionism"
-        }
-      ]
-    },
-    {
-      "id": "hv_r_public",
-      "text": "How should public enterprises, common goods, or material cycles fund society?",
-      "options": [
-        {
-          "key": "r_public_o3",
-          "text": "Collect human waste as an in-kind tax to produce fertilizer and fund public welfare",
-          "next": "circulus"
-        }
-      ]
-    },
-    {
-      "id": "hv_r_extractive_vol",
-      "text": "Which non-standard extraction or voluntary funding model should apply?",
-      "options": [
-        {
-          "key": "r_extractive_vol_o2",
-          "text": "Collect tribute in wealth, goods, and manpower passed up a chain of vassals and imperial rulers",
-          "next": "tributary_system"
-        }
-      ]
-    },
-    {
-      "id": "hv_r1",
-      "text": "Which of these additional positions fits your view?",
-      "options": [
-        {
-          "key": "r1_o1",
-          "text": "Tax personal incomes, corporate profits, and accumulated wealth",
-          "next": "hv_r_income"
-        },
-        {
-          "key": "r1_o2",
-          "text": "Tax unimproved land values, retail consumption, or foreign imports",
-          "next": "hv_r_indirect"
-        },
-        {
-          "key": "r1_o3",
-          "text": "Rely on public enterprises, collective distribution, or ecological waste recycling",
-          "next": "hv_r_public"
-        },
-        {
-          "key": "r1_o4",
-          "text": "Use regressive head taxes, hierarchical tribute, or strictly voluntary contributions",
-          "next": "hv_r_extractive_vol"
         }
       ]
     },
@@ -1174,10 +1000,6 @@
         {
           "text": "Knowledge, courts, elected monarchs, or active citizens",
           "next": "nbv_a_more"
-        },
-        {
-          "text": "Explore other HyperValues positions in this category",
-          "next": "hv_a1"
         }
       ]
     },
@@ -1210,6 +1032,16 @@
         {
           "text": "By voting and deciding policies directly through referendums, councils, or assemblies",
           "next": "nbv_a_direct"
+        },
+        {
+          "key": "fork_value_organic_democracy",
+          "text": "Natural communities, such as families, neighborhoods, churches, crafts and regions, each speaking for itself in a body that grows out of society instead of isolated voters or parties",
+          "next": "organic_democracy"
+        },
+        {
+          "key": "fork_value_productive_democracy",
+          "text": "Producers, such as workers, farmers, builders and entrepreneurs, whose political voice follows their productive contribution and whose decisions are judged by what they produce",
+          "next": "productive_democracy"
         }
       ]
     },
@@ -1272,6 +1104,11 @@
         {
           "text": "Unrestrained majority rule driven directly by mass crowds and popular will without constitutional limits",
           "next": "ochlocracy"
+        },
+        {
+          "key": "fork_value_deliberative_democracy",
+          "text": "Reasoned public deliberation: informed, structured debate among free and equal citizens, such as citizens' assemblies and deliberative polls, before anything is decided",
+          "next": "deliberative_democracy"
         }
       ]
     },
@@ -1298,6 +1135,16 @@
         {
           "text": "Concentrated wealth, corporate ownership, and entrenched economic influence",
           "next": "oligarchy"
+        },
+        {
+          "key": "a_epistemic_o2",
+          "text": "Strict grounding of policy in the scientific method, empirical data, and peer-reviewed consensus",
+          "next": "scientocracy"
+        },
+        {
+          "key": "a_epistemic_o4",
+          "text": "Philosophical wisdom, contemplative truth, and moral stewardship by philosopher-rulers",
+          "next": "noocracy"
         }
       ]
     },
@@ -1316,6 +1163,11 @@
         {
           "text": "A joint-stock corporation run by an appointed CEO and board of directors",
           "next": "neocameralism"
+        },
+        {
+          "key": "a_hybrid_force_o3",
+          "text": "Raw physical strength and combat supremacy proven by those able to seize and hold power",
+          "next": "kratocracy"
         }
       ]
     },
@@ -1348,6 +1200,21 @@
         {
           "text": "A supreme autocrat holds firm personal control over the state apparatus",
           "next": "autocracy"
+        },
+        {
+          "key": "a_state_auth_o3",
+          "text": "An all-encompassing ethical state acting as the supreme moral and spiritual authority",
+          "next": "ethical_statism"
+        },
+        {
+          "key": "fork_value_organic_statism",
+          "text": "A state conceived as a living organism, in which classes, estates, regions and institutions are organs with fixed duties under a guiding central authority",
+          "next": "organic_statism"
+        },
+        {
+          "key": "a_hybrid_force_o1",
+          "text": "A hybrid regime blending dominant executive authority with formal multiparty elections",
+          "next": "anocracy"
         }
       ]
     },
@@ -1409,145 +1276,6 @@
           "key": "a_rep_pub_o3",
           "text": "Dual executive sharing power between a popularly elected president and a parliamentary prime minister",
           "next": "semi_presidential_democracy"
-        }
-      ]
-    },
-    {
-      "id": "hv_a_direct_mass",
-      "text": "What mechanism should express direct popular rule?",
-      "options": [
-        {
-          "key": "fork_value_deliberative_democracy",
-          "text": "Reasoned public deliberation: informed, structured debate among free and equal citizens, such as citizens' assemblies and deliberative polls, before anything is decided",
-          "next": "deliberative_democracy"
-        }
-      ]
-    },
-    {
-      "id": "hv_a_council_synd",
-      "text": "What grassroots or functional bodies should hold political power?",
-      "options": [
-        {
-          "key": "fork_value_organic_democracy",
-          "text": "Natural communities, such as families, neighborhoods, churches, crafts and regions, each speaking for itself in a body that grows out of society instead of isolated voters or parties",
-          "next": "organic_democracy"
-        },
-        {
-          "key": "fork_value_productive_democracy",
-          "text": "Producers, such as workers, farmers, builders and entrepreneurs, whose political voice follows their productive contribution and whose decisions are judged by what they produce",
-          "next": "productive_democracy"
-        }
-      ]
-    },
-    {
-      "id": "hv_a_dem",
-      "text": "How should citizens exercise democratic self-government?",
-      "options": [
-        {
-          "key": "a_dem_o2",
-          "text": "By deciding laws directly through referendums, digital voting, sortition, or mass assemblies",
-          "next": "hv_a_direct_mass"
-        },
-        {
-          "key": "a_dem_o3",
-          "text": "Through workplace councils, neighborhood communes, or occupational syndicates",
-          "next": "hv_a_council_synd"
-        }
-      ]
-    },
-    {
-      "id": "hv_a_epistemic",
-      "text": "What form of knowledge or excellence should qualify rulers?",
-      "options": [
-        {
-          "key": "a_epistemic_o2",
-          "text": "Strict grounding of policy in the scientific method, empirical data, and peer-reviewed consensus",
-          "next": "scientocracy"
-        },
-        {
-          "key": "a_epistemic_o4",
-          "text": "Philosophical wisdom, contemplative truth, and moral stewardship by philosopher-rulers",
-          "next": "noocracy"
-        }
-      ]
-    },
-    {
-      "id": "hv_a_elite",
-      "text": "On what basis should a governing elite hold authority?",
-      "options": [
-        {
-          "key": "a_elite_o1",
-          "text": "Knowledge, scientific rigor, tested merit, or philosophical wisdom",
-          "next": "hv_a_epistemic"
-        }
-      ]
-    },
-    {
-      "id": "hv_a_state_auth",
-      "text": "How should centralized secular authority be organized?",
-      "options": [
-        {
-          "key": "a_state_auth_o3",
-          "text": "An all-encompassing ethical state acting as the supreme moral and spiritual authority",
-          "next": "ethical_statism"
-        },
-        {
-          "key": "fork_value_organic_statism",
-          "text": "A state conceived as a living organism, in which classes, estates, regions and institutions are organs with fixed duties under a guiding central authority",
-          "next": "organic_statism"
-        }
-      ]
-    },
-    {
-      "id": "hv_a_hybrid_force",
-      "text": "Which non-traditional model of sovereign control should apply?",
-      "options": [
-        {
-          "key": "a_hybrid_force_o1",
-          "text": "A hybrid regime blending dominant executive authority with formal multiparty elections",
-          "next": "anocracy"
-        },
-        {
-          "key": "a_hybrid_force_o3",
-          "text": "Raw physical strength and combat supremacy proven by those able to seize and hold power",
-          "next": "kratocracy"
-        }
-      ]
-    },
-    {
-      "id": "hv_a_auth",
-      "text": "What should anchor centralized or authoritarian sovereignty?",
-      "options": [
-        {
-          "key": "a_auth_o2",
-          "text": "A supreme national leader, vanguard party, or all-encompassing ethical state",
-          "next": "hv_a_state_auth"
-        },
-        {
-          "key": "a_auth_o3",
-          "text": "An electoral-autocratic hybrid, a corporate CEO-state, or raw martial supremacy",
-          "next": "hv_a_hybrid_force"
-        }
-      ]
-    },
-    {
-      "id": "hv_a1",
-      "text": "How should political authority and governance be structured?",
-      "options": [
-        {
-          "key": "a1_o1",
-          "text": "Through popular democratic representation, direct participation, or worker councils",
-          "next": "hv_a_dem"
-        },
-        {
-          "key": "a1_o2",
-          "text": "Through rule by the wisest, most qualified, or historically established elites",
-          "next": "hv_a_elite"
-        },
-        {
-          "key": "a1_o3",
-          "text": "Through centralized autocratic, divine, party, or coercive sovereignty",
-          "next": "hv_a_auth"
         }
       ]
     },
@@ -1678,7 +1406,7 @@
       "text": "What should define a political community and its borders?",
       "options": [
         {
-          "text": "Reject national borders in favor of pure individualism or a borderless world",
+          "text": "Put individual freedom, a borderless world, or loyalty to a dynasty ahead of national identity",
           "next": "nbv_n_anti_nation"
         },
         {
@@ -1692,20 +1420,26 @@
         {
           "text": "A constitution, one's locality, or assimilation",
           "next": "nbv_n_more"
-        },
-        {
-          "text": "Explore other HyperValues positions in this category",
-          "next": "hv_n1"
         }
       ]
     },
     {
       "id": "nbv_n_anti_nation",
-      "text": "How should people live without nations or borders?",
+      "text": "What should take priority over national identity?",
       "options": [
         {
           "text": "All human beings belong to one global community with equal rights everywhere",
           "next": "Cosmopolitanism"
+        },
+        {
+          "key": "n_non_national_o3",
+          "text": "Personal loyalty to a ruling dynasty, crown, or hereditary lord rather than a nation",
+          "next": "dynastic_loyalty"
+        },
+        {
+          "key": "fork_value_individualism",
+          "text": "The individual: each person's rights and freedom come before any group, so a community is whatever free individuals choose to join",
+          "next": "individualism"
         }
       ]
     },
@@ -1804,33 +1538,6 @@
       ]
     },
     {
-      "id": "hv_n_non_national",
-      "text": "What should replace modern national identity?",
-      "options": [
-        {
-          "key": "n_non_national_o3",
-          "text": "Personal loyalty to a ruling dynasty, crown, or hereditary lord rather than a nation",
-          "next": "dynastic_loyalty"
-        },
-        {
-          "key": "fork_value_individualism",
-          "text": "The individual: each person's rights and freedom come before any group, so a community is whatever free individuals choose to join",
-          "next": "individualism"
-        }
-      ]
-    },
-    {
-      "id": "hv_n1",
-      "text": "Which of these additional positions fits your view?",
-      "options": [
-        {
-          "key": "n1_o1",
-          "text": "Favor individual autonomy, global humanity, or dynastic allegiance over national borders",
-          "next": "hv_n_non_national"
-        }
-      ]
-    },
-    {
       "id": "Cosmopolitanism"
     },
     {
@@ -1902,10 +1609,6 @@
         {
           "text": "Alliances, blocs, and self-reliance",
           "next": "nbv_f_more"
-        },
-        {
-          "text": "Explore other HyperValues positions in this category",
-          "next": "hv_f1"
         }
       ]
     },
@@ -1960,6 +1663,21 @@
         {
           "text": "Build trade surpluses, protective tariffs, and strategic resource monopolies",
           "next": "mercantilism"
+        },
+        {
+          "key": "fork_value_containment",
+          "text": "Hold a rival power in check: alliances, bases, aid and deterrence that stop its spread, without seeking its conquest or open war",
+          "next": "containment"
+        },
+        {
+          "key": "f_hegemony_o2",
+          "text": "Conquer and settle foreign land with our own population while displacing locals",
+          "next": "settlerism"
+        },
+        {
+          "key": "f_hegemony_o3",
+          "text": "Control weaker states indirectly via debt traps, extractive corporations, and military dependence",
+          "next": "neo_colonialism"
         }
       ]
     },
@@ -2020,49 +1738,6 @@
         {
           "text": "A country should aim for economic self-sufficiency",
           "next": "autarky"
-        }
-      ]
-    },
-    {
-      "id": "hv_f_interest",
-      "text": "How should the state advance its strategic national interests?",
-      "options": [
-        {
-          "key": "fork_value_containment",
-          "text": "Hold a rival power in check: alliances, bases, aid and deterrence that stop its spread, without seeking its conquest or open war",
-          "next": "containment"
-        }
-      ]
-    },
-    {
-      "id": "hv_f_hegemony",
-      "text": "How should our country project dominance over other lands and peoples?",
-      "options": [
-        {
-          "key": "f_hegemony_o2",
-          "text": "Conquer and settle foreign land with our own population while displacing locals",
-          "next": "settlerism"
-        },
-        {
-          "key": "f_hegemony_o3",
-          "text": "Control weaker states indirectly via debt traps, extractive corporations, and military dependence",
-          "next": "neo_colonialism"
-        }
-      ]
-    },
-    {
-      "id": "hv_f1",
-      "text": "What should be the main direction of foreign policy?",
-      "options": [
-        {
-          "key": "f1_o2",
-          "text": "Pursue national self-interest, homeland reunification, or trade dominance",
-          "next": "hv_f_interest"
-        },
-        {
-          "key": "f1_o3",
-          "text": "Expand territorial empire, settler colonies, or economic hegemony abroad",
-          "next": "hv_f_hegemony"
         }
       ]
     },
@@ -2375,10 +2050,6 @@
         {
           "text": "Rehabilitation, harm reduction, or strict enforcement",
           "next": "nbv_sc_more"
-        },
-        {
-          "text": "Explore other HyperValues positions in this category",
-          "next": "hv_sc1"
         }
       ]
     },
@@ -2397,6 +2068,11 @@
         {
           "text": "Rely on voluntary community norms, social reputation, and mutual trust instead of state police",
           "next": "reputationalism"
+        },
+        {
+          "key": "fork_value_social_autonomy",
+          "text": "Individuals and communities should freely establish their own social relationships and norms, without compulsory conformity or imposed social rules",
+          "next": "social_autonomy"
         }
       ]
     },
@@ -2473,28 +2149,6 @@
       ]
     },
     {
-      "id": "hv_sc_freedom",
-      "text": "What should anchor personal freedom from state coercion?",
-      "options": [
-        {
-          "key": "fork_value_social_autonomy",
-          "text": "Individuals and communities should freely establish their own social relationships and norms, without compulsory conformity or imposed social rules",
-          "next": "social_autonomy"
-        }
-      ]
-    },
-    {
-      "id": "hv_sc1",
-      "text": "How should the state and society regulate personal behavior and order?",
-      "options": [
-        {
-          "key": "sc1_o1",
-          "text": "Protect personal autonomy, privacy, and voluntary community norms",
-          "next": "hv_sc_freedom"
-        }
-      ]
-    },
-    {
       "id": "civil_libertarianism"
     },
     {
@@ -2557,10 +2211,6 @@
         {
           "text": "Cities, natural regions, or larger unions",
           "next": "nbv_to_more"
-        },
-        {
-          "text": "Explore other HyperValues positions in this category",
-          "next": "hv_to1"
         }
       ]
     },
@@ -2583,6 +2233,11 @@
         {
           "text": "In sovereign states or cantons joined by treaty with the right to veto or leave",
           "next": "confederalism"
+        },
+        {
+          "key": "fork_value_panarchy",
+          "text": "Not tied to territory at all: overlapping governments that people join or leave freely, wherever they live, each with its own laws and services",
+          "next": "panarchy"
         }
       ]
     },
@@ -2619,6 +2274,11 @@
         {
           "text": "Erase all local self-rule and regional identity so every district is ruled directly from the capital",
           "next": "hypercentralism"
+        },
+        {
+          "key": "fork_value_decentralised_unitarism",
+          "text": "One unitary state that keeps sovereignty and one set of laws, but hands most administration and spending to local governments without constitutionally guaranteeing their powers",
+          "next": "decentralised_unitarism"
         }
       ]
     },
@@ -2637,44 +2297,6 @@
         {
           "text": "States should pool sovereignty in larger unions",
           "next": "supranational_union"
-        }
-      ]
-    },
-    {
-      "id": "hv_to_decentralized",
-      "text": "At what scale should decentralized power be organized?",
-      "options": [
-        {
-          "key": "fork_value_panarchy",
-          "text": "Not tied to territory at all: overlapping governments that people join or leave freely, wherever they live, each with its own laws and services",
-          "next": "panarchy"
-        }
-      ]
-    },
-    {
-      "id": "hv_to_unitary",
-      "text": "How centralized should national administration be?",
-      "options": [
-        {
-          "key": "fork_value_decentralised_unitarism",
-          "text": "One unitary state that keeps sovereignty and one set of laws, but hands most administration and spending to local governments without constitutionally guaranteeing their powers",
-          "next": "decentralised_unitarism"
-        }
-      ]
-    },
-    {
-      "id": "hv_to1",
-      "text": "How should power be divided between the center and local communities?",
-      "options": [
-        {
-          "key": "to1_o1",
-          "text": "Keep power at the local level or in voluntary sovereign associations",
-          "next": "hv_to_decentralized"
-        },
-        {
-          "key": "to1_o3",
-          "text": "Concentrate sovereign authority in a single unified national government",
-          "next": "hv_to_unitary"
         }
       ]
     },
@@ -2754,8 +2376,8 @@
           "next": "nbv_p_fate"
         },
         {
-          "text": "Explore other HyperValues positions in this category",
-          "next": "hv_p1"
+          "text": "Understanding how people should act and what makes actions morally right or wrong",
+          "next": "hv_p_act"
         }
       ]
     },
@@ -2910,6 +2532,10 @@
         {
           "text": "Reality is the pure act of thinking in the present moment; nothing exists outside it",
           "next": "actual_idealism"
+        },
+        {
+          "text": "All existence forms an interconnected rational whole in which thought, being and reality are ultimately unified",
+          "next": "absolute_idealism"
         }
       ]
     },
@@ -3024,6 +2650,10 @@
         {
           "text": "Only my own mind can be known to exist",
           "next": "solipsism"
+        },
+        {
+          "text": "Whether reality has one, two, or many fundamental kinds of things",
+          "next": "hv_p_real"
         }
       ]
     },
@@ -3050,6 +2680,10 @@
         {
           "text": "Everything is part of nature and explained by natural, scientific causes",
           "next": "naturalism"
+        },
+        {
+          "text": "Material conditions and economic relations are the foundation of society, and ideas and institutions arise from them as history develops",
+          "next": "historical_materialism"
         }
       ]
     },
@@ -3202,6 +2836,10 @@
         {
           "text": "Impartial care and rule by the worthy benefit everyone",
           "next": "mohism"
+        },
+        {
+          "text": "Things are defined by their relations: underlying structures of language, society and culture, not isolated individuals, shape what exists and what it means",
+          "next": "structuralism"
         }
       ]
     },
@@ -3276,31 +2914,9 @@
       ]
     },
     {
-      "id": "hv_p_one",
-      "text": "What do you consider to be the ultimate foundation of existence?",
-      "options": [
-        {
-          "text": "Material conditions and economic relations are the foundation of society, and ideas and institutions arise from them as history develops",
-          "next": "historical_materialism"
-        },
-        {
-          "text": "All existence forms an interconnected rational whole in which thought, being and reality are ultimately unified",
-          "next": "absolute_idealism"
-        },
-        {
-          "text": "Despite the apparent diversity of the world, everything ultimately derives from a single underlying substance or principle",
-          "next": "monism"
-        }
-      ]
-    },
-    {
       "id": "hv_p_real",
       "text": "How do you understand the fundamental structure of reality?",
       "options": [
-        {
-          "text": "Everything that exists ultimately belongs to one fundamental underlying reality",
-          "next": "hv_p_one"
-        },
         {
           "text": "Reality consists of two fundamentally distinct kinds of existence, such as mind and matter",
           "next": "dualism"
@@ -3310,8 +2926,8 @@
           "next": "pluralism"
         },
         {
-          "text": "Things are defined by their relations: underlying structures of language, society and culture, not isolated individuals, shape what exists and what it means",
-          "next": "structuralism"
+          "text": "Despite the apparent diversity of the world, everything ultimately derives from a single underlying substance or principle",
+          "next": "monism"
         }
       ]
     },
@@ -3326,20 +2942,6 @@
         {
           "text": "There are no objectively binding moral principles or universal moral obligations",
           "next": "amoralism"
-        }
-      ]
-    },
-    {
-      "id": "hv_p1",
-      "text": "What best describes your understanding of knowledge, reality, morality and human existence?",
-      "options": [
-        {
-          "text": "Understanding the fundamental nature and structure of reality",
-          "next": "hv_p_real"
-        },
-        {
-          "text": "Understanding how people should act and what makes actions morally right or wrong",
-          "next": "hv_p_act"
         }
       ]
     },
