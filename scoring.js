@@ -64,35 +64,42 @@ const HV = (function () {
 
     // What the user answered: { category: [{ value, agree }] }. Answers saved by an older version
     // (one value per category) count as agreement 1.
-    function loadAnswers() {
-        let answers = null;
-        try { answers = JSON.parse(localStorage.getItem('quizAnswers') || 'null'); } catch (e) { answers = null; }
-        if (answers && typeof answers === 'object') {
-            Object.keys(answers).forEach(cat => {          // a category without values counts as not touched
-                if (!Array.isArray(answers[cat]) || !answers[cat].length) delete answers[cat];
+    function cleanAnswers(raw) {
+        const result = {};
+        if (!raw || typeof raw !== 'object') return result;
+        Object.values(raw).forEach(list => {
+            if (typeof list === 'string') list = [{ value: list, agree: 1 }];
+            if (!Array.isArray(list)) return;
+            list.forEach(item => {
+                if (!item || typeof item.value !== 'string' || !Object.prototype.hasOwnProperty.call(categoryOf, item.value)) return;
+                const cat = categoryOf[item.value], agree = Number(item.agree);
+                if (!Number.isFinite(agree)) return;
+                const group = result[cat] || (result[cat] = []);
+                if (!group.some(x => x.value === item.value)) group.push({ value: item.value, agree: Math.max(-1, Math.min(1, agree)) });
             });
-            return answers;
-        }
-        let old = {};
-        try { old = JSON.parse(localStorage.getItem('quizResults') || '{}') || {}; } catch (e) { old = {}; }
-        answers = {};
-        Object.keys(old).forEach(cat => {
-            if (old[cat]) answers[cat] = [{ value: old[cat], agree: 1 }];
         });
-        return answers;
+        return result;
     }
 
-    // Saves your answers, and the value you agree with most in each category, in the browser
-    function saveAnswers(answers) {
-        const primary = {};
-        Object.keys(answers).forEach(category => {
-            const value = primaryOf(answers[category]);
-            if (value) primary[category] = value;
-        });
+    function answerKey() {
+        try { return localStorage.getItem('hv5_mode') === 'custom' ? 'hv5_customAnswers' : 'hv5_quizAnswers'; }
+        catch (e) { return 'hv5_quizAnswers'; }
+    }
+
+    function loadAnswers() {
         try {
-            localStorage.setItem('quizAnswers', JSON.stringify(answers));
-            localStorage.setItem('quizResults', JSON.stringify(primary));
-        } catch (e) { /* storage is not available: nothing to save */ }
+            const key = answerKey(), stored = localStorage.getItem(key);
+            if (stored !== null) return cleanAnswers(JSON.parse(stored));
+            const custom = key === 'hv5_customAnswers';
+            const old = localStorage.getItem(custom ? 'customQuizAnswers' : 'quizAnswers') || localStorage.getItem(custom ? 'customQuizResults' : 'quizResults') || '{}';
+            const migrated = cleanAnswers(JSON.parse(old));
+            localStorage.setItem(key, JSON.stringify(migrated));
+            return migrated;
+        } catch (e) { return {}; }
+    }
+
+    function saveAnswers(answers) {
+        try { localStorage.setItem(answerKey(), JSON.stringify(cleanAnswers(answers))); } catch (e) { /* storage unavailable */ }
     }
 
     // The value you agreed with most in a category (the first one if tied), or null if you agreed with none

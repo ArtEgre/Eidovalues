@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HyperValues</title>
+    <title>HyperValuesForked</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="theme.js"></script>
@@ -12,7 +12,7 @@
 <body>
     <div class="main-container">
         <div class="title-container">
-            <h1>HyperValues</h1>
+            <h1>HyperValuesForked</h1>
             <span class="version-text">v4.0</span>
             <span id="custom-badge" style="display:none; margin-left:8px; padding:5px 10px; border-radius:999px; background:var(--accent-soft); color:var(--text-primary); font-size:0.75rem; font-weight:700; letter-spacing:1px;">CUSTOM</span>
         </div>
@@ -65,7 +65,7 @@
     <script src="share_image.js"></script>
     <script>
         let answers = HV.loadAnswers();
-        const isCustomResult = () => localStorage.getItem('hvResultMode') === 'custom';
+        const isCustomResult = () => localStorage.getItem('hv5_mode') === 'custom';
         document.getElementById('custom-badge').style.display = isCustomResult() ? 'inline-flex' : 'none';
 
         const byId = id => document.getElementById(id);

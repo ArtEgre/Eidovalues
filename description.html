@@ -40,7 +40,7 @@
     <script src="slider.js"></script>
     <script>
         const urlParams = new URLSearchParams(window.location.search);
-        const itemId = urlParams.get('id');
+        const itemId = urlParams.get('id') === 'Legionarianism' ? 'Legionarism' : urlParams.get('id');
         const category = urlParams.get('cat');
         const type = urlParams.get('type');
 
