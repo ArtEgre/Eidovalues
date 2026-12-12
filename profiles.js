@@ -13,8 +13,12 @@ const HVProfiles = (function () {
     function save(name, answers) {
         name = String(name || '').trim().slice(0,80);
         if (!name || !answers || !Object.values(answers).some(list => Array.isArray(list) && list.length)) return false;
-        const rows = load(), id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
-        return write([{ id, name, answers: JSON.parse(JSON.stringify(answers)), mode: localStorage.getItem('hv5_mode') === 'custom' ? 'custom' : 'quiz' }, ...rows]);
+        const rows = load();
+        if (rows.length >= 100) return false;
+        const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+        let mode = 'quiz';
+        try { if (localStorage.getItem('hv5_mode') === 'custom') mode = 'custom'; } catch (e) { return false; }
+        return write([{ id, name, answers: JSON.parse(JSON.stringify(answers)), mode }, ...rows]);
     }
     function remove(id) { return write(load().filter(row => row.id !== id)); }
     return { load, save, remove };

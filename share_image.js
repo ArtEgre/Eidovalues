@@ -251,7 +251,7 @@ const HVImage = (function () {
         ctx.fillStyle = th.onBrand; ctx.font = font(BOLD, markR * 1.05); ctx.textAlign = 'center';
         ctx.fillText('H', x + markR, mid + markR * 0.36); ctx.textAlign = 'left';
         const nameX = x + markR * 2 + 18;
-        ctx.fillStyle = th.text; ctx.font = font(BOLD, compact ? 52 : 58);
+        ctx.fillStyle = th.text; ctx.font = font(BOLD, compact ? 46 : 46);
         ctx.fillText('HyperValuesForked', nameX, mid + (compact ? 18 : 20));
         const titleW = ctx.measureText('HyperValuesForked').width;
         let after = nameX + titleW + 16;
@@ -263,7 +263,7 @@ const HVImage = (function () {
             ctx.fillStyle = th.dim; ctx.textAlign = 'center'; ctx.fillText(version, after + pillW / 2, mid + 7); ctx.textAlign = 'left';
             after += pillW + 14;
         }
-        if (localStorage.getItem('hv5_mode') === 'custom') {
+        if ((() => { try { return localStorage.getItem('hv5_mode') === 'custom'; } catch (e) { return false; } })()) {
             const badgeX = after;
             const badgeY = mid - 17;
             roundRect(ctx, badgeX, badgeY, 112, 34, 17);
@@ -411,7 +411,7 @@ const HVImage = (function () {
     // The address of the page, with a capital letter at the start of its folder: host.github.io/Hypervalues/
     function drawFooter(ctx, th, x, y) {
         if (!/^https?:$/.test(location.protocol)) return;
-        const folder = location.pathname.replace(/[^/]*$/, '').replace(/^\/([^/])/, (all, first) => '/' + first.toUpperCase());
+        const folder = location.pathname.replace(/[^/]*$/, '');
         ctx.fillStyle = th.dim;
         ctx.font = font(REGULAR, 24);
         ctx.textAlign = 'left';

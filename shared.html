@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shared result - HyperValues</title>
+    <title>Shared result - HyperValuesForked</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="theme.js"></script>
@@ -84,7 +84,7 @@
             byId('import-button').onclick = () => {
                 const mine = HV.loadAnswers();
                 const hasValues = categories.some(cat => mine[cat] && mine[cat].length);
-                if (hasValues && !confirm('This replaces the values saved in this browser with the shared ones. Continue?')) return;
+                if (hasValues && !confirm('This replaces the active quiz or custom result with the shared values. Saved profiles and classic results are unaffected. Continue?')) return;
                 HV.saveAnswers(shared);
                 location.href = 'results.html';
             };

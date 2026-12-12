@@ -2,7 +2,7 @@
 (function loadScheme() {
     if (document.querySelector('link[href^="style-hv.css"]')) return;
     const link = document.createElement('link');
-    link.rel = 'stylesheet'; link.href = 'style-hv.css?v=4.21.1';
+    link.rel = 'stylesheet'; link.href = 'style-hv.css?v=5.0.1';
     document.head.appendChild(link);
 })();
 
@@ -88,7 +88,7 @@ function buildTopbar() {
     brand.className = 'hv-brand'; brand.href = 'index.html'; brand.setAttribute('aria-label', 'HyperValuesForked, home');
     const logo = document.createElement('span'); logo.className = 'brand-mark'; logo.textContent = 'H'; logo.setAttribute('aria-hidden', 'true');
     const name = document.createElement('span'); name.textContent = 'HyperValuesForked';
-    const ver = document.createElement('span'); ver.className = 'hv-ver'; ver.textContent = 'v5.0 preview';
+    const ver = document.createElement('span'); ver.className = 'hv-ver'; ver.textContent = 'v5.0.1';
     brand.append(logo, name, ver);
 
     const nav = document.createElement('nav');
@@ -98,7 +98,6 @@ function buildTopbar() {
         const a = document.createElement('a');
         a.href = href; a.textContent = label;
         if (href.split('#')[0].toLowerCase() === page) a.setAttribute('aria-current', 'page');
-        if (label === 'Start') a.addEventListener('click', () => { try { localStorage.removeItem('hv5_mode'); } catch (e) { /* storage is not available */ } });
         nav.append(a);
     });
 
@@ -151,7 +150,7 @@ function buildTopbar() {
 // Quick jump: press / or Ctrl+K (Cmd+K) to search pages and ideologies
 function paletteItems() {
     const pages = [['Take the test', 'Instruction.html'], ['Values', 'values.html'], ['Ideologies', 'ideologies.html'], ['Compare ideologies', 'compare.html#m=i'],
-        ['Your tensions', 'tensions.html'], ['Custom axes', 'axes.html'], ['Custom results', 'Instruction.html?mode=custom'], ['Changelog', 'changelog.html'], ['License', 'licpage.html']];
+        ['Your tensions', 'tensions.html'], ['Custom axes', 'axes.html'], ['Custom results', 'Instruction.html?mode=custom'], ['Changelog', 'changelog.html'], ['Credits & license', 'licpage.html'], ['Contact', 'contact.html'], ['Classic multilingual version', 'legacy-4.1/index.html']];
     const items = pages.map(([label, href]) => ({ label, href, kind: 'Page' }));
     items.push({ label: 'Switch light / dark mode', action: () => toggleTheme(), kind: 'Action' });
     if (typeof ideologyScores !== 'undefined') {
