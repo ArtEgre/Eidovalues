@@ -22,26 +22,42 @@ async function run(){
   const page=await context.newPage();watch(page);
   async function visit(p,file){await p.goto(base+file,{waitUntil:'domcontentloaded'});await p.locator('.classic-tools').waitFor({state:'visible'});}
   await visit(page,'values.html');
-  const refreshed=page.locator('img[src="icons/culture/conservatism.svg?v=nbv-artwork-1"]');
+  const refreshed=page.locator('img[src="icons/culture/conservatism.svg?v=nbv-values-1"]');
   await refreshed.scrollIntoViewIfNeeded();
-  await page.waitForFunction(()=>[...document.images].some(img=>img.getAttribute('src')==='icons/culture/conservatism.svg?v=nbv-artwork-1'&&img.complete&&img.naturalWidth>0));
-  const iconResponse=await page.request.get(base+'icons/culture/conservatism.svg?v=nbv-artwork-1');
+  await page.waitForFunction(()=>[...document.images].some(img=>img.getAttribute('src')==='icons/culture/conservatism.svg?v=nbv-values-1'&&img.complete&&img.naturalWidth>0));
+  const iconResponse=await page.request.get(base+'icons/culture/conservatism.svg?v=nbv-values-1');
   assert.strictEqual(iconResponse.status(),200);
   const bytes=await iconResponse.body();
   const sha=require('crypto').createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
-  assert.strictEqual(sha,'f278840d08e3328cbea810cf98923dcfbcc9829d');
-  for(const [id,expected] of Object.entries({"territorial_organization/patchwork":"0e167f6628a4217c6029fe5fcce537d960befecd","resource_management/circulus":"1bcdb2ba2f516f12f6adc06ee6c86797c3dc7e66","foreign/neo_colonialism":"c0af69550b955de02348181544c005fa581a0a03","authority/presidential_democracy":"d109fd56c0335c299243da507f95ed919af8895b","authority/semi_presidential_democracy":"90a411176b45bc6db0c2f5977238c77d98aa6e81","authority/parliamentary_democracy":"2970859cd6a87653ec69dc51cc7909a6930006e9","authority/minarchism":"bba18ba0bd7ec315f66722ad1c61198a008d0583","culture/paleoconservatism":"4af1b003a62a200b40a92b6790b3c368962eb847","culture/conservatism":"f278840d08e3328cbea810cf98923dcfbcc9829d","economics/cybernetic_socialism":"bbb3740426f2b4aa6f22a0bb299fe373674adafe","economics/ghent_system":"6c82f269399070a144d7e7a5d2ce52e1be07ffc1"})){
-    const src='icons/'+id+'.svg?v=nbv-artwork-1';
+  assert.strictEqual(sha,'7226b3f3f0f2fd8d7cc0cf8d0ce11cd3f0d37223');
+  for(const [id,expected] of Object.entries({"territorial_organization/patchwork":"bc272f7d1092bf944ddb50d1e989068e09a0a616","resource_management/circulus":"1bcdb2ba2f516f12f6adc06ee6c86797c3dc7e66","foreign/neo_colonialism":"c0af69550b955de02348181544c005fa581a0a03","authority/presidential_democracy":"d109fd56c0335c299243da507f95ed919af8895b","authority/semi_presidential_democracy":"90a411176b45bc6db0c2f5977238c77d98aa6e81","authority/parliamentary_democracy":"2970859cd6a87653ec69dc51cc7909a6930006e9","authority/minarchism":"bba18ba0bd7ec315f66722ad1c61198a008d0583","culture/paleoconservatism":"5bca6b6fb85f26e746889728a41ec189cad4329c","culture/conservatism":"7226b3f3f0f2fd8d7cc0cf8d0ce11cd3f0d37223","economics/cybernetic_socialism":"bbb3740426f2b4aa6f22a0bb299fe373674adafe","economics/ghent_system":"6c82f269399070a144d7e7a5d2ce52e1be07ffc1"})){
+    const src='icons/'+id+'.svg?v=nbv-values-1';
     const response=await page.request.get(base+src);assert.strictEqual(response.status(),200,src);
     const data=await response.body();assert.strictEqual(require('crypto').createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex'),expected,src);
     await page.waitForFunction(src=>[...document.images].some(img=>img.getAttribute('src')===src&&img.complete&&img.naturalWidth>0),src);
   }
-  const raster = 'icons/philosophy/stoicism.png?v=nbv-artwork-1';
+  const raster = 'icons/ethical_values/hedonism.png?v=nbv-values-1';
   await page.waitForFunction(src => [...document.images].some(img =>
     img.getAttribute('src') === src && img.complete && img.naturalWidth > 0), raster);
-  await visit(page,'description.html?id=stoicism&cat=philosophy');
+  await visit(page,'description.html?id=hedonism&cat=ethical_values');
   await page.waitForFunction(src => [...document.images].some(img =>
     img.getAttribute('src') === src && img.complete && img.naturalWidth > 0), raster);
+  await visit(page,'values.html');
+  for (const heading of ['Philosophical Values', 'Ethical Values', 'Praxis Ideologies']) {
+    await page.getByRole('heading', { name: heading, exact: true }).waitFor();
+  }
+  for (const category of ['philosophy', 'ethical_values', 'praxis_ideologies']) {
+    await visit(page,'quiz.html?cat='+category+'&mode=quiz');
+    if (category === 'philosophy') {
+      await page.getByText('Explore philosophical schools, traditions and approaches', { exact: true }).click();
+    }
+    for (let step=0; step<8 && page.url().includes('quiz.html'); step++) {
+      await page.locator('#buttons .answer-card').first().click();
+    }
+    await page.waitForURL(/results\.html/);
+    assert(await page.evaluate(cat => HV.loadAnswers().hasOwnProperty(cat), category));
+  }
+  await page.evaluate(() => HV.saveAnswers({}));
   await visit(page,'index.html');
   assert(await page.locator('#hv-language').count(),'Language control missing');
   assert.strictEqual(await page.locator('h1').innerText(),'HyperValuesForked');
@@ -58,7 +74,7 @@ async function run(){
   await page.getByRole('button',{name:'Continue',exact:true}).click();
   await page.waitForURL(/results\.html\?mode=custom/);
   await page.locator('#cat-territorial_organization a').last().click();await page.waitForURL(/pick\.html/);
-  await page.locator('a.result-item').filter({has:page.locator('img[src="icons/territorial_organization/regionalism.svg?v=nbv-artwork-1"]')}).click();
+  await page.locator('a.result-item').filter({has:page.locator('img[src="icons/territorial_organization/regionalism.svg?v=nbv-values-1"]')}).click();
   await page.waitForURL(/results\.html/);
   assert.strictEqual(await page.evaluate(()=>HV.getMode()),'custom');
   assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().territorial_organization[0].value),'regionalism');
@@ -67,14 +83,14 @@ async function run(){
   const second=await context.newPage();watch(second);await visit(second,'results.html?mode=quiz');
   assert.strictEqual(await second.evaluate(()=>HV.getMode()),'quiz');assert.strictEqual(await page.evaluate(()=>HV.getMode()),'custom');
   assert.strictEqual(await second.evaluate(()=>HV.loadAnswers().territorial_organization),undefined);
-  await page.locator('#cat-territorial_organization a').filter({has:page.locator('img[src="icons/territorial_organization/regionalism.svg?v=nbv-artwork-1"]')}).click();
+  await page.locator('#cat-territorial_organization a').filter({has:page.locator('img[src="icons/territorial_organization/regionalism.svg?v=nbv-values-1"]')}).click();
   await page.locator('input[type=range]').waitFor();await page.locator('input[type=range]').evaluate(el=>{el.value='70';el.dispatchEvent(new Event('input',{bubbles:true}));});
   assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().territorial_organization[0].agree),.7);
   await visit(page,'description.html?id=Legionarism&type=ideology');
   assert.strictEqual(await page.locator('#stance-filter').inputValue(),'stated');
   assert(await page.locator('a[data-basis="S"]').count()>0);assert.strictEqual(await page.locator('a[data-basis="E"]').count(),0);
-  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),204);
-  const central=page.locator('a[data-basis="N"]').filter({has:page.locator('img[src="icons/territorial_organization/centralism.svg?v=nbv-artwork-1"]')});
+  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),290);
+  const central=page.locator('a[data-basis="N"]').filter({has:page.locator('img[src="icons/territorial_organization/centralism.svg?v=nbv-values-1"]')});
   assert.strictEqual(await central.count(),1);
   await visit(page,'results.html?mode=custom');
   const shared=await page.evaluate(()=>HVShare.link('shared.html',HV.loadAnswers()));await page.goto(shared,{waitUntil:'domcontentloaded'});await page.locator('.classic-tools').waitFor();

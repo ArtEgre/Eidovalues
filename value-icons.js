@@ -1,42 +1,17 @@
-const importedValueIcons = {
-    cameralism: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Cameralism" },
-    hierarchical_communism: { extension: "png", reference: "https://en.wikipedia.org/wiki/Hammer_and_sickle" },
-    mixed_lvt: { extension: "svg", reference: "https://www.redbubble.com/i/poster/Georgist-Symbol-by-selfreference2/122142872/flk2" },
-    Confiscatory_Taxation: { extension: "svg", reference: "https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197" },
-    collective_distribution: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Hammer_and_sickle" },
-    state_enterprise_revenue: { extension: "svg", reference: "https://en.wikipedia.org/wiki/State-owned_enterprise" },
-    conservatism: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Conservatism" },
-    paleoconservatism: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Paleoconservatism" },
-    stratocracy: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Stratocracy" },
-    aristocracy: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Aristocracy" },
-    polycentrism: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Polycentric_law" },
-    semi_constitutional: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Constitutional_monarchy" },
-    ochlocracy: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Ochlocracy" },
-    irredentism: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Irredentism" },
-    legal_moralism: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Legal_moralism" },
-    retributivism: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Lady_Justice" },
-    reputationalism: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Reputation" },
-    rehabilitationism: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Rehabilitation_(penology)" },
-    subsidiarity: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Subsidiarity" },
-    suzerainty: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Suzerainty" },
-    patchwork: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Jigsaw_puzzle" },
-    rationalism: { extension: "png", reference: "https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197" },
-    empiricism: { extension: "png", reference: "https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197" },
-    materialism: { extension: "png", reference: "https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197" },
-    idealism: { extension: "png", reference: "https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197" },
-    pragmatism: { extension: "png", reference: "https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197" },
-    existentialism: { extension: "png", reference: "https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197" },
-    nihilism: { extension: "png", reference: "https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197" },
-    stoicism: { extension: "png", reference: "https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197" },
-    utilitarianism: { extension: "png", reference: "https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197" },
-    deontology: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Deontological_ethics" },
-    naturalism: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Naturalism_(philosophy)" },
-    actual_idealism: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Actual_idealism" },
-    positivism: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Positivism" },
-    thomism: { extension: "svg", reference: "https://en.wikipedia.org/wiki/Summa_Theologica" },
+const valueIconExtensions = {
+    "epicureanism": "png",
+    "absurdism": "png",
+    "humanism": "png",
+    "hedonism": "png",
+    "ethical_egoism": "png",
+    "reformism": "png",
+    "spontaneous_insurrection": "png",
+    "revolutionary_vanguardism": "png",
+    "general_strike": "png",
+    "dual_power": "png"
 };
 
 function getValueIconPath(category, id) {
-    const extension = Object.hasOwn(importedValueIcons, id) ? importedValueIcons[id].extension : "svg";
-    return `icons/${category}/${id}.${extension}?v=nbv-artwork-1`;
+    const extension = Object.hasOwn(valueIconExtensions, id) ? valueIconExtensions[id] : "svg";
+    return `icons/${category}/${id}.${extension}?v=nbv-values-1`;
 }
