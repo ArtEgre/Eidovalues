@@ -41,6 +41,8 @@ jobs:
 
       - name: Language catalog and score export parity
         run: node tools/check_locale.js
+      - name: Live questionnaire coverage and icon integrity
+        run: node tools/check_live_quiz.js
       - name: Regenerated matrix is current
         run: |
           node tools/build_matrix.js

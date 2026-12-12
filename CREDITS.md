@@ -208,3 +208,7 @@ Original NeoValues 4.0 interface and stylesheet by neomediavalist, from [commit 
 ## NeoValues 4.0 original icon restoration
 
 Coinciding assets now use the original NeoValues 4.0 files, including values subsequently moved to Philosophy. Original icon-source notices in `data.js` are restored where the archived source supplies them. The preceding 4.1 credit tables describe that older release; see [asset restoration manifest](ASSET_RESTORATION.md) for active restorations. Newer-only assets and the historical picture collection are unchanged.
+
+## Live NeoValues content integration (5.1)
+
+User-supplied public exports from [NeoValues.app](https://neovalues.app/) dated 12 December 2026: original source question tree and seven dictionaries, additional catalog data and definitions, eight supplied SVG files. The original source notices for the new icons are retained in `data.js`; this is not an independent license audit. The upstream data's unweighted assignments are adapted to the weighted fork; prior weights are preserved. See [integration report](LIVE_INTEGRATION.md).

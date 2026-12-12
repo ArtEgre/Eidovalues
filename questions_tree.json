@@ -23,11 +23,6 @@
           "key": "e1_o4",
           "text": "Corporate-guild coordination, traditional feudal estates, or direct barter",
           "next": "e_corp_trad"
-        },
-        {
-          "key": "fork_more_economics_label",
-          "text": "Additional approaches",
-          "next": "fork_e1"
         }
       ]
     },
@@ -313,6 +308,11 @@
           "key": "e_soc_synd_o2",
           "text": "Self-governing craft and trade guilds coordinating production with the public",
           "next": "guild_socialism"
+        },
+        {
+          "key": "fork_value_cyberunionism",
+          "text": "Local planning with computers and artificial intelligence, run by unions",
+          "next": "cyberunionism"
         }
       ]
     },
@@ -510,6 +510,11 @@
           "key": "e_corporatist_o4",
           "text": "Transfer enterprise ownership to workers while preserving technical hierarchy and state unity",
           "next": "hierarchical_communism"
+        },
+        {
+          "key": "fork_value_state_corporatism",
+          "text": "Compulsory corporations created and controlled by the state, one per trade, directing business and labor from above and banning independent unions and strikes",
+          "next": "state_corporatism"
         }
       ]
     },
@@ -564,20 +569,6 @@
     },
     {
       "id": "state_corporatism"
-    },
-    {
-      "id": "fork_e1",
-      "text": "Who should mainly own and run businesses and land?",
-      "options": [
-        {
-          "text": "Public ownership and production: socialism run by the state, workers or communities, through planning, cooperation or revolution",
-          "next": "cyberunionism"
-        },
-        {
-          "text": "Another arrangement: widely shared family property, trade bodies and corporations, or a traditional order of lords and officials",
-          "next": "state_corporatism"
-        }
-      ]
     }
   ],
   "resource_management": [
@@ -604,11 +595,6 @@
           "key": "r1_o4",
           "text": "Use regressive head taxes, hierarchical tribute, or strictly voluntary contributions",
           "next": "r_extractive_vol"
-        },
-        {
-          "key": "fork_more_resource_management_label",
-          "text": "Additional approaches",
-          "next": "protectionism"
         }
       ]
     },
@@ -685,6 +671,11 @@
           "key": "r_indirect_o4",
           "text": "Fund the government through protective import tariffs and customs duties",
           "next": "tariff_funding"
+        },
+        {
+          "key": "fork_value_protectionism",
+          "text": "Protect domestic industries and producers through tariffs, import restrictions, subsidies and other trade barriers",
+          "next": "protectionism"
         }
       ]
     },
@@ -778,8 +769,8 @@
           "next": "c_deconstruct"
         },
         {
-          "key": "fork_more_culture_label",
-          "text": "Additional approaches",
+          "key": "fork_value_futurism",
+          "text": "Sweep the past away: glorify speed, machines, youth and constant renewal, and treat tradition, museums and inherited reverence as obstacles",
           "next": "futurism"
         }
       ]
@@ -1005,11 +996,6 @@
           "key": "a1_o4",
           "text": "Through a minimal night-watchman state or a stateless voluntary order",
           "next": "a_minimal"
-        },
-        {
-          "key": "fork_more_authority_label",
-          "text": "Additional approaches",
-          "next": "fork_a1"
         }
       ]
     },
@@ -1116,6 +1102,11 @@
           "key": "a_direct_mass_o4",
           "text": "Unrestrained majority will exercised directly by mass crowds without constitutional limits",
           "next": "ochlocracy"
+        },
+        {
+          "key": "fork_value_deliberative_democracy",
+          "text": "Reasoned public deliberation: informed, structured debate among free and equal citizens, such as citizens' assemblies and deliberative polls, before anything is decided",
+          "next": "deliberative_democracy"
         }
       ]
     },
@@ -1146,6 +1137,16 @@
           "key": "a_council_synd_o3",
           "text": "Economic chambers representing trade unions, professions, and productive syndicates",
           "next": "syndicracy"
+        },
+        {
+          "key": "fork_value_organic_democracy",
+          "text": "Natural communities, such as families, neighborhoods, churches, crafts and regions, each speaking for itself in a body that grows out of society instead of isolated voters or parties",
+          "next": "organic_democracy"
+        },
+        {
+          "key": "fork_value_productive_democracy",
+          "text": "Producers, such as workers, farmers, builders and entrepreneurs, whose political voice follows their productive contribution and whose decisions are judged by what they produce",
+          "next": "productive_democracy"
         }
       ]
     },
@@ -1311,6 +1312,11 @@
           "key": "a_state_auth_o3",
           "text": "An all-encompassing ethical state acting as the supreme moral and spiritual authority",
           "next": "ethical_statism"
+        },
+        {
+          "key": "fork_value_organic_statism",
+          "text": "A state conceived as a living organism, in which classes, estates, regions and institutions are organs with fixed duties under a guiding central authority",
+          "next": "organic_statism"
         }
       ]
     },
@@ -1410,52 +1416,10 @@
       "id": "productive_democracy"
     },
     {
-      "id": "fork_a_other",
-      "text": "Which form should it take?",
-      "options": [
-        {
-          "text": "Natural communities, such as families, neighborhoods, churches, crafts and regions, each speaking for itself in a body that grows out of society instead of isolated voters or parties",
-          "next": "organic_democracy"
-        },
-        {
-          "text": "Producers, such as workers, farmers, builders and entrepreneurs, whose political voice follows their productive contribution and whose decisions are judged by what they produce",
-          "next": "productive_democracy"
-        }
-      ]
-    },
-    {
       "id": "deliberative_democracy"
     },
     {
-      "id": "fork_a_direct",
-      "text": "How should citizens decide directly?",
-      "options": [
-        {
-          "text": "Power beyond the ballot box: councils, guilds and producers, natural communities, lotteries or crowds",
-          "next": "fork_a_other"
-        },
-        {
-          "text": "Reasoned public deliberation: informed, structured debate among free and equal citizens, such as citizens' assemblies and deliberative polls, before anything is decided",
-          "next": "deliberative_democracy"
-        }
-      ]
-    },
-    {
       "id": "organic_statism"
-    },
-    {
-      "id": "fork_a1",
-      "text": "Who should hold final decision-making power?",
-      "options": [
-        {
-          "text": "Citizens themselves, deciding directly or through their own assemblies, councils and guilds",
-          "next": "fork_a_direct"
-        },
-        {
-          "text": "One leader, one party, or a religious or moral authority",
-          "next": "organic_statism"
-        }
-      ]
     }
   ],
   "nation": [
@@ -1465,7 +1429,7 @@
       "options": [
         {
           "key": "n1_o1",
-          "text": "Reject national borders in favor of egoism, global humanity, or dynastic allegiance",
+          "text": "Favor individual autonomy, global humanity, or dynastic allegiance over national borders",
           "next": "n_non_national"
         },
         {
@@ -1482,11 +1446,6 @@
           "key": "n1_o4",
           "text": "Root belonging in shared ancestry, kinship, ethnicity, or race",
           "next": "n_ancestral"
-        },
-        {
-          "key": "fork_more_nation_label",
-          "text": "Additional approaches",
-          "next": "individualism"
         }
       ]
     },
@@ -1509,6 +1468,11 @@
           "key": "n_non_national_o3",
           "text": "Personal loyalty to a ruling dynasty, crown, or hereditary lord rather than a nation",
           "next": "dynastic_loyalty"
+        },
+        {
+          "key": "fork_value_individualism",
+          "text": "The individual: each person's rights and freedom come before any group, so a community is whatever free individuals choose to join",
+          "next": "individualism"
         }
       ]
     },
@@ -1646,11 +1610,6 @@
           "key": "f1_o4",
           "text": "Build global governance, human-rights intervention, or international solidarity",
           "next": "f_global"
-        },
-        {
-          "key": "fork_more_foreign_label",
-          "text": "Additional approaches",
-          "next": "containment"
         }
       ]
     },
@@ -1719,6 +1678,11 @@
           "key": "f_interest_o3",
           "text": "Maximize trade surpluses, protective tariffs, and strategic resource control",
           "next": "mercantilism"
+        },
+        {
+          "key": "fork_value_containment",
+          "text": "Hold a rival power in check: alliances, bases, aid and deterrence that stop its spread, without seeking its conquest or open war",
+          "next": "containment"
         }
       ]
     },
@@ -2039,11 +2003,6 @@
           "key": "sc1_o4",
           "text": "Maintain order through surveillance, strict discipline, or total state mobilization",
           "next": "sc_authority"
-        },
-        {
-          "key": "fork_more_social_control_label",
-          "text": "Additional approaches",
-          "next": "social_autonomy"
         }
       ]
     },
@@ -2074,6 +2033,11 @@
           "key": "sc_freedom_o3",
           "text": "Voluntary community norms, social reputation, and mutual trust instead of state police",
           "next": "reputationalism"
+        },
+        {
+          "key": "fork_value_social_autonomy",
+          "text": "Individuals and communities should freely establish their own social relationships and norms, without compulsory conformity or imposed social rules",
+          "next": "social_autonomy"
         }
       ]
     },
@@ -2182,11 +2146,6 @@
           "key": "to1_o3",
           "text": "Concentrate sovereign authority in a single unified national government",
           "next": "to_unitary"
-        },
-        {
-          "key": "fork_more_territorial_organization_label",
-          "text": "Additional approaches",
-          "next": "fork_to_small"
         }
       ]
     },
@@ -2225,6 +2184,11 @@
           "key": "to_decentralized_o4",
           "text": "Unite sovereign states or cantons by treaty with a right of veto and secession",
           "next": "confederalism"
+        },
+        {
+          "key": "fork_value_panarchy",
+          "text": "Not tied to territory at all: overlapping governments that people join or leave freely, wherever they live, each with its own laws and services",
+          "next": "panarchy"
         }
       ]
     },
@@ -2285,6 +2249,11 @@
           "key": "to_unitary_o2",
           "text": "Abolish local autonomy and regional identity so every district is ruled directly from the capital",
           "next": "hypercentralism"
+        },
+        {
+          "key": "fork_value_decentralised_unitarism",
+          "text": "One unitary state that keeps sovereignty and one set of laws, but hands most administration and spending to local governments without constitutionally guaranteeing their powers",
+          "next": "decentralised_unitarism"
         }
       ]
     },
@@ -2293,20 +2262,6 @@
     },
     {
       "id": "decentralised_unitarism"
-    },
-    {
-      "id": "fork_to_small",
-      "text": "Which smaller or looser arrangement fits best?",
-      "options": [
-        {
-          "text": "Not tied to territory at all: overlapping governments that people join or leave freely, wherever they live, each with its own laws and services",
-          "next": "panarchy"
-        },
-        {
-          "text": "One unitary state that keeps sovereignty and one set of laws, but hands most administration and spending to local governments without constitutionally guaranteeing their powers",
-          "next": "decentralised_unitarism"
-        }
-      ]
     }
   ],
   "philosophy": [

@@ -70,6 +70,14 @@ async function run(){
   await page.locator('#hv-language').selectOption('de');await page.waitForFunction(()=>document.documentElement.lang==='de');
   await visit(page,'values.html');assert.strictEqual(await page.locator('#hv-language').inputValue(),'de');
   await page.locator('#hv-language').selectOption('en');await page.waitForFunction(()=>document.documentElement.lang==='en');
+  await page.locator('#hv-language').selectOption('fi');await page.waitForFunction(()=>document.documentElement.lang==='fi');
+  await visit(page,'quiz.html?cat=economics&mode=quiz');await page.locator('#question').getByText('Mikä tulisi olla talouden perusta?',{exact:true}).waitFor();
+  await page.locator('#hv-language').selectOption('sq');await page.waitForFunction(()=>document.documentElement.lang==='sq');
+  await visit(page,'quiz.html?cat=economics&mode=quiz');await page.locator('#question').getByText('Cili duhet të jetë themeli i ekonomisë?',{exact:true}).waitFor();
+  await page.locator('#hv-language').selectOption('en');await page.waitForFunction(()=>document.documentElement.lang==='en');
+  await visit(page,'quiz.html?cat=resource_management&mode=quiz');await page.locator('#buttons .answer-card').first().waitFor();
+  await page.locator('#buttons .answer-card').nth(1).click();await page.getByText('Protect domestic industries and producers through tariffs, import restrictions, subsidies and other trade barriers',{exact:true}).click();
+  await page.waitForURL(/results\.html/);assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().resource_management[0].value),'protectionism');
   await second.close();
   await page.setViewportSize({width:375,height:812});
   for(const file of ['index.html','results.html?mode=custom','values.html','compare.html#m=i','axes.html','description.html?id=Legionarism&type=ideology']){

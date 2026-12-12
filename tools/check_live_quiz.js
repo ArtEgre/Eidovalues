@@ -1,0 +1,17 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');
+const root=path.join(__dirname,'..'), ctx={};vm.createContext(ctx);
+for(const f of ['data.js','locale-data.js']) vm.runInContext(fs.readFileSync(path.join(root,f),'utf8').replace(/^const /gm,'var '),ctx);
+const tree=JSON.parse(fs.readFileSync(path.join(root,'questions_tree.json'),'utf8'));
+const src=JSON.parse(fs.readFileSync(path.join(root,'upstream/neovalues-live-2026-12-12/questions_tree.json'),'utf8'));
+const langs=['en','uk','ru','de','es','fi','sq']; const upstreamDir=path.join(root,'upstream/neovalues-live-2026-12-12/locales');
+const dicts=Object.fromEntries(langs.map(l=>[l,JSON.parse(fs.readFileSync(path.join(upstreamDir,'tree_'+l+'.json'),'utf8'))]));
+for(const [cat,nodes] of Object.entries(src))for(const n of nodes)if(n.options)for(const key of [n.id,...n.options.map(o=>o.key)])for(const l of langs)assert(dicts[l][key]?.trim(),l+' '+key);
+for(const [cat,values] of Object.entries(ctx.resultsMapping)){
+ const nodes=tree[cat], map=new Map(nodes.map(n=>[n.id,n])),seen=new Set(),active=new Set(),terminal=new Set();
+ assert.strictEqual(map.size,nodes.length,cat+' duplicate node');
+ function visit(id){assert(!active.has(id),'cycle '+id);if(seen.has(id))return;const n=map.get(id);assert(n,cat+' '+id);seen.add(id);active.add(id);if(n.options){assert(n.text?.trim());for(const o of n.options){assert(o.text?.trim());assert(!o.key?.startsWith('fork_more_'),'generic shortcut');visit(o.next)}}else{assert(Object.hasOwn(values,id),cat+' invalid terminal '+id);terminal.add(id)}active.delete(id)}
+ visit(nodes[0].id);assert.strictEqual(seen.size,nodes.length,cat+' unreachable nodes');assert.deepStrictEqual([...terminal].sort(),Object.keys(values).sort(),cat+' terminal coverage');
+ for(const id of Object.keys(values))assert(fs.existsSync(path.join(root,'icons',cat,id+'.svg')),cat+' missing icon '+id);
+}
+for(const lang of langs.slice(1)){const l=ctx.HV_LOCALE_DATA[lang];assert(l);for(const nodes of Object.values(tree))for(const n of nodes){if(!n.options)continue;if(dicts.en[n.id])assert(l.questions[n.text],lang+' missing '+n.id);for(const o of n.options)if(o.key)assert(l.questions[o.text],lang+' missing '+o.key);}}
+console.log('Live quiz: all catalog values reachable; no generic shortcuts; original dictionaries complete; translated upstream strings and icon paths validated.');

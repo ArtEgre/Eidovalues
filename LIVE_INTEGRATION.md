@@ -296,3 +296,7 @@ Source: user-provided live exports from neovalues.app on 12 December 2026. Prese
   "terminal": 204
 }
 ```
+
+## Final quiz routing correction
+
+Fork-only choices are placed in their closest upstream question using the previous fork's original explicit answer wording, not generic one-click shortcuts. The nation root wording is adapted to refer to individual autonomy rather than Egoism (kept in Philosophy). The 13 fork-only answer texts retain English with translated value-name prefixes where available. Final counts: {"questions":82,"answers":276,"terminals":204}. All 204 values are reachable.
