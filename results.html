@@ -27,6 +27,17 @@
             </div>
         </div>
 
+        <section class="description-box" aria-labelledby="saved-profiles-title">
+            <h2 id="saved-profiles-title">Saved profiles</h2>
+            <p>Save a named set of values on this browser, then restore or delete it later.</p>
+            <div class="button-container">
+                <label for="profile-name">Profile name</label>
+                <input id="profile-name" type="text" maxlength="80" placeholder="My profile">
+                <button id="save-profile" type="button">Save current values</button>
+            </div>
+            <p id="profiles-status" role="status" aria-live="polite"></p>
+            <div id="saved-profiles-list"></div>
+        </section>
         <div id="explain-panel" class="ins-section" style="display: none;"></div>
         <div id="radar-panel" class="ins-section" style="display: none;"></div>
         <div id="map-panel" class="ins-section" style="display: none;"></div>
@@ -61,6 +72,7 @@
     <script src="ideology_map_3d.js"></script>
     <script src="scoring.js"></script>
     <script src="share.js"></script>
+    <script src="profiles.js"></script>
     <script src="insights.js"></script>
     <script src="share_image.js"></script>
     <script>
@@ -263,10 +275,39 @@
 
         byId('clear-button').onclick = () => {
             if (!confirm('Clear all your values?')) return;
+            if (Object.values(answers).some(list => list.length) && !HVProfiles.save('Before clearing ' + new Date().toLocaleString(), answers)) {
+                if (!confirm('Could not back up your values. Clear anyway?')) return;
+            }
             answers = {};
             HV.saveAnswers(answers);
+            renderSavedProfiles();
             render();
         };
+
+        function renderSavedProfiles() {
+            const holder = byId('saved-profiles-list');
+            holder.replaceChildren();
+            HVProfiles.load().forEach(row => {
+                const line = document.createElement('div'); line.className = 'button-container';
+                const name = document.createElement('span'); name.textContent = row.name + ' (' + (row.mode === 'custom' ? 'custom' : 'quiz') + ')';
+                const restore = document.createElement('button'); restore.type = 'button'; restore.textContent = 'Restore';
+                restore.onclick = () => {
+                    if (!confirm('Restore this saved profile?')) return;
+                    try { localStorage.setItem('hv5_mode', row.mode === 'custom' ? 'custom' : 'quiz'); } catch (e) { return; }
+                    HV.saveAnswers(row.answers); location.reload();
+                };
+                const del = document.createElement('button'); del.type = 'button'; del.textContent = 'Delete';
+                del.onclick = () => { if (confirm('Delete this saved profile?') && HVProfiles.remove(row.id)) renderSavedProfiles(); };
+                line.append(name, restore, del); holder.appendChild(line);
+            });
+        }
+        byId('save-profile').onclick = () => {
+            const name = byId('profile-name').value;
+            const ok = HVProfiles.save(name, answers);
+            byId('profiles-status').textContent = ok ? 'Profile saved on this browser.' : 'Enter a profile name and add values first, or check your browser storage.';
+            if (ok) { byId('profile-name').value = ''; renderSavedProfiles(); }
+        };
+        renderSavedProfiles();
 
         render();
 

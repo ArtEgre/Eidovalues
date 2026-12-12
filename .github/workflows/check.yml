@@ -33,3 +33,8 @@ jobs:
         run: node tools/check_share.js
       - name: Custom axes
         run: node tools/check_axes.js
+
+      - name: Fork migration and custom profile
+        run: node tools/check_integration.js
+      - name: Saved profiles
+        run: node tools/check_profiles.js

@@ -4,7 +4,7 @@ This branch imports the full [Kia Hypervalues 4.21.1 snapshot](https://github.co
 
 The new application includes the philosophy category, expanded political data, Bayesian ranking, ideology matrix, 3D map, custom axes, comparison and tension analysis, share links, image downloads, historical imagery and mobile interface. The original signed Legionarism profile is retained (Regionalism +1.00, no explicit Centralism stance). Its old Representative Democracy opposition is migrated to the three replacement democratic values. Other ideology profiles follow the donor's dataset; the complete original profiles remain in legacy-4.1. The matrix's changed row preserves donor estimates only where they are still unlisted; other rows are the donor snapshot and may need a full regeneration before release.
 
-Quiz and custom answers use independent versioned storage keys; valid legacy value IDs migrate by their current category, and obsolete values stay in the untouched classic storage. The new interface is primarily English; the previous multilingual version remains accessible. This is a draft integration, not a production release.
+Quiz and custom answers use independent versioned storage keys; valid legacy value IDs migrate by their current category, and obsolete values stay in the untouched classic storage. Named saved sets can be restored or deleted locally; clearing the active result first saves a backup. The new interface is primarily English; the previous multilingual version remains accessible. This is a draft integration, not a production release.
 
 ## Attribution
 - [NeoValues by neomediavalist](https://github.com/neomediavalist/neovalues)
