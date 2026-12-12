@@ -165,9 +165,8 @@ const HV = (function () {
 
     // The display name of a value (its title, or its id with spaces if it has no title)
     function nameOf(category, value) {
-        return (resultsMapping[category] && resultsMapping[category][value])
-            ? resultsMapping[category][value]
-            : value.replace(/_/g, ' ');
+        const name = (resultsMapping[category] && resultsMapping[category][value]) ? resultsMapping[category][value] : value.replace(/_/g, ' ');
+        return typeof HVLocale !== 'undefined' ? HVLocale.value(category, value, name) : name;
     }
 
     // Every value of each category for the ideology page. First the values the definition lists, from the one the

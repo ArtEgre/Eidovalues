@@ -25,7 +25,7 @@ const HVLocale = (() => {
     function translate(root=document){
         if(lang==='en')return;
         // Exact text on interface elements only. Never translate user input, saved names, scores or data IDs.
-        const selectors='button, .hv-nav a, .hv-search-text, .slider-word, .slider-labels span, .result-text, .home-footer a, .discover-card h3, .discover-link, .home-actions a, label, legend, option, h1, h2, #question, #saved-profiles-title, #profiles-status, #original-work-sign';
+        const selectors='button, .hv-basis, .hv-stance-note, .hv-locale-note, .intro-text, .share-note, .hv-nav a, .hv-search-text, .slider-word, .slider-labels span, .result-text, .home-footer a, .discover-card h3, .discover-link, .home-actions a, label, legend, option, h1, h2, #question, #saved-profiles-title, #profiles-status, #original-work-sign';
         const elements=[];
         if(root.nodeType===1&&root.matches(selectors))elements.push(root);
         if(root.querySelectorAll)elements.push(...root.querySelectorAll(selectors));

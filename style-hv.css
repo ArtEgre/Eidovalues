@@ -264,3 +264,25 @@ table { max-width: 100%; }
 .title-container h1 { min-width: 0; overflow-wrap: anywhere; }
 #profile-name { max-width: 100%; min-width: 0; }
 #saved-profiles-list span { overflow-wrap: anywhere; }
+
+/* Compact multilingual toolbar and honest source/estimate labels. */
+.hv-language-control { display:inline-flex; align-items:center; gap:4px; flex:0 0 auto; }
+.hv-language-control select { background:var(--card-bg); color:var(--text-primary); border:1px solid var(--card-border); border-radius:8px; width:clamp(54px,7vw,100px); font-size:.8rem; padding:6px; min-height:38px; }
+.hv-language-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.hv-locale-note { font-size:.83rem; color:var(--text-dim); text-align:left; margin:0 0 1rem; line-height:1.45; }
+.hv-stance-filter { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; width:100%; margin:0 auto 12px; }
+.hv-stance-filter select { max-width:100%; min-width:0; }
+.hv-stance-note { width:100%; color:var(--text-dim); font-size:.84rem; text-align:center; }
+.hv-basis { font-size:.69rem; line-height:1.25; color:var(--text-dim); margin:0; overflow-wrap:anywhere; }
+.hv-pictures figcaption { overflow-wrap:anywhere; }
+@media (max-width: 1150px) {
+  .hv-topbar { height:64px; gap:8px; padding:0 14px; }
+  .hv-nav { display:none; position:absolute; top:64px; left:0; right:0; margin:0; padding:10px 12px 14px; flex-direction:column; align-items:stretch; background:var(--bg-color); border-bottom:1px solid var(--card-border); max-height:calc(100dvh - 64px); overflow:auto; }
+  .hv-topbar.open .hv-nav { display:flex; }
+  .hv-nav-pill { display:none; }
+  .hv-nav a[aria-current="page"]::after { display:none; }
+  .hv-topbar button.hv-burger { display:inline-grid; flex:0 0 38px; }
+  .hv-topbar button.hv-search { width:38px; padding:0; justify-content:center; flex:0 0 38px; margin-left:auto; }
+  .hv-search-text,.hv-search kbd { display:none; }
+}
+@media(max-width:480px){ .hv-topbar { gap:5px; padding:0 8px; } .hv-brand{flex:1 1 0; font-size:.84rem; gap:4px;} .hv-brand .brand-mark{display:none;} .hv-brand>span:nth-child(2){overflow-wrap:anywhere;line-height:1.05;} .hv-language-control select{width:62px;padding:4px;font-size:.73rem;} .hv-topbar button.theme-toggle-corner{flex:0 0 34px;width:34px;height:38px;} }
