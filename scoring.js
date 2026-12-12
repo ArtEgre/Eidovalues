@@ -18,6 +18,8 @@
 //     contradicted by someone who is neutral about it;
 //   - which of j's stances you chose to answer: an ideology that lists few values and matches all of them
 //     explains your answers better than one that lists many (the log of the number of possible choices).
+//     Count the optional NeoBetterValues expansion separately so its associations do not add choices
+//     to the original questionnaire for people who only answer the original values.
 // How wide your noise is, and how often you add values, are not known, so the model averages over several
 // tau and epsilon (BAYES below) instead of picking one. The ideologies are ranked by that average likelihood,
 // from the best to the worst. Adding an ideology or a value to data.js is enough: the guesses are worked out from
@@ -377,6 +379,8 @@ const HV = (function () {
             return row;
         });
         const listed = stance.map(row => row.reduce((count, s) => count + (s !== 0 ? 1 : 0), 0));
+        const isExpanded = values.map(value => expandedValueIds.has(value));
+        const listedExpanded = stance.map(row => row.reduce((count, s, i) => count + (s !== 0 && isExpanded[i] ? 1 : 0), 0));
 
         // Typical size of a stance that supports / opposes
         let plusSum = 0, plusCount = 0, minusSum = 0, minusCount = 0;
@@ -404,7 +408,7 @@ const HV = (function () {
         const logFactorial = [0];
         for (let k = 1; k <= V; k++) logFactorial[k] = logFactorial[k - 1] + Math.log(k);
 
-        return { labels, values, valueIndex, N, V, stance, listed, plus, minus, typicalPlus, typicalMinus, guessing, logFactorial };
+        return { labels, values, valueIndex, N, V, stance, listed, isExpanded, listedExpanded, plus, minus, typicalPlus, typicalMinus, guessing, logFactorial };
     })();
 
     // Every ideology, best first. rankScore: ln of the average likelihood; probability: its share among all
@@ -417,7 +421,7 @@ const HV = (function () {
             if (i === undefined || item.agree === null || item.agree === undefined || !Number.isFinite(level)) return;
             given.push([i, Math.max(-1, Math.min(1, level))]);
         }));
-        const { labels, N, stance, listed, plus, minus, typicalPlus, typicalMinus, logFactorial } = model;
+        const { labels, N, stance, listed, isExpanded, listedExpanded, plus, minus, typicalPlus, typicalMinus, logFactorial } = model;
         const taus = BAYES.taus;
         // epsilon_eff = epsilon ^ (m0 / max(m, m0)): unchanged for up to m0 answers, softer for more
         const exponent = BAYES.epsilonBase / Math.max(given.length, BAYES.epsilonBase);
@@ -425,9 +429,11 @@ const HV = (function () {
         const widths = taus.map(tau => tau * tau + BAYES.guessWidth * BAYES.guessWidth);
         const rank = new Array(N);
         const silent = new Float64Array(taus.length * epsilons.length);
+        const logChoice = (size, picked) => logFactorial[picked] + logFactorial[size - picked] - logFactorial[size];
 
         for (let j = 0; j < N; j++) {
             let matched = 0;
+            let matchedExpanded = 0;
             let squares = 0;
             silent.fill(0);
             for (let g = 0; g < given.length; g++) {
@@ -436,6 +442,7 @@ const HV = (function () {
                 const s = stance[j][i];
                 if (s !== 0) {
                     matched++;
+                    if (isExpanded[i]) matchedExpanded++;
                     squares += (x - s) * (x - s);
                 } else if (x !== 0) {
                     const p = plus[j][i];
@@ -453,7 +460,9 @@ const HV = (function () {
             }
             let likelihood = 0;
             if (given.length) {
-                const choice = -(logFactorial[listed[j]] - logFactorial[matched] - logFactorial[listed[j] - matched]);
+                const originalListed = listed[j] - listedExpanded[j];
+                const originalMatched = matched - matchedExpanded;
+                const choice = logChoice(originalListed, originalMatched) + logChoice(listedExpanded[j], matchedExpanded);
                 const terms = [];
                 taus.forEach((tau, t) => {
                     const perMatch = -Math.log(tau) - 0.5 * Math.log(2 * Math.PI) + Math.log(2);

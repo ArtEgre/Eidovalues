@@ -1,7 +1,7 @@
 // Migration, tab isolation, and custom profile regression tests.
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert');
 const root=path.join(__dirname,'..');
-const store={quizAnswers:JSON.stringify({nation:[{value:'egoism',agree:0.6}],authority:[{value:'representative_democracy',agree:1}],economics:[{value:'corporatism',agree:0.7}]}),customQuizAnswers:JSON.stringify({territorial_organization:[{value:'regionalism',agree:1}]})};
+const store={quizAnswers:JSON.stringify({nation:[{value:'egoism',agree:0.6}],authority:[{value:'representative_democracy',agree:1}],philosophy:[{value:'utilitarianism',agree:0.4}],economics:[{value:'corporatism',agree:0.7}]}),customQuizAnswers:JSON.stringify({territorial_organization:[{value:'regionalism',agree:1}]})};
 const classic={...store};
 const storage=o=>({getItem:k=>Object.hasOwn(o,k)?o[k]:null,setItem:(k,v)=>{o[k]=String(v)}});
 function tab(session={}){
@@ -12,6 +12,7 @@ function tab(session={}){
 }
 const a=tab(), b=tab(), quiz=a.HV.loadAnswers();
 assert.strictEqual(quiz.philosophy[0].value,'egoism'); assert.strictEqual(quiz.economics[0].agree,0.7);assert.strictEqual(quiz.authority,undefined);
+assert.strictEqual(quiz.ethical_values[0].value,'utilitarianism'); assert.strictEqual(quiz.ethical_values[0].agree,0.4);
 b.HV.setMode('custom');assert.strictEqual(b.HV.loadAnswers().territorial_organization[0].value,'regionalism');assert.strictEqual(a.HV.getMode(),'quiz');
 assert.strictEqual(b.HV.saveAnswers({}),true);assert.strictEqual(Object.keys(b.HV.loadAnswers()).length,0);
 assert.strictEqual(a.HV.loadAnswers().economics[0].agree,0.7);assert.strictEqual(a.HV.getMode(),'quiz');store.hv5_mode='custom';assert.strictEqual(a.HV.getMode(),'quiz');

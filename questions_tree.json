@@ -2284,6 +2284,10 @@
         {
           "text": "Understanding human existence, purpose and the meaning of life",
           "next": "p_meaning"
+        },
+        {
+          "text": "Explore philosophical schools, traditions and approaches",
+          "next": "nbv_p1"
         }
       ]
     },
@@ -2374,14 +2378,6 @@
       "text": "What should fundamentally determine whether an action is morally right?",
       "options": [
         {
-          "text": "The consequences of an action, particularly how much overall well-being or suffering it produces",
-          "next": "utilitarianism"
-        },
-        {
-          "text": "Moral duties, principles and obligations that should be respected regardless of their consequences",
-          "next": "deontology"
-        },
-        {
           "text": "Virtue, reason and self-discipline: a good life means cultivating character and accepting what lies outside our control",
           "next": "stoicism"
         },
@@ -2452,12 +2448,6 @@
       "id": "naturalism"
     },
     {
-      "id": "utilitarianism"
-    },
-    {
-      "id": "deontology"
-    },
-    {
       "id": "stoicism"
     },
     {
@@ -2474,6 +2464,1218 @@
     },
     {
       "id": "structuralism"
+    },
+    {
+      "id": "nbv_p1",
+      "text": "Which question matters most to you?",
+      "options": [
+        {
+          "text": "How should I live well and endure hardship?",
+          "next": "nbv_p_live"
+        },
+        {
+          "text": "Where does meaning in life come from?",
+          "next": "nbv_p_meaning"
+        },
+        {
+          "text": "What is ultimately real?",
+          "next": "nbv_p_real"
+        },
+        {
+          "text": "How can we know what is true?",
+          "next": "nbv_p_know"
+        },
+        {
+          "text": "How should power, society, and human nature be understood?",
+          "next": "nbv_p_polis"
+        },
+        {
+          "text": "How free am I, and what governs my fate?",
+          "next": "nbv_p_fate"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_live",
+      "text": "What most reliably makes a life go well?",
+      "options": [
+        {
+          "text": "Virtue and mastery over my own judgments",
+          "next": "nbv_p_live_a"
+        },
+        {
+          "text": "Modest pleasures, friendship, and calm",
+          "next": "nbv_p_live_b"
+        },
+        {
+          "text": "Respect for human dignity and shared flourishing",
+          "next": "nbv_p_live_c"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_live_a",
+      "text": "When misfortune strikes that you cannot prevent, what should you do?",
+      "options": [
+        {
+          "text": "Accept it calmly and focus only on what is within my control",
+          "next": "stoicism"
+        },
+        {
+          "text": "Reduce my desires so misfortune has less hold on me",
+          "next": "epicureanism"
+        },
+        {
+          "text": "Work with others to reduce human suffering",
+          "next": "humanism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_live_b",
+      "text": "Why pursue pleasure and calm?",
+      "options": [
+        {
+          "text": "Freedom from pain and anxiety is the natural human good",
+          "next": "epicureanism"
+        },
+        {
+          "text": "Virtue alone brings tranquility, whatever pleasure I feel",
+          "next": "stoicism"
+        },
+        {
+          "text": "Human well-being matters and should be promoted for everyone",
+          "next": "humanism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_live_c",
+      "text": "What grounds human dignity?",
+      "options": [
+        {
+          "text": "Human reason, compassion, and experience; no supernatural basis is needed",
+          "next": "humanism"
+        },
+        {
+          "text": "A rational order of nature that I should live in accordance with",
+          "next": "stoicism"
+        },
+        {
+          "text": "The freedom of each individual to define themselves",
+          "next": "existentialism"
+        },
+        {
+          "text": "A person is a person through other persons; dignity is communal",
+          "next": "ubuntu"
+        },
+        {
+          "text": "Dignity comes from the unique, relational nature of each person",
+          "next": "personalism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_meaning",
+      "text": "Where does meaning come from?",
+      "options": [
+        {
+          "text": "It is built into reality: an objective order of reason, nature, or ideas",
+          "next": "nbv_p_ideal"
+        },
+        {
+          "text": "Individuals create it through free, responsible choices",
+          "next": "nbv_p_exist"
+        },
+        {
+          "text": "It is absent, yet we crave it from a silent universe",
+          "next": "nbv_p_absurd"
+        },
+        {
+          "text": "It is absent, and nothing needs to replace it",
+          "next": "nbv_p_nihil"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_exist",
+      "text": "What gives a choice its worth?",
+      "options": [
+        {
+          "text": "That I authentically own it and take responsibility without guarantees",
+          "next": "existentialism"
+        },
+        {
+          "text": "Nothing guarantees it; I keep living and rebelling in spite of that",
+          "next": "absurdism"
+        },
+        {
+          "text": "Nothing does; worth is an illusion and indifference is the honest stance",
+          "next": "nihilism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_absurd",
+      "text": "How should we respond to the gap between our need for meaning and a silent universe?",
+      "options": [
+        {
+          "text": "Commit to self-chosen projects and make life meaningful through action",
+          "next": "existentialism"
+        },
+        {
+          "text": "Neither hope nor despair: embrace the tension and live fully",
+          "next": "absurdism"
+        },
+        {
+          "text": "Abandon the search; no values bind us",
+          "next": "nihilism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_nihil",
+      "text": "If no objective values exist, how should one live?",
+      "options": [
+        {
+          "text": "Invent my own values and commit to them",
+          "next": "existentialism"
+        },
+        {
+          "text": "Embrace the absurdity with defiance and even joy",
+          "next": "absurdism"
+        },
+        {
+          "text": "Values are fictions; there is nothing to commit to or rebel against",
+          "next": "nihilism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_real",
+      "text": "What is fundamentally real?",
+      "options": [
+        {
+          "text": "Matter and physical processes; mind arises from them",
+          "next": "nbv_p_mat"
+        },
+        {
+          "text": "Mind, ideas, or consciousness; matter depends on them",
+          "next": "nbv_p_ideal"
+        },
+        {
+          "text": "Whatever we can observe and test; ultimate substance is speculation",
+          "next": "nbv_p_know"
+        },
+        {
+          "text": "Only my own mind can be known to exist",
+          "next": "solipsism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_mat",
+      "text": "How do you explain consciousness, values, and history?",
+      "options": [
+        {
+          "text": "As products of physical brains and material conditions",
+          "next": "materialism"
+        },
+        {
+          "text": "As real features that cannot be reduced to matter",
+          "next": "idealism"
+        },
+        {
+          "text": "By observing and testing; I stay agnostic about ultimate substance",
+          "next": "empiricism"
+        },
+        {
+          "text": "Through contradictions in material conditions that drive history forward",
+          "next": "dialectical_materialism"
+        },
+        {
+          "text": "Everything is part of nature and explained by natural, scientific causes",
+          "next": "naturalism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_ideal",
+      "text": "What is the source of truth and order?",
+      "options": [
+        {
+          "text": "Mind or a rational, ideal order that structures reality",
+          "next": "idealism"
+        },
+        {
+          "text": "Physical laws and matter alone",
+          "next": "materialism"
+        },
+        {
+          "text": "Reasoning from first principles reveals deep structure",
+          "next": "rationalism"
+        },
+        {
+          "text": "Reason and the self shape reality, and mind unfolds through history",
+          "next": "nbv_p_german"
+        },
+        {
+          "text": "An eternal or higher order of forms, natures, or the divine underlies reality",
+          "next": "nbv_p_forms"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_know",
+      "text": "How do we acquire reliable knowledge?",
+      "options": [
+        {
+          "text": "Through pure reason and logical deduction",
+          "next": "nbv_p_rat"
+        },
+        {
+          "text": "Through sensory observation and experiment",
+          "next": "nbv_p_emp"
+        },
+        {
+          "text": "Through whatever works in practice and solves real problems",
+          "next": "nbv_p_prag"
+        },
+        {
+          "text": "By examining the conditions and limits of knowing itself",
+          "next": "nbv_p_critique"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_rat",
+      "text": "If a valid argument conflicts with observation, what wins?",
+      "options": [
+        {
+          "text": "The argument; the senses can deceive",
+          "next": "rationalism"
+        },
+        {
+          "text": "The observation; theories must bend to evidence",
+          "next": "empiricism"
+        },
+        {
+          "text": "Whichever idea works better when applied",
+          "next": "pragmatism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_emp",
+      "text": "Can any knowledge precede experience?",
+      "options": [
+        {
+          "text": "No; all knowledge ultimately derives from experience",
+          "next": "empiricism"
+        },
+        {
+          "text": "Yes; reason supplies some truths independent of experience",
+          "next": "rationalism"
+        },
+        {
+          "text": "The question matters less than whether ideas succeed in practice",
+          "next": "pragmatism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_prag",
+      "text": "What makes a belief true?",
+      "options": [
+        {
+          "text": "That it works and helps us act and solve problems over time",
+          "next": "pragmatism"
+        },
+        {
+          "text": "That it corresponds to observable facts",
+          "next": "empiricism"
+        },
+        {
+          "text": "That it follows necessarily from rational principles",
+          "next": "rationalism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_german",
+      "text": "How do mind and reality relate in your view?",
+      "options": [
+        {
+          "text": "Reason structures experience: we know appearances, and moral duty comes from reason itself",
+          "next": "kantianism"
+        },
+        {
+          "text": "Reality and rational mind form one whole, overcoming the split between subject and object",
+          "next": "german_idealism"
+        },
+        {
+          "text": "The free, self-asserting ego is the foundation of all knowledge and morality",
+          "next": "fichteanism"
+        },
+        {
+          "text": "Reason unfolds through history by contradiction and synthesis toward freedom",
+          "next": "hegelianism"
+        },
+        {
+          "text": "Reality is the pure act of thinking in the present moment; nothing exists outside it",
+          "next": "actual_idealism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_forms",
+      "text": "What kind of higher order underlies reality?",
+      "options": [
+        {
+          "text": "Eternal Forms or an ultimate One beyond the changing physical world",
+          "next": "platonism"
+        },
+        {
+          "text": "Natures and purposes found in things themselves, known through observation and logic",
+          "next": "aristotelianism"
+        },
+        {
+          "text": "A divine order where faith and reason together reveal natural law",
+          "next": "thomism"
+        },
+        {
+          "text": "One infinite substance, God or Nature, of which everything is a part",
+          "next": "spinozism"
+        },
+        {
+          "text": "A spiritual unity in nature and conscience that each person can intuit directly",
+          "next": "transcendentalism"
+        },
+        {
+          "text": "The divine is identical with the universe itself",
+          "next": "pantheism"
+        },
+        {
+          "text": "A hidden divine spark is freed by secret knowledge from a flawed world",
+          "next": "gnosticism"
+        },
+        {
+          "text": "One timeless wisdom underlies all the great spiritual traditions",
+          "next": "perennialism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_critique",
+      "text": "What should we conclude about the limits of knowledge?",
+      "options": [
+        {
+          "text": "Our minds shape what we can know, so we should map reason's powers and limits",
+          "next": "kantianism"
+        },
+        {
+          "text": "Describe lived experience as it appears, before building theories on it",
+          "next": "phenomenology"
+        },
+        {
+          "text": "Certainty is rarely justified; suspend judgment and keep questioning",
+          "next": "skepticism"
+        },
+        {
+          "text": "Only claims verifiable by science and logic count as real knowledge",
+          "next": "positivism"
+        },
+        {
+          "text": "Truth and standards depend on perspective, culture, or framework",
+          "next": "relativism"
+        },
+        {
+          "text": "Begin with methodical doubt; certainty starts from the thinking self",
+          "next": "cartesianism"
+        },
+        {
+          "text": "Belief rests on habit and experience, not on proof by reason alone",
+          "next": "humeanism"
+        },
+        {
+          "text": "Reality is objective and reason alone grasps it; A is A",
+          "next": "objectivism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_polis",
+      "text": "What best explains human nature and political order?",
+      "options": [
+        {
+          "text": "Politics is a struggle for power; rulers must be cunning and judge by results",
+          "next": "machiavellianism"
+        },
+        {
+          "text": "Without a strong sovereign, life becomes a war of all against all",
+          "next": "hobbesianism"
+        },
+        {
+          "text": "People have natural rights, and government exists only by consent to protect them",
+          "next": "lockeanism"
+        },
+        {
+          "text": "Humans are naturally good; legitimacy comes from the general will of equal citizens",
+          "next": "rousseauianism"
+        },
+        {
+          "text": "Strict laws and firm punishments, not moral preaching, keep order",
+          "next": "legalism"
+        },
+        {
+          "text": "Harmony comes from virtue, family duty, ritual, and the example of moral leaders",
+          "next": "confucianism"
+        },
+        {
+          "text": "Society is an inherited partnership; reform should be gradual and respect tradition",
+          "next": "burkeanism"
+        },
+        {
+          "text": "Impartial care and rule by the worthy benefit everyone",
+          "next": "mohism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_fate",
+      "text": "How do freedom and necessity relate in your life?",
+      "options": [
+        {
+          "text": "Events are fixed by causes or fate; freedom is limited or an illusion",
+          "next": "nbv_p_necessity"
+        },
+        {
+          "text": "I should live freely and authentically, by my own strength or by nature",
+          "next": "nbv_p_living"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_necessity",
+      "text": "How should we understand a world governed by necessity?",
+      "options": [
+        {
+          "text": "Every event, including my choices, follows from prior causes and natural laws",
+          "next": "determinism"
+        },
+        {
+          "text": "What will happen will happen, no matter what anyone does",
+          "next": "fatalism"
+        },
+        {
+          "text": "Freedom is understanding that all things follow from the necessity of God or Nature",
+          "next": "spinozism"
+        },
+        {
+          "text": "Accept what is fated and focus on governing my own judgments and character",
+          "next": "stoicism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_p_living",
+      "text": "How should one live freely?",
+      "options": [
+        {
+          "text": "Affirm life, create new values, and overcome oneself through the will to power",
+          "next": "nietzscheanism"
+        },
+        {
+          "text": "Choose and own my actions authentically, without guarantees",
+          "next": "existentialism"
+        },
+        {
+          "text": "Live simply according to nature and reject wealth, status, and convention",
+          "next": "cynicism"
+        },
+        {
+          "text": "Follow the natural way through simplicity, spontaneity, and effortless action",
+          "next": "daoism"
+        },
+        {
+          "text": "Life is mostly striving and suffering; relief comes from compassion and renunciation",
+          "next": "pessimism"
+        },
+        {
+          "text": "Release from suffering through detachment, mindfulness, and compassion",
+          "next": "buddhism"
+        },
+        {
+          "text": "Nothing stands above the individual ego; reject every sacred cause",
+          "next": "stirnerism"
+        }
+      ]
+    },
+    {
+      "id": "epicureanism"
+    },
+    {
+      "id": "humanism"
+    },
+    {
+      "id": "ubuntu"
+    },
+    {
+      "id": "personalism"
+    },
+    {
+      "id": "absurdism"
+    },
+    {
+      "id": "solipsism"
+    },
+    {
+      "id": "dialectical_materialism"
+    },
+    {
+      "id": "kantianism"
+    },
+    {
+      "id": "german_idealism"
+    },
+    {
+      "id": "fichteanism"
+    },
+    {
+      "id": "hegelianism"
+    },
+    {
+      "id": "platonism"
+    },
+    {
+      "id": "aristotelianism"
+    },
+    {
+      "id": "spinozism"
+    },
+    {
+      "id": "transcendentalism"
+    },
+    {
+      "id": "pantheism"
+    },
+    {
+      "id": "gnosticism"
+    },
+    {
+      "id": "perennialism"
+    },
+    {
+      "id": "phenomenology"
+    },
+    {
+      "id": "skepticism"
+    },
+    {
+      "id": "relativism"
+    },
+    {
+      "id": "cartesianism"
+    },
+    {
+      "id": "humeanism"
+    },
+    {
+      "id": "objectivism"
+    },
+    {
+      "id": "machiavellianism"
+    },
+    {
+      "id": "hobbesianism"
+    },
+    {
+      "id": "lockeanism"
+    },
+    {
+      "id": "rousseauianism"
+    },
+    {
+      "id": "legalism"
+    },
+    {
+      "id": "confucianism"
+    },
+    {
+      "id": "burkeanism"
+    },
+    {
+      "id": "mohism"
+    },
+    {
+      "id": "determinism"
+    },
+    {
+      "id": "fatalism"
+    },
+    {
+      "id": "nietzscheanism"
+    },
+    {
+      "id": "cynicism"
+    },
+    {
+      "id": "daoism"
+    },
+    {
+      "id": "pessimism"
+    },
+    {
+      "id": "buddhism"
+    },
+    {
+      "id": "stirnerism"
+    }
+  ],
+  "ethical_values": [
+    {
+      "id": "nbv_e1",
+      "text": "What makes an action morally right?",
+      "options": [
+        {
+          "text": "It brings pleasure or spares suffering",
+          "next": "nbv_e_pleasure"
+        },
+        {
+          "text": "It promotes the greatest good for the greatest number",
+          "next": "nbv_e_collective"
+        },
+        {
+          "text": "It advances the interests of the person acting",
+          "next": "nbv_e_self"
+        },
+        {
+          "text": "It serves the state as the highest moral community",
+          "next": "nbv_e_state"
+        },
+        {
+          "text": "Moral duties, character, and principles that apply across situations",
+          "next": "nbv_e_duty"
+        },
+        {
+          "text": "How people should care for one another and share obligations",
+          "next": "nbv_e_other"
+        },
+        {
+          "text": "Rights, law, and what people are owed",
+          "next": "nbv_e_rights"
+        }
+      ]
+    },
+    {
+      "id": "nbv_e_pleasure",
+      "text": "Whose pleasure counts when interests conflict?",
+      "options": [
+        {
+          "text": "Mine; pleasure is the highest good for whoever experiences it",
+          "next": "hedonism"
+        },
+        {
+          "text": "Everyone's, summed impartially, even if I must sacrifice",
+          "next": "utilitarianism"
+        },
+        {
+          "text": "Mine, because pursuing my own interest is itself a moral duty",
+          "next": "ethical_egoism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_e_collective",
+      "text": "What should ultimately be maximized?",
+      "options": [
+        {
+          "text": "Overall welfare of all affected people, counted impartially",
+          "next": "utilitarianism"
+        },
+        {
+          "text": "My own interests; others' welfare matters only if it serves me",
+          "next": "ethical_egoism"
+        },
+        {
+          "text": "The welfare of others, even when it requires personal sacrifice",
+          "next": "altruism"
+        },
+        {
+          "text": "Reducing suffering through empathy and care",
+          "next": "compassionism"
+        },
+        {
+          "text": "Mutual obligations and fair reciprocity",
+          "next": "reciprocal_ethics"
+        },
+        {
+          "text": "The best overall consequences, assessed beyond pleasure alone",
+          "next": "consequentialism"
+        },
+        {
+          "text": "The shared interests and solidarity of a community",
+          "next": "collectivism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_e_self",
+      "text": "Why pursue your own interest?",
+      "options": [
+        {
+          "text": "Rational self-interest is the proper moral standard",
+          "next": "ethical_egoism"
+        },
+        {
+          "text": "Pleasure is the highest good I can experience",
+          "next": "hedonism"
+        },
+        {
+          "text": "Free pursuit of self-interest ends up maximizing everyone's welfare",
+          "next": "utilitarianism"
+        },
+        {
+          "text": "Developing human capacities and excellence",
+          "next": "perfectionism"
+        },
+        {
+          "text": "Self-discipline and restraint over desire",
+          "next": "asceticism"
+        },
+        {
+          "text": "Choosing my own values and taking full responsibility for them",
+          "next": "authenticity"
+        }
+      ]
+    },
+    {
+      "id": "nbv_e_state",
+      "text": "What gives the state moral authority?",
+      "options": [
+        {
+          "text": "Its rules maximize the welfare of all",
+          "next": "utilitarianism"
+        },
+        {
+          "text": "It protects each person's pursuit of their own interests",
+          "next": "ethical_egoism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_e_duty",
+      "text": "What should guide moral judgment when duties or values conflict?",
+      "options": [
+        {
+          "text": "Follow duties and principles even when outcomes are inconvenient",
+          "next": "deontology"
+        },
+        {
+          "text": "Cultivate good character and practical wisdom",
+          "next": "virtue_ethics"
+        },
+        {
+          "text": "Some moral rules are universally binding without exceptions",
+          "next": "moral_absolutism"
+        },
+        {
+          "text": "Moral standards depend on cultural and historical context",
+          "next": "moral_relativism"
+        },
+        {
+          "text": "Living well and flourishing over a whole life by exercising reason",
+          "next": "eudaimonism"
+        },
+        {
+          "text": "Honor, loyalty, and courage within a code I keep",
+          "next": "honor_ethics"
+        }
+      ]
+    },
+    {
+      "id": "nbv_e_other",
+      "text": "What best describes a fair moral relationship between people?",
+      "options": [
+        {
+          "text": "Give equal moral consideration to each person's welfare",
+          "next": "altruism"
+        },
+        {
+          "text": "Respond to suffering with compassion and care",
+          "next": "compassionism"
+        },
+        {
+          "text": "Honor mutual duties and reciprocal obligations",
+          "next": "reciprocal_ethics"
+        },
+        {
+          "text": "Prioritize the community's shared interests",
+          "next": "collectivism"
+        },
+        {
+          "text": "Attentive care within concrete relationships and responsibilities",
+          "next": "care_ethics"
+        },
+        {
+          "text": "Refuse to harm others, even in conflict, and resist without violence",
+          "next": "nonviolence"
+        },
+        {
+          "text": "Morality grows from sympathy and shared feelings",
+          "next": "moral_sentimentalism"
+        },
+        {
+          "text": "Ecosystems and the natural world matter beyond human interests",
+          "next": "ecocentrism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_e_rights",
+      "text": "What grounds a person's moral claims?",
+      "options": [
+        {
+          "text": "Inherent rights that exist before and beyond any government",
+          "next": "natural_rights"
+        },
+        {
+          "text": "Human nature and its purposes, which reason can discover",
+          "next": "natural_law"
+        },
+        {
+          "text": "The commands or will of God",
+          "next": "divine_command"
+        },
+        {
+          "text": "Rules that free and equal people could reasonably agree to",
+          "next": "contractualism"
+        }
+      ]
+    },
+    {
+      "id": "hedonism"
+    },
+    {
+      "id": "utilitarianism"
+    },
+    {
+      "id": "ethical_egoism"
+    },
+    {
+      "id": "altruism"
+    },
+    {
+      "id": "compassionism"
+    },
+    {
+      "id": "reciprocal_ethics"
+    },
+    {
+      "id": "consequentialism"
+    },
+    {
+      "id": "collectivism"
+    },
+    {
+      "id": "perfectionism"
+    },
+    {
+      "id": "asceticism"
+    },
+    {
+      "id": "authenticity"
+    },
+    {
+      "id": "deontology"
+    },
+    {
+      "id": "virtue_ethics"
+    },
+    {
+      "id": "moral_absolutism"
+    },
+    {
+      "id": "moral_relativism"
+    },
+    {
+      "id": "eudaimonism"
+    },
+    {
+      "id": "honor_ethics"
+    },
+    {
+      "id": "care_ethics"
+    },
+    {
+      "id": "nonviolence"
+    },
+    {
+      "id": "moral_sentimentalism"
+    },
+    {
+      "id": "ecocentrism"
+    },
+    {
+      "id": "natural_rights"
+    },
+    {
+      "id": "natural_law"
+    },
+    {
+      "id": "divine_command"
+    },
+    {
+      "id": "contractualism"
+    }
+  ],
+  "praxis_ideologies": [
+    {
+      "id": "nbv_r1",
+      "text": "How should a fundamentally unjust system be changed?",
+      "options": [
+        {
+          "text": "Gradually, through existing institutions, elections, and law",
+          "next": "nbv_r_reform"
+        },
+        {
+          "text": "Through a rupture that overthrows the existing order",
+          "next": "nbv_r_rupture"
+        },
+        {
+          "text": "By building the new society alongside the old",
+          "next": "nbv_r_build"
+        },
+        {
+          "text": "By withdrawing cooperation from the system",
+          "next": "nbv_r_withdraw"
+        },
+        {
+          "text": "By organizing and mobilizing people in sustained struggle",
+          "next": "nbv_r_mobilize"
+        },
+        {
+          "text": "By winning minds and changing the culture first",
+          "next": "nbv_r_culture"
+        },
+        {
+          "text": "By accelerating the system's own tendencies",
+          "next": "acceleration_strategy"
+        },
+        {
+          "text": "By restoring a former order",
+          "next": "restorationism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_r_reform",
+      "text": "What if institutions keep blocking reform?",
+      "options": [
+        {
+          "text": "Keep pushing patiently; incremental gains accumulate",
+          "next": "reformism"
+        },
+        {
+          "text": "Escalate to a mass work stoppage to force concessions",
+          "next": "general_strike"
+        },
+        {
+          "text": "Build parallel institutions so change no longer depends on the state",
+          "next": "dual_power"
+        },
+        {
+          "text": "Join existing parties and unions and steer them from within",
+          "next": "entryism"
+        }
+      ]
+    },
+    {
+      "id": "nbv_r_rupture",
+      "text": "Who should lead a revolution?",
+      "options": [
+        {
+          "text": "A disciplined, organized revolutionary party",
+          "next": "revolutionary_vanguardism"
+        },
+        {
+          "text": "Ordinary people acting spontaneously when conditions erupt",
+          "next": "spontaneous_insurrection"
+        },
+        {
+          "text": "Workers collectively halting production across sectors",
+          "next": "general_strike"
+        },
+        {
+          "text": "Armed irregular struggle against a stronger state",
+          "next": "guerrilla_warfare"
+        },
+        {
+          "text": "A sudden seizure of the state by a small determined group",
+          "next": "coup_detat"
+        }
+      ]
+    },
+    {
+      "id": "nbv_r_build",
+      "text": "What should the alternative structures be?",
+      "options": [
+        {
+          "text": "Popular councils and assemblies that rival and eventually replace state power",
+          "next": "dual_power"
+        },
+        {
+          "text": "Co-ops and community projects that shift opinion and policy over time",
+          "next": "reformism"
+        },
+        {
+          "text": "Voluntary mutual aid and cooperatives that meet needs directly",
+          "next": "mutual_aid"
+        },
+        {
+          "text": "Practicing equality and democracy now, inside the movement itself",
+          "next": "prefigurative_politics"
+        }
+      ]
+    },
+    {
+      "id": "nbv_r_withdraw",
+      "text": "How should withdrawal be organized?",
+      "options": [
+        {
+          "text": "A coordinated mass work stoppage across industries",
+          "next": "general_strike"
+        },
+        {
+          "text": "Uprisings and direct action as they arise, without central direction",
+          "next": "spontaneous_insurrection"
+        },
+        {
+          "text": "Openly refusing unjust laws and accepting the consequences",
+          "next": "civil_disobedience"
+        },
+        {
+          "text": "Leaving: seceding, relocating, or founding a new jurisdiction",
+          "next": "secession_exit"
+        },
+        {
+          "text": "Stepping back to build self-sufficient communities and preserve a way of life",
+          "next": "strategic_withdrawal"
+        }
+      ]
+    },
+    {
+      "id": "nbv_r_mobilize",
+      "text": "How should people be mobilized?",
+      "options": [
+        {
+          "text": "Organize workplaces and bargain collectively",
+          "next": "trade_unionism"
+        },
+        {
+          "text": "Build local power around neighborhood grievances",
+          "next": "community_organizing"
+        },
+        {
+          "text": "Build a large membership party that fights elections and educates its base",
+          "next": "mass_party_building"
+        },
+        {
+          "text": "Rally the people behind a leader or movement against elites",
+          "next": "populist_mobilization"
+        },
+        {
+          "text": "Use consumer and investor pressure to make targets pay a price",
+          "next": "boycott"
+        }
+      ]
+    },
+    {
+      "id": "nbv_r_culture",
+      "text": "What kind of cultural work matters most?",
+      "options": [
+        {
+          "text": "Shaping ideas and common sense so the culture shifts first",
+          "next": "metapolitics"
+        },
+        {
+          "text": "Teaching people to understand and organize from their own experience",
+          "next": "popular_education"
+        },
+        {
+          "text": "Spreading simple, powerful messages through slogans, press, and rallies",
+          "next": "agitation_propaganda"
+        }
+      ]
+    },
+    {
+      "id": "acceleration_strategy"
+    },
+    {
+      "id": "restorationism"
+    },
+    {
+      "id": "reformism"
+    },
+    {
+      "id": "general_strike"
+    },
+    {
+      "id": "dual_power"
+    },
+    {
+      "id": "entryism"
+    },
+    {
+      "id": "revolutionary_vanguardism"
+    },
+    {
+      "id": "spontaneous_insurrection"
+    },
+    {
+      "id": "guerrilla_warfare"
+    },
+    {
+      "id": "coup_detat"
+    },
+    {
+      "id": "mutual_aid"
+    },
+    {
+      "id": "prefigurative_politics"
+    },
+    {
+      "id": "civil_disobedience"
+    },
+    {
+      "id": "secession_exit"
+    },
+    {
+      "id": "strategic_withdrawal"
+    },
+    {
+      "id": "trade_unionism"
+    },
+    {
+      "id": "community_organizing"
+    },
+    {
+      "id": "mass_party_building"
+    },
+    {
+      "id": "populist_mobilization"
+    },
+    {
+      "id": "boycott"
+    },
+    {
+      "id": "metapolitics"
+    },
+    {
+      "id": "popular_education"
+    },
+    {
+      "id": "agitation_propaganda"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # NeoBetterValues artwork
 
-HyperValuesForked incorporates 35 value icons from the supplied [NeoBetterValues distribution](https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197) under its [CC BY-NC-SA 4.0 license](https://github.com/incelibate/NeoBetterValues/blob/c9977070e8d506a2af8ae3cee4726ee89dc9c197/NeoBetterValues-GitHub-Pages.zip). The original icon credits below cover the wider donor set. Value descriptions link to the donor’s references where available.
+HyperValuesForked uses original HyperValues artwork wherever a value already exists. The new Philosophical Values, Ethical Values, and Praxis Ideologies entries use the artwork, definitions, and questionnaire from the supplied [NeoBetterValues distribution](https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197), contributed under CC BY-NC-SA 4.0 with the third-party acknowledgments below. Value descriptions link to the donor’s references where available.
 
 ## Original icon credits
 
