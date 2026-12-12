@@ -85,10 +85,10 @@ function buildTopbar() {
     header.className = 'hv-topbar';
 
     const brand = document.createElement('a');
-    brand.className = 'hv-brand'; brand.href = 'index.html'; brand.setAttribute('aria-label', 'Hypervalues, home');
+    brand.className = 'hv-brand'; brand.href = 'index.html'; brand.setAttribute('aria-label', 'HyperValuesForked, home');
     const logo = document.createElement('span'); logo.className = 'brand-mark'; logo.textContent = 'H'; logo.setAttribute('aria-hidden', 'true');
-    const name = document.createElement('span'); name.textContent = 'Hypervalues';
-    const ver = document.createElement('span'); ver.className = 'hv-ver'; ver.textContent = 'v4.0';
+    const name = document.createElement('span'); name.textContent = 'HyperValuesForked';
+    const ver = document.createElement('span'); ver.className = 'hv-ver'; ver.textContent = 'v5.0 preview';
     brand.append(logo, name, ver);
 
     const nav = document.createElement('nav');
@@ -98,7 +98,7 @@ function buildTopbar() {
         const a = document.createElement('a');
         a.href = href; a.textContent = label;
         if (href.split('#')[0].toLowerCase() === page) a.setAttribute('aria-current', 'page');
-        if (label === 'Start') a.addEventListener('click', () => { try { localStorage.removeItem('hvResultMode'); } catch (e) { /* storage is not available */ } });
+        if (label === 'Start') a.addEventListener('click', () => { try { localStorage.removeItem('hv5_mode'); } catch (e) { /* storage is not available */ } });
         nav.append(a);
     });
 

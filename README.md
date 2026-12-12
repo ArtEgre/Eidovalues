@@ -1,6 +1,18 @@
-# hypervalues
-An original political ideology test using a decision tree architecture to provide nuanced results based on your unique combination of political values.
+# HyperValuesForked 5.0 integration preview
 
-## Attribution and changes
+This branch imports the full [Kia Hypervalues 4.21.1 snapshot](https://github.com/kiatheprogrammr/Hypervalues/tree/448d6f86671851178686b3c17c88296f589f447f), matching the uploaded archive's Git tree, while keeping the complete preceding release under [legacy-4.1/](legacy-4.1/index.html).
 
-HyperValues is a modified version of [NeoValues](https://github.com/neomediavalist/neovalues) by neomediavalist, licensed under [CC BY-NC-SA 4.0](./LICENSE). This version is distributed under the same license.
+The new application includes the philosophy category, expanded political data, Bayesian ranking, ideology matrix, 3D map, custom axes, comparison and tension analysis, share links, image downloads, historical imagery and mobile interface. The original signed Legionarism profile is retained (Regionalism +1.00, no explicit Centralism stance). Its old Representative Democracy opposition is migrated to the three replacement democratic values. Other ideology profiles follow the donor's dataset; the complete original profiles remain in legacy-4.1. The matrix's changed row preserves donor estimates only where they are still unlisted; other rows are the donor snapshot and may need a full regeneration before release.
+
+The new interface is primarily English; the previous multilingual version remains accessible. This is a draft integration, not a production release.
+
+## Attribution
+- [NeoValues by neomediavalist](https://github.com/neomediavalist/neovalues)
+- [HyperValues by hyperzen2773](https://github.com/hyperzen2773/Hypervalues)
+- [Hypervalues by kiatheprogrammr](https://github.com/kiatheprogrammr/Hypervalues), including incorporated contributions from other forks documented in the donor changelog
+- [HyperValuesForked by ArtEgre](https://github.com/ArtEgre/HyperValuesForked)
+
+[CC BY-NC-SA 4.0](LICENSE); see [credits](CREDITS.md), [picture credits](pictures/ATTRIBUTION.md), and the upstream changelog for individual contributors and third-party asset licenses.
+
+## Checks
+Run `node tools/check_pages.js`, `node tools/check_scoring.js`, `node tools/check_matrix.js`, `node tools/check_share.js`, and `node tools/check_axes.js`. The imported CI workflow runs these on pushes and pull requests.

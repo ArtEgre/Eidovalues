@@ -252,8 +252,8 @@ const HVImage = (function () {
         ctx.fillText('H', x + markR, mid + markR * 0.36); ctx.textAlign = 'left';
         const nameX = x + markR * 2 + 18;
         ctx.fillStyle = th.text; ctx.font = font(BOLD, compact ? 52 : 58);
-        ctx.fillText('Hypervalues', nameX, mid + (compact ? 18 : 20));
-        const titleW = ctx.measureText('Hypervalues').width;
+        ctx.fillText('HyperValuesForked', nameX, mid + (compact ? 18 : 20));
+        const titleW = ctx.measureText('HyperValuesForked').width;
         let after = nameX + titleW + 16;
         if (version) {
             ctx.font = font(BOLD, 21);
@@ -263,7 +263,7 @@ const HVImage = (function () {
             ctx.fillStyle = th.dim; ctx.textAlign = 'center'; ctx.fillText(version, after + pillW / 2, mid + 7); ctx.textAlign = 'left';
             after += pillW + 14;
         }
-        if (localStorage.getItem('hvResultMode') === 'custom') {
+        if (localStorage.getItem('hv5_mode') === 'custom') {
             const badgeX = after;
             const badgeY = mid - 17;
             roundRect(ctx, badgeX, badgeY, 112, 34, 17);
@@ -541,7 +541,7 @@ const HVImage = (function () {
         items.forEach((item, i) => {
             const img = document.createElement('img');
             img.src = urls[i];
-            img.alt = 'Your Hypervalues result';
+            img.alt = 'Your HyperValuesForked result';
             img.style.cssText = 'display: block; max-width: 100%; margin: 12px auto; border-radius: 10px; -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto;';
             box.appendChild(img);
         });
