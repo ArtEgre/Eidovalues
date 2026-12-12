@@ -314,17 +314,24 @@ const HVInsights = (function () {
             const info = HVInsights.explain(answers, item.label);
 
             const summary = el('p', 'ins-summary');
-            summary.append(el('strong', '', item.label), ` fits ${W.obj} at ${pct(item.probability)}. `,
-                `${info.toward.length} of ${W.poss} values pull ${W.obj} toward it`,
-                info.away.length ? ` and ${info.away.length} pull ${W.obj} away from it.` : `, and none pull ${W.obj} away.`);
+            summary.append(el('strong', '', item.label), ` · ${pct(item.probability)} match`);
             panel.append(summary);
 
+            const stated = row => row.basis === 'S' || row.basis === 'M';
+            const support = info.toward.filter(row => stated(row) && row.agree > 0);
+            const opposition = info.toward.filter(row => stated(row) && row.agree < 0);
+            const conflicts = info.away.filter(stated);
+            const estimated = [...info.toward, ...info.away].filter(row => row.basis === 'E');
             const noteFor = r => `${W.subj} ${HV.signed(r.agree)}, it ${HV.signed(r.stance)}${r.basis === 'E' ? ' (estimated)' : ''}, ${r.strength} ${r.kind === 'align' ? 'alignment' : 'conflict'}`;
             const columns = el('div', 'ins-columns');
             columns.append(
-                chipGroup(`Pulling ${W.obj} toward it`, info.toward, noteFor, `None of ${W.poss} values lean the same way as this ideology.`, 8),
-                chipGroup(`Pulling ${W.obj} away`, info.away, noteFor, `Nothing ${W.subj} added works against this ideology.`, 8)
+                chipGroup(HVLocale.t('Shared support'), support, noteFor, 'No stated positions with shared support.', 8),
+                chipGroup(HVLocale.t('Shared opposition'), opposition, noteFor, 'No stated positions with shared opposition.', 8),
+                chipGroup(HVLocale.t('Conflicts'), conflicts, noteFor, 'No conflicts on stated positions.', 8)
             );
+            if (estimated.length) {
+                columns.append(chipGroup(HVLocale.t('Estimated positions'), estimated, noteFor, '', 8));
+            }
             panel.append(columns);
 
             if (index > 0) {

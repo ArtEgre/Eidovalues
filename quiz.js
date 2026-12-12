@@ -1,148 +1,198 @@
-// The questions of one category (quiz.html?cat=economics). Getting a value saves it and goes back to
-// the list of categories (results.html).
-const params = new URLSearchParams(window.location.search);
-const category = params.get('cat');
-let currentQuestions = {};
-let currentNodeId = null;
-let nodeStack = [];        // questions already answered, for the back button
+const params = new URLSearchParams(location.search);
+const requestedCategory = params.get('cat');
+const guided = !params.has('cat');
+const progressKey = 'hv5_guidedQuiz';
+const question = document.getElementById('question');
+const buttons = document.getElementById('buttons');
+const categoryPicker = document.getElementById('quiz-category');
+const back = document.getElementById('quiz-back');
+const skipCategory = document.getElementById('quiz-skip');
+const status = document.getElementById('quiz-status');
+const definition = document.getElementById('quiz-definition');
+const valueIcon = document.getElementById('quiz-value-icon');
+const savedRating = document.getElementById('quiz-saved-rating');
+let trees;
+let category;
+let nodes;
+let path = [];
 
-function backToList() {
-  window.location.href = `results.html#cat-${category}`;
-}
+if (guided) HV.setMode('quiz');
+const resultsUrl = 'results.html?mode=' + HV.getMode();
+document.getElementById('quiz-results').href = resultsUrl;
+back.onclick = goBack;
+skipCategory.onclick = advance;
+categoryPicker.onchange = () => openCategory(categoryPicker.value, [], false);
+valueIcon.onerror = () => { valueIcon.hidden = true; };
 
-function showError(message) {
-  document.getElementById('question').innerText = message;
-  const buttonsDiv = document.getElementById('buttons');
-  buttonsDiv.innerHTML = '';
-  buttonsDiv.classList.remove('cards', 'locked', 'multi-column');
-  buttonsDiv.appendChild(makeButton('Back', backToList));
-}
+async function start() {
+  try {
+    const response = await fetch('questions_tree.json?v=nbv-content-1');
+    if (!response.ok) throw new Error('Questionnaire unavailable');
+    trees = await response.json();
 
-fetch('questions_tree.json?v=nbv-content-1')
-  .then(res => {
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    return res.json();
-  })
-  .then(tree => {
-    // hasOwnProperty: keys such as "constructor" or "__proto__" must not count as categories
-    if (!category || !Object.prototype.hasOwnProperty.call(tree, category)) {
-      window.location.replace('results.html');
+    if (!guided && !categories.includes(requestedCategory)) {
+      location.replace(resultsUrl);
       return;
     }
-    tree[category].forEach(q => currentQuestions[q.id] = q);
-    renderNode(currentQuestions[tree[category][0].id]);
-  })
-  .catch(() => {
-    showError('Could not load the questions. Check your connection and try again.');
-  });
-
-function makeButton(text, onClick) {
-  const btn = document.createElement('button');
-  btn.innerText = text;
-  btn.onclick = onClick;
-  return btn;
+    const saved = guided ? readProgress() : null;
+    const initial = guided ? (saved?.category || categories[0]) : requestedCategory;
+    for (const id of categories) {
+      categoryPicker.add(new Option(HVLocale.category(id, categoryTitles[id]), id));
+    }
+    document.getElementById('quiz-overview').hidden = false;
+    categoryPicker.hidden = !guided;
+    document.getElementById('quiz-category-name').hidden = guided;
+    openCategory(initial, saved?.path);
+  } catch {
+    question.textContent = HVLocale.t('Could not load the questions. Check your connection and try again.');
+    buttons.replaceChildren(makeButton('Retry', () => location.reload()));
+  }
 }
 
-// an answer is a card: hover or focus lifts it forward in white, a click confirms it and the others fade
-function makeCard(text, index, color, onChoose) {
-  const btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'answer-card'; btn.style.setProperty('--i', index);
-  if (color) btn.style.setProperty('--card-accent', color);
-  const key = document.createElement('span'); key.className = 'card-key'; key.textContent = String(index + 1); key.setAttribute('aria-hidden', 'true');
-  const label = document.createElement('span'); label.className = 'card-text'; label.textContent = text;
-  btn.append(key, label);
-  btn.onclick = () => {
-    const wrap = btn.parentElement;
-    if (wrap.classList.contains('locked')) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { onChoose(); return; }
-    wrap.classList.add('locked'); btn.classList.add('chosen');
-    wrap.querySelectorAll('button').forEach(button => { button.disabled = true; });
-    wrap.querySelectorAll('.answer-card').forEach(other => { if (other !== btn) other.classList.add('faded'); });
-    setTimeout(onChoose, 420);
-  };
-  return btn;
+function readProgress() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(progressKey));
+    return categories.includes(saved?.category) && Array.isArray(saved.path) ? saved : null;
+  } catch {
+    return null;
+  }
 }
 
-function renderNode(node) {
-  if (!node) { showError('This question is missing. Please go back.'); return; }
-  currentNodeId = node.id;
-  const buttonsDiv = document.getElementById('buttons');
-  buttonsDiv.innerHTML = '';
-  const questionEl = document.getElementById('question');
-  questionEl.innerText = HVLocale.question(node.text || '');
-  questionEl.tabIndex = -1;
-  ensureKeyboardHint(buttonsDiv);
-
-  buttonsDiv.classList.add('cards');
-  buttonsDiv.classList.remove('locked', 'multi-column');
-
-  node.options.forEach((opt, index) => {
-    const btn = makeCard(HVLocale.question(opt.text), index, opt.color, () => selectOption(opt.next));
-    if (index < 9) btn.setAttribute('aria-keyshortcuts', String(index + 1));
-    buttonsDiv.appendChild(btn);
-  });
-
-  const back = makeButton(nodeStack.length ? 'Previous Question' : 'Back', previousQuestion);
-  back.setAttribute('aria-keyshortcuts', 'ArrowLeft Backspace');
-  buttonsDiv.appendChild(back);
-  questionEl.focus({ preventScroll: true });   // the new question is read out
+function writeProgress(progress) {
+  if (!guided) return;
+  try {
+    if (progress) sessionStorage.setItem(progressKey, JSON.stringify(progress));
+    else sessionStorage.removeItem(progressKey);
+  } catch { /* Navigation still works for the open page. */ }
 }
 
-// a line under the answers that tells keyboard users about the shortcuts (hidden on touch screens)
-function ensureKeyboardHint(buttonsDiv) {
-  if (document.getElementById('keyboard-hint')) return;
-  const hint = document.createElement('p');
-  hint.id = 'keyboard-hint';
-  hint.className = 'kb-hint';
-  hint.textContent = 'Keyboard: press 1 to 9 to choose an answer, Left arrow or Backspace to go back.';
-  buttonsDiv.insertAdjacentElement('afterend', hint);
+function openCategory(id, savedPath = [], focusQuestion = true) {
+  category = id;
+  const tree = trees[id];
+  nodes = new Map(tree.map(node => [node.id, node]));
+  path = [tree[0].id];
+  for (const next of savedPath.slice(1)) {
+    const previous = nodes.get(path.at(-1));
+    if (!nodes.has(next) || path.includes(next) || !previous.options?.some(option => option.next === next)) break;
+    path.push(next);
+  }
+  render(focusQuestion);
+}
+
+function makeButton(label, action, className = '') {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = className;
+  button.textContent = HVLocale.t(label);
+  button.onclick = action;
+  return button;
+}
+
+function render(focusQuestion = true) {
+  const node = nodes.get(path.at(-1));
+  const index = categories.indexOf(category);
+  const title = HVLocale.category(category, categoryTitles[category]);
+  const step = document.getElementById('quiz-step');
+  const progress = document.getElementById('quiz-progress');
+  categoryPicker.value = category;
+  document.getElementById('quiz-category-name').textContent = title;
+  step.hidden = progress.hidden = !guided;
+  step.textContent = HVLocale.t('Category {current} of {total}')
+    .replace('{current}', index + 1).replace('{total}', categories.length);
+  progress.max = categories.length;
+  progress.value = index + 1;
+  status.textContent = '';
+  buttons.replaceChildren();
+  buttons.className = '';
+  valueIcon.hidden = definition.hidden = savedRating.hidden = true;
+  skipCategory.hidden = !guided || !node.options;
+  back.textContent = HVLocale.t(path.length > 1 ? 'Previous Question' : 'Back');
+
+  if (node.options) {
+    question.textContent = HVLocale.question(node.text);
+    buttons.className = 'quiz-options';
+    node.options.forEach((option, index) => {
+      const button = makeButton(HVLocale.question(option.text), () => {
+        path.push(option.next);
+        render();
+      }, 'answer-card');
+      if (index < 9) button.setAttribute('aria-keyshortcuts', String(index + 1));
+      buttons.append(button);
+    });
+  } else {
+    renderRating(node.id);
+  }
+  writeProgress({ category, path });
+  if (focusQuestion) question.focus();
+}
+
+function renderRating(value) {
+  const previous = HV.loadAnswers()[category]?.find(item => item.value === value);
+  question.textContent = HV.nameOf(category, value);
+  const text = HVLocale.description(value, descriptions[value] || '');
+  const firstSentence = typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(HVLocale.lang, { granularity: 'sentence' }).segment(text)[Symbol.iterator]().next().value?.segment
+    : text;
+  definition.textContent = firstSentence?.trim() || '';
+  definition.hidden = !definition.textContent;
+  valueIcon.src = getValueIconPath(category, value);
+  valueIcon.hidden = false;
+  savedRating.hidden = !previous;
+  if (previous) savedRating.textContent = HVLocale.t('Saved rating') + ' ' + HV.signed(previous.agree);
+
+  buttons.className = 'quiz-rating';
+  for (const [label, rating] of [['Match', 1], ['Neutral', 0], ['Opposite', -1]]) {
+    buttons.append(makeButton(label, () => saveValue(value, rating), 'quiz-rate'));
+  }
+  buttons.append(makeButton(previous ? 'Keep saved rating' : 'Skip', advance, 'quiz-skip-value'));
+}
+
+function saveValue(value, rating) {
+  const answers = HV.loadAnswers();
+  const values = answers[category] || (answers[category] = []);
+  const existing = values.find(item => item.value === value);
+  if (existing) existing.agree = rating;
+  else values.push({ value, agree: rating });
+  if (HV.saveAnswers(answers)) advance();
+  else status.textContent = HVLocale.t('Could not save your changes. Browser storage may be unavailable.');
+}
+
+function advance() {
+  if (!guided) {
+    location.href = resultsUrl + '#cat-' + category;
+    return;
+  }
+  const next = categories[categories.indexOf(category) + 1];
+  if (next) openCategory(next);
+  else {
+    writeProgress(null);
+    location.href = resultsUrl;
+  }
+}
+
+function goBack() {
+  if (path.length > 1) {
+    path.pop();
+    render();
+  } else if (guided && categories.indexOf(category) > 0) {
+    openCategory(categories[categories.indexOf(category) - 1]);
+  } else {
+    location.href = guided ? 'Instruction.html' : resultsUrl;
+  }
 }
 
 document.addEventListener('keydown', event => {
-  if (event.ctrlKey || event.metaKey || event.altKey || !currentQuestions[currentNodeId] || document.querySelector('.hv-palette, #buttons.locked') || event.target?.matches?.('input, textarea, select, [contenteditable=true]')) return;
-  const buttons = document.querySelectorAll('#buttons button');
-  const options = (currentQuestions[currentNodeId].options || []).length;
-  if (/^[1-9]$/.test(event.key)) {
-    const number = Number(event.key);
-    if (number <= options && buttons[number - 1]) { event.preventDefault(); buttons[number - 1].click(); }
+  if (!nodes || event.ctrlKey || event.metaKey || event.altKey || event.defaultPrevented ||
+      document.querySelector('.hv-palette') || event.target?.matches('input, textarea, select, [contenteditable=true]')) return;
+  if (/^[1-9]$/.test(event.key) && buttons.classList.contains('quiz-options')) {
+    const option = buttons.children[Number(event.key) - 1];
+    if (!option) return;
+    event.preventDefault();
+    option.click();
   } else if (event.key === 'ArrowLeft' || event.key === 'Backspace') {
-    if (buttons.length) { event.preventDefault(); buttons[buttons.length - 1].click(); }
+    event.preventDefault();
+    goBack();
   }
 });
 
-function selectOption(nextId) {
-  nodeStack.push(currentNodeId);
-  const node = currentQuestions[nextId];
-  if (!node) {
-    nodeStack.pop();
-    showError('This question is missing. Please go back.');
-    return;
-  }
-  if (!node.options) {
-    addValue(node.id);
-  } else {
-    renderNode(node);
-  }
-}
-
-function addValue(valueId) {
-  const answers = HV.loadAnswers();
-  const list = answers[category] || (answers[category] = []);
-  const existing = list.find(item => item.value === valueId);
-  if (!existing) {
-    list.push({ value: valueId, agree: 1 });
-  } else if (!(existing.agree > 0)) {
-    // picked again after being marked neutral or opposite: it now matches
-    existing.agree = 1;
-  }
-  if (!HV.saveAnswers(answers)) { showError('Could not save your changes. Browser storage may be unavailable.'); return; }
-  backToList();
-}
-
-function previousQuestion() {
-  if (nodeStack.length) {
-    renderNode(currentQuestions[nodeStack.pop()]);
-  } else {
-    backToList();
-  }
-}
+start();

@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HyperValuesForked</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=guided-quiz-1">
+    <link rel="stylesheet" href="guided-quiz.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <script src="locale-data.js?v=nbv-content-1"></script>
-    <script src="locale.js?v=5.1.0"></script>
+    <script src="locale-data.js?v=guided-quiz-1"></script>
+    <script src="locale.js?v=guided-quiz-1"></script>
     <script src="theme.js?v=5.1.0"></script>
     <script src="linebreak.js"></script>
 </head>
@@ -15,11 +16,9 @@
     <div class="main-container">
         <div class="title-container">
             <h1>HyperValuesForked</h1>
-            <span class="version-text">v5.3.2 · Quick value ratings</span>
+            <span class="version-text">v5.4.0 · Guided quiz</span>
             <span id="custom-badge" style="display:none; margin-left:8px; padding:5px 10px; border-radius:999px; background:var(--accent-soft); color:var(--text-primary); font-size:0.75rem; font-weight:700; letter-spacing:1px;">CUSTOM</span>
         </div>
-
-        <div id="values-container" class="category-list"></div>
 
         <div id="results-panel" class="results-panel" style="display: none;">
             <div id="label"></div>
@@ -28,6 +27,21 @@
                 <div id="closest-list"></div>
             </div>
         </div>
+
+        <nav class="quiz-results-nav" aria-label="Quiz actions">
+            <a id="resume-quiz" href="quiz.html?mode=quiz">Continue quiz</a>
+            <a href="#review-ratings">Review ratings</a>
+        </nav>
+        <p id="empty-results" class="intro-text" hidden>No rated values yet.</p>
+        <div id="explain-panel" class="ins-section" style="display: none;"></div>
+        <section id="review-ratings" class="ratings-review" aria-labelledby="ratings-heading">
+            <h2 id="ratings-heading">Your values</h2>
+            <div id="values-container" class="category-list"></div>
+        </section>
+
+        <div id="radar-panel" class="ins-section" style="display: none;"></div>
+        <div id="map-panel" class="ins-section" style="display: none;"></div>
+        <div id="ideology-map" class="ins-section" style="display: none;"></div>
 
         <section class="description-box" aria-labelledby="saved-profiles-title">
             <h2 id="saved-profiles-title">Saved profiles</h2>
@@ -40,10 +54,6 @@
             <p id="profiles-status" role="status" aria-live="polite"></p>
             <div id="saved-profiles-list"></div>
         </section>
-        <div id="explain-panel" class="ins-section" style="display: none;"></div>
-        <div id="radar-panel" class="ins-section" style="display: none;"></div>
-        <div id="map-panel" class="ins-section" style="display: none;"></div>
-        <div id="ideology-map" class="ins-section" style="display: none;"></div>
 
         <div class="button-container">
             <button id="clear-button" style="display: none;">Clear all</button>
@@ -72,11 +82,12 @@
     <script src="pictures.js"></script>
     <script src="ideology_matrix.js?v=nbv-content-1"></script>
     <script src="ideology_history.js"></script>
-    <script src="ideology_map_3d.js"></script>
+    <script src="ideology_map_3d.js?v=guided-quiz-1"></script>
     <script src="scoring.js?v=positive-first-1"></script>
     <script src="share.js"></script>
     <script src="profiles.js"></script>
-    <script src="insights.js?v=positive-first-1"></script>
+    <script src="insights.js?v=guided-quiz-1"></script>
+    <script src="value-rating.js?v=guided-quiz-1"></script>
     <script src="share_image.js?v=nbv-artwork-1"></script>
     <script>
         let answers = HV.loadAnswers();
@@ -84,6 +95,7 @@
         document.getElementById('custom-badge').style.display = isCustomResult() ? 'inline-flex' : 'none';
 
         const byId = id => document.getElementById(id);
+        byId('resume-quiz').hidden = isCustomResult();
 
         function makeTile(href, title) {
             const tile = document.createElement('a');
@@ -135,10 +147,37 @@
                     agree.className = 'result-agree';
                     agree.textContent = HV.signed(item.agree);
 
-                    tile.appendChild(img);
-                    tile.appendChild(name);
-                    tile.appendChild(agree);
-                    flex.appendChild(tile);
+                    tile.append(img, name, agree);
+                    const card = document.createElement('article');
+                    card.className = 'result-rating-card';
+                    const editor = document.createElement('details');
+                    const summary = document.createElement('summary');
+                    summary.textContent = HVLocale.t('Edit rating');
+                    summary.setAttribute('aria-label', HVLocale.t('Edit rating for {value}')
+                        .replace('{value}', HV.nameOf(category, item.value)));
+                    editor.append(summary);
+                    editor.addEventListener('toggle', () => {
+                        if (!editor.open || editor.children.length > 1) return;
+                        editor.append(makeValueRating(item.agree, value => {
+                            if (!updateRating(category, item.value, value)) return false;
+                            agree.textContent = HV.signed(value);
+                            img.style.boxShadow = `0 0 0 3px var(--bg-color), 0 0 0 6px ${HV.ringColor(value)}`;
+                            tile.title = `${HV.nameOf(category, item.value)}: ${HV.signed(value)}`;
+                            return true;
+                        }));
+                        const remove = document.createElement('button');
+                        remove.type = 'button';
+                        remove.className = 'result-unanswer';
+                        remove.textContent = HVLocale.t('Leave unanswered');
+                        remove.onclick = () => {
+                            if (!updateRating(category, item.value, null)) return;
+                            card.remove();
+                            add.focus();
+                        };
+                        editor.append(remove);
+                    });
+                    card.append(tile, editor);
+                    flex.appendChild(card);
                 });
 
                 const add = makeTile(`${isCustomResult() ? 'pick' : 'quiz'}.html?cat=${category}`);
@@ -156,6 +195,29 @@
             });
         }
 
+        function updateRating(category, id, rating) {
+            const fresh = HV.loadAnswers();
+            const entry = fresh[category]?.find(item => item.value === id);
+            if (!entry) {
+                alert(HVLocale.t('This value was removed in another tab. Reopen your results to edit it.'));
+                return false;
+            }
+            if (rating === null) {
+                fresh[category] = fresh[category].filter(item => item.value !== id);
+                if (!fresh[category].length) delete fresh[category];
+            } else {
+                entry.agree = rating;
+            }
+            if (!HV.saveAnswers(fresh)) {
+                alert(HVLocale.t('Could not save your changes. Browser storage may be unavailable.'));
+                return false;
+            }
+            answers = fresh;
+            renderResults();
+            fitNames();
+            return true;
+        }
+
         // Best match and the next closest matches (scoring lives in scoring.js)
         function renderResults() {
             const panel = byId('results-panel');
@@ -169,6 +231,7 @@
 
             const touched = categories.some(category => answers[category]);
             panel.style.display = touched ? '' : 'none';
+            byId('empty-results').hidden = touched;
             byId('clear-button').style.display = touched ? '' : 'none';
             byId('download-row').style.display = touched ? '' : 'none';
             byId('share-row').style.display = touched ? '' : 'none';
@@ -286,6 +349,9 @@
             }
             if (!HV.saveAnswers({})) { alert('Could not save your changes. Browser storage may be unavailable.'); return; }
             answers = {};
+            if (!isCustomResult()) {
+                try { sessionStorage.removeItem('hv5_guidedQuiz'); } catch { /* Storage is optional. */ }
+            }
             renderSavedProfiles();
             render();
         };
