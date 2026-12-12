@@ -188,3 +188,7 @@ No obsolete paths are reintroduced. Historical photographs are not included in t
 ## Browser cache handling
 
 The active application uses `?v=nv40-047c9ea` on value-icon requests and affected script URLs to avoid stale cached copies. The browser regression test requests the restored Conservatism SVG and verifies its original Git blob hash.
+
+## Subsequent requested asset replacements
+
+The user supplied later versions for eleven active icons, including Conservatism, Paleoconservatism and Minarchism. These intentionally supersede their earlier restored versions. See [ICON_REFRESH.md](ICON_REFRESH.md) for verified new hashes. All unrelated original assets remain unchanged.

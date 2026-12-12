@@ -304,3 +304,7 @@ Fork-only choices are placed in their closest upstream question using the previo
 ## Encoding and cache review
 
 Recovered 24 remaining Ukrainian/Russian strings whose copied UTF-8 bytes had been misread as Windows-1252 and nonbreaking-space bytes normalized to ordinary spaces. No remaining matching mojibake signatures were found in the active localization catalog. The quiz data URL is release-versioned so browser caches do not retain the prior question tree.
+
+## Follow-up icon refresh
+
+All eleven supplied replacements are installed under existing stable value IDs. The three republic icons are mapped to the existing democratic-system filenames; see [ICON_REFRESH.md](ICON_REFRESH.md).

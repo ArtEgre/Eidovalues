@@ -212,3 +212,7 @@ Coinciding assets now use the original NeoValues 4.0 files, including values sub
 ## Live NeoValues content integration (5.1)
 
 User-supplied public exports from [NeoValues.app](https://neovalues.app/) dated 12 December 2026: original source question tree and seven dictionaries, additional catalog data and definitions, eight supplied SVG files. The original source notices for the new icons are retained in `data.js`; this is not an independent license audit. The upstream data's unweighted assignments are adapted to the weighted fork; prior weights are preserved. See [integration report](LIVE_INTEGRATION.md).
+
+## Supplied icon refresh
+
+Eleven new user-supplied SVGs supersede the corresponding active icons, including Conservatism, Paleoconservatism and Minarchism. The source metadata is updated from the supplied NeoValues live catalog; prior asset credit tables remain historical. See [verified icon refresh manifest](ICON_REFRESH.md).
