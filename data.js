@@ -653,7 +653,7 @@ const ideologies = {
         nation: ["religious_nationalism", "romantic_nationalism", "cultural_nationalism"],
         foreign: ["irredentism", "Imperialism"],
         social_control: "regimentalism",
-        territorial_organization: "centralism"
+        territorial_organization: "regionalism"
     },
     "Peronism": {
         economics: ["dirigisme", "social_corporatism"],
@@ -4076,7 +4076,7 @@ const ideologyScores = {
     "Ecofascism": "conservationism:0.8|environmentalism:0.8|ethnic_nationalism:0.8|ethical_statism:0.6|Isolationism:0.6|industrialism:-0.7|laissez_faire:-0.7|Cosmopolitanism:-1|Globalism:-1|civil_liberalism:-0.8|dirigisme:1|reactionaryism:1|primitivism:1|totalism:1",
     "Sorelianism": "syndicalism:1|representative_democracy:-1|laissez_faire:-1|civil_liberalism:-0.8|state_socialism:-0.7|hierarchical_communism:1|alternative_modernism:1|ethical_statism:1|cultural_nationalism:1|Realpolitik:1",
     "Rexism": "corporatism:1|religious_traditionalism:0.9|religious_authoritarianism:0.6|religious_nationalism:0.6|armed_neutrality:0.5|representative_democracy:-1|civil_liberalism:-0.9|communization:-1",
-    "Legionarism": "religious_nationalism:1|alternative_modernism:1|ethical_statism:1|corporatism:0.7|regimentalism:1|centralism:0.5|social_corporatism:1|romantic_nationalism:1|constitutional:0.5|syndicalism:1|guild_socialism:0.5|cultural_nationalism:1|irredentism:1|Imperialism:0.5|religious_traditionalism:0.5|religious_authoritarianism:0.5|conservatism:-1|traditionalist_conservatism:-1|reactionaryism:-1|secular_humanism:-1|feudalism:-1|absolute:-1|representative_democracy:-1|laissez_faire:-1|meritocracy:1|syndicracy:1|racial_nationalism:-1",
+    "Legionarism": "religious_nationalism:1|alternative_modernism:1|ethical_statism:1|corporatism:0.7|regimentalism:1|regionalism:1|social_corporatism:1|romantic_nationalism:1|constitutional:0.5|syndicalism:1|guild_socialism:0.5|cultural_nationalism:1|irredentism:1|Imperialism:0.5|religious_traditionalism:0.5|religious_authoritarianism:0.5|conservatism:-1|traditionalist_conservatism:-1|reactionaryism:-1|secular_humanism:-1|feudalism:-1|absolute:-1|representative_democracy:-1|laissez_faire:-1|meritocracy:1|syndicracy:1|racial_nationalism:-1",
     "Techno-Fascism": "transhumanism:0.8|reactionary_modernism:0.6|corporatism:0.5|ethical_statism:0.7|cultural_nationalism:0.6|Imperialism:0.5|civil_liberalism:-1|representative_democracy:-1",
     "National Solidarity": "yellow_socialism:0.7|autocracy:0.6|cultural_nationalism:0.7|laissez_faire:-0.9|communization:-0.9|civil_liberalism:-0.8|reactionary_modernism:1|Imperialism:1",
     "Cosmist Vanguardism": "extropianism:0.8|transhumanism:0.7|prometheanism:0.6|state_capitalism:1|alternative_modernism:1|ethical_statism:1|pan_nationalism:1",
