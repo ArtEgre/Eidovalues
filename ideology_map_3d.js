@@ -35,7 +35,10 @@ const HV3DMap = (() => {
     return node;
   }
 
+  const resizeCleanup = new WeakMap();
+
   function render(host, options = {}) {
+    resizeCleanup.get(host)?.();
     host.innerHTML = ''; host.classList.add('ideology-map-wrap');
     const title = el('h2', 'ins-heading', '3D ideology map');
     const intro = el('p', 'ins-intro', 'Drag to rotate. Scroll, pinch or use the + and − buttons to zoom. Hover over an ideology (or tap it) to see its description and history, and click it to open its page. The axes run from socialism to capitalism, libertarianism to authoritarianism, and progressivism to conservatism.');
@@ -228,7 +231,14 @@ const HV3DMap = (() => {
     reset.onclick = () => { yaw = -.62; pitch = .42; zoom = 1; clearPinned(); };
     save.onclick = () => { const a = document.createElement('a'); a.download = 'hypervalues-ideology-map.png'; a.href = canvas.toDataURL('image/png'); a.click(); };
     paint();
-    if ('ResizeObserver' in window) new ResizeObserver(paint).observe(canvas); else addEventListener('resize', paint);
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(paint);
+      observer.observe(canvas);
+      resizeCleanup.set(host, () => observer.disconnect());
+    } else {
+      addEventListener('resize', paint);
+      resizeCleanup.set(host, () => removeEventListener('resize', paint));
+    }
   }
   return { render };
 })();

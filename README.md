@@ -1,4 +1,4 @@
-# HyperValuesForked 5.3.2
+# HyperValuesForked 5.4.0
 
 This branch imports the full [Kia Hypervalues 4.21.1 snapshot](https://github.com/kiatheprogrammr/Hypervalues/tree/448d6f86671851178686b3c17c88296f589f447f), matching the uploaded archive's Git tree, while keeping the complete preceding release under [legacy-4.1/](legacy-4.1/index.html).
 
@@ -40,3 +40,7 @@ The update adds 95 profiles and 30 values, keeping existing signed stances and u
 ## Positive-first ranking (5.3.1)
 
 When you answer with positive ratings, ranking starts with how strongly an ideology shares that support. Its unanswered opposition positions stay out of the positive-fit calculation. Matching explicit opposition, conflicts, and neutral ratings refine close matches. Together these adjustments can scale an ideology's likelihood by at most a factor of two in either direction. If you enter only negative or neutral ratings, the signed probability model uses those ratings as the available evidence.
+
+## Guided quiz (5.4)
+
+Start opens a guided questionnaire across all 12 categories. Each path ends at a value preview and a choice to rate it or skip. The category picker lets you revisit any category, and progress resumes in the same tab. The results page supports editing or leaving a value unanswered directly on its card.

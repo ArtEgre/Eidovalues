@@ -49,12 +49,36 @@ async function run(){
   for (const category of ['philosophy', 'ethical_values', 'praxis_ideologies']) {
     await visit(page,'quiz.html?cat='+category+'&mode=quiz');
     for (let step=0; step<8 && page.url().includes('quiz.html'); step++) {
-      await page.locator('#buttons .answer-card').first().click();
+      await page.locator('#buttons .answer-card, #buttons .quiz-rate').first().click();
     }
     await page.waitForURL(/results\.html/);
     assert(await page.evaluate(cat => HV.loadAnswers().hasOwnProperty(cat), category));
   }
   await page.evaluate(() => HV.saveAnswers({}));
+  await visit(page,'Instruction.html');
+  await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.waitForURL(/quiz\.html\?mode=quiz/);
+  await page.getByText('Category 1 of 12',{exact:true}).waitFor();
+  await page.locator('#buttons .answer-card').first().click();
+  const subquestion = await page.locator('#question').innerText();
+  await page.reload();
+  await page.getByRole('heading',{name:subquestion,exact:true}).waitFor();
+  await page.getByRole('link',{name:'View results',exact:true}).click();
+  await page.getByText('No rated values yet.').waitFor();
+  await page.getByRole('link',{name:'Continue quiz',exact:true}).click();
+  await page.getByRole('heading',{name:subquestion,exact:true}).waitFor();
+  await page.getByRole('button',{name:'Skip category',exact:true}).click();
+  await page.getByText('Category 2 of 12',{exact:true}).waitFor();
+  assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().economics),undefined);
+  await page.getByLabel('Quiz category').selectOption('praxis_ideologies');
+  await page.getByText('Category 12 of 12',{exact:true}).waitFor();
+  await page.locator('#buttons .answer-card').first().click();
+  while (await page.locator('#buttons .answer-card').count()) {
+    await page.locator('#buttons .answer-card').first().click();
+  }
+  await page.getByRole('button',{name:'Skip',exact:true}).click();
+  await page.waitForURL(/results\.html/);
+  assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().praxis_ideologies),undefined);
   await visit(page,'index.html');
   assert(await page.locator('#hv-language').count(),'Language control missing');
   assert.strictEqual(await page.locator('h1').innerText(),'HyperValuesForked');
@@ -122,17 +146,33 @@ async function run(){
   await page.getByText('Explore other HyperValues positions in this category',{exact:true}).click();
   await page.getByText('Tax unimproved land values, retail consumption, or foreign imports',{exact:true}).click();
   await page.getByText('Protect domestic industries and producers through tariffs, import restrictions, subsidies and other trade barriers',{exact:true}).click();
+  await page.getByRole('button',{name:'Match',exact:true}).click();
   await page.waitForURL(/results\.html/);assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().resource_management[0].value),'protectionism');
   await visit(page,'quiz.html?cat=resource_management&mode=quiz');
   await page.getByText('Taxing or sharing wealth and public assets more directly',{exact:true}).click();
   await page.getByText('An annual tax on large accumulated wealth',{exact:true}).click();
+  await page.getByRole('button',{name:'Neutral',exact:true}).click();
   await page.waitForURL(/results\.html/);
-  assert(await page.evaluate(()=>HV.loadAnswers().resource_management.some(item=>item.value==='wealth_tax')));
+  assert(await page.evaluate(()=>HV.loadAnswers().resource_management.some(item=>item.value==='wealth_tax'&&item.agree===0)));
+  await page.getByLabel('Edit rating for Wealth Tax').click();
+  const inline = page.locator('.result-rating-card').filter({has:page.getByLabel('Edit rating for Wealth Tax')});
+  await inline.getByRole('radio',{name:'Match'}).check();
+  assert(await page.evaluate(()=>HV.loadAnswers().resource_management.some(item=>item.value==='wealth_tax'&&item.agree===1)));
+  await page.getByRole('heading',{name:/Shared support/}).waitFor();
+  await inline.getByRole('button',{name:'Leave unanswered'}).click();
+  assert(!(await page.evaluate(()=>HV.loadAnswers().resource_management.some(item=>item.value==='wealth_tax'))));
   await visit(page,'description.html?id=Network%20State&type=ideology');
   assert.match(await page.locator('#ideology-title').innerText(),/NETWORK STATE/);
   assert(await page.locator('a[data-basis="S"]').count());
   await second.close();
   await page.setViewportSize({width:375,height:812});
+  await visit(page,'quiz.html?mode=quiz');
+  for (let category=1; category<=12; category++) {
+    await page.getByText('Category '+category+' of 12',{exact:true}).waitFor();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+3));
+    await page.getByRole('button',{name:'Skip category',exact:true}).click();
+  }
+  await page.waitForURL(/results\.html\?mode=quiz/);
   await visit(page,'description.html?id=regionalism&cat=territorial_organization&edit=1&mode=custom');
   const dimensions = await page.getByRole('radio').evaluateAll(options =>
     options.map(option => ({ width: option.offsetWidth, height: option.offsetHeight })));

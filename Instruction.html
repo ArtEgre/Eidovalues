@@ -6,15 +6,15 @@
     <title>HyperValuesForked</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <script src="locale-data.js?v=value-rating-1"></script>
-    <script src="locale.js?v=5.1.0"></script>
+    <script src="locale-data.js?v=guided-quiz-1"></script>
+    <script src="locale.js?v=guided-quiz-1"></script>
     <script src="theme.js?v=5.1.0"></script>
     <script defer src="data.js?v=nbv-content-1"></script>
 </head>
 <body>
     <div class="main-container">
     <div class="question-container">
-        <h2 id="question">Choose a category, click "Add new value", and answer its questions. You can add several values per category. Click a value to rate it as Opposite, Neutral, or Match. Your closest ideologies update as you go.</h2>
+        <h2 id="question">Work through 12 categories. Follow the questions to a value, then rate it Match, Neutral, or Opposite. Skip anything you want to leave unanswered. You can view your results at any time.</h2>
     </div>
     
     <div id="buttons">
@@ -28,7 +28,7 @@
         function startQuiz() {
             const mode = customMode ? 'custom' : 'quiz';
             try { sessionStorage.setItem('hv5_mode', mode); } catch (e) { /* URL carries the selected mode */ }
-            location.href = 'results.html?mode=' + mode;
+            location.href = customMode ? 'results.html?mode=custom' : 'quiz.html?mode=quiz';
         }
     </script>
 </body>

@@ -3,24 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz</title>
+    <title>Quiz · HyperValuesForked</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="guided-quiz.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <script src="locale-data.js?v=nbv-content-1"></script>
-    <script src="locale.js?v=5.1.0"></script>
+    <script src="locale-data.js?v=guided-quiz-1"></script>
+    <script src="locale.js?v=guided-quiz-1"></script>
     <script src="theme.js?v=5.1.0"></script>
 </head>
-<body>
-    <div class="main-container">
-        <div class="question-container">
-            <h2 id="question"></h2>
+<body class="guided-quiz">
+    <main class="main-container">
+        <div class="quiz-flow">
+            <section id="quiz-overview" class="quiz-overview" hidden>
+                <div class="quiz-location">
+                    <label class="sr-only" for="quiz-category">Quiz category</label>
+                    <select id="quiz-category"></select>
+                    <span id="quiz-category-name" hidden></span>
+                    <span id="quiz-step" aria-live="polite"></span>
+                </div>
+                <progress id="quiz-progress" aria-labelledby="quiz-step" max="12" value="0"></progress>
+            </section>
+            <section class="quiz-card" aria-labelledby="question">
+                <img id="quiz-value-icon" alt="" hidden>
+                <h1 id="question" tabindex="-1">Loading questions…</h1>
+                <p id="quiz-definition" hidden></p>
+                <p id="quiz-saved-rating" hidden></p>
+                <div id="buttons"></div>
+                <p id="quiz-status" role="status"></p>
+            </section>
+            <nav class="quiz-navigation" aria-label="Quiz navigation">
+                <button id="quiz-back" type="button">Back</button>
+                <button id="quiz-skip" type="button" hidden>Skip category</button>
+                <a id="quiz-results" href="results.html?mode=quiz">View results</a>
+            </nav>
         </div>
-
-        <div id="buttons"></div>
-
-        <script src="data.js?v=nbv-content-1"></script>
-        <script src="scoring.js?v=positive-first-1"></script>
-        <script src="quiz.js?v=nbv-content-1"></script>
-    </div>
+    </main>
+    <script src="value-icons.js?v=nbv-content-1"></script>
+    <script src="data.js?v=nbv-content-1"></script>
+    <script src="scoring.js?v=positive-first-1"></script>
+    <script src="quiz.js?v=guided-quiz-1"></script>
 </body>
 </html>

@@ -1,3 +1,5 @@
+let ratingControlCount = 0;
+
 function makeValueRating(initial, saveRating) {
   const group = document.createElement('fieldset');
   group.className = 'value-rating';
@@ -8,7 +10,8 @@ function makeValueRating(initial, saveRating) {
   choices.className = 'value-rating-choices';
   const previous = document.createElement('p');
   previous.className = 'value-rating-previous';
-  previous.id = 'saved-value-rating';
+  const controlId = 'value-rating-' + ++ratingControlCount;
+  previous.id = controlId + '-saved';
   group.setAttribute('aria-describedby', previous.id);
 
   let rating = initial;
@@ -20,7 +23,7 @@ function makeValueRating(initial, saveRating) {
     const label = document.createElement('label');
     const input = document.createElement('input');
     input.type = 'radio';
-    input.name = 'value-rating';
+    input.name = controlId;
     input.value = String(value);
 
     const caption = document.createElement('span');
