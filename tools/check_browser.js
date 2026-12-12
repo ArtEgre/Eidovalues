@@ -80,9 +80,27 @@ async function run(){
   const second=await context.newPage();watch(second);await visit(second,'results.html?mode=quiz');
   assert.strictEqual(await second.evaluate(()=>HV.getMode()),'quiz');assert.strictEqual(await page.evaluate(()=>HV.getMode()),'custom');
   assert.strictEqual(await second.evaluate(()=>HV.loadAnswers().territorial_organization),undefined);
+  await page.evaluate(() => {
+    const answers = HV.loadAnswers();
+    answers.territorial_organization[0].agree = 0.7;
+    HV.saveAnswers(answers);
+  });
   await page.locator('#cat-territorial_organization a').filter({has:page.locator('img[src="icons/territorial_organization/regionalism.svg?v=nbv-content-1"]')}).click();
-  await page.locator('input[type=range]').waitFor();await page.locator('input[type=range]').evaluate(el=>{el.value='70';el.dispatchEvent(new Event('input',{bubbles:true}));});
-  assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().territorial_organization[0].agree),.7);
+  const rating = page.getByRole('group', {name:'How much does this value match you?'});
+  await rating.getByText('Saved rating +0.70').waitFor();
+  const savedRating = () => page.evaluate(() => HV.loadAnswers().territorial_organization[0].agree);
+  assert.strictEqual(await savedRating(), 0.7);
+  assert.strictEqual(await rating.locator(':checked').count(), 0);
+  await rating.getByRole('radio', {name:'Opposite'}).check();
+  assert.strictEqual(await savedRating(), -1);
+  await rating.getByRole('radio', {name:'Opposite'}).press('ArrowRight');
+  assert.strictEqual(await savedRating(), 0);
+  assert(await rating.getByRole('radio', {name:'Neutral'}).isChecked());
+  await page.reload();
+  assert(await rating.getByRole('radio', {name:'Neutral'}).isChecked());
+  await rating.getByRole('radio', {name:'Match'}).check();
+  assert.strictEqual(await savedRating(), 1);
+  assert(!(await rating.getByText('Saved rating').isVisible()));
   await visit(page,'description.html?id=Legionarism&type=ideology');
   assert.strictEqual(await page.locator('#stance-filter').inputValue(),'stated');
   assert(await page.locator('a[data-basis="S"]').count()>0);assert.strictEqual(await page.locator('a[data-basis="E"]').count(),0);
@@ -115,6 +133,10 @@ async function run(){
   assert(await page.locator('a[data-basis="S"]').count());
   await second.close();
   await page.setViewportSize({width:375,height:812});
+  await visit(page,'description.html?id=regionalism&cat=territorial_organization&edit=1&mode=custom');
+  const dimensions = await page.getByRole('radio').evaluateAll(options =>
+    options.map(option => ({ width: option.offsetWidth, height: option.offsetHeight })));
+  assert(dimensions.length === 3 && dimensions.every(({ width, height }) => width >= 44 && height >= 44));
   for(const file of ['index.html','results.html?mode=custom','values.html','compare.html#m=i','axes.html','description.html?id=Legionarism&type=ideology']){
     await visit(page,file);
     const geometry=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,header:[...document.querySelectorAll('.classic-tools .hv-search,.hv-language-control,.theme-toggle-corner')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.right]})}));

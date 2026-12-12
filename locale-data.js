@@ -1507,6 +1507,10 @@ const HV_LOCALE_DATA = {
       "Which of these additional positions fits your view?": "Яка з цих додаткових позицій відповідає вашому погляду?"
     },
     "ui": {
+      "Pick values directly and rate them as Opposite, Neutral, or Match. Your custom profile is saved separately from your quiz.": "Вибирайте цінності безпосередньо й оцінюйте їх як «Протилежність», «Нейтрально» або «Збіг». Власний профіль зберігається окремо від тесту.",
+      "How much does this value match you?": "Наскільки ця цінність вам підходить?",
+      "Saved rating": "Збережена оцінка",
+      "Choose a category, click \"Add new value\", and answer its questions. You can add several values per category. Click a value to rate it as Opposite, Neutral, or Match. Your closest ideologies update as you go.": "Оберіть категорію, натисніть «Додати цінність» і відповідайте на питання. Можна додати кілька цінностей у кожній категорії. Натисніть цінність і виберіть «Протилежність», «Нейтрально» або «Збіг». Найближчі ідеології оновлюються автоматично.",
       "Start": "Почати",
       "Values": "Цінності",
       "Ideologies": "Ідеології",
@@ -1604,8 +1608,6 @@ const HV_LOCALE_DATA = {
       "Party or movement": "Партія або рух",
       "Flag": "Прапор",
       "Some new questions, descriptions and advanced tools remain in English; unchanged source translations are used where available.": "Деякі нові питання, описи й розширені інструменти залишаються англійською; наявні незмінені переклади використано.",
-      "You will see a list of categories. In each one, click \"Add new value\" and answer its questions with your opinion. You can add several values per category and click any value to say how much it matches you, from -1 (opposite) to +1 (match). Your closest ideologies update as you go.": "Оберіть категорію, натисніть «Додати цінність» і відповідайте на питання. Можна додати кілька цінностей у кожній категорії та оцінити згоду від −1 до +1. Найближчі ідеології оновлюються автоматично.",
-      "Pick values directly and adjust their signed weights. Your custom profile is saved separately from your quiz.": "Вибирайте цінності безпосередньо та налаштовуйте їхню вагу. Власний профіль зберігається окремо від тесту.",
       "Save a named set of values on this browser, then restore or delete it later.": "Збережіть набір цінностей під назвою в цьому браузері, щоб відновити або видалити його пізніше.",
       "Stated": "Заявлено",
       "Estimated": "Оцінка",
@@ -3130,6 +3132,10 @@ const HV_LOCALE_DATA = {
       "Which of these additional positions fits your view?": "Какая из этих дополнительных позиций соответствует вашему взгляду?"
     },
     "ui": {
+      "Pick values directly and rate them as Opposite, Neutral, or Match. Your custom profile is saved separately from your quiz.": "Выбирайте ценности напрямую и ставьте оценку «Противоположность», «Нейтрально» или «Совпадение». Свой профиль сохраняется отдельно от теста.",
+      "How much does this value match you?": "Насколько эта ценность вам близка?",
+      "Saved rating": "Сохранённая оценка",
+      "Choose a category, click \"Add new value\", and answer its questions. You can add several values per category. Click a value to rate it as Opposite, Neutral, or Match. Your closest ideologies update as you go.": "Выберите категорию, нажмите «Добавить ценность» и ответьте на вопросы. В каждой категории можно добавить несколько ценностей. Нажмите на ценность и выберите «Противоположность», «Нейтрально» или «Совпадение». Ближайшие идеологии обновляются автоматически.",
       "Start": "Начать",
       "Values": "Ценности",
       "Ideologies": "Идеологии",
@@ -3227,8 +3233,6 @@ const HV_LOCALE_DATA = {
       "Party or movement": "Партия или движение",
       "Flag": "Флаг",
       "Some new questions, descriptions and advanced tools remain in English; unchanged source translations are used where available.": "Некоторые новые вопросы, описания и расширенные инструменты остаются на английском; используются доступные неизменённые переводы.",
-      "You will see a list of categories. In each one, click \"Add new value\" and answer its questions with your opinion. You can add several values per category and click any value to say how much it matches you, from -1 (opposite) to +1 (match). Your closest ideologies update as you go.": "Выберите категорию, нажмите «Добавить ценность» и ответьте на вопросы. Можно добавить несколько ценностей в каждой категории и оценить согласие от −1 до +1. Ближайшие идеологии обновляются автоматически.",
-      "Pick values directly and adjust their signed weights. Your custom profile is saved separately from your quiz.": "Выбирайте ценности напрямую и настройте их веса. Свой профиль сохраняется отдельно от теста.",
       "Save a named set of values on this browser, then restore or delete it later.": "Сохраните набор ценностей под именем в этом браузере, чтобы восстановить или удалить его позже.",
       "Stated": "Заявлено",
       "Estimated": "Оценка",
@@ -4753,6 +4757,10 @@ const HV_LOCALE_DATA = {
       "Which of these additional positions fits your view?": "Welche dieser zusätzlichen Positionen entspricht Ihrer Ansicht?"
     },
     "ui": {
+      "Pick values directly and rate them as Opposite, Neutral, or Match. Your custom profile is saved separately from your quiz.": "Wähle Werte direkt und bewerte sie mit „Gegenteil“, „Neutral“ oder „Übereinstimmung“. Dein eigenes Profil wird getrennt vom Test gespeichert.",
+      "How much does this value match you?": "Wie sehr entspricht dir dieser Wert?",
+      "Saved rating": "Gespeicherte Bewertung",
+      "Choose a category, click \"Add new value\", and answer its questions. You can add several values per category. Click a value to rate it as Opposite, Neutral, or Match. Your closest ideologies update as you go.": "Wähle eine Kategorie, klicke auf „Wert hinzufügen“ und beantworte die Fragen. Pro Kategorie kannst du mehrere Werte hinzufügen. Klicke einen Wert an und wähle „Gegenteil“, „Neutral“ oder „Übereinstimmung“. Die ähnlichsten Ideologien werden laufend aktualisiert.",
       "Start": "Start",
       "Values": "Werte",
       "Ideologies": "Ideologien",
@@ -4850,8 +4858,6 @@ const HV_LOCALE_DATA = {
       "Party or movement": "Partei oder Bewegung",
       "Flag": "Flagge",
       "Some new questions, descriptions and advanced tools remain in English; unchanged source translations are used where available.": "Einige neue Fragen, Beschreibungen und erweiterte Funktionen bleiben auf Englisch; vorhandene unveränderte Übersetzungen werden verwendet.",
-      "You will see a list of categories. In each one, click \"Add new value\" and answer its questions with your opinion. You can add several values per category and click any value to say how much it matches you, from -1 (opposite) to +1 (match). Your closest ideologies update as you go.": "Wähle eine Kategorie, klicke auf „Wert hinzufügen“ und beantworte die Fragen. Mehrere Werte pro Kategorie sind möglich; bewerte deine Zustimmung von −1 bis +1. Die ähnlichsten Ideologien werden laufend aktualisiert.",
-      "Pick values directly and adjust their signed weights. Your custom profile is saved separately from your quiz.": "Wähle Werte direkt und passe ihre Gewichtung an. Dein eigenes Profil wird getrennt vom Test gespeichert.",
       "Save a named set of values on this browser, then restore or delete it later.": "Speichere einen benannten Wertesatz in diesem Browser, um ihn später wiederherzustellen oder zu löschen.",
       "Stated": "Angegeben",
       "Estimated": "Geschätzt",
@@ -6376,6 +6382,10 @@ const HV_LOCALE_DATA = {
       "Which of these additional positions fits your view?": "¿Cuál de estas posturas adicionales se acerca a tu opinión?"
     },
     "ui": {
+      "Pick values directly and rate them as Opposite, Neutral, or Match. Your custom profile is saved separately from your quiz.": "Selecciona valores directamente y califícalos como Opuesto, Neutral o Coincidencia. Tu perfil personalizado se guarda por separado del test.",
+      "How much does this value match you?": "¿Cuánto te identifica este valor?",
+      "Saved rating": "Valoración guardada",
+      "Choose a category, click \"Add new value\", and answer its questions. You can add several values per category. Click a value to rate it as Opposite, Neutral, or Match. Your closest ideologies update as you go.": "Elige una categoría, pulsa «Añadir valor» y responde las preguntas. Puedes añadir varios valores por categoría. Pulsa un valor y elige «Opuesto», «Neutral» o «Coincidencia». Las ideologías más cercanas se actualizan automáticamente.",
       "Start": "Comenzar",
       "Values": "Valores",
       "Ideologies": "Ideologías",
@@ -6473,8 +6483,6 @@ const HV_LOCALE_DATA = {
       "Party or movement": "Partido o movimiento",
       "Flag": "Bandera",
       "Some new questions, descriptions and advanced tools remain in English; unchanged source translations are used where available.": "Algunas preguntas, descripciones y herramientas nuevas siguen en inglés; se usan traducciones de origen cuando coinciden.",
-      "You will see a list of categories. In each one, click \"Add new value\" and answer its questions with your opinion. You can add several values per category and click any value to say how much it matches you, from -1 (opposite) to +1 (match). Your closest ideologies update as you go.": "Elige una categoría, pulsa «Añadir valor» y responde las preguntas. Puedes añadir varios valores por categoría y valorar tu acuerdo de −1 a +1. Las ideologías más cercanas se actualizan automáticamente.",
-      "Pick values directly and adjust their signed weights. Your custom profile is saved separately from your quiz.": "Selecciona valores directamente y ajusta sus pesos. Tu perfil personalizado se guarda por separado del test.",
       "Save a named set of values on this browser, then restore or delete it later.": "Guarda un conjunto de valores con nombre en este navegador para restaurarlo o eliminarlo más tarde.",
       "Stated": "Explícito",
       "Estimated": "Estimado",
@@ -6493,6 +6501,13 @@ const HV_LOCALE_DATA = {
   },
   "fi": {
     "ui": {
+      "Pick values directly and rate them as Opposite, Neutral, or Match. Your custom profile is saved separately from your quiz.": "Valitse arvot suoraan ja arvioi ne valitsemalla ”Vastakkainen”, ”Neutraali” tai ”Vastaa”. Oma profiilisi tallennetaan erillään testistä.",
+      "How much does this value match you?": "Kuinka hyvin tämä arvo vastaa näkemystäsi?",
+      "Saved rating": "Tallennettu arvio",
+      "Choose a category, click \"Add new value\", and answer its questions. You can add several values per category. Click a value to rate it as Opposite, Neutral, or Match. Your closest ideologies update as you go.": "Valitse luokka, paina ”Lisää arvo” ja vastaa kysymyksiin. Voit lisätä useita arvoja jokaiseen luokkaan. Paina arvoa ja valitse ”Vastakkainen”, ”Neutraali” tai ”Vastaa”. Lähimmät ideologiat päivittyvät automaattisesti.",
+      "Opposite": "Vastakkainen",
+      "Neutral": "Neutraali",
+      "Match": "Vastaa",
       "Start": "Aloita",
       "Values": "Arvot",
       "Ideologies": "Ideologiat",
@@ -7396,6 +7411,13 @@ const HV_LOCALE_DATA = {
   },
   "sq": {
     "ui": {
+      "Pick values directly and rate them as Opposite, Neutral, or Match. Your custom profile is saved separately from your quiz.": "Zgjidh vlerat drejtpërdrejt dhe vlerësoji si «E kundërt», «Asnjanëse» ose «Përputhet». Profili yt i personalizuar ruhet veçmas nga testi.",
+      "How much does this value match you?": "Sa përputhet me ty kjo vlerë?",
+      "Saved rating": "Vlerësimi i ruajtur",
+      "Choose a category, click \"Add new value\", and answer its questions. You can add several values per category. Click a value to rate it as Opposite, Neutral, or Match. Your closest ideologies update as you go.": "Zgjidh një kategori, kliko «Shto vlerë» dhe përgjigju pyetjeve. Mund të shtosh disa vlera për kategori. Kliko një vlerë dhe zgjidh «E kundërt», «Asnjanëse» ose «Përputhet». Ideologjitë më të afërta përditësohen gjatë përgjigjeve.",
+      "Opposite": "E kundërt",
+      "Neutral": "Asnjanëse",
+      "Match": "Përputhet",
       "Start": "Fillo",
       "Values": "Vlerat",
       "Ideologies": "Ideologjitë",
