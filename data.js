@@ -1,4 +1,3 @@
-// Ordered by how much a category alone narrows down the ideologies (measured with the scoring model in scoring.js)
 const categories = [
     "economics",
     "technology",
@@ -67,7 +66,9 @@ const resultsMapping = {
         "ghent_system": "Ghent System",
         "national_distributism": "National Distributism",
         "social_credit": "Social Credit",
-        "cyberunionism": "Cyberunionism"
+        "cyberunionism": "Cyberunionism",
+        "barter_trade": "Barter Trade",
+        "integral_humanism": "Integral Humanism"
     },
     "resource_management": {
         "Voluntaryism": "Voluntaryism",
@@ -82,7 +83,9 @@ const resultsMapping = {
         "collective_distribution": "Collective Distribution",
         "regressive_taxation": "Regressive Taxation",
         "state_enterprise_revenue": "State Enterprise Revenue",
-        "circulus": "Circulus"
+        "circulus": "Circulus",
+        "negative_income_taxation": "Negative Income Taxation",
+        "tributary_system": "Tributary System"
     },
     "culture": {
         "postmodernism": "Postmodernism",
@@ -138,7 +141,9 @@ const resultsMapping = {
         "semi_presidential_democracy": "Semi-Presidential Democracy",
         "presidential_democracy": "Presidential Democracy",
         "kratocracy": "Kratocracy",
-        "noocracy": "Noocracy"
+        "noocracy": "Noocracy",
+        "anocracy": "Anocracy",
+        "scientocracy": "Scientocracy"
     },
     "nation": {
         "Cosmopolitanism": "Cosmopolitanism",
@@ -153,7 +158,8 @@ const resultsMapping = {
         "romantic_nationalism": "Romantic Nationalism",
         "civilizationism": "Civilizationism",
         "multiculturalism": "Multiculturalism",
-        "individualism": "Individualism"
+        "individualism": "Individualism",
+        "dynastic_loyalty": "Dynastic Loyalty"
     },
     "foreign": {
         "Isolationism": "Isolationism",
@@ -169,7 +175,8 @@ const resultsMapping = {
         "pacifism": "Pacifism",
         "mercantilism": "Mercantilism",
         "containment": "Containment",
-        "neo_colonialism": "Neo-Colonialism"
+        "neo_colonialism": "Neo-Colonialism",
+        "settlerism": "Settlerism"
     },
     "technology": {
         "primitivism": "Primitivism",
@@ -201,7 +208,8 @@ const resultsMapping = {
         "regimentalism": "Regimentalism",
         "totalism": "Totalism",
         "retributivism": "Retributivism",
-        "reputationalism": "Reputationalism"
+        "reputationalism": "Reputationalism",
+        "rehabilitationism": "Rehabilitationism"
     },
     "territorial_organization": {
         "municipalism": "Municipalism",
@@ -285,7 +293,10 @@ const ideologyGroups = {
         "Paetel's National Bolshevism",
         "Monarcho-Syndicalism",
         "Chilean National Socialism",
-        "Combinationism"
+        "Combinationism",
+        "Revolutionary Nationalism",
+        "Dattopanti Hindutva",
+        "Maximalist Revisionism"
     ],
     "Reactionary": [
         "Volkism",
@@ -307,7 +318,11 @@ const ideologyGroups = {
         "Right-State Liberalism",
         "Monarquia Syndicalista",
         "Serenissimism",
-        "Korwinizm"
+        "Korwinizm",
+        "Platonism",
+        "Legitimism",
+        "Inca Socialism",
+        "Kahanism"
     ],
     "Conservative": [
         "National Conservatism",
@@ -338,7 +353,12 @@ const ideologyGroups = {
         "Reform Gaullism",
         "Paleoconservatism",
         "Putinism",
-        "Post-Soviet Autocracy"
+        "Post-Soviet Autocracy",
+        "Jacksonianism",
+        "Monroeism",
+        "Revisionist Zionism",
+        "Religious Zionism",
+        "Zogism"
     ],
     "Centrist": [
         "Radicalism",
@@ -355,7 +375,10 @@ const ideologyGroups = {
         "Catholic Social Teaching",
         "Bleeding-Heart Authoritarianism",
         "Austro-Corporatism",
-        "Davos System"
+        "Davos System",
+        "Social Authoritarianism",
+        "Social Credit",
+        "Ballism"
     ],
     "Centre-Left": [
         "Nordic Model",
@@ -381,7 +404,8 @@ const ideologyGroups = {
         "Left Kemalism",
         "Longism",
         "Czechoslovak National Socialism",
-        "Social Credit Theory"
+        "Social Credit Theory",
+        "Nolism"
     ],
     "Liberal": [
         "Classical Liberalism",
@@ -407,7 +431,9 @@ const ideologyGroups = {
         "Techno-Social Liberalism",
         "Liberal Imperialism",
         "Liberal Meritocracy",
-        "Warsaw Positivism"
+        "Warsaw Positivism",
+        "State Liberalism",
+        "General Zionism"
     ],
     "Socialist": [
         "Christian Socialism",
@@ -429,7 +455,9 @@ const ideologyGroups = {
         "Ujamaa",
         "Lerouxism",
         "Veblenism",
-        "Owenism"
+        "Owenism",
+        "Saint-Simonianism",
+        "Labor Zionism"
     ],
     "Marxist": [
         "Italian Left Communism",
@@ -500,7 +528,9 @@ const ideologyGroups = {
         "Minarcho-Avaritionism",
         "Libertarian Helveticism",
         "Yarvinism",
-        "Landianism"
+        "Landianism",
+        "Friedmanism",
+        "Hayekism"
     ],
     "Left-Anarchist": [
         "Anarcho-Syndicalism",
@@ -560,7 +590,9 @@ const ideologyGroups = {
         "Burgundian System",
         "Russian Imperial Cult",
         "Anarcho-Fascism",
-        "Neo-Crapitalism"
+        "Neo-Crapitalism",
+        "Gay Techno-Fascism",
+        "Kraterocracy"
     ]
 };
 
@@ -1120,7 +1152,31 @@ const labelMapping = {
     "utopian_socialism|social_progressivism|communalism|communitarianism|pacifism|civil_libertarianism": "Owenism",
     "laissez_faire|flat_taxation|reactionaryism|absolute|cultural_nationalism|Non_Interventionism|legal_moralism|decentralised_unitarism": "Korwinizm",
     "paternalistic_capitalism|Progressive_Taxation|conservative_liberalism|constitutional|civic_nationalism|pacifism|industrialism|civic_paternalism": "Warsaw Positivism",
-    "social_credit|organic_democracy|communitarianism|Non_Interventionism|post_industrialism|subsidiarity": "Social Credit Theory"
+    "social_credit|organic_democracy|communitarianism|Non_Interventionism|post_industrialism|subsidiarity": "Social Credit Theory",
+    "guild_socialism|syndicalism|market_socialism|Progressive_Taxation|Confiscatory_Taxation|reactionary_modernism|alternative_modernism|referendum_democracy|councilism|communalism|syndicracy|ethnic_nationalism|pan_nationalism|racial_nationalism|romantic_nationalism|Internationalism|alter_globalism|irredentism|securitism|disciplinarianism|regimentalism|federalism|regionalism|subsidiarity": "Revolutionary Nationalism",
+    "social_market|social_solidarity_economy|dirigisme|Progressive_Taxation|state_enterprise_revenue|civil_liberalism|progressive_conservatism|autocracy|anocracy|civic_nationalism|cultural_nationalism|Realpolitik|armed_neutrality|instrumentalism|industrialism|civic_paternalism|securitism|disciplinarianism|regionalism|centralism": "Social Authoritarianism",
+    "ordnungspolitik|residualism|flat_taxation|Progressive_Taxation|progressivism|autocracy|civic_nationalism|Globalism|instrumentalism|retributivism|centralism|hypercentralism": "State Liberalism",
+    "corporatocracy|Voluntaryism|regressive_taxation|progressivism|technocracy|neocameralism|civic_nationalism|neo_colonialism|transhumanism|civil_libertarianism|patchwork": "Gay Techno-Fascism",
+    "integral_humanism|tariff_funding|religious_traditionalism|syndicracy|civilizationism|alter_globalism|conservationism|civic_paternalism|legal_moralism|regionalism": "Dattopanti Hindutva",
+    "feudalism|perennial_traditionalism|noocracy|communitarianism|regimentalism|centralism": "Platonism",
+    "social_credit|tariff_funding|flat_taxation|conservatism|presidential_democracy|semi_presidential_democracy|parliamentary_democracy|cultural_nationalism|Non_Interventionism|legal_moralism|federalism": "Social Credit",
+    "laissez_faire|corporatocracy|tributary_system|amoralism|kratocracy|Tribalism|egoism|Realpolitik|Imperialism|neo_colonialism|retributivism|hypercentralism|suzerainty|patchwork": "Kraterocracy",
+    "feudalism|cameralism|reactionaryism|religious_traditionalism|absolute|dynastic_loyalty|Non_Interventionism|legal_moralism|regionalism|centralism": "Legitimism",
+    "laissez_faire|free_market_distributism|tariff_funding|conservatism|presidential_democracy|semi_presidential_democracy|parliamentary_democracy|civic_nationalism|cultural_nationalism|settlerism|agrarianism|civil_libertarianism|federalism": "Jacksonianism",
+    "laissez_faire|tariff_funding|conservative_liberalism|presidential_democracy|semi_presidential_democracy|parliamentary_democracy|civic_nationalism|neo_colonialism|federalism": "Monroeism",
+    "laissez_faire|negative_income_taxation|civil_liberalism|minarchism|civic_nationalism|Globalism|civil_libertarianism|federalism": "Friedmanism",
+    "utopian_socialism|secular_humanism|technocracy|scientocracy|Cosmopolitanism|Internationalism|industrialism|centralism": "Saint-Simonianism",
+    "barter_trade|tributary_system|religious_traditionalism|absolute|dynastic_loyalty|Imperialism|agrarianism|regimentalism|centralism": "Inca Socialism",
+    "state_socialism|social_corporatism|agrarian_socialism|collective_distribution|state_enterprise_revenue|social_progressivism|secular_humanism|presidential_democracy|semi_presidential_democracy|parliamentary_democracy|civic_nationalism|cultural_nationalism|settlerism|agrarianism|industrialism|civic_paternalism|centralism": "Labor Zionism",
+    "ordnungspolitik|residualism|laissez_faire|flat_taxation|conservative_liberalism|liberal_conservatism|conservatism|presidential_democracy|semi_presidential_democracy|parliamentary_democracy|cultural_nationalism|settlerism|disciplinarianism|centralism": "Revisionist Zionism",
+    "social_market|paternalistic_capitalism|Progressive_Taxation|religious_traditionalism|presidential_democracy|semi_presidential_democracy|parliamentary_democracy|religious_nationalism|settlerism|legal_moralism|regionalism|centralism": "Religious Zionism",
+    "social_market|paternalistic_capitalism|ordnungspolitik|residualism|laissez_faire|flat_taxation|Progressive_Taxation|civil_liberalism|secular_humanism|presidential_democracy|semi_presidential_democracy|parliamentary_democracy|civic_nationalism|cultural_nationalism|settlerism|civil_libertarianism": "General Zionism",
+    "corporatism|reactionary_modernism|alternative_modernism|ethical_statism|autocracy|romantic_nationalism|settlerism|centralism|hypercentralism": "Maximalist Revisionism",
+    "paternalistic_capitalism|free_market_distributism|flat_taxation|religious_traditionalism|theocracy|religious_authoritarianism|religious_nationalism|ethnic_nationalism|settlerism|legal_moralism|centralism|suzerainty": "Kahanism",
+    "basic_income_capitalism|mixed_lvt|flat_taxation|civil_liberalism|conservative_liberalism|minarchism|civic_nationalism|Globalism|civil_libertarianism|confederalism|federalism": "Hayekism",
+    "social_market|social_distributism|Progressive_Taxation|conservative_liberalism|parliamentary_democracy|ethnic_nationalism|irredentism|agrarianism|civil_libertarianism|centralism": "Ballism",
+    "state_capitalism|dirigisme|tariff_funding|flat_taxation|progressive_conservatism|semi_constitutional|cultural_nationalism|Realpolitik|armed_neutrality|industrialism|centralism": "Zogism",
+    "social_distributism|agrarian_socialism|Progressive_Taxation|social_progressivism|parliamentary_democracy|civic_nationalism|pacifism|agrarianism": "Nolism"
 };
 
 const labelColors = {
@@ -1412,7 +1468,31 @@ const labelColors = {
     "Owenism": "#e08369",
     "Korwinizm": "#8b1a1a",
     "Warsaw Positivism": "#d9a441",
-    "Social Credit Theory": "#2e8b57"
+    "Social Credit Theory": "#2e8b57",
+    "Revolutionary Nationalism": "#59202cff",
+    "Social Authoritarianism": "#4b5d78",
+    "State Liberalism": "#3d6b99",
+    "Gay Techno-Fascism": "#9b2c7d",
+    "Dattopanti Hindutva": "#ff7800ff",
+    "Platonism": "#3b426e",
+    "Social Credit": "#2b7a58",
+    "Kraterocracy": "#4d1919",
+    "Legitimism": "#23396b",
+    "Jacksonianism": "#3c4d73",
+    "Monroeism": "#284b7a",
+    "Friedmanism": "#c9a227",
+    "Saint-Simonianism": "#8f3a4a",
+    "Inca Socialism": "#8c2d19",
+    "Labor Zionism": "#b8292f",
+    "Revisionist Zionism": "#1b3f8b",
+    "Religious Zionism": "#2c4c7e",
+    "General Zionism": "#3b7eb8",
+    "Maximalist Revisionism": "#4a2525",
+    "Kahanism": "#8c6d14",
+    "Hayekism": "#5c92bd",
+    "Ballism": "#8c232c",
+    "Zogism": "#6e1b26",
+    "Nolism": "#b5333a"
 };
 
 const descriptions = {
@@ -1903,11 +1983,42 @@ const descriptions = {
     "structuralism": "A philosophical approach holding that things, people and meanings are defined by the underlying structures and relations they belong to, not by their isolated nature or individual intentions. Developed in linguistics, anthropology and sociology by thinkers such as Saussure and Lévi-Strauss, it explains society and culture through systems of rules, signs, roles and institutions that shape individual choices.",
     "Korwinizm": "The ideology of the Polish politician Janusz Korwin-Mikke: radical economic liberalism and a minimal state combined with monarchism, social conservatism and open scepticism of democracy. It wants almost no taxes, regulation or welfare, a unitary Poland in which most power is left to local government, and a king or other non-democratic head of state in place of mass democratic politics.",
     "Warsaw Positivism": "A Polish intellectual movement that followed the failed January Uprising of 1863, led by writers such as Aleksander Świętochowski, Bolesław Prus and Eliza Orzeszkowa. It rejected armed insurrection and romantic nationalism in favour of \"organic work\" and \"work at the foundations\": education, science, economic modernisation and gradual social reform, with a secular, rationalist outlook and a civic duty to lift up the poor.",
-    "Social Credit Theory": "Douglas Social Credit is an economic ideology developed by C.H. Douglas that argues modern industrial economies inherently fail to distribute enough purchasing power to consumers to buy the total goods produced. To bridge this gap without causing inflation or relying on private bank debt, the theory proposes that the state issue debt-free money directly to citizens as a \"National Dividend\" and subsidize retail prices through a \"Just Price\" mechanism. Ultimately, it seeks to decentralize economic power, free individuals from compulsory wage labor as automation increases, and align financial systems with the real productive capacity of society"
+    "Social Credit Theory": "Douglas Social Credit is an economic ideology developed by C.H. Douglas that argues modern industrial economies inherently fail to distribute enough purchasing power to consumers to buy the total goods produced. To bridge this gap without causing inflation or relying on private bank debt, the theory proposes that the state issue debt-free money directly to citizens as a \"National Dividend\" and subsidize retail prices through a \"Just Price\" mechanism. Ultimately, it seeks to decentralize economic power, free individuals from compulsory wage labor as automation increases, and align financial systems with the real productive capacity of society",
+    "barter_trade": "A non-monetary economic system in which goods and services are exchanged directly for other goods and services without the use of currency, credit instruments, or financial intermediaries.",
+    "integral_humanism": "A Hindu nationalist 'Third Way' economic doctrine articulated by Deendayal Upadhyaya and elaborated by labor leader Dattopant Thengadi. Rejecting both Western laissez-faire capitalism and Marxist state socialism as materialist extremes, it subordinates economic activity to moral duty (Dharma), advocating decentralized small-scale production, economic self-reliance (Swadeshi), worker co-partnership without class conflict, and the upliftment of society's poorest members (Antyodaya).",
+    "negative_income_taxation": "A tax system in which individuals earning below a set income threshold receive direct cash supplements from the government rather than paying taxes, tapering off as earnings rise until transitioning into standard positive income taxation above the threshold.",
+    "tributary_system": "A hierarchical extraction system common in ancient and medieval empires in which subjects surrender wealth, goods, or manpower to local lords, who in turn remit a portion upward to regional rulers and imperial authorities, creating a bottom-up, regressive flow of resources.",
+    "anocracy": "A hybrid political regime that blends autocratic executive power with democratic institutions and competitive elections. Characterized by concentrated leadership alongside partial political pluralism, contested legislatures, and constrained civil liberties, it occupies the middle ground between full democracy and consolidated dictatorship.",
+    "scientocracy": "A system of governance in which public policy and legislation are grounded directly in the scientific method, empirical data, and peer-reviewed consensus. Distinct from technocracy's rule by technical managers and engineers, it subordinates political decision-making to rigorous scientific verification and falsifiable evidence.",
+    "dynastic_loyalty": "A pre-national framework in which political belonging and allegiance are defined by personal fealty to a hereditary monarch, royal house, or local lord rather than membership in an abstract nation-state.",
+    "settlerism": "An expansionist foreign policy holding that a country must extend its culture and population by conquering and settling territory, disenfranchising, forcibly assimilating, or displacing the existing population.",
+    "rehabilitationism": "A law-and-order approach that prioritizes reforming offenders and preventing recidivism through therapy, medical treatment, education, or structured labor rather than punitive retaliation.",
+    "Revolutionary Nationalism": "A radical, anti-imperialist Third Position current that fuses national liberation and pan-national solidarity with anti-capitalist, worker-controlled socialism. Rejecting both corporate globalization and rigid bureaucratic centralism, it favors decentralized syndicates, worker guilds, participatory self-rule, and social transformation toward an alternative, non-bourgeois modernity.",
+    "Social Authoritarianism": "A governance model that pairs autocratic executive rule with comprehensive social welfare, paternalistic public order, and state-guided economic development. Associated with Bismarckian statecraft and developmentalist regimes, it uses social security and rising living standards to maintain national stability and preempt radical revolution.",
+    "State Liberalism": "An authoritarian ideology that combines market-oriented capitalism and globalist integration with a centralized, autocratic state dedicated to enforcing progressive social norms. Rejecting democratic populism as an obstacle to modernization, it uses strict state control and punitive law enforcement to suppress reactionary opposition and reshape society from above.",
+    "Gay Techno-Fascism": "A joke ideology coined by political commentator Hasan Piker to satirize tech billionaire Peter Thiel. It combines Thiel's open homosexuality and LGBT advocacy with radical anti-democratic elitism, transhumanist life-extension, laissez-faire megacorporate monopolies, and Palantir-style mass surveillance.",
+    "Dattopanti Hindutva": "A Hindu nationalist Third Position ideology formulated by Indian trade unionist and RSS ideologue Dattopant Thengadi, founder of the Bharatiya Mazdoor Sangh. Rejecting both Western capitalism and Soviet communism, it adapts Integral Humanism to labor politics under the maxim \"industrialize the nation, nationalize the labor, and laborize the industry,\" advocating Swadeshi economic self-reliance, occupational representation, and Third World solidarity against corporate globalization.",
+    "Platonism": "A classical political philosophy derived from Plato's Republic that advocates governance by rigorously educated philosopher-kings. Organizing society into a harmonious hierarchy of rulers, guardians, and producers, it subordinates private wealth and individual desire to civic virtue, communal discipline, and the contemplation of eternal truth.",
+    "Social Credit": "A distributive monetary-reform ideology based on the economic theories of C. H. Douglas and popularized as a political movement in Western Canada. Seeking to eliminate chronic consumer debt without abolishing private property, it pairs debt-free national dividends and compensated price discounts with social conservatism and provincial autonomy.",
+    "Kraterocracy": "A radical political doctrine holding that sovereignty and legitimacy belong exclusively to those strong enough to seize and maintain power by force. Rejecting universal rights, egalitarianism, and conventional morality as illusions of the weak, it celebrates unrestrained domination, tribute extraction, and Darwinian conquest.",
+    "Legitimism": "A counter-revolutionary royalist doctrine originating in nineteenth-century France that grounds political authority in unbroken hereditary succession and divine-right monarchy. Rejecting popular sovereignty and modern nationalism alike, it defines the political community through sacred allegiance to the rightful ruling dynasty and traditional provincial liberties.",
+    "Jacksonianism": "A nineteenth-century American frontier-populist political tradition associated with President Andrew Jackson. Championing universal white male suffrage, agrarian independence, and continental settler expansion, it opposes central banking, chartered monopolies, and entrenched federal elites in favor of majoritarian democracy and decentralized federalism.",
+    "Monroeism": "A United States hemispheric foreign-policy doctrine rooted in the 1823 Monroe Doctrine and its subsequent corollaries. Originally framed to oppose European recolonization of the Americas, it evolved into an assertion of exclusive regional hegemony maintained through corporate economic leverage, diplomatic spheres of influence, and periodic military intervention.",
+    "Friedmanism": "A free-market monetarist school of political economy associated with Chicago School economist Milton Friedman. Advocating deregulation, free trade, rule-bound monetary policy, and minimal government, it proposes replacing complex bureaucratic welfare programs with a streamlined negative income tax to establish a universal cash floor without distorting market prices.",
+    "Saint-Simonianism": "An early nineteenth-century French industrial-utopian philosophy founded by Henri de Saint-Simon. Holding that modern society should be organized around productive labor and scientific progress rather than feudal privilege or partisan politics, it envisions a rationally planned industrial order led by scientists, engineers, scholars, and productive industrialists for the uplift of the working class.",
+    "Inca Socialism": "The pre-Columbian Andean political and economic system of the Tawantinsuyu Empire, later analyzed by thinkers such as Louis Baudin and José Carlos Mariátegui. Operating a vast agrarian state without currency or private markets, it combined divine dynastic rule and hierarchical labor tribute (mit'a) with communal land tenure (ayllu), direct barter, and state-managed food storehouses.",
+    "Labor Zionism": "The left-wing pioneer current of the Zionist movement, led by figures such as Ber Borochov, Berl Katznelson, and David Ben-Gurion. Holding that Jewish national revival required creating a productive agrarian and industrial working class, it built collective kibbutzim, cooperative moshavim, and the Histadrut labor federation alongside state-led economic development.",
+    "Revisionist Zionism": "A right-wing nationalist current founded by Ze'ev Jabotinsky in opposition to the socialist leadership of the Zionist Organization. Advocating free-market private enterprise over class struggle, territorial maximalism across both banks of the Jordan River, mass settlement, and an uncompromising military \"Iron Wall\" doctrine, it formed the ideological foundation of the Herut and Likud parties.",
+    "Religious Zionism": "An ideology uniting Orthodox Jewish observance with modern political Zionism, shaped by thinkers such as Yitzchak Yaacov Reines and Rabbi Abraham Isaac Kook. Viewing the return to and settlement of the biblical Land of Israel as a sacred religious duty and the beginning of messianic redemption, it combines democratic statehood with traditional religious law and active settlement construction.",
+    "General Zionism": "The centrist and liberal-bourgeois tradition of the Zionist movement associated with Chaim Weizmann and the Israeli Progressive and Liberal parties. Prioritizing national unity over class or sectarian divisions, it championed private initiative, middle-class urban and agricultural settlement, parliamentary democracy, civil liberties, and pragmatic diplomatic cooperation with international powers.",
+    "Maximalist Revisionism": "A radical ultranationalist offshoot of Revisionist Zionism led by Abba Ahimeir, Uri Zvi Greenberg, and the Brit HaBirionim faction during the 1930s. Rejecting liberal parliamentarism and diplomatic gradualism in favor of integral nationalism, authoritarian leadership, corporatist economics, and militant direct action, it sought the immediate conquest and total settlement of the entire historic Land of Israel.",
+    "Kahanism": "A far-right religious-nationalist ideology founded by Rabbi Meir Kahane and the Kach movement. Advocating a theocratic state governed strictly by Jewish religious law (Halakha), exclusive Jewish sovereignty over biblical Greater Israel, aggressive settlement expansion, and the forced expulsion of non-Jewish populations, it rejects secular Western democracy as incompatible with divine command.",
+    "Hayekism": "A classical liberal and Austrian School economic philosophy formulated by Friedrich Hayek. Emphasizing spontaneous order, decentralized price signals, and evolved legal traditions over central planning, it advocates free markets, proportional flat taxation, a guaranteed minimum income floor outside the market, and strict constitutional limits on state power under the rule of law.",
+    "Ballism": "An Albanian nationalist and republican ideology associated with the World War II resistance movement Balli Kombëtar, led by Mid'hat Frashëri and Ali Këlcyra. Opposing both royalist restoration and communism, it advocated a parliamentary republic, agrarian land reform, secular civic institutions, and the unification of ethnic Albanian territories into a Greater Albania.",
+    "Zogism": "The royalist, authoritarian-modernizing ideology of King Zog I of Albania during the interwar period. Combining centralized state-building, suppression of tribal blood feuds, and Westernizing legal reforms with autocratic monarchical rule and state-directed economic development, it sought to forge a unified, modern Albanian nation-state.",
+    "Nolism": "The democratic, anti-feudal reformist ideology of Albanian statesman, Orthodox bishop, and 1924 June Revolution leader Fan Noli. Advocating a parliamentary republic, sweeping agrarian redistribution to dismantle feudal estates, Westernizing cultural and educational modernization, and peaceful League of Nations internationalism, it sought to transform Albania into a progressive European democracy."
 };
 
-// Definition-based stance of each ideology: value id : score, from -1 (the ideology opposes it) to +1 (it matches it).
-// Only values the ideology's own definition mentions are listed; the rest are left out.
 const philosophyDescriptions = {
     "rationalism": "Reason and logical thought are the primary foundations of knowledge. Truth should be established through coherent reasoning and principles, rather than relying only on sensory experience.",
     "empiricism": "Knowledge comes primarily from observation, sensory experience and evidence. Claims should be tested against what can be observed and experienced.",
@@ -1924,10 +2035,10 @@ const philosophyDescriptions = {
 const ideologyScores = {
     "National Syndicalism": "syndicalism:1|corporatism:0.6|laissez_faire:-1|state_socialism:-0.8|communization:-1|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|ethical_statism:0.8|civil_liberalism:-1|reactionary_modernism:0.5|romantic_nationalism:0.8|Cosmopolitanism:-1|Internationalism:-1|regimentalism:0.5|hierarchical_communism:0.7|syndicracy:0.7|organic_democracy:0.4|productive_democracy:0.5|organic_statism:0.6|futurism:0.4|state_corporatism:0.6|protectionism:0.7|actual_idealism:0.6|thomism:0.6|individualism:-0.84|existentialism:-0.65|pluralism:-0.62|naturalism:-0.62|deontology:-0.58|rationalism:-0.57|monism:0.57",
     "Brazilian Integralism": "corporatism:1|religious_traditionalism:0.8|religious_authoritarianism:0.6|cultural_nationalism:0.8|centralism:0.5|civil_liberalism:-1|laissez_faire:-0.8|state_socialism:-1|communization:-1|parliamentary_democracy:-0.49|semi_presidential_democracy:-0.49|presidential_democracy:-0.49|racial_nationalism:-1|organic_democracy:0.5|organic_statism:0.7|protectionism:0.7|thomism:0.5|individualism:-0.43|idealism:0.9|materialism:-0.8|nihilism:-0.8|naturalism:-0.79|dualism:0.61|stoicism:0.5|existentialism:-0.5|national_distributism:1",
-    "Italian Fascism": "totalism:0.98|ethical_statism:1|organic_statism:1|corporatism:0.84|state_corporatism:0.9|syndicracy:0.6|romantic_nationalism:0.8|cultural_nationalism:0.83|Imperialism:0.9|centralism:0.8|partocracy:0.34|autocracy:0.73|regimentalism:0.7|industrialism:0.5|futurism:0.67|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|referendum_democracy:-0.7|civil_liberalism:-1|civil_libertarianism:-1|permissivism:-0.8|laissez_faire:-1|state_socialism:-0.8|communization:-1|Cosmopolitanism:-1|Internationalism:-1|Non_Interventionism:-0.8|pacifism:-1|reputationalism:-0.6|patchwork:-0.7|anti_organizationalism:-0.7|panarchy:-0.6|syndicalism:0.62|ethnic_nationalism:-0.68|racial_nationalism:-0.87|alternative_modernism:0.78|reactionary_modernism:0.6|hierarchical_communism:0.76|religious_nationalism:-0.45|pan_nationalism:-0.23|protectionism:0.8|absolute_idealism:0.65|actual_idealism:0.95|individualism:-0.9|pluralism:-0.8|deontology:-0.7|naturalism:-0.61|existentialism:-0.6|monism:0.6|idealism:0.5",
+    "Italian Fascism": "totalism:0.98|ethical_statism:1|organic_statism:1|corporatism:0.84|state_corporatism:0.9|syndicracy:0.6|romantic_nationalism:0.8|cultural_nationalism:0.83|Imperialism:0.9|centralism:0.8|partocracy:0.34|autocracy:0.73|regimentalism:0.7|industrialism:0.5|futurism:0.67|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|referendum_democracy:-0.7|civil_liberalism:-1|civil_libertarianism:-1|permissivism:-0.8|laissez_faire:-1|state_socialism:-0.8|communization:-1|Cosmopolitanism:-1|Internationalism:-1|Non_Interventionism:-0.8|pacifism:-1|reputationalism:-0.6|patchwork:-0.7|anti_organizationalism:-0.7|panarchy:-0.6|syndicalism:0.62|ethnic_nationalism:-0.68|racial_nationalism:-0.87|alternative_modernism:0.78|reactionary_modernism:0.6|hierarchical_communism:0.76|religious_nationalism:-0.45|pan_nationalism:-0.23|protectionism:0.8|absolute_idealism:0.65|actual_idealism:0.95|individualism:-0.9|pluralism:-0.8|deontology:-0.7|naturalism:-0.61|existentialism:-0.6|monism:0.6|idealism:0.5|settlerism:1",
     "Evolianism": "perennial_traditionalism:1|aristocracy:1|feudalism:0.5|reactionaryism:0.7|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|progressivism:-1|social_progressivism:-1|civil_liberalism:-1|laissez_faire:-1|state_socialism:-1|communization:-1|amoralism:-0.7|ochlocracy:-0.7|organic_statism:0.6|positivism:-0.8|individualism:-0.58|idealism:0.9|materialism:-0.9|stoicism:0.9|dualism:0.8|naturalism:-0.8|utilitarianism:-0.6|noocracy:0.5",
     "Futurism": "industrialism:1|prometheanism:0.6|alternative_modernism:0.7|Imperialism:0.6|conservatism:-1|traditionalist_conservatism:-1|reactionaryism:-1|primitivism:-1|neoluddism:-1|convivialism:-0.6|futurism:0.9|actual_idealism:0.4|thomism:-0.51|dualism:-0.51|materialism:0.5|pragmatism:0.5|stoicism:-0.5|naturalism:0.48|deontology:-0.4",
-    "National-Socialism": "totalism:1|hypercentralism:0.9|autocracy:1|racial_nationalism:1|pan_nationalism:0.7|Imperialism:0.9|dirigisme:0.6|ethical_statism:0.5|reactionary_modernism:0.5|civil_libertarianism:-1|permissivism:-1|laissez_faire:-0.8|civil_liberalism:-1|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|state_socialism:-0.8|communization:-1|Cosmopolitanism:-1|Internationalism:-1|pacifism:-0.8|multiculturalism:-0.8|polycentrism:-0.6|reputationalism:-0.6|subsidiarity:-0.7|patchwork:-0.7|anti_organizationalism:-0.7|panarchy:-0.7|state_corporatism:0.5|individualism:-0.95|pluralism:-0.9|deontology:-0.8|utilitarianism:-0.7|existentialism:-0.6|monism:0.6|naturalism:-0.59|rationalism:-0.5|materialism:-0.5",
+    "National-Socialism": "totalism:1|hypercentralism:0.9|autocracy:1|racial_nationalism:1|pan_nationalism:0.7|Imperialism:0.9|dirigisme:0.6|ethical_statism:0.5|reactionary_modernism:0.5|civil_libertarianism:-1|permissivism:-1|laissez_faire:-0.8|civil_liberalism:-1|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|state_socialism:-0.8|communization:-1|Cosmopolitanism:-1|Internationalism:-1|pacifism:-0.8|multiculturalism:-0.8|polycentrism:-0.6|reputationalism:-0.6|subsidiarity:-0.7|patchwork:-0.7|anti_organizationalism:-0.7|panarchy:-0.7|state_corporatism:0.5|individualism:-0.95|pluralism:-0.9|deontology:-0.8|utilitarianism:-0.7|existentialism:-0.6|monism:0.6|naturalism:-0.59|rationalism:-0.5|materialism:-0.5|settlerism:1",
     "Neo-Nazism": "racial_nationalism:1|totalism:1|hypercentralism:0.8|autocracy:0.9|ethical_statism:0.5|civil_libertarianism:-1|civil_liberalism:-1|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|state_socialism:-0.8|communization:-1|Cosmopolitanism:-1|Internationalism:-1|multiculturalism:-0.8|polycentrism:-0.6|reputationalism:-0.6|subsidiarity:-0.7|patchwork:-0.7|anti_organizationalism:-0.7|panarchy:-0.7|individualism:-0.95|pluralism:-0.9|deontology:-0.8|utilitarianism:-0.7|existentialism:-0.6|monism:0.6|naturalism:-0.59|rationalism:-0.5|materialism:-0.5",
     "Agrarian Fascism": "agrarianism:1|agrarian_socialism:0.6|autocracy:0.8|ethical_statism:0.6|romantic_nationalism:0.8|traditionalist_conservatism:0.7|disciplinarianism:0.6|industrialism:-0.6|civil_liberalism:-1|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|state_socialism:-0.8|individualism:-0.68|naturalism:-0.68|idealism:0.61|existentialism:-0.56|pluralism:-0.55|rationalism:-0.54|stoicism:0.53|utilitarianism:-0.53|dualism:0.49",
     "Strasserism": "guild_socialism:0.8|social_corporatism:0.6|state_socialism:0.4|racial_nationalism:0.9|ethical_statism:0.6|laissez_faire:-1|communization:-1|civil_liberalism:-1|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|Cosmopolitanism:-1|Internationalism:-1|hierarchical_communism:0.5|multiculturalism:-0.8|organic_statism:0.5|protectionism:0.8|historical_materialism:-0.3|thomism:0.36|individualism:-0.82|deontology:-0.65|pluralism:-0.64|existentialism:-0.54|monism:0.53|utilitarianism:-0.51|rationalism:-0.47",
@@ -1950,7 +2061,7 @@ const ideologyScores = {
     "Eneasism": "cultural_nationalism:0.8|industrialism:0.7|dirigisme:0.6|armed_neutrality:0.5|disciplinarianism:0.4|Globalism:-1|laissez_faire:-0.7|individualism:-0.3|stoicism:0.5|nihilism:-0.5|idealism:0.4|deontology:0.3|pragmatism:0.3",
     "Social Nationalism": "cultural_nationalism:0.7|social_market:0.7|Progressive_Taxation:0.6|Cosmopolitanism:-0.8|laissez_faire:-0.7|absolute_idealism:0.3|individualism:-0.26|pragmatism:0.3|deontology:-0.26|utilitarianism:0.19|pluralism:-0.17|semi_presidential_democracy:0.8|presidential_democracy:0.8",
     "Ethnocacerismo": "ethnic_nationalism:1|stratocracy:0.8|collective_distribution:0.6|agrarian_socialism:0.5|regimentalism:0.5|racial_nationalism:0.6|laissez_faire:-0.9|Globalism:-0.8|communalism:0.4|pacifism:-0.8|multiculturalism:-0.8|individualism:-0.83|deontology:-0.61|pluralism:-0.59|utilitarianism:-0.54|existentialism:-0.42|stoicism:0.41|monism:0.24|rationalism:-0.22",
-    "National Primitivism": "primitivism:1|ethnic_nationalism:0.8|Tribalism:0.7|industrialism:-1|Globalism:-1|Cosmopolitanism:-1|multiculturalism:-0.8|individualism:-0.59|utilitarianism:-0.58|pluralism:-0.54|rationalism:-0.52|pragmatism:-0.42|monism:0.3|empiricism:-0.26|materialism:-0.26|deontology:-0.25",
+    "National Primitivism": "primitivism:1|ethnic_nationalism:0.8|Tribalism:0.7|industrialism:-1|Globalism:-1|Cosmopolitanism:-1|multiculturalism:-0.8|individualism:-0.59|utilitarianism:-0.58|pluralism:-0.54|rationalism:-0.52|pragmatism:-0.42|monism:0.3|empiricism:-0.26|materialism:-0.26|deontology:-0.25|barter_trade:1",
     "Social-Bonapartism": "autocracy:1|referendum_democracy:0.4|dirigisme:0.7|industrialism:0.7|civic_paternalism:0.6|centralism:0.8|Imperialism:0.5|patchwork:-0.7|panarchy:-0.5|state_corporatism:0.4|individualism:-0.64|pluralism:-0.57|existentialism:-0.39|deontology:-0.39|monism:0.33|materialism:0.12",
     "Tridemism": "meritocracy:0.7|lvt:0.6|dirigisme:0.5|civic_paternalism:0.5|parliamentary_democracy:0.35|semi_presidential_democracy:0.35|presidential_democracy:0.35|civic_nationalism:0.5|ochlocracy:-0.7|rationalism:0.41|pragmatism:0.41|utilitarianism:0.29|deontology:0.26|stoicism:0.22|pluralism:0.2|noocracy:0.4",
     "Nationalist Kemalism": "dirigisme:0.7|corporatism:0.6|state_capitalism:0.4|conservatism:0.5|reactionary_modernism:0.6|partocracy:0.8|ethical_statism:0.7|cultural_nationalism:0.8|ethnic_nationalism:0.6|Realpolitik:0.6|Isolationism:0.5|industrialism:0.7|disciplinarianism:0.6|regimentalism:0.5|centralism:1|theocracy:-1|federalism:-0.8|regionalism:-0.8|Cosmopolitanism:-0.8|civil_libertarianism:-0.5|state_corporatism:0.4|positivism:0.45|individualism:-0.8|pluralism:-0.62|naturalism:0.55|pragmatism:0.5|deontology:-0.5|stoicism:0.5|monism:0.44|empiricism:0.4",
@@ -1959,17 +2070,17 @@ const ideologyScores = {
     "Savinkovism": "dirigisme:0.7|corporatism:0.7|Progressive_Taxation:0.5|reactionary_modernism:0.7|autocracy:0.9|romantic_nationalism:0.9|Imperialism:0.8|irredentism:0.8|industrialism:0.6|regimentalism:0.9|centralism:0.7|civil_libertarianism:-0.9|parliamentary_democracy:-0.56|semi_presidential_democracy:-0.56|presidential_democracy:-0.56|Internationalism:-0.8|pacifism:-0.9|individualism:-0.81|deontology:-0.69|existentialism:-0.62|pluralism:-0.59|monism:0.39|naturalism:-0.35|utilitarianism:-0.34|rationalism:-0.31|nihilism:-0.31",
     "Mosleyism": "corporatism:1|syndicracy:0.6|ethical_statism:0.9|reactionary_modernism:0.8|civilizationism:0.8|Imperialism:0.7|mercantilism:0.8|industrialism:0.8|regimentalism:0.8|centralism:0.8|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|laissez_faire:-0.9|civil_libertarianism:-0.9|Cosmopolitanism:-0.7|pacifism:-0.7|productive_democracy:0.4|organic_statism:0.5|state_corporatism:0.5|protectionism:0.5|absolute_idealism:0.37|individualism:-0.84|deontology:-0.7|existentialism:-0.66|pluralism:-0.62|monism:0.58|nihilism:-0.45|utilitarianism:-0.39|idealism:0.36",
     "Volkism": "romantic_nationalism:0.9|ethnic_nationalism:0.7|agrarianism:0.8|autocracy:0.5|reactionaryism:0.6|industrialism:-0.5|Cosmopolitanism:-1|civil_liberalism:-0.8|organic_statism:0.7|individualism:-0.9|rationalism:-0.62|naturalism:-0.61|pluralism:-0.58|monism:0.55|materialism:-0.54|existentialism:-0.54|utilitarianism:-0.54|idealism:0.5",
-    "Optimateism": "aristocracy:1|traditionalist_conservatism:0.8|parliamentary_democracy:-0.63|semi_presidential_democracy:-0.63|presidential_democracy:-0.63|referendum_democracy:-1|regressive_taxation:0.9|ochlocracy:-0.7|stoicism:0.49|deontology:0.31|idealism:0.28|naturalism:-0.25|dualism:0.21",
+    "Optimateism": "aristocracy:1|traditionalist_conservatism:0.8|parliamentary_democracy:-0.63|semi_presidential_democracy:-0.63|presidential_democracy:-0.63|referendum_democracy:-1|regressive_taxation:0.9|ochlocracy:-0.7|stoicism:0.49|deontology:0.31|idealism:0.28|naturalism:-0.25|dualism:0.21|tributary_system:1",
     "Integralism": "religious_traditionalism:1|religious_authoritarianism:0.8|communitarianism:0.7|regionalism:0.5|distributism:0.5|corporatism:0.5|social_distributism:0.5|civil_liberalism:-1|laissez_faire:-0.8|communization:-1|state_socialism:-0.8|subsidiarity:0.5|amoralism:-0.7|secular_humanism:-0.8|organic_democracy:0.5|organic_statism:0.5|futurism:-0.5|protectionism:0.6|thomism:0.85|individualism:-0.79|idealism:0.9|materialism:-0.8|nihilism:-0.8|naturalism:-0.8|dualism:0.62|deontology:0.6",
     "National Capitalism": "laissez_faire:0.7|tariff_funding:0.8|cultural_nationalism:0.8|Imperialism:0.5|Globalism:-1|Cosmopolitanism:-0.8|state_socialism:-1|individualism:0.36|utilitarianism:-0.46|pragmatism:-0.28|dualism:0.2|monism:-0.2|rationalism:-0.13",
-    "Carlism": "religious_traditionalism:1|absolute:0.5|religious_nationalism:0.7|regionalism:0.8|confederalism:0.5|corporatism:0.5|distributism:0.4|legal_moralism:0.5|civil_liberalism:-1|parliamentary_democracy:-0.63|semi_presidential_democracy:-0.63|presidential_democracy:-0.63|centralism:-0.9|laissez_faire:-0.8|communization:-1|amoralism:-0.7|secular_humanism:-0.8|organic_democracy:0.6|futurism:-0.6|thomism:0.75|individualism:-0.77|idealism:0.9|materialism:-0.8|nihilism:-0.8|naturalism:-0.79|dualism:0.61|deontology:0.6",
-    "Autocratic Monarchism": "absolute:1|autocracy:0.8|traditionalist_conservatism:0.4|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|constitutional:-1|deliberative_democracy:-0.6|individualism:-0.32|pluralism:-0.58|deontology:-0.45|utilitarianism:-0.36|naturalism:-0.33|rationalism:-0.31|idealism:0.28|empiricism:-0.22",
+    "Carlism": "religious_traditionalism:1|absolute:0.5|religious_nationalism:0.7|regionalism:0.8|confederalism:0.5|corporatism:0.5|distributism:0.4|legal_moralism:0.5|civil_liberalism:-1|parliamentary_democracy:-0.63|semi_presidential_democracy:-0.63|presidential_democracy:-0.63|centralism:-0.9|laissez_faire:-0.8|communization:-1|amoralism:-0.7|secular_humanism:-0.8|organic_democracy:0.6|futurism:-0.6|thomism:0.75|individualism:-0.77|idealism:0.9|materialism:-0.8|nihilism:-0.8|naturalism:-0.79|dualism:0.61|deontology:0.6|dynastic_loyalty:1",
+    "Autocratic Monarchism": "absolute:1|autocracy:0.8|traditionalist_conservatism:0.4|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|constitutional:-1|deliberative_democracy:-0.6|individualism:-0.32|pluralism:-0.58|deontology:-0.45|utilitarianism:-0.36|naturalism:-0.33|rationalism:-0.31|idealism:0.28|empiricism:-0.22|tributary_system:1|dynastic_loyalty:1",
     "Theocratic Distributism": "theocracy:1|distributism:1|religious_traditionalism:0.8|communitarianism:0.6|laissez_faire:-0.9|state_socialism:-0.9|amoralism:-0.7|secular_humanism:-0.8|thomism:0.75|individualism:-0.69|idealism:0.9|materialism:-0.8|nihilism:-0.8|naturalism:-0.79|dualism:0.61|deontology:0.6",
-    "Reactionary Feudalism": "feudalism:1|reactionaryism:0.9|aristocracy:0.9|progressivism:-1|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|regressive_taxation:0.9|ochlocracy:-0.7|positivism:-0.38|naturalism:-0.44|stoicism:0.43|empiricism:-0.42|utilitarianism:-0.24|rationalism:-0.22|dualism:0.15",
-    "Neo-Absolutism": "absolute:1|neoreactionaryism:0.8|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|referendum_democracy:-1|progressivism:-1|futurism:-0.7|positivism:-0.33|pluralism:-0.47|utilitarianism:-0.38|naturalism:-0.36|deontology:-0.32|rationalism:-0.27|empiricism:-0.27",
+    "Reactionary Feudalism": "feudalism:1|reactionaryism:0.9|aristocracy:0.9|progressivism:-1|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|regressive_taxation:0.9|ochlocracy:-0.7|positivism:-0.38|naturalism:-0.44|stoicism:0.43|empiricism:-0.42|utilitarianism:-0.24|rationalism:-0.22|dualism:0.15|tributary_system:1|dynastic_loyalty:1",
+    "Neo-Absolutism": "absolute:1|neoreactionaryism:0.8|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|referendum_democracy:-1|progressivism:-1|futurism:-0.7|positivism:-0.33|pluralism:-0.47|utilitarianism:-0.38|naturalism:-0.36|deontology:-0.32|rationalism:-0.27|empiricism:-0.27|dynastic_loyalty:1",
     "Aristocratic Cameralism": "cameralism:1|aristocracy:0.9|reactionaryism:0.6|parliamentary_democracy:-0.63|semi_presidential_democracy:-0.63|presidential_democracy:-0.63|state_capitalism:0.5|constitutional:-0.4|ochlocracy:-0.7|organic_statism:0.4|protectionism:0.5|stoicism:0.5|pragmatism:0.5|rationalism:0.3|utilitarianism:0.3|pluralism:-0.21",
-    "Feudal Monarchism": "feudalism:1|traditionalist_conservatism:0.6|aristocracy:0.7|parliamentary_democracy:-0.63|semi_presidential_democracy:-0.63|presidential_democracy:-0.63|progressivism:-0.9|suzerainty:0.9|positivism:-0.45|naturalism:-0.53|rationalism:-0.35|empiricism:-0.35|stoicism:0.35|idealism:0.3|utilitarianism:-0.28|dualism:0.23",
-    "Clerical Monarchism": "religious_authoritarianism:0.9|religious_traditionalism:0.9|religious_nationalism:0.6|absolute:0.5|civil_liberalism:-1|parliamentary_democracy:-0.63|semi_presidential_democracy:-0.63|presidential_democracy:-0.63|semi_constitutional:0.9|amoralism:-0.7|secular_humanism:-0.8|thomism:0.8|individualism:-0.76|idealism:0.9|materialism:-0.8|nihilism:-0.8|naturalism:-0.8|deontology:0.6|dualism:0.6",
+    "Feudal Monarchism": "feudalism:1|traditionalist_conservatism:0.6|aristocracy:0.7|parliamentary_democracy:-0.63|semi_presidential_democracy:-0.63|presidential_democracy:-0.63|progressivism:-0.9|suzerainty:0.9|positivism:-0.45|naturalism:-0.53|rationalism:-0.35|empiricism:-0.35|stoicism:0.35|idealism:0.3|utilitarianism:-0.28|dualism:0.23|tributary_system:1|dynastic_loyalty:1",
+    "Clerical Monarchism": "religious_authoritarianism:0.9|religious_traditionalism:0.9|religious_nationalism:0.6|absolute:0.5|civil_liberalism:-1|parliamentary_democracy:-0.63|semi_presidential_democracy:-0.63|presidential_democracy:-0.63|semi_constitutional:0.9|amoralism:-0.7|secular_humanism:-0.8|thomism:0.8|individualism:-0.76|idealism:0.9|materialism:-0.8|nihilism:-0.8|naturalism:-0.8|deontology:0.6|dualism:0.6|dynastic_loyalty:1",
     "Developmental Theocracy": "theocracy:1|religious_nationalism:0.8|industrialism:0.7|traditionalist_conservatism:0.6|dirigisme:0.5|religious_traditionalism:0.6|amoralism:-0.7|secular_humanism:-0.8|individualism:-0.67|idealism:0.9|materialism:-0.8|nihilism:-0.8|naturalism:-0.8|dualism:0.61|deontology:0.6|stoicism:0.5",
     "Classical Eurasianism": "civilizationism:1|traditionalist_conservatism:0.6|Realpolitik:0.6|dirigisme:0.5|Globalism:-0.9|civil_liberalism:-0.6|suzerainty:0.7|organic_statism:0.4|protectionism:0.8|thomism:0.36|individualism:-0.36|idealism:0.5|naturalism:-0.47|deontology:-0.4|materialism:-0.4|monism:0.36|dualism:0.31|stoicism:0.3|containment:-0.7",
     "Mladorossism": "absolute:0.7|state_socialism:0.5|religious_traditionalism:0.5|traditionalist_conservatism:0.4|civilizationism:0.4|regimentalism:0.5|laissez_faire:-0.8|parliamentary_democracy:-0.63|semi_presidential_democracy:-0.63|presidential_democracy:-0.63|dirigisme:0.6|organic_statism:0.4|protectionism:0.7|thomism:0.35|individualism:-0.74|idealism:0.6|naturalism:-0.52|nihilism:-0.5|pluralism:-0.49|stoicism:0.4|monism:0.33|existentialism:-0.3",
@@ -1998,14 +2109,14 @@ const ideologyScores = {
     "Neoconservative Atlanticism": "Interventionism:1|civilizationism:0.8|securitism:0.6|liberal_conservatism:0.4|parliamentary_democracy:0.42|semi_presidential_democracy:0.42|presidential_democracy:0.42|civil_liberalism:0.4|pragmatism:0.5|utilitarianism:0.2|deontology:0.2|pluralism:0.18|containment:0.6",
     "One-Nation Conservatism": "civic_paternalism:0.8|progressive_conservatism:0.7|cultural_nationalism:0.4|Progressive_Taxation:0.5|keynesianism:0.4|laissez_faire:-0.6|communization:-1|organic_democracy:0.5|absolute_idealism:0.35|pragmatism:0.7|utilitarianism:0.4|idealism:0.3|stoicism:0.3|rationalism:-0.3|dualism:0.25|naturalism:-0.25",
     "Conservative Kemalism": "centralism:0.6|cultural_nationalism:0.7|conservatism:0.6|theocracy:-0.8|legal_moralism:0.4|positivism:0.4|naturalism:0.62|empiricism:0.6|rationalism:0.5|pragmatism:0.5|stoicism:0.3|materialism:0.2|monism:-0.17",
-    "Conservative Technoliberalism": "post_industrialism:0.8|Globalism:0.6|civil_libertarianism:0.5|liberal_conservatism:0.5|federalism:0.4|positivism:0.4|individualism:0.23|pragmatism:0.5|pluralism:0.24|utilitarianism:0.2|deontology:0.2|semi_presidential_democracy:0.8|presidential_democracy:0.8",
-    "Right-Social Authoritarianism": "securitism:0.6|centralism:0.5|autocracy:0.5|conservatism:0.6|civic_paternalism:0.5|traditionalist_conservatism:0.4|civil_libertarianism:-0.5|state_corporatism:0.4|individualism:-0.52|pluralism:-0.45|existentialism:-0.38|deontology:-0.3|idealism:0.19",
+    "Conservative Technoliberalism": "post_industrialism:0.8|Globalism:0.6|civil_libertarianism:0.5|liberal_conservatism:0.5|federalism:0.4|positivism:0.4|individualism:0.23|pragmatism:0.5|pluralism:0.24|utilitarianism:0.2|deontology:0.2|semi_presidential_democracy:0.8|presidential_democracy:0.8|negative_income_taxation:1",
+    "Right-Social Authoritarianism": "securitism:0.6|centralism:0.5|autocracy:0.5|conservatism:0.6|civic_paternalism:0.5|traditionalist_conservatism:0.4|civil_libertarianism:-0.5|state_corporatism:0.4|individualism:-0.52|pluralism:-0.45|existentialism:-0.38|deontology:-0.3|idealism:0.19|anocracy:1",
     "Kjærsgaardism": "cultural_nationalism:0.9|Isolationism:0.4|Progressive_Taxation:0.4|legal_moralism:0.4|Cosmopolitanism:-1|Globalism:-0.8|individualism:-0.2|pragmatism:0.5|idealism:0.3|stoicism:0.3|rationalism:-0.3|pluralism:-0.2|naturalism:-0.2|parliamentary_democracy:0.8",
     "Kekkonism": "armed_neutrality:0.8|neo_corporatism:0.6|industrialism:0.5|centralism:0.5|dirigisme:0.5|autocracy:0.3|pragmatism:0.5|utilitarianism:0.2|deontology:0.2|pluralism:-0.18|parliamentary_democracy:0.8|semi_presidential_democracy:0.8",
     "Reform Gaullism": "neo_corporatism:0.5|progressive_conservatism:0.5|armed_neutrality:0.4|industrialism:0.4|civic_paternalism:0.4|rhine_capitalism:0.4|yellow_socialism:0.5|pragmatism:0.5|idealism:0.2|stoicism:0.2",
     "Paleoconservatism": "paleoconservatism:1|cultural_nationalism:0.9|distributism:0.5|free_market_distributism:0.4|tariff_funding:0.6|flat_taxation:0.4|legal_moralism:0.7|Isolationism:0.8|federalism:0.5|Interventionism:-1|Globalism:-1|Cosmopolitanism:-0.9|multiculturalism:-0.8|thomism:0.35|individualism:-0.24|pragmatism:0.5|idealism:0.3|stoicism:0.3|rationalism:-0.3|pluralism:-0.25|naturalism:-0.23|containment:-0.5|presidential_democracy:1",
-    "Putinism": "state_capitalism:0.8|corporatocracy:0.7|dirigisme:0.5|flat_taxation:0.9|conservatism:0.7|traditionalist_conservatism:0.6|autocracy:0.9|oligarchy:0.7|civilizationism:0.9|Imperialism:0.6|Realpolitik:0.7|irredentism:0.6|industrialism:0.5|instrumentalism:0.6|securitism:0.9|centralism:0.7|regionalism:0.3|Cosmopolitanism:-0.8|civil_libertarianism:-0.8|parliamentary_democracy:-0.28|presidential_democracy:-0.28|thomism:0.35|individualism:-0.69|pragmatism:0.7|deontology:-0.7|pluralism:-0.58|existentialism:-0.5|idealism:0.3|stoicism:0.3|utilitarianism:-0.3|containment:-0.7|semi_presidential_democracy:0.8",
-    "Post-Soviet Autocracy": "state_capitalism:0.9|corporatocracy:0.6|flat_taxation:0.6|Progressive_Taxation:0.3|conservatism:0.7|autocracy:0.9|oligarchy:0.9|civic_nationalism:0.7|Realpolitik:0.9|industrialism:0.6|securitism:0.9|centralism:0.9|civil_libertarianism:-0.8|federalism:-0.7|referendum_democracy:-0.5|individualism:-0.62|pragmatism:0.7|deontology:-0.7|pluralism:-0.58|existentialism:-0.5|utilitarianism:-0.2|monism:0.2",
+    "Putinism": "state_capitalism:0.8|corporatocracy:0.7|dirigisme:0.5|flat_taxation:0.9|conservatism:0.7|traditionalist_conservatism:0.6|autocracy:0.9|oligarchy:0.7|civilizationism:0.9|Imperialism:0.6|Realpolitik:0.7|irredentism:0.6|industrialism:0.5|instrumentalism:0.6|securitism:0.9|centralism:0.7|regionalism:0.3|Cosmopolitanism:-0.8|civil_libertarianism:-0.8|parliamentary_democracy:-0.28|presidential_democracy:-0.28|thomism:0.35|individualism:-0.69|pragmatism:0.7|deontology:-0.7|pluralism:-0.58|existentialism:-0.5|idealism:0.3|stoicism:0.3|utilitarianism:-0.3|containment:-0.7|semi_presidential_democracy:0.8|anocracy:1",
+    "Post-Soviet Autocracy": "state_capitalism:0.9|corporatocracy:0.6|flat_taxation:0.6|Progressive_Taxation:0.3|conservatism:0.7|autocracy:0.9|oligarchy:0.9|civic_nationalism:0.7|Realpolitik:0.9|industrialism:0.6|securitism:0.9|centralism:0.9|civil_libertarianism:-0.8|federalism:-0.7|referendum_democracy:-0.5|individualism:-0.62|pragmatism:0.7|deontology:-0.7|pluralism:-0.58|existentialism:-0.5|utilitarianism:-0.2|monism:0.2|anocracy:1",
     "Radicalism": "civil_liberalism:0.8|civic_nationalism:0.6|Internationalism:0.5|social_solidarity_economy:0.4|theocracy:-1|religious_authoritarianism:-0.9|absolute:-1|secular_humanism:0.8|demarchy:0.5|deliberative_democracy:0.5|positivism:0.43|individualism:0.74|naturalism:0.77|pluralism:0.63|rationalism:0.6|monism:-0.53|empiricism:0.5|utilitarianism:0.5|dualism:-0.45|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8",
     "Third Way": "third_way:1|post_industrialism:0.6|civil_liberalism:0.6|Globalism:0.5|Progressive_Taxation:0.4|positivism:0.3|pragmatism:0.53|utilitarianism:0.34|pluralism:0.31|deontology:0.24|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8|neo_colonialism:0.8",
     "Rembowskism": "pragmatism:1|third_way:.6|social_market:.5|parliamentary_democracy:0.42|semi_presidential_democracy:0.42|presidential_democracy:0.42|meritocracy:.5|civic_nationalism:.4|federalism:.4|Realpolitik:.6|keynesianism:.3|civil_liberalism:.3|individualism:.3|rationalism:.4|empiricism:.5|communization:-.8|autocracy:-.7|laissez_faire:-.4|absolute:-.7",
@@ -2020,9 +2131,9 @@ const ideologyScores = {
     "Catholic Social Teaching": "communitarianism:0.8|civic_paternalism:0.5|Internationalism:0.5|conservationism:0.5|environmentalism:0.6|laissez_faire:-0.9|communization:-1|state_socialism:-0.8|subsidiarity:0.4|organic_democracy:0.5|historical_materialism:-0.32|thomism:0.95|idealism:0.8|nihilism:-0.8|naturalism:-0.8|deontology:0.7|materialism:-0.6|dualism:0.6|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8",
     "Bleeding-Heart Authoritarianism": "autocracy:0.6|centralism:0.5|permissivism:0.5|progressivism:0.5|Globalism:0.4|pragmatism:0.5|utilitarianism:0.4|deontology:-0.4|existentialism:-0.3|pluralism:-0.17",
     "Austro-Corporatism": "neo_corporatism:0.9|corporatism:0.4|armed_neutrality:0.5|federalism:0.4|cultural_nationalism:0.4|organic_democracy:0.6|organic_statism:0.5|state_corporatism:0.6|protectionism:0.6|absolute_idealism:0.3|thomism:0.65|individualism:-0.58|idealism:0.6|nihilism:-0.6|materialism:-0.5|monism:0.43|naturalism:-0.42|deontology:0.4|semi_presidential_democracy:1",
-    "Davos System": "rhine_capitalism:0.8|third_way:0.8|mixed_lvt:0.4|Progressive_Taxation:0.5|progressivism:0.8|civil_liberalism:0.6|technocracy:1|Cosmopolitanism:0.8|Globalism:1|post_industrialism:0.7|ecomodernism:0.8|civic_paternalism:0.7|federalism:0.7|Isolationism:-1|ethnic_nationalism:-1|racial_nationalism:-1|laissez_faire:-0.5|anarchism:-1|positivism:0.3|individualism:0.46|pragmatism:0.8|naturalism:0.7|utilitarianism:0.6|empiricism:0.6|pluralism:0.6|rationalism:0.5|monism:-0.22",
-    "Nordic Model": "neo_corporatism:0.8|Progressive_Taxation:0.8|civic_paternalism:0.6|social_progressivism:0.6|rhine_capitalism:0.6|Internationalism:0.5|ghent_system:0.8|regressive_taxation:-0.8|utilitarianism:0.6|pragmatism:0.5|empiricism:0.3|pluralism:0.17|parliamentary_democracy:0.8",
-    "Social Democracy": "social_market:0.7|Progressive_Taxation:0.8|social_progressivism:0.6|civic_paternalism:0.6|Internationalism:0.5|keynesianism:0.5|laissez_faire:-0.8|communization:-0.7|ghent_system:0.4|regressive_taxation:-0.8|deliberative_democracy:0.4|utilitarianism:0.5|pragmatism:0.5|pluralism:0.32|empiricism:0.3|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8",
+    "Davos System": "rhine_capitalism:0.8|third_way:0.8|mixed_lvt:0.4|Progressive_Taxation:0.5|progressivism:0.8|civil_liberalism:0.6|technocracy:1|Cosmopolitanism:0.8|Globalism:1|post_industrialism:0.7|ecomodernism:0.8|civic_paternalism:0.7|federalism:0.7|Isolationism:-1|ethnic_nationalism:-1|racial_nationalism:-1|laissez_faire:-0.5|anarchism:-1|positivism:0.3|individualism:0.46|pragmatism:0.8|naturalism:0.7|utilitarianism:0.6|empiricism:0.6|pluralism:0.6|rationalism:0.5|monism:-0.22|scientocracy:1",
+    "Nordic Model": "neo_corporatism:0.8|Progressive_Taxation:0.8|civic_paternalism:0.6|social_progressivism:0.6|rhine_capitalism:0.6|Internationalism:0.5|ghent_system:0.8|regressive_taxation:-0.8|utilitarianism:0.6|pragmatism:0.5|empiricism:0.3|pluralism:0.17|parliamentary_democracy:0.8|rehabilitationism:1",
+    "Social Democracy": "social_market:0.7|Progressive_Taxation:0.8|social_progressivism:0.6|civic_paternalism:0.6|Internationalism:0.5|keynesianism:0.5|laissez_faire:-0.8|communization:-0.7|ghent_system:0.4|regressive_taxation:-0.8|deliberative_democracy:0.4|utilitarianism:0.5|pragmatism:0.5|pluralism:0.32|empiricism:0.3|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8|rehabilitationism:1",
     "Conservative Social Democracy": "conservatism:0.6|communitarianism:0.6|social_market:0.5|Progressive_Taxation:0.6|ghent_system:0.4|individualism:-0.27|utilitarianism:0.5|pragmatism:0.5|empiricism:0.3|idealism:0.2|stoicism:0.2|pluralism:0.15|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8",
     "Social Distributism": "social_distributism:1|communitarianism:0.7|Progressive_Taxation:0.5|alter_globalism:0.5|laissez_faire:-0.8|state_socialism:-0.6|distributism:0.6|organic_democracy:0.5|historical_materialism:-0.35|thomism:0.55|individualism:-0.41|deontology:0.6|nihilism:-0.6|idealism:0.5|materialism:-0.4|naturalism:-0.39|dualism:0.31|parliamentary_democracy:0.8|social_credit:0.5",
     "Eurocommunism": "civil_liberalism:0.5|Internationalism:0.4|Progressive_Taxation:0.5|partocracy:-0.7|historical_materialism:0.85|absolute_idealism:-0.55|individualism:0.39|idealism:-0.8|materialism:0.6|pluralism:0.49|naturalism:0.41|rationalism:0.4|empiricism:0.4|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8|structuralism:0.5",
@@ -2045,12 +2156,12 @@ const ideologyScores = {
     "Left Kemalism": "state_socialism:0.6|market_socialism:0.6|state_enterprise_revenue:0.5|Confiscatory_Taxation:0.5|social_progressivism:0.9|civic_nationalism:0.9|armed_neutrality:0.7|industrialism:0.7|civic_paternalism:0.7|centralism:0.8|laissez_faire:-1|theocracy:-1|ethnic_nationalism:-0.8|religious_nationalism:-0.9|historical_materialism:0.48|positivism:0.5|individualism:0.3|naturalism:0.76|empiricism:0.6|materialism:0.6|dualism:-0.55|rationalism:0.5|pragmatism:0.5|presidential_democracy:1",
     "Longism": "keynesianism:0.8|paternalistic_capitalism:0.6|Confiscatory_Taxation:0.9|progressive_conservatism:0.7|civic_nationalism:0.8|Isolationism:0.7|instrumentalism:0.5|industrialism:0.4|civic_paternalism:0.8|federalism:0.7|laissez_faire:-1|aristocracy:-1|regressive_taxation:-1|individualism:-0.4|pragmatism:0.61|utilitarianism:0.45|pluralism:0.33|empiricism:0.22|presidential_democracy:1",
     "Classical Liberalism": "laissez_faire:0.9|civil_liberalism:1|minarchism:0.6|Non_Interventionism:0.7|civil_libertarianism:0.8|flat_taxation:0.4|absolute:-1|state_socialism:-0.9|theocracy:-0.8|state_enterprise_revenue:-0.7|parecon:-0.7|state_corporatism:-0.6|positivism:0.31|individualism:0.8|deontology:0.7|pluralism:0.7|naturalism:0.54|rationalism:0.5|empiricism:0.5|existentialism:0.4|pragmatism:0.3|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8",
-    "Neoliberalism": "laissez_faire:0.7|residualism:0.6|flat_taxation:0.4|Globalism:0.8|post_industrialism:0.4|civil_liberalism:0.5|state_socialism:-1|dirigisme:-0.8|mercantilism:-0.6|positivism:0.37|individualism:0.57|empiricism:0.5|utilitarianism:0.4|rationalism:0.4|pragmatism:0.4|pluralism:0.3|dualism:-0.2|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8|neo_colonialism:0.8",
+    "Neoliberalism": "laissez_faire:0.7|residualism:0.6|flat_taxation:0.4|Globalism:0.8|post_industrialism:0.4|civil_liberalism:0.5|state_socialism:-1|dirigisme:-0.8|mercantilism:-0.6|positivism:0.37|individualism:0.57|empiricism:0.5|utilitarianism:0.4|rationalism:0.4|pragmatism:0.4|pluralism:0.3|dualism:-0.2|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8|neo_colonialism:0.8|negative_income_taxation:1",
     "National Liberalism": "laissez_faire:0.7|flat_taxation:0.4|conservative_liberalism:0.7|cultural_nationalism:0.7|Realpolitik:0.4|pragmatism:0.5|utilitarianism:0.2|deontology:0.2|pluralism:0.15|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8",
-    "Social Liberalism": "social_market:0.6|Progressive_Taxation:0.6|civil_liberalism:1|civil_libertarianism:0.7|laissez_faire:-0.5|deliberative_democracy:0.5|absolute_idealism:0.5|positivism:0.32|individualism:0.5|pluralism:0.8|utilitarianism:0.5|deontology:0.4|rationalism:0.4|empiricism:0.4|pragmatism:0.4|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8",
+    "Social Liberalism": "social_market:0.6|Progressive_Taxation:0.6|civil_liberalism:1|civil_libertarianism:0.7|laissez_faire:-0.5|deliberative_democracy:0.5|absolute_idealism:0.5|positivism:0.32|individualism:0.5|pluralism:0.8|utilitarianism:0.5|deontology:0.4|rationalism:0.4|empiricism:0.4|pragmatism:0.4|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8|rehabilitationism:1",
     "Ordoliberalism": "ordnungspolitik:1|conservative_liberalism:0.5|laissez_faire:-0.5|state_socialism:-0.8|social_market:0.6|pragmatism:0.39|pluralism:0.21|rationalism:0.2|stoicism:0.12|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8",
-    "Bleeding-Heart Liberalism": "basic_income_capitalism:0.7|social_progressivism:0.6|civil_libertarianism:0.7|Cosmopolitanism:0.6|Globalism:0.5|deliberative_democracy:0.4|individualism:0.53|utilitarianism:0.5|pluralism:0.48|deontology:0.41|rationalism:0.26|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8",
-    "Bleeding-Heart Libertarianism": "minarchism:0.7|Voluntaryism:0.4|laissez_faire:0.6|basic_income_capitalism:0.4|civil_libertarianism:0.9|progressivism:0.4|Cosmopolitanism:0.7|Globalism:0.5|individualism:0.73|deontology:0.63|pluralism:0.36|rationalism:0.3|existentialism:0.26",
+    "Bleeding-Heart Liberalism": "basic_income_capitalism:0.7|social_progressivism:0.6|civil_libertarianism:0.7|Cosmopolitanism:0.6|Globalism:0.5|deliberative_democracy:0.4|individualism:0.53|utilitarianism:0.5|pluralism:0.48|deontology:0.41|rationalism:0.26|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8|negative_income_taxation:1",
+    "Bleeding-Heart Libertarianism": "minarchism:0.7|Voluntaryism:0.4|laissez_faire:0.6|basic_income_capitalism:0.4|civil_libertarianism:0.9|progressivism:0.4|Cosmopolitanism:0.7|Globalism:0.5|individualism:0.73|deontology:0.63|pluralism:0.36|rationalism:0.3|existentialism:0.26|negative_income_taxation:1",
     "Geo-Liberalism": "lvt:0.9|mixed_lvt:0.6|basic_income_capitalism:0.5|civil_liberalism:0.7|laissez_faire:0.4|individualism:0.38|deontology:0.4|pluralism:0.32|utilitarianism:0.24|rationalism:0.17|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8",
     "Green Liberalism": "environmentalism:1|civil_liberalism:0.7|social_market:0.5|Progressive_Taxation:0.4|Globalism:0.5|deliberative_democracy:0.4|individualism:0.35|pluralism:0.43|naturalism:0.4|utilitarianism:0.37|pragmatism:0.34|rationalism:0.32|deontology:0.31|empiricism:0.29|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8",
     "Whiggism": "constitutional:1|conservative_liberalism:0.6|laissez_faire:0.4|parliamentary_democracy:0.35|semi_presidential_democracy:0.35|presidential_democracy:0.35|absolute:-1|ochlocracy:-0.7|absolute_idealism:0.3|individualism:0.29|pluralism:0.6|pragmatism:0.5|empiricism:0.4|deontology:0.4",
@@ -2060,17 +2171,17 @@ const ideologyScores = {
     "New Deal Liberalism": "keynesianism:0.9|Progressive_Taxation:0.6|civil_liberalism:0.5|industrialism:0.4|civic_paternalism:0.7|laissez_faire:-0.9|positivism:0.3|individualism:-0.21|pragmatism:0.8|utilitarianism:0.6|empiricism:0.4|pluralism:0.26|presidential_democracy:1",
     "Venizelism": "conservative_liberalism:0.5|pan_nationalism:0.5|Imperialism:0.6|industrialism:0.4|civic_paternalism:0.4|centralism:0.4|irredentism:0.7|pragmatism:0.5|utilitarianism:0.2|deontology:0.2|parliamentary_democracy:0.8",
     "Liberal Kemalism": "civil_liberalism:0.8|civic_nationalism:0.6|parliamentary_democracy:0.42|semi_presidential_democracy:0.42|presidential_democracy:0.42|civil_libertarianism:0.5|laissez_faire:0.4|theocracy:-0.9|positivism:0.5|individualism:0.68|naturalism:0.69|empiricism:0.6|pluralism:0.56|rationalism:0.5|pragmatism:0.5|materialism:0.4|idealism:-0.4",
-    "Liberal Social Authoritarianism": "autocracy:0.5|securitism:0.4|centralism:0.4|laissez_faire:0.4|permissivism:0.4|civil_libertarianism:-0.5|pragmatism:0.5|utilitarianism:0.4|deontology:-0.4|pluralism:-0.31|existentialism:-0.3",
+    "Liberal Social Authoritarianism": "autocracy:0.5|securitism:0.4|centralism:0.4|laissez_faire:0.4|permissivism:0.4|civil_libertarianism:-0.5|pragmatism:0.5|utilitarianism:0.4|deontology:-0.4|pluralism:-0.31|existentialism:-0.3|anocracy:1",
     "Techno-Social Liberalism": "post_industrialism:0.8|social_market:0.5|Progressive_Taxation:0.5|progressivism:0.5|civil_libertarianism:0.6|parliamentary_democracy:0.35|semi_presidential_democracy:0.35|presidential_democracy:0.35|Globalism:0.5|federalism:0.4|positivism:0.5|individualism:0.27|pluralism:0.35|utilitarianism:0.3|deontology:0.3|pragmatism:0.22",
     "Technoliberalism": "post_industrialism:0.8|civil_libertarianism:0.7|civil_liberalism:0.7|Globalism:0.6|Cosmopolitanism:0.5|positivism:0.45|individualism:0.52|deontology:0.5|pluralism:0.49|existentialism:0.27|rationalism:0.25|monism:-0.23|semi_presidential_democracy:0.8|presidential_democracy:0.8",
     "American Model": "federalism:0.8|civil_libertarianism:0.7|civil_liberalism:0.6|civic_nationalism:0.5|Interventionism:0.5|residualism:0.5|individualism:0.56|pluralism:0.53|deontology:0.47|monism:-0.31|existentialism:0.26|rationalism:0.14|containment:0.5|presidential_democracy:1|neo_colonialism:0.8",
-    "Techno-Neoliberalism": "technocracy:0.8|Globalism:0.6|post_industrialism:0.7|flat_taxation:0.4|laissez_faire:0.5|Cosmopolitanism:0.5|ochlocracy:-0.7|positivism:0.35|rationalism:0.54|utilitarianism:0.41|naturalism:0.41|pragmatism:0.34|deontology:0.34|empiricism:0.31|stoicism:0.22|neo_colonialism:0.8",
+    "Techno-Neoliberalism": "technocracy:0.8|Globalism:0.6|post_industrialism:0.7|flat_taxation:0.4|laissez_faire:0.5|Cosmopolitanism:0.5|ochlocracy:-0.7|positivism:0.35|rationalism:0.54|utilitarianism:0.41|naturalism:0.41|pragmatism:0.34|deontology:0.34|empiricism:0.31|stoicism:0.22|neo_colonialism:0.8|scientocracy:1",
     "Tsaingwenism": "third_way:0.5|progressivism:0.6|civic_nationalism:0.7|environmentalism:0.6|civil_libertarianism:0.6|Globalism:0.5|individualism:0.27|pragmatism:0.37|naturalism:0.34|empiricism:0.31|utilitarianism:0.31|deontology:0.29|pluralism:0.29|containment:0.4|semi_presidential_democracy:1",
-    "Liberal Imperialism": "laissez_faire:0.6|ordnungspolitik:0.7|flat_taxation:0.4|Progressive_Taxation:0.3|conservative_liberalism:0.8|civil_liberalism:0.8|liberal_conservatism:0.5|meritocracy:0.7|cultural_nationalism:0.5|civic_nationalism:0.5|Imperialism:1|civil_libertarianism:0.7|federalism:0.4|Isolationism:-1|pacifism:-1|communization:-1|state_socialism:-0.9|individualism:0.77|pragmatism:0.7|pluralism:0.56|monism:-0.49|utilitarianism:0.4|dualism:0.36|deontology:-0.3|rationalism:0.3|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8",
+    "Liberal Imperialism": "laissez_faire:0.6|ordnungspolitik:0.7|flat_taxation:0.4|Progressive_Taxation:0.3|conservative_liberalism:0.8|civil_liberalism:0.8|liberal_conservatism:0.5|meritocracy:0.7|cultural_nationalism:0.5|civic_nationalism:0.5|Imperialism:1|civil_libertarianism:0.7|federalism:0.4|Isolationism:-1|pacifism:-1|communization:-1|state_socialism:-0.9|individualism:0.77|pragmatism:0.7|pluralism:0.56|monism:-0.49|utilitarianism:0.4|dualism:0.36|deontology:-0.3|rationalism:0.3|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8|settlerism:1",
     "Liberal Meritocracy": "social_market:0.7|third_way:0.6|Progressive_Taxation:0.7|civil_liberalism:0.9|meritocracy:1|civic_nationalism:0.7|Interventionism:0.7|Globalism:0.6|post_industrialism:0.5|ecomodernism:0.6|civil_libertarianism:0.9|federalism:0.5|centralism:0.4|ochlocracy:-1|referendum_democracy:-0.8|Isolationism:-0.8|autocracy:-1|positivism:0.45|individualism:0.67|rationalism:0.6|pragmatism:0.6|pluralism:0.59|empiricism:0.5|utilitarianism:0.5|naturalism:0.42|deontology:0.4",
     "Christian Socialism": "communitarianism:0.8|utopian_socialism:0.5|Non_Interventionism:0.5|laissez_faire:-0.9|historical_materialism:-0.4|absolute_idealism:0.4|thomism:0.45|individualism:-0.5|idealism:0.7|nihilism:-0.7|deontology:0.4|naturalism:-0.39|materialism:-0.3|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8",
     "National Bolshevism": "state_socialism:0.9|collective_distribution:0.7|partocracy:0.8|cultural_nationalism:0.6|romantic_nationalism:0.5|Imperialism:0.5|laissez_faire:-1|parliamentary_democracy:-0.49|semi_presidential_democracy:-0.49|presidential_democracy:-0.49|Cosmopolitanism:-0.8|individualism:-0.81|deontology:-0.6|pluralism:-0.54|monism:0.44|materialism:0.34|rationalism:-0.3|dualism:-0.28|existentialism:-0.26|utilitarianism:-0.25",
-    "Democratic Socialism": "market_socialism:0.5|free_socialism:0.4|social_progressivism:0.6|alter_globalism:0.4|Internationalism:0.5|laissez_faire:-0.9|partocracy:-0.8|totalism:-1|deliberative_democracy:0.4|historical_materialism:0.35|individualism:0.52|pluralism:0.6|existentialism:0.5|pragmatism:0.46|utilitarianism:0.46|deontology:0.41|monism:-0.41|rationalism:0.27|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8",
+    "Democratic Socialism": "market_socialism:0.5|free_socialism:0.4|social_progressivism:0.6|alter_globalism:0.4|Internationalism:0.5|laissez_faire:-0.9|partocracy:-0.8|totalism:-1|deliberative_democracy:0.4|historical_materialism:0.35|individualism:0.52|pluralism:0.6|existentialism:0.5|pragmatism:0.46|utilitarianism:0.46|deontology:0.41|monism:-0.41|rationalism:0.27|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8|rehabilitationism:1",
     "Conservative Socialism": "state_socialism:0.8|Confiscatory_Taxation:0.6|conservatism:0.7|traditionalist_conservatism:0.5|cultural_nationalism:0.5|laissez_faire:-1|progressivism:-0.7|absolute_idealism:0.3|individualism:-0.48|rationalism:-0.29|empiricism:-0.29|pragmatism:0.24|naturalism:-0.24|stoicism:0.23|monism:0.21|materialism:0.2|parliamentary_democracy:0.8|semi_presidential_democracy:0.8|presidential_democracy:0.8",
     "Paleosocialism": "state_socialism:0.7|paleoconservatism:0.6|communitarianism:0.6|Isolationism:0.6|Confiscatory_Taxation:0.5|cultural_nationalism:0.5|historical_materialism:0.45|individualism:-0.46|pragmatism:0.5|utilitarianism:0.3|materialism:0.2|dualism:-0.2",
     "Cybernetic Socialism": "state_socialism:0.6|technocracy:0.6|digital_democracy:0.5|prometheanism:0.6|progressivism:0.6|Internationalism:0.5|dirigisme:0.5|cybernetic_socialism:1|futurism:0.4|historical_materialism:0.55|positivism:0.5|materialism:0.9|idealism:-0.8|rationalism:0.6|empiricism:0.6|naturalism:0.6|dualism:-0.57|cyberunionism:0.8",
@@ -2100,7 +2211,7 @@ const ideologyScores = {
     "Hoxhaism": "state_socialism:0.9|collective_distribution:0.8|partocracy:0.8|Isolationism:0.6|industrialism:0.5|laissez_faire:-1|historical_materialism:0.9|absolute_idealism:-0.55|positivism:0.4|individualism:-0.74|materialism:0.9|idealism:-0.8|naturalism:0.51|dualism:-0.49|monism:0.46|containment:-0.6",
     "Castroism": "state_socialism:0.8|collective_distribution:0.7|partocracy:0.7|autocracy:0.5|Interventionism:0.5|cultural_nationalism:0.5|laissez_faire:-1|dirigisme:0.4|Imperialism:-0.6|Internationalism:0.6|historical_materialism:0.6|absolute_idealism:-0.55|individualism:-0.72|idealism:-0.8|materialism:0.7|naturalism:0.58|dualism:-0.44|pluralism:-0.44|monism:0.41|containment:-0.7",
     "Guevarism": "agrarian_socialism:0.5|collective_distribution:0.7|Interventionism:0.7|social_progressivism:0.4|Internationalism:0.8|laissez_faire:-1|historical_materialism:0.6|absolute_idealism:-0.55|individualism:-0.55|idealism:-0.8|materialism:0.7|naturalism:0.54|rationalism:0.4|empiricism:0.4|stoicism:0.4|containment:-0.7",
-    "Cyber-Communism": "state_socialism:0.7|collective_distribution:0.7|technocracy:0.6|prometheanism:0.6|Internationalism:0.6|social_progressivism:0.4|laissez_faire:-1|cybernetic_socialism:0.8|futurism:0.4|historical_materialism:0.6|absolute_idealism:-0.54|positivism:0.4|individualism:-0.66|materialism:0.9|idealism:-0.8|rationalism:0.6|empiricism:0.6|naturalism:0.6",
+    "Cyber-Communism": "state_socialism:0.7|collective_distribution:0.7|technocracy:0.6|prometheanism:0.6|Internationalism:0.6|social_progressivism:0.4|laissez_faire:-1|cybernetic_socialism:0.8|futurism:0.4|historical_materialism:0.6|absolute_idealism:-0.54|positivism:0.4|individualism:-0.66|materialism:0.9|idealism:-0.8|rationalism:0.6|empiricism:0.6|naturalism:0.6|scientocracy:1",
     "De Leonism": "syndicalism:0.8|collective_distribution:0.6|industrialism:0.5|Internationalism:0.5|laissez_faire:-1|syndicracy:0.7|productive_democracy:0.8|historical_materialism:0.7|absolute_idealism:-0.55|positivism:0.4|individualism:-0.53|materialism:0.9|idealism:-0.8|naturalism:0.53|rationalism:0.4|empiricism:0.4",
     "Marxism-Kemalism": "state_socialism:0.6|collective_distribution:0.5|civic_nationalism:0.5|partocracy:0.5|industrialism:0.5|theocracy:-0.9|historical_materialism:0.7|absolute_idealism:-0.54|individualism:-0.33|materialism:0.9|idealism:-0.8|naturalism:0.73|rationalism:0.6|empiricism:0.6|dualism:-0.54",
     "National Communism": "state_socialism:1|collective_distribution:0.8|social_progressivism:0.7|partocracy:1|cultural_nationalism:0.7|Realpolitik:0.7|industrialism:0.7|ecomodernism:0.4|civic_paternalism:0.6|disciplinarianism:0.5|centralism:0.9|laissez_faire:-1|Cosmopolitanism:-0.8|religious_traditionalism:-0.8|theocracy:-1|historical_materialism:0.6|individualism:-0.75|naturalism:0.76|materialism:0.72|deontology:-0.69|idealism:-0.66|pragmatism:0.66|utilitarianism:0.62|empiricism:0.59",
@@ -2157,7 +2268,7 @@ const ideologyScores = {
     "Panarchism": "Voluntaryism:0.8|anarchism:0.5|civil_liberalism:0.6|laissez_faire:0.4|Cosmopolitanism:0.5|permissivism:0.5|Non_Interventionism:0.4|polycentrism:0.9|patchwork:0.9|state_enterprise_revenue:-0.7|panarchy:0.9|individualism:0.82|pluralism:0.9|existentialism:0.63|deontology:0.59|monism:-0.4|pragmatism:-0.26|rationalism:0.22",
     "Geoanarchism": "lvt:0.8|anarchism:0.9|laissez_faire:0.5|civil_liberalism:0.5|civil_libertarianism:0.6|Cosmopolitanism:0.4|Non_Interventionism:0.4|oligarchy:-0.7|absolute_idealism:-0.3|individualism:0.63|deontology:0.64|existentialism:0.45|pluralism:0.45|pragmatism:-0.31",
     "Green Anarchism": "anarchism:1|environmentalism:0.9|conservationism:0.6|communitarianism:0.6|free_socialism:0.5|alter_globalism:0.5|civil_libertarianism:0.5|confederalism:0.4|industrialism:-0.7|oligarchy:-0.7|individualism:0.27|monism:0.5|naturalism:0.5|deontology:0.49|existentialism:0.37|pluralism:0.3|empiricism:0.14",
-    "Anarcho-Primitivism": "primitivism:1|anarchism:0.9|Tribalism:0.5|neoluddism:0.6|industrialism:-1|Globalism:-0.9|anti_organizationalism:0.9|oligarchy:-0.7|futurism:-0.8|positivism:-0.4|individualism:0.3|naturalism:0.5|existentialism:0.49|pragmatism:-0.46|monism:0.4|deontology:0.34|rationalism:-0.33|stoicism:0.3",
+    "Anarcho-Primitivism": "primitivism:1|anarchism:0.9|Tribalism:0.5|neoluddism:0.6|industrialism:-1|Globalism:-0.9|anti_organizationalism:0.9|oligarchy:-0.7|futurism:-0.8|positivism:-0.4|individualism:0.3|naturalism:0.5|existentialism:0.49|pragmatism:-0.46|monism:0.4|deontology:0.34|rationalism:-0.33|stoicism:0.3|barter_trade:1",
     "Post-Anarchism": "postmodernism:0.8|anarchism:0.9|free_socialism:0.4|Cosmopolitanism:0.4|alter_globalism:0.4|permissivism:0.5|civil_libertarianism:0.5|confederalism:0.4|oligarchy:-0.7|absolute_idealism:-0.34|individualism:0.63|pluralism:0.7|existentialism:0.6|deontology:0.5|monism:-0.5|rationalism:-0.22|pragmatism:-0.2",
     "Post-left": "anarchism:0.9|egoism:0.6|postmodernism:0.5|neoluddism:0.4|permissivism:0.6|civil_libertarianism:0.5|partocracy:-1|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|amoralism:0.7|anti_organizationalism:0.9|oligarchy:-0.7|individualism:0.8|existentialism:0.8|nihilism:0.6|pluralism:0.5|stoicism:-0.4|utilitarianism:-0.4|monism:-0.4",
     "Anarcho-Transhumanism": "anarchism:0.9|transhumanism:0.8|technogaianism:0.4|permissivism:0.5|free_socialism:0.4|civil_libertarianism:0.6|Cosmopolitanism:0.4|confederalism:0.3|oligarchy:-0.7|futurism:0.4|positivism:0.4|individualism:0.65|existentialism:0.5|deontology:0.5|pluralism:0.44|rationalism:0.35|naturalism:0.34|materialism:0.26|dualism:-0.24|cyberunionism:0.8",
@@ -2181,9 +2292,9 @@ const ideologyScores = {
     "Ingsoc": "state_socialism:0.6|partocracy:1|totalism:1|hypercentralism:0.9|Imperialism:0.5|postmodernism:0.4|civil_libertarianism:-1|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|polycentrism:-0.6|reputationalism:-0.6|subsidiarity:-0.7|patchwork:-0.7|anti_organizationalism:-0.7|panarchy:-0.7|individualism:-0.95|existentialism:-0.9|deontology:-0.9|empiricism:-0.9|pluralism:-0.9|rationalism:-0.6|idealism:0.6|monism:0.6|naturalism:-0.59",
     "Neo-Bolshevism": "state_socialism:0.9|collective_distribution:0.8|partocracy:0.9|industrialism:0.6|totalism:0.5|hypercentralism:0.5|historical_materialism:0.44|individualism:-0.81|materialism:0.9|idealism:-0.8|pluralism:-0.57|monism:0.56|dualism:-0.49|naturalism:0.45|rationalism:0.4",
     "Obliteration of the Self": "totalism:1|hypercentralism:0.8|ethical_statism:0.6|state_socialism:0.5|partocracy:0.8|polycentrism:-0.6|reputationalism:-0.6|subsidiarity:-0.7|patchwork:-0.7|anti_organizationalism:-0.7|panarchy:-0.7|individualism:-1|existentialism:-0.9|pluralism:-0.8|deontology:-0.7|monism:0.6|idealism:0.3|nihilism:0.2",
-    "World State Fordism": "state_capitalism:0.6|technocracy:0.8|Globalism:1|transhumanism:0.6|hypercentralism:0.6|civil_libertarianism:-0.7|ochlocracy:-0.7|mercantilism:-0.6|patchwork:-0.7|anti_organizationalism:-0.7|panarchy:-0.7|positivism:0.6|individualism:-0.8|utilitarianism:0.9|existentialism:-0.8|deontology:-0.8|pluralism:-0.8|stoicism:-0.7|naturalism:0.64|materialism:0.6",
+    "World State Fordism": "state_capitalism:0.6|technocracy:0.8|Globalism:1|transhumanism:0.6|hypercentralism:0.6|civil_libertarianism:-0.7|ochlocracy:-0.7|mercantilism:-0.6|patchwork:-0.7|anti_organizationalism:-0.7|panarchy:-0.7|positivism:0.6|individualism:-0.8|utilitarianism:0.9|existentialism:-0.8|deontology:-0.8|pluralism:-0.8|stoicism:-0.7|naturalism:0.64|materialism:0.6|scientocracy:1",
     "Gileadism": "theocracy:1|religious_traditionalism:1|religious_nationalism:0.8|totalism:0.9|centralism:0.7|civil_libertarianism:-1|permissivism:-1|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|securitism:0.6|amoralism:-0.7|secular_humanism:-0.8|reputationalism:-0.6|anti_organizationalism:-0.7|individualism:-0.9|idealism:0.9|existentialism:-0.9|pluralism:-0.9|naturalism:-0.9|materialism:-0.8|nihilism:-0.8|dualism:0.8",
-    "One State Benefactorism": "totalism:1|hypercentralism:0.9|technocracy:0.6|autocracy:0.6|prometheanism:0.5|civil_libertarianism:-1|egoism:-1|polycentrism:-0.6|reputationalism:-0.6|subsidiarity:-0.7|patchwork:-0.7|anti_organizationalism:-0.7|panarchy:-0.7|positivism:0.6|individualism:-0.9|rationalism:0.9|existentialism:-0.9|pluralism:-0.9|utilitarianism:0.8|deontology:-0.7|monism:0.7",
+    "One State Benefactorism": "totalism:1|hypercentralism:0.9|technocracy:0.6|autocracy:0.6|prometheanism:0.5|civil_libertarianism:-1|egoism:-1|polycentrism:-0.6|reputationalism:-0.6|subsidiarity:-0.7|patchwork:-0.7|anti_organizationalism:-0.7|panarchy:-0.7|positivism:0.6|individualism:-0.9|rationalism:0.9|existentialism:-0.9|pluralism:-0.9|utilitarianism:0.8|deontology:-0.7|monism:0.7|scientocracy:1",
     "Cyberpunk Corpostatism": "laissez_faire:0.8|neocameralism:0.9|technocapitalism:0.7|securitism:0.6|transhumanism:0.5|corporatocracy:0.9|regressive_taxation:0.9|oligarchy:0.9|state_enterprise_revenue:-0.7|state_corporatism:0.5|deontology:-0.5|materialism:0.5|pragmatism:0.5|nihilism:0.4|stoicism:-0.4|naturalism:0.36|dualism:-0.25|monism:0.25",
     "Fireman Statism": "autocracy:0.5|totalism:0.6|centralism:0.5|civil_libertarianism:-1|individualism:-0.61|existentialism:-0.8|deontology:-0.7|empiricism:-0.6|pluralism:-0.54|utilitarianism:0.5|rationalism:-0.5|nihilism:0.3|monism:0.29",
     "Soylentism": "state_capitalism:0.9|reactionary_modernism:0.5|autocracy:0.9|Isolationism:0.7|industrialism:0.8|totalism:0.9|centralism:0.8|civil_libertarianism:-1|permissivism:-1|laissez_faire:-0.8|environmentalism:-0.5|referendum_democracy:-0.9|individualism:-0.82|deontology:-0.8|pluralism:-0.62|utilitarianism:0.6|existentialism:-0.6|materialism:0.5|monism:0.48|nihilism:0.3|empiricism:0.3",
@@ -2209,11 +2320,37 @@ const ideologyScores = {
     "Owenism": "utopian_socialism:1|market_socialism:0.8|social_progressivism:1|communalism:1|communitarianism:1|pacifism:1|civil_libertarianism:1",
     "Korwinizm": "laissez_faire:1|flat_taxation:0.6|reactionaryism:1|absolute:0.5|semi_constitutional:0.5|minarchism:0.7|cultural_nationalism:0.6|individualism:0.7|Non_Interventionism:0.5|legal_moralism:0.5|decentralised_unitarism:1|rationalism:0.6|state_socialism:-1|parecon:-0.8|state_enterprise_revenue:-0.8|parliamentary_democracy:-0.7|semi_presidential_democracy:-0.7|presidential_democracy:-0.7|progressivism:-0.8",
     "Warsaw Positivism": "paternalistic_capitalism:1|Progressive_Taxation:0.3|conservative_liberalism:1|secular_humanism:0.7|progressivism:0.5|constitutional:0.7|meritocracy:0.7|civic_nationalism:0.8|cultural_nationalism:0.5|communitarianism:0.4|pacifism:0.6|Non_Interventionism:0.4|industrialism:1|instrumentalism:0.5|civic_paternalism:0.6|positivism:1|empiricism:0.7|pragmatism:0.5|utilitarianism:0.5|rationalism:0.4|materialism:0.3|reactionaryism:-0.8|theocracy:-0.6",
-    "Social Credit Theory": "social_credit:1|basic_income_capitalism:0.5|organic_democracy:0.4|technocracy:0.3|communitarianism:0.5|individualism:0.4|Non_Interventionism:0.3|post_industrialism:0.6|industrialism:0.4|subsidiarity:0.6|pragmatism:0.4|empiricism:0.3|laissez_faire:-0.8|state_socialism:-0.5|corporatocracy:-0.7"
-};;;;;
+    "Social Credit Theory": "social_credit:1|basic_income_capitalism:0.5|organic_democracy:0.4|technocracy:0.3|communitarianism:0.5|individualism:0.4|Non_Interventionism:0.3|post_industrialism:0.6|industrialism:0.4|subsidiarity:0.6|pragmatism:0.4|empiricism:0.3|laissez_faire:-0.8|state_socialism:-0.5|corporatocracy:-0.7",
+    "Revolutionary Nationalism": "guild_socialism:1|syndicalism:1|market_socialism:1|Progressive_Taxation:1|Confiscatory_Taxation:1|reactionary_modernism:1|alternative_modernism:1|referendum_democracy:1|councilism:1|communalism:1|syndicracy:1|ethnic_nationalism:1|pan_nationalism:1|racial_nationalism:1|romantic_nationalism:1|Internationalism:1|alter_globalism:1|irredentism:1|securitism:1|disciplinarianism:1|regimentalism:1|federalism:1|regionalism:1|subsidiarity:1",
+    "Social Authoritarianism": "social_market:1|social_solidarity_economy:1|dirigisme:1|Progressive_Taxation:1|state_enterprise_revenue:1|civil_liberalism:1|progressive_conservatism:1|autocracy:1|anocracy:1|civic_nationalism:1|cultural_nationalism:1|Realpolitik:1|armed_neutrality:1|instrumentalism:1|industrialism:1|civic_paternalism:1|securitism:1|disciplinarianism:1|regionalism:1|centralism:1",
+    "State Liberalism": "ordnungspolitik:1|residualism:1|flat_taxation:1|Progressive_Taxation:1|progressivism:1|autocracy:1|civic_nationalism:1|Globalism:1|instrumentalism:1|retributivism:1|centralism:1|hypercentralism:1",
+    "Gay Techno-Fascism": "corporatocracy:1|Voluntaryism:1|regressive_taxation:1|progressivism:1|technocracy:1|neocameralism:1|civic_nationalism:1|neo_colonialism:1|transhumanism:1|civil_libertarianism:1|patchwork:1",
+    "Dattopanti Hindutva": "integral_humanism:1|tariff_funding:1|religious_traditionalism:1|syndicracy:1|civilizationism:1|alter_globalism:1|conservationism:1|civic_paternalism:1|legal_moralism:1|regionalism:1",
+    "Platonism": "feudalism:1|perennial_traditionalism:1|noocracy:1|communitarianism:1|regimentalism:1|centralism:1",
+    "Social Credit": "social_credit:1|tariff_funding:1|flat_taxation:1|conservatism:1|presidential_democracy:1|semi_presidential_democracy:1|parliamentary_democracy:1|cultural_nationalism:1|Non_Interventionism:1|legal_moralism:1|federalism:1",
+    "Kraterocracy": "laissez_faire:1|corporatocracy:1|tributary_system:1|amoralism:1|kratocracy:1|Tribalism:1|egoism:1|Realpolitik:1|Imperialism:1|neo_colonialism:1|retributivism:1|hypercentralism:1|suzerainty:1|patchwork:1",
+    "Legitimism": "feudalism:1|cameralism:1|reactionaryism:1|religious_traditionalism:1|absolute:1|dynastic_loyalty:1|Non_Interventionism:1|legal_moralism:1|regionalism:1|centralism:1",
+    "Jacksonianism": "laissez_faire:1|free_market_distributism:1|tariff_funding:1|conservatism:1|presidential_democracy:1|semi_presidential_democracy:1|parliamentary_democracy:1|civic_nationalism:1|cultural_nationalism:1|settlerism:1|agrarianism:1|civil_libertarianism:1|federalism:1",
+    "Monroeism": "laissez_faire:1|tariff_funding:1|conservative_liberalism:1|presidential_democracy:1|semi_presidential_democracy:1|parliamentary_democracy:1|civic_nationalism:1|neo_colonialism:1|federalism:1",
+    "Friedmanism": "laissez_faire:1|negative_income_taxation:1|civil_liberalism:1|minarchism:1|civic_nationalism:1|Globalism:1|civil_libertarianism:1|federalism:1",
+    "Saint-Simonianism": "utopian_socialism:1|secular_humanism:1|technocracy:1|scientocracy:1|Cosmopolitanism:1|Internationalism:1|industrialism:1|centralism:1",
+    "Inca Socialism": "barter_trade:1|tributary_system:1|religious_traditionalism:1|absolute:1|dynastic_loyalty:1|Imperialism:1|agrarianism:1|regimentalism:1|centralism:1",
+    "Labor Zionism": "state_socialism:1|social_corporatism:1|agrarian_socialism:1|collective_distribution:1|state_enterprise_revenue:1|social_progressivism:1|secular_humanism:1|presidential_democracy:1|semi_presidential_democracy:1|parliamentary_democracy:1|civic_nationalism:1|cultural_nationalism:1|settlerism:1|agrarianism:1|industrialism:1|civic_paternalism:1|centralism:1",
+    "Revisionist Zionism": "ordnungspolitik:1|residualism:1|laissez_faire:1|flat_taxation:1|conservative_liberalism:1|liberal_conservatism:1|conservatism:1|presidential_democracy:1|semi_presidential_democracy:1|parliamentary_democracy:1|cultural_nationalism:1|settlerism:1|disciplinarianism:1|centralism:1",
+    "Religious Zionism": "social_market:1|paternalistic_capitalism:1|Progressive_Taxation:1|religious_traditionalism:1|presidential_democracy:1|semi_presidential_democracy:1|parliamentary_democracy:1|religious_nationalism:1|settlerism:1|legal_moralism:1|regionalism:1|centralism:1",
+    "General Zionism": "social_market:1|paternalistic_capitalism:1|ordnungspolitik:1|residualism:1|laissez_faire:1|flat_taxation:1|Progressive_Taxation:1|civil_liberalism:1|secular_humanism:1|presidential_democracy:1|semi_presidential_democracy:1|parliamentary_democracy:1|civic_nationalism:1|cultural_nationalism:1|settlerism:1|civil_libertarianism:1",
+    "Maximalist Revisionism": "corporatism:1|reactionary_modernism:1|alternative_modernism:1|ethical_statism:1|autocracy:1|romantic_nationalism:1|settlerism:1|centralism:1|hypercentralism:1",
+    "Kahanism": "paternalistic_capitalism:1|free_market_distributism:1|flat_taxation:1|religious_traditionalism:1|theocracy:1|religious_authoritarianism:1|religious_nationalism:1|ethnic_nationalism:1|settlerism:1|legal_moralism:1|centralism:1|suzerainty:1",
+    "Hayekism": "basic_income_capitalism:1|mixed_lvt:1|flat_taxation:1|civil_liberalism:1|conservative_liberalism:1|minarchism:1|civic_nationalism:1|Globalism:1|civil_libertarianism:1|confederalism:1|federalism:1",
+    "Ballism": "social_market:1|social_distributism:1|Progressive_Taxation:1|conservative_liberalism:1|parliamentary_democracy:1|ethnic_nationalism:1|irredentism:1|agrarianism:1|civil_libertarianism:1|centralism:1",
+    "Zogism": "state_capitalism:1|dirigisme:1|tariff_funding:1|flat_taxation:1|progressive_conservatism:1|semi_constitutional:1|cultural_nationalism:1|Realpolitik:1|armed_neutrality:1|industrialism:1|centralism:1",
+    "Nolism": "social_distributism:1|agrarian_socialism:1|Progressive_Taxation:1|social_progressivism:1|parliamentary_democracy:1|civic_nationalism:1|pacifism:1|agrarianism:1"
+};
 
-// Secret ideologies: scored like all others, but not listed or plotted until one is a result.
-const secretIdeologies = ["Triple T Falangist Neolibertarianism","Tung Tung Tung Sahur Ecofascist Accelerationism"];
+const secretIdeologies = [
+    "Triple T Falangist Neolibertarianism",
+    "Tung Tung Tung Sahur Ecofascist Accelerationism"
+];
 
 const iconSources = {
     "social_market": "https://www.reddit.com/r/vexillology/comments/lawj47/social_democracy_flag/",
@@ -2409,5 +2546,14 @@ const iconSources = {
     "noocracy": "https://wiki.polcompball.co.uk/Noocracy",
     "neo_colonialism": "https://wiki.polcompball.co.uk/File:Neolib_flag.svg",
     "decentralised_unitarism": "",
-    "structuralism": ""
+    "structuralism": "",
+    "barter_trade": "ai",
+    "integral_humanism": "k.6746",
+    "negative_income_taxation": "ai",
+    "tributary_system": "ai",
+    "anocracy": "ai",
+    "scientocracy": "https://wiki.polcompball.co.uk/Scientocracy",
+    "dynastic_loyalty": "ai",
+    "settlerism": "ai",
+    "rehabilitationism": "ai"
 };

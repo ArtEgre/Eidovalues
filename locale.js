@@ -1,6 +1,6 @@
 /* Display-only localization. IDs, scores, share codes and user-entered names remain unchanged. */
 const HVLocale = (() => {
-    const languages = { en:'English', uk:'Українська', ru:'Русский', de:'Deutsch', es:'Español' };
+    const languages = { en:'English', uk:'Українська', ru:'Русский', de:'Deutsch', es:'Español', fi:'Suomi', sq:'Shqip' };
     let lang='en';
     try { const saved=localStorage.getItem('hv_lang') || localStorage.getItem('nv_lang'); if (Object.hasOwn(languages,saved)) lang=saved; } catch(e) {}
     const data=typeof HV_LOCALE_DATA!=='undefined' ? HV_LOCALE_DATA[lang] || {} : {};
