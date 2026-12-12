@@ -40,7 +40,7 @@ async function run(){
   assert.strictEqual(await second.evaluate(()=>HV.getMode()),'quiz');assert.strictEqual(await page.evaluate(()=>HV.getMode()),'custom');
   assert.strictEqual(await second.evaluate(()=>HV.loadAnswers().territorial_organization),undefined);
   await page.locator('#cat-territorial_organization a').filter({has:page.locator('img[src="icons/territorial_organization/regionalism.svg"]')}).click();
-  await page.locator('input[type=range]').waitFor();await page.locator('input[type=range]').fill('70');await page.locator('input[type=range]').dispatchEvent('input');
+  await page.locator('input[type=range]').waitFor();await page.locator('input[type=range]').evaluate(el=>{el.value='70';el.dispatchEvent(new Event('input',{bubbles:true}));});
   assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().territorial_organization[0].agree),.7);
   await visit(page,'description.html?id=Legionarism&type=ideology');
   assert.strictEqual(await page.locator('#stance-filter').inputValue(),'stated');
