@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBetterValues</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg" href="icon.svg">
+    <script src="theme.js"></script>
+    <script src="translations.js"></script>
+    <script src="i18n.js"></script>
+    <script src="data.js"></script>
+</head>
+<body>
+    <button class="theme-toggle-corner" onclick="toggleTheme()" aria-label="Toggle light/dark mode">
+        <svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true">
+            <path d="M0,0 L250,250 L250,0 Z"></path>
+            <g class="icon-sun" transform="translate(142, 52) scale(2.2)">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </g>
+            <g class="icon-moon" transform="translate(142, 52) scale(2.2)">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </g>
+        </svg>
+    </button>
+
+    <div class="main-container menu-page">
+        <header class="menu-hero">
+            <div class="menu-eyebrow" data-i18n="menuEyebrow">Political values &amp; ideology test</div>
+            <h1>NeoBetterValues</h1>
+            <p class="menu-tagline" data-i18n="menuTagline">Answer a few questions and see where your values land across twelve dimensions.</p>
+            <div class="menu-stats" aria-label="Test size">
+                <span class="menu-stat"><b id="stat-dimensions">12</b><span data-i18n="statDimensions">dimensions</span></span>
+                <span class="menu-stat"><b id="stat-values">0</b><span data-i18n="statValues">values</span></span>
+                <span class="menu-stat"><b id="stat-ideologies">0</b><span data-i18n="statIdeologies">ideologies</span></span>
+            </div>
+        </header>
+
+        <nav id="buttons" class="menu-nav">
+            <button class="menu-primary" onclick="location.href='Instruction.html'">
+                <span class="menu-primary-text">
+                    <span class="menu-title" data-i18n="start">Start</span>
+                    <span class="menu-desc" data-i18n="menuStartDesc">Take the full test and get your ideology.</span>
+                </span>
+                <svg class="menu-arrow" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+
+            <div class="menu-grid">
+                <button class="menu-card" onclick="location.href='custom.html'">
+                    <svg class="menu-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+                    <span class="menu-title" data-i18n="customResults">Custom results</span>
+                    <span class="menu-desc" data-i18n="menuCustomDesc">Build a result by picking each value yourself.</span>
+                </button>
+                <button class="menu-card" onclick="location.href='values.html'">
+                    <svg class="menu-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                    <span class="menu-title" data-i18n="values">Values</span>
+                    <span class="menu-desc" data-i18n="menuValuesDesc">Browse every value with icons and sources.</span>
+                </button>
+                <button class="menu-card" onclick="location.href='ideologies.html'">
+                    <svg class="menu-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="3.2"/></svg>
+                    <span class="menu-title" data-i18n="ideologies">Ideologies</span>
+                    <span class="menu-desc" data-i18n="menuIdeologiesDesc">Explore every ideology and what defines it.</span>
+                </button>
+            </div>
+        </nav>
+
+        <footer class="menu-footer" data-i18n="menuAttribution">Based on NeoValues · CC BY-NC-SA 4.0</footer>
+    </div>
+
+    <script>
+        (function () {
+            try {
+                document.getElementById('stat-dimensions').textContent = categories.length;
+                document.getElementById('stat-values').textContent = Object.values(categoryValues).reduce(function (n, v) { return n + v.length; }, 0);
+                document.getElementById('stat-ideologies').textContent = Object.keys(ideologies).length;
+            } catch (e) { /* keep the static fallback numbers */ }
+        })();
+    </script>
+    <p style="text-align:center"><a href="../index.html">Return to HyperValuesForked</a> · <a href="licpage.html">License</a> · <a href="https://github.com/incelibate/NeoBetterValues">NeoBetterValues source</a></p>
+</body>
+</html>
