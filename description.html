@@ -3,13 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HyperValuesForked - Description</title>
+    <title>Ideology Description</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="theme.js"></script>
-    <script src="translations.js"></script>
-    <script src="i18n.js"></script>
-    <script src="hyper-i18n.js"></script>
     <script src="linebreak.js"></script>
 </head>
 <body>
@@ -18,9 +15,11 @@
         <h1 id="ideology-title">Loading...</h1>
         <div id="value-edit" class="value-edit" style="display: none;"></div>
         <div id="ideology-viewer" class="iv-viewer" style="display: none;"></div>
+        <div id="ideology-map" class="ins-section" style="display: none;"></div>
 
         <div class="description-box">
             <p id="ideology-description"></p>
+            <div id="ideology-pictures" style="display:none"></div>
         </div>
 
         <div class="button-container">
@@ -32,6 +31,11 @@
     </div>
 
     <script src="data.js"></script>
+    <script src="pictures/pictures_data.js"></script>
+    <script src="pictures.js"></script>
+    <script src="ideology_matrix.js"></script>
+    <script src="ideology_history.js"></script>
+    <script src="ideology_map_3d.js"></script>
     <script src="scoring.js"></script>
     <script src="slider.js"></script>
     <script>
@@ -46,55 +50,46 @@
         const sourceBtn = document.getElementById('icon-source-btn');
         const originalSign = document.getElementById('original-work-sign');
 
-        function renderDescription() {
-            document.getElementById('ideology-viewer').replaceChildren();
-            if (!itemId) {
-                titleEl.innerText = "NOT FOUND";
-                descEl.innerText = "No item specified.";
-                iconEl.style.display = 'none';
+        if (!itemId) {
+            titleEl.innerText = "NOT FOUND";
+            descEl.innerText = "No item specified.";
+            iconEl.style.display = 'none';
+            sourceBtn.style.display = 'none';
+            originalSign.style.display = 'none';
+        } else if (type === 'ideology') {
+            titleEl.innerText = itemId.toUpperCase();
+            iconEl.style.display = 'none';
+            sourceBtn.style.display = 'none';
+            originalSign.style.display = 'none';
+            descEl.innerText = descriptions[itemId] || "Description coming soon!";
+            buildViewer(itemId);
+            HVPictures.mount(document.getElementById('ideology-pictures'), itemId);
+            const map = document.getElementById('ideology-map');
+            map.style.display = '';
+            HV3DMap.render(map, { selected: itemId });
+        } else {
+            const prettyName = (resultsMapping[category] && resultsMapping[category][itemId])
+                                ? resultsMapping[category][itemId]
+                                : itemId.replace(/_/g, ' ');
+
+            titleEl.innerText = prettyName.toUpperCase();
+            iconEl.src = `icons/${category}/${itemId}.svg`;
+            iconEl.onerror = () => { iconEl.style.display = 'none'; };
+            descEl.innerText = descriptions[itemId] || "Description coming soon!";
+
+            if (iconSources[itemId] === "ai") {
                 sourceBtn.style.display = 'none';
+                originalSign.innerText = 'AI-generated icon';
+                originalSign.style.display = 'block';
+            } else if (iconSources[itemId] && iconSources[itemId] !== "") {
+                sourceBtn.style.display = 'block';
                 originalSign.style.display = 'none';
-            } else if (type === 'ideology') {
-                titleEl.innerText = I18n.getIdeologyName(itemId).toUpperCase();
-                iconEl.style.display = 'none';
-                sourceBtn.style.display = 'none';
-                originalSign.style.display = 'none';
-                descEl.innerText = I18n.getDescription(itemId);
-                buildViewer(itemId);
             } else {
-                const prettyName = I18n.getValueName(category, itemId);
-
-                titleEl.innerText = prettyName.toUpperCase();
-                iconEl.src = `icons/${category}/${itemId}.svg`;
-                iconEl.onerror = () => { iconEl.style.display = 'none'; };
-                descEl.innerText = I18n.getDescription(itemId);
-
-                if (iconSources[itemId] === 'ai') {
-                    sourceBtn.style.display = 'none';
-                    originalSign.style.display = 'block';
-                    originalSign.dataset.i18n = 'aiGenerated';
-                    originalSign.textContent = I18n.t('aiGenerated');
-                } else if (iconSources[itemId] && iconSources[itemId] !== "") {
-                    sourceBtn.style.display = 'block';
-                    originalSign.style.display = 'none';
-                } else {
-                    sourceBtn.style.display = 'none';
-                    originalSign.style.display = 'block';
-                    originalSign.dataset.i18n = 'sourceNotProvided';
-                    originalSign.textContent = I18n.t('sourceNotProvided');
-                }
+                sourceBtn.style.display = 'none';
+                originalSign.innerText = 'Source not provided';
+                originalSign.style.display = 'block';
             }
         }
-        renderDescription();
-        window.addEventListener('languageChanged', () => {
-            renderDescription();
-            const word = document.querySelector('.slider-word');
-            const input = document.querySelector('.slider input');
-            if (word && input) word.textContent = sliderWord(Number(input.value) / 100);
-            document.querySelectorAll('.slider-labels span').forEach((el, i) => { el.textContent = I18n.t(['opposite', 'neutral', 'match'][i]); });
-            if (input) input.setAttribute('aria-label', I18n.t('sliderLabel'));
-        });
-
 
 
         // ---------------------------------------------------------------------------
@@ -108,9 +103,9 @@
             const hasResults = urlParams.get('compare') === '1' && categories.some(cat => answers[cat]);
 
             const stances = HV.stancesByCategory(label);
+            const order = HV.valueOrder(label);
             if (!Object.keys(stances).length) return;
 
-            const nameOf = (cat, value) => I18n.getValueName(cat, value);
 
             const list = document.createElement('div');
             list.id = 'values-container';
@@ -119,9 +114,9 @@
             viewer.style.display = 'flex';
 
             function ringText(answered, value) {
-                if (!answered) return I18n.t('noCategoryValue');
+                if (!answered) return 'No value of yours in this category';
                 const chosen = answered.find(item => item.value === value);
-                return chosen ? `${I18n.t('yourStance')}: ${HV.signed(chosen.agree)}` : I18n.t('notChosen');
+                return chosen ? `You gave this ${HV.signed(chosen.agree)}` : 'Not among your values';
             }
 
             categories.forEach(cat => {
@@ -129,19 +124,12 @@
                 section.className = 'category-section';
                 const title = document.createElement('h2');
                 title.className = 'category-title';
-                title.textContent = I18n.getCategoryTitle(cat);
+                title.textContent = categoryTitles[cat] || cat;
                 const flex = document.createElement('div');
                 flex.className = 'values-flex-container';
 
-                const items = stances[cat] || [];
-                if (!items.length) {                            // the definition says nothing in this category
-                    const tile = document.createElement('div');
-                    tile.className = 'result-item';
-                    const circle = document.createElement('div');
-                    circle.className = 'result-icon result-none';
-                    tile.appendChild(circle);
-                    flex.appendChild(tile);
-                }
+                // listed values first (matching to opposing), then the unlisted ones at 75% transparency
+                const items = order[cat] || [];
                 items.forEach(item => {
                     const value = item.value;
                     const tile = document.createElement('a');
@@ -159,7 +147,7 @@
 
                     const name = document.createElement('p');
                     name.className = 'result-text';
-                    setName(name, nameOf(cat, value));
+                    setName(name, HV.nameOf(cat, value));
 
                     tile.appendChild(img);
                     tile.appendChild(name);
@@ -169,11 +157,15 @@
                     stance.textContent = HV.signed(item.stance);
                     tile.appendChild(stance);
 
-                    let hint = `${nameOf(cat, value)}: ${I18n.t('ideologyStance')} ${HV.signed(item.stance)}`;
-                    if (hasResults) {
+                    let hint = `${HV.nameOf(cat, value)}: this ideology ${item.stance > 0 ? 'matches' : 'opposes'} it (${HV.signed(item.stance)})`;
+                    if (!item.listed) {
+                        tile.style.opacity = '0.75';
+                        hint = `${HV.nameOf(cat, value)}: its definition does not mention this value (the model guesses ${HV.signed(item.stance)})`;
+                    }
+                    if (hasResults) {                     // the ring works the same for listed and unlisted values
                         const score = HV.valueScore(value, answers, item.stance);
                         img.style.boxShadow = `0 0 0 3px var(--bg-color), 0 0 0 6px ${HV.ringColor(score)}`;
-                        hint += `. ${ringText(answers[cat], value)}; ${I18n.t('fit')} ${HV.signed(score)}`;
+                        hint += `. ${ringText(answers[cat], value)}; fit ${HV.signed(score)}`;
                     }
                     tile.title = hint;
                     flex.appendChild(tile);
@@ -206,14 +198,13 @@
                     HV.saveAnswers(answers);
                     window.location.href = `results.html#cat-${category}`;
                 };
-                document.getElementById('back-btn').dataset.i18n = 'done';
-                document.getElementById('back-btn').innerText = I18n.t('done');
+                document.getElementById('back-btn').innerText = 'Done';
             }
         }
 
         function openIconSource() {
             const sourceUrl = iconSources[itemId];
-            if (sourceUrl && /^https?:\/\//i.test(sourceUrl)) window.open(sourceUrl, '_blank', 'noopener,noreferrer');
+            if (sourceUrl) window.open(sourceUrl, '_blank');
         }
     </script>
 </body>

@@ -3,13 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HyperValuesForked</title>
+    <title>HyperValues</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="theme.js"></script>
-    <script src="translations.js"></script>
-    <script src="i18n.js"></script>
-    <script src="hyper-i18n.js"></script>
 </head>
 <body>
     <div class="main-container">
@@ -28,8 +25,23 @@
             try {
                 localStorage.removeItem('quizAnswers');
                 localStorage.removeItem('quizResults');
+                localStorage.removeItem('hvResultMode');
             } catch (e) { /* storage is not available */ }
             location.href = 'results.html';
+        }
+            // Custom Results shares this page: same categories, but values are picked from a visual list
+        const customMode = new URLSearchParams(location.search).get('mode') === 'custom';
+        if (customMode) {
+            document.getElementById('question').innerText = 'You will see a list of categories. In each one, click "Add new value" and pick a value from the visual list; no questions are asked. You can add several values per category and click any value to say how much it matches you, from -1 (opposite) to +1 (match). Your closest ideologies update as you go.';
+        }
+
+        // Custom Results: mark the session as custom once the page's own startQuiz() has cleared the old answers
+        if (typeof startQuiz === 'function') {
+            const originalStartQuiz = startQuiz;
+            startQuiz = function () {
+                originalStartQuiz();
+                try { if (customMode) localStorage.setItem('hvResultMode', 'custom'); else localStorage.removeItem('hvResultMode'); } catch (e) { /* no storage */ }
+            };
         }
     </script>
 </body>

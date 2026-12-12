@@ -3,30 +3,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HyperValuesForked</title>
+    <title>HyperValues</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="theme.js"></script>
-    <script src="translations.js"></script>
-    <script src="i18n.js"></script>
-    <script src="hyper-i18n.js"></script>
 </head>
 <body>
     <div class="main-container">
         <h1>Changelog</h1>
-        <p class="intro-text">Earlier release notes are inherited from HyperValues and NeoValues. See <a href="licpage.html#credits">credits</a> for the original authors and this fork’s changes.</p>
+
+        <p class="description-box" style="margin-bottom:16px;">Took over latest updates from <a href="https://neovalues.app" target="_blank" rel="noopener">neovalues</a>.</p>
 
         <div class="description-box">
-            <h3>4.1 - 15.11.2026</h3>
+            <h3>4.21.1 - 29.11.2026</h3>
             <ul>
-                <li>Updated values, ideology groups, requirements, descriptions, icons and question trees from the supplied NeoValues 4.1 release.</li>
-                <li>Added English, Ukrainian, Russian and German language selection, including the category quiz and signed-value editor.</li>
-                <li>Added a custom-results editor with direct value selection and independent saved results.</li>
-                <li>Retained HyperValuesForked Bayesian ranking, multiple values per category, signed sliders, ideology comparisons and downloadable images. Existing stance strengths are retained for surviving ideologies and values; current upstream required values are incorporated as positive stances. Removed ideologies are no longer ranked.</li>
-                <li>Kept FairTax outside quiz branches because no ideology profile includes it; it remains available in the catalog and custom editor.</li>
-                <li>Added source labels for AI-generated icons and a contact page linked to the HyperValuesForked issue tracker.</li>
+                <li>Added the following ideologies: Korwinizm, Warsaw Positivism (Credit to Filip Wojcik)</li>
+                <li>Added the following values: Decentralised Unitarism, Structuralism (Credit to Filip Wojcik)</li>
+                <li>Added the following ideology: Social Credit Theory, also known as Douglas Social Credit (Credit to 𝑺𝒘_𝒏𝒆𝒓𝒅)</li>
+                <li>Saved: your values are kept when you clear them, and you can save a set at any time.</li>
+                <li>Everything now fits the phone screen without zooming out, and pages load and scroll with less lag</li>
+                <li>Cleaner logos and images, without white bars around them</li>
             </ul>
         </div>
+
+        <div class="description-box">
+            <h3>4.2 - 28.11.2026</h3>
+            <ul>
+                <li>Took over latest updates from <a href="https://github.com/justaguy1091-bit/bettervalues" target="_blank" rel="noopener">bettervalues</a> (its version 4.4, 25.11.2026)</li>
+                <li>Added the following ideologies: Monarcho-Syndicalism, Lerouxism, Neo-Crapitalism, Chilean National Socialism, Combinationism, Czechoslovak National Socialism, Veblenism, Barracks Communism, Ho Chi Minh Thought, FALGSC (Fully Automated Luxury Gay Space Communism), Neozapatism, Owenism</li>
+                <li>Removed the following ideologies: Revolutionary Nationalism</li>
+                <li>Added the following values: Parliamentary Democracy, Semi-Presidential Democracy, Presidential Democracy, Circulus (Credit to k.6746 for the icon), National Distributism, Social Credit, Kratocracy, Noocracy, Neo-Colonialism, Cyberunionism (from bettervalues 4.3, needed by FALGSC)</li>
+                <li>Removed the following values: Representative Democracy. Choosing elected representatives in the quiz now asks how executive power is distributed</li>
+                <li>Fixed the icons for: Ghent System</li>
+                <li>Replaced icons for: Suzerainty (Credit to Corgrarr on Discord), Cybernetic Socialism (Credit to Ram 2 Die on Discord), Hierarchical Communism (Credit to k.6746 on Discord), Polycentrism, Retributivism (Credit to k.6746 on Discord), Patchwork (Credit to k.6746 on Discord)</li>
+                <li>Pictures of figures, party emblems and flags for every ideology: real, freely licensed files from Wikimedia Commons, shown on the ideology page and on the result, each with its credit (fetched with tools/fetch_pictures.js)</li>
+            </ul>
+        </div>
+
+        <div class="description-box">
+            <h3>4.0 - 26.11.2026</h3>
+            <ul>
+                <li>Version 4.0, a lot of change incoming</li>
+            </ul>
+        </div>
+
+        <div class="description-box">
+            <h3>3.2 - 24.11.2026</h3>
+            <ul>
+                <li>The philosophy work from the gniewomir924 fork is taken over: there are now 21 philosophy values (including Historical Materialism, Absolute Idealism, Actual Idealism, Positivism and Thomism, plus Amoralism and Egoism, which moved to the philosophy category), with their icons, definitions and estimated stances on the ideologies. The other changes from that fork are included too: the ideologies it added (for example Anarcho-Fascism and National Radicalism), the new values and icons, the Custom Results mode and its badge.</li>
+                <li>The philosophy questions are reworded so that each answer is clearly different from its neighbours: Positivism is now about verifiable scientific claims instead of repeating Empiricism, Thomism is about the compatibility of reason and faith, Historical Materialism says that material conditions are the foundation of society, and the Stoicism answer now includes accepting what we cannot control.</li>
+                <li>The ideology matrix is rebuilt for the merged data: 270 ideologies by 184 values (ideology_matrix.js).</li>
+                <li>The Conservatism icon is replaced with the "landmark" icon from the Lucide icon set (ISC License) on the usual round badge.</li>
+                <li>tools/check_scoring.js now counts ideologies with up to 16 listed stances (before: 12) in its detailed-user check, because the new philosophy stances raised the number of stances per ideology. Own ideology first: 98.6% of 145.</li>
+                            <li>The 3D ideology map can be zoomed in and out: with the mouse wheel, by pinching on a touch screen, with the + and − buttons, or with the + and − keys. Reset view puts it back.</li>
+                <li>Hovering over an ideology in the 3D map highlights it with a white outline and opens a box with a short description and its history (tap an ideology on a phone or tablet; tap it again to open its page). About 140 ideologies have a history text; the others show the family they belong to.</li>
+                <li>Better support for phones and tablets: touch dragging and pinch zoom on the map, larger tap targets, tablet and landscape layouts, and safe-area spacing.</li>
+                <li>The site name is Hypervalues again (it said HyperValuesReWorked on the start page).</li>
+                <li>One-Nation Conservatism is no longer listed in the changelog.</li>
+                <li>2 ideologies are added: Cybersyndicalism (Left-Libertarian) and Rembowskism (Centrist), each with a value set, definition and stances. And something else. Hmmmm...</li>
+            </ul>
+        </div>
+
+        <div class="description-box">
+            <h3>3.15.0 - 21.11.2026</h3>
+            <ul>
+                <li>Every ideology now has a score for every value: a complete matrix of 266 ideologies by 154 values (ideology_matrix.js), each score from -1 (strongly opposes) to +1 (strongly supports), 0 for neutral or not clearly defined. Stances stated in an ideology's definition are used as they are; where an ideology says nothing about a value, the score is an estimate taken from similar ideologies, limited to +-0.5 so a guess never looks like a stated position, and marked "estimated" wherever it is shown. A new check (tools/check_matrix.js) fails on a missing pair, a score outside -1 to +1, or a stated score that differs from the definition.</li>
+                <li>"Why this result?" now compares every value you answered with the ideology's score for it, using one calculation: fit = your answer x its score. An answer of +1 against a score of -1 is a strong conflict and is listed under "Pulling you away" for every ideology shown; values you did not answer are never counted as conflicts and are listed separately. The panel explains the score, marks estimated scores, and links to the detailed comparison.</li>
+                <li>Compare now also works with any ideology. On the Compare page choose "An ideology" and browse all 266 (filter, order by fit or A to Z, quick buttons for your closest), and see which of your answered values align, conflict or are neutral, by category, with your position and the ideology's on the map. The comparison has its own link.</li>
+                <li>New Custom axes page (also in the menu): build up to two map axes of your own with a label, a name for each end, and any values with a weight from -1 to +1 (negative moves toward the low end). You and all ideologies are placed with position = sum(weight x score) / sum(|weight|) from the same scores, and the page shows the calculation value by value for you and for any ideology you select. Axes can start from the existing map's axes and are saved in your browser. The original map stays on the results page.</li>
+            </ul>
+        </div>
+
+        <div class="description-box">
+            <h3>3.14.2 - 22.11.2026</h3>
+            <ul>
+                <li>5 philosophy values are added, each with an AI-made icon (marked as such on its page) and a definition: Historical Materialism, Absolute Idealism, Actual Idealism, Positivism and Thomism. There are now 15 philosophy values and 165 values in all.</li>
+                <li>Materialism and idealism now each open a follow-up question. Materialism splits into plain materialism and Historical Materialism; idealism splits into plain idealism, Absolute Idealism (Hegel) and Actual Idealism (Gentile). Positivism is a new option under "How do you decide whether a claim is true?" and Thomism under the question about weighing a promise against a larger good.</li>
+                <li>The new values have estimated stances on the ideologies (Historical Materialism 68, Absolute Idealism 70, Actual Idealism 19, Positivism 75, Thomism 90), set from each ideology's existing philosophy stances, its group and the values it already holds, with named corrections for the clear cases such as Marxism and Italian Fascism. Only stances of 0.3 or more in either direction are listed, because every listed stance slightly lowers an ideology's rank for answers that do not use it. For the 538 value sets that define the ideologies, the best match is the same as before for 470, and the share that rank first for their own defining values went from 218 to 206.</li>
+            </ul>
+        </div>
+
+        <div class="description-box">
+            <h3>3.14.0 - 21.11.2026</h3>
+            <ul>
+                <li>New "Why this result?" panel on the results page. Pick the best match or one of the next closest ones to see which of your values pull you toward it and which pull you away, the values it holds that you have not added, and, for the closer ones, what separates them from your best match.</li>
+                <li>Share links. "Copy share link" on the results page makes a link that carries your values in its address (about 5 characters per value, no account and no server). The link opens a read-only page with your result, your values, the explanation and the charts, and from there anyone can compare it with their own values or use it as their own. Links keep working when values are added or reordered; a value that no longer exists is skipped.</li>
+                <li>New Compare page (also in the menu). Paste the share link of another person to see how alike you are (ideology overlap and value agreement), the closest ideologies of each, the ideologies that fit both of you and the ones that fit one much better, and every category value by value: where you agree, where you differ and what only one of you answered. The comparison has its own link that opens the same result for anyone.</li>
+                <li>New charts on the results page: fit by category for your three closest ideologies (radar, with a table for screen readers) and a map of all 266 ideologies, with you placed among your closest matches. The map's axes are named after the values that define their ends.</li>
+                <li>Accessibility and themes: a visible focus mark everywhere (including the theme corner), a skip link and a main landmark on every page, the theme button says what it will do, keyboard shortcuts in the quiz (1 to 9 choose an answer, Left arrow or Backspace go back) with each new question read out, sliders announce their value and word, and animations stop for people who ask for reduced motion. The light theme's dim text and the ideology names on outlined bubbles now reach a 4.5:1 contrast in both themes, and the text on colored bubbles is white or near-black, whichever reads better. Without a saved choice the theme now follows the system setting.</li>
+                <li>Automated checks: a GitHub Action runs on every push and pull request (script syntax, JSON files, links to files, the data and ranking checks, and new checks for share links and charts), so a change uploaded from the browser is checked too.</li>
+                <li>The epsilon multiplier in the ranking was adjusted so that detailed users are not penalized unfairly: every value you answer that an ideology does not list used to multiply its likelihood by epsilon again, so the penalty compounded with the number of answers and pushed people who answered many values away from ideologies with few listed stances. Epsilon is now raised to the power 10 / max(m, 10), where m is the number of values you answered. With 10 answers or fewer the result is exactly the same as before; with more, the penalty softens. Nothing else in the model changed.</li>
+            </ul>
+        </div>
+
+        <div class="description-box">
+            <h3>3.13.3 - 21.11.2026</h3>
+            <ul>
+                <li>Added National Radicalism, referring to the Polish National Radical Camp (ONR, 1934), to Third Position. Added its historical description, value combination, color and 23 estimated scoring positions.</li>
+            </ul>
+        </div>
+
+        <div class="description-box">
+            <h3>3.13.2 - 21.11.2026</h3>
+            <ul>
+                <li>1 ideology is added to Dystopian: Anarcho-Fascism, after Jonas Nilsson's 2017 book Anarcho-Fascism: Nature Reborn, with a definition written in the style of this project, a value set and 18 stances (10 it holds, 8 it opposes). The sources are the author's own definition and published summaries and reviews of the book. There are now 268 ideologies.</li>
+            </ul>
+        </div>
+
+        <div class="description-box">
+            <h3>3.13.1 - 20.11.2026</h3>
+            <ul>
+                <li>The heading "Next closest matches" is removed from the results page and from the downloaded pictures, and so is the note with the picture sizes under the Download image button.</li>
+                <li>The Download image button now works on iPhones and iPads and in the browsers inside apps such as TikTok, Reddit and Instagram, which do not save a file made by a script and block a second file. There the two pictures open in a window: press and hold a picture to save it, or use the Save / Share button. On iOS the pictures are also kept under the size limit of its canvas, so they are no longer blank at the biggest size. Other browsers still download both files directly.</li>
+                <li>The ideology page now shows every value of each category. The values its definition lists come first, from the one it matches most (+1) to the one it opposes most (-1); the values it does not list follow at 75% opacity with the stance the model guesses for them and the same ring as the listed values while you play, from the one it most likely matches to the one it most likely opposes (the guesses of the model), so no unlisted value stands between two listed ones.</li>
+            </ul>
+        </div>
+
+        <div class="description-box">
+            <h3>3.13 - 19.11.2026</h3>
+            <ul>
+                <li>A Discord link is added to the home page, next to the GitHub link.</li>
+                <li>26 values from NeoValues 4.x are added, with their icons (the ones made with AI are marked as such on their page): Participatory Economics, Corporatocracy, Hierarchical Communism, Cybernetic Socialism and Ghent System (economics); Regressive Taxation and State Enterprise Revenue (resource management); Secular Humanism and Amoralism (culture); Syndicracy, Demarchy, Polycentrism, Oligarchy, Semi-Constitutional Monarchy and Ochlocracy (authority); Multiculturalism (nation); Irredentism, Pacifism and Mercantilism (foreign policy); Convivialism (technology); Retributivism and Reputationalism (social control); Subsidiarity, Suzerainty, Anti-Organizationalism and Patchwork (territorial organization). There are now 154 values.</li>
+                <li>29 ideologies from NeoValues 4.x are added, each with a definition written in the style of this project and its own stances: Nationalist Kemalism, National Collectivism, Nazi-Maoism, Savinkovism, Mosleyism, Revolutionary Nationalism, Monarquia Syndicalista, Serenissimism, Paleoconservatism, Putinism, Post-Soviet Autocracy, Davos System, Left Kemalism, Longism, Liberal Imperialism, Liberal Meritocracy, American Technocracy, Fabian Socialism, Ujamaa, National Communism, Cosmopolitan Distributism, Cyber-Federalism, Yarvinism, Landianism, Ego-Mutualism, Agorism, Soylentism, Burgundian System and Russian Imperial Cult. Soylentism had a definition but no stances and could not be a result; it now can. The ideologies the source dropped in its own 4.0 and 4.2 changes are kept here. There are now 266 ideologies.</li>
+                <li>The new values were given to ideologies that already existed: 207 stances were added to 113 ideologies (63 where the source lists the value for the ideology, 144 where the ideology's own definition opposes it). The stances grew from 1654 to 2325. Ideologies with 4 stances or fewer went from 9 to 5.</li>
+                <li>10 icons of existing values are replaced with the ones from NeoValues 4.2: Aristocracy, Minarchism, Stratocracy, Conservatism, Paleoconservatism, Cameralism, Confiscatory Taxation, Collective Distribution, Mixed Land Value Tax and Legal Moralism. Their icon sources are updated too, and the icons made with AI are marked as such.</li>
+                <li>Instrumentalism and Posthumanism are now held by ideologies (Putinism, Yarvinism, Longism, Fabian Socialism and others; Landianism) and are in the quiz. Only FairTax is still held by no ideology and is still out of the quiz.</li>
+                <li>The quiz has 51 questions instead of 48. Authority, territorial organization and resource management are reorganized so that the new values fit, the values most chosen stay near the top, and every question splits the values under it into options of similar weight. Public services can be funded without taxes by state enterprises, tax burdens that tilt toward the rich or the poor have their own question, a state may be ruled by elected representatives, by citizens directly, by a ruling few, by one leader or party, or by no one, and local power asks about towns, patchwork city-states and the lowest competent level. The text of 11 options was rewritten so that it uses the words of the definitions below it.</li>
+            </ul>
+        </div>
+
+        <div class="description-box">
+            <h3>3.12 - 18.11.2026</h3>
+            <ul>
+                <li>The ranking now guesses the stances that are missing from the table. For every value an ideology does not list, the page works out how likely that ideology is to support or oppose it, and an answer that is close to a likely guess costs that ideology less than an answer to a value it never mentions. The guess pools two kinds of evidence into one weighted average: the share of the 15 ideologies with the most similar names and definitions that support or oppose the value, and the values the ideology does list that go together with it, or against it, in the table. There is nothing to train: the guesses are rebuilt from data.js when the page loads (about 0.2 seconds), so adding an ideology or a value is enough. The small network that was tried for this is kept in archive/completion-network.</li>
+                <li>214 ideology definitions are rewritten. Each states what the ideology holds on its own terms, without comparing it with other ideologies, and now names the values it takes a position on. The definitions are what the guesses read, so a clearer definition gives better guesses.</li>
+                <li>89 value definitions are rewritten: longer, and without the names of other values. Neocorporatism (bargaining among unions, employers and the state over the whole economy) and Rhine capitalism (stakeholder governance and co-determination inside the firm) are now described as different things.</li>
+                <li>The quiz has 48 questions instead of 52: four questions that only split a dominant option from a small one are gone, and their values are one question higher. The text of the options of seven questions (the funding of public services, the tax rate, the level of political power, how far the capital controls, how to stay out of other countries' affairs, the attitude to technology and who owns businesses and land) now names what the options lead to.</li>
+                <li>The stances grew from 1571 to 1654: 84 were added to 50 ideologies, each one only where the definition says the ideology holds or opposes the value, and one was removed (Austro-Corporatism no longer holds Rhine Capitalism, which its definition does not describe). Ideologies with 4 stances or fewer went from 33 to 9. FairTax, Instrumentalism and Posthumanism are still held by no ideology and are still out of the quiz.</li>
+                <li>node tools/check_scoring.js now checks that every ideology has a definition and that the model builds quickly. The guesses are tested with simulated answers, not with real answers. Answers that fit no ideology still give the best one a share, and with many values the best ideology can look more certain than it is.</li>
+            </ul>
+        </div>
+
         <div class="description-box">
             <h3>3.11 - 11.11.2026</h3>
             <ul>
@@ -94,10 +211,10 @@
         <div class="description-box">
             <h3>3.6 - 30.10.2026</h3>
             <ul>
-                <li>The upstream project was renamed HyperValues (previously NeoValues).</li>
+                <li>The project is now called HyperValues (previously NeoValues).</li>
                 <li>Changed how the "Next closest match" is chosen: it now also considers how many of an ideology's own values you match, so ideologies that only share a few loosely related values with you no longer beat ideologies that fit you better.</li>
                 <li>Removed the Contact, Support and Other tests pages and links.</li>
-                <li>The GitHub icon now links to the HyperValuesForked repository.</li>
+                <li>The GitHub icon now links to the HyperValues repository.</li>
             </ul>
         </div>
 
@@ -143,7 +260,7 @@
             <h3>3.2 - 17.10.2026</h3>
             <ul>
                 <li>Added the following ideologies: Pekerism, Ethnonationalist Kemalism, Eneasism, Social Nationalism, Ethnocacerismo, National Primitivism, 
-                    National Social Capitalism, Right-State Liberalism, One-Nation Conservatism, Conservative Kemalism, Conservative Technoliberalism, 
+                    National Social Capitalism, Right-State Liberalism, Conservative Kemalism, Conservative Technoliberalism, 
                     Right-Social Authoritarianism, Classical Kemalism, Centrist Kemalism, Catholic Social Teaching, Bleeding-Heart Authoritarianism, 
                     Techno-Neoliberalism, Green Social Democracy, Geo-Social Democracy, Christian Social Democracy, Police Labourism, Ecevitism, 
                     Left-Social Authoritarianism, Progressive Social Authoritarianism, Left-Wing Populism, New Deal Liberalism, Venizelism, Liberal Kemalism, 

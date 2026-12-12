@@ -3,84 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HyperValuesForked - All Values</title>
+    <title>HyperValues - All Values</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="theme.js"></script>
-    <script src="translations.js"></script>
-    <script src="data.js"></script>
-    <script src="i18n.js"></script>
-    <script src="hyper-i18n.js"></script>
+    <script src="linebreak.js"></script>
 </head>
 <body>
     <div class="main-container">
-        <h1 data-i18n="allValuesTitle">All Values</h1>
-        <p class="intro-text" data-i18n="allValuesIntro">
-            Below is a collection of all values included in HyperValuesForked. Click on any icon to view its detailed description and original source.
-        </p>
-
+        <h1>All Values</h1>
+        <p class="intro-text">Below is a collection of all values included in HyperValues. Click on any icon to view its detailed description and original source.</p>
         <div id="values-container"></div>
-
         <div id="buttons" style="margin-top: 40px; padding-bottom: 60px;">
-            <button onclick="location.href='index.html'" data-i18n="back">Back</button>
+            <button onclick="location.href='index.html'">Back</button>
         </div>
     </div>
 
+    <script src="data.js"></script>
+
     <script>
-        function renderValues() {
-            const container = document.getElementById('values-container');
-            if (!container) return;
-            container.innerHTML = '';
+        const container = document.getElementById('values-container');
 
-            categories.forEach(category => {
-                const valueIds = categoryValues[category];
-                if (!valueIds || valueIds.length === 0) return;
+        for (const category of categories) {
+            const section = document.createElement('div');
+            section.className = 'category-section';
 
-                const section = document.createElement('div');
-                section.className = 'category-section';
+            const title = document.createElement('h2');
+            title.className = 'category-title';
+            title.innerText = categoryTitles[category] || category;
+            
+            section.appendChild(title);
 
-                const title = document.createElement('h2');
-                title.className = 'category-title';
-                title.innerText = I18n.getCategoryTitle(category);
-                section.appendChild(title);
+            const flexContainer = document.createElement('div');
+            flexContainer.className = 'values-flex-container';
 
-                const flexContainer = document.createElement('div');
-                flexContainer.className = 'values-flex-container';
+            for (const id in resultsMapping[category]) {
+                const wrapper = document.createElement('a');
+                wrapper.className = 'result-item'; 
+                wrapper.href = `description.html?id=${id}&cat=${category}`;
+                wrapper.style.textDecoration = 'none';
+                wrapper.style.color = 'inherit';
 
-                valueIds.forEach(id => {
-                    const wrapper = document.createElement('a');
-                    wrapper.className = 'result-item';
-                    wrapper.href = `description.html?id=${id}&cat=${category}`;
-                    wrapper.style.textDecoration = 'none';
-                    wrapper.style.color = 'inherit';
+                const img = document.createElement('img');
+                img.src = `icons/${category}/${id}.svg`;
+                img.className = 'result-icon'; 
+                img.alt = resultsMapping[category][id];
 
-                    const img = document.createElement('img');
-                    img.src = `icons/${category}/${id}.svg`;
-                    img.className = 'result-icon';
-                    img.alt = I18n.getValueName(category, id);
-                    img.onerror = () => { img.style.display = 'none'; };
+                const name = document.createElement('p');
+                setName(name, resultsMapping[category][id]);
+                name.className = 'result-text'; 
 
-                    const name = document.createElement('p');
-                    name.innerText = I18n.getValueName(category, id);
-                    name.className = 'result-text';
+                wrapper.appendChild(img);
+                wrapper.appendChild(name);
+                flexContainer.appendChild(wrapper);
+            }
 
-                    wrapper.appendChild(img);
-                    wrapper.appendChild(name);
-                    flexContainer.appendChild(wrapper);
-                });
-
-                section.appendChild(flexContainer);
-                container.appendChild(section);
-            });
+            section.appendChild(flexContainer);
+            container.appendChild(section);
         }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            renderValues();
-        });
-
-        window.addEventListener('languageChanged', () => {
-            renderValues();
-        });
     </script>
 </body>
 </html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyperValuesForked - Description</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <script src="theme.js"></script>
+    <script src="translations.js"></script>
+    <script src="i18n.js"></script>
+    <script src="hyper-i18n.js"></script>
+    <script src="linebreak.js"></script>
+</head>
+<body>
+    <div class="main-container">
+        <img id="ideology-icon" src="" alt="" class="desc-icon">
+        <h1 id="ideology-title">Loading...</h1>
+        <div id="value-edit" class="value-edit" style="display: none;"></div>
+        <div id="ideology-viewer" class="iv-viewer" style="display: none;"></div>
+
+        <div class="description-box">
+            <p id="ideology-description"></p>
+        </div>
+
+        <div class="button-container">
+            <button id="icon-source-btn" style="display: none;" onclick="openIconSource()">Original Icon Source</button>
+            <div id="original-work-sign" class="original-work-sign" style="display: none;">Source not provided</div>
+            <button id="remove-value-btn" style="display: none;">Remove value</button>
+            <button id="back-btn" onclick="window.history.back()">Back</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="scoring.js"></script>
+    <script src="slider.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const itemId = urlParams.get('id');
+        const category = urlParams.get('cat');
+        const type = urlParams.get('type');
+
+        const titleEl = document.getElementById('ideology-title');
+        const descEl = document.getElementById('ideology-description');
+        const iconEl = document.getElementById('ideology-icon');
+        const sourceBtn = document.getElementById('icon-source-btn');
+        const originalSign = document.getElementById('original-work-sign');
+
+        function renderDescription() {
+            document.getElementById('ideology-viewer').replaceChildren();
+            if (!itemId) {
+                titleEl.innerText = "NOT FOUND";
+                descEl.innerText = "No item specified.";
+                iconEl.style.display = 'none';
+                sourceBtn.style.display = 'none';
+                originalSign.style.display = 'none';
+            } else if (type === 'ideology') {
+                titleEl.innerText = I18n.getIdeologyName(itemId).toUpperCase();
+                iconEl.style.display = 'none';
+                sourceBtn.style.display = 'none';
+                originalSign.style.display = 'none';
+                descEl.innerText = I18n.getDescription(itemId);
+                buildViewer(itemId);
+            } else {
+                const prettyName = I18n.getValueName(category, itemId);
+
+                titleEl.innerText = prettyName.toUpperCase();
+                iconEl.src = `icons/${category}/${itemId}.svg`;
+                iconEl.onerror = () => { iconEl.style.display = 'none'; };
+                descEl.innerText = I18n.getDescription(itemId);
+
+                if (iconSources[itemId] === 'ai') {
+                    sourceBtn.style.display = 'none';
+                    originalSign.style.display = 'block';
+                    originalSign.dataset.i18n = 'aiGenerated';
+                    originalSign.textContent = I18n.t('aiGenerated');
+                } else if (iconSources[itemId] && iconSources[itemId] !== "") {
+                    sourceBtn.style.display = 'block';
+                    originalSign.style.display = 'none';
+                } else {
+                    sourceBtn.style.display = 'none';
+                    originalSign.style.display = 'block';
+                    originalSign.dataset.i18n = 'sourceNotProvided';
+                    originalSign.textContent = I18n.t('sourceNotProvided');
+                }
+            }
+        }
+        renderDescription();
+        window.addEventListener('languageChanged', () => {
+            renderDescription();
+            const word = document.querySelector('.slider-word');
+            const input = document.querySelector('.slider input');
+            if (word && input) word.textContent = sliderWord(Number(input.value) / 100);
+            document.querySelectorAll('.slider-labels span').forEach((el, i) => { el.textContent = I18n.t(['opposite', 'neutral', 'match'][i]); });
+            if (input) input.setAttribute('aria-label', I18n.t('sliderLabel'));
+        });
+
+
+
+        // ---------------------------------------------------------------------------
+        // Ideology page: the values its definition mentions, by category, each with the ideology's stance
+        // from -1 (it opposes the value) to +1 (it matches it), ringed by how they compare with your values
+        // ---------------------------------------------------------------------------
+        function buildViewer(label) {
+            const viewer = document.getElementById('ideology-viewer');
+            const answers = HV.loadAnswers();
+            // rings only when opened from the results page (the link carries compare=1)
+            const hasResults = urlParams.get('compare') === '1' && categories.some(cat => answers[cat]);
+
+            const stances = HV.stancesByCategory(label);
+            if (!Object.keys(stances).length) return;
+
+            const nameOf = (cat, value) => I18n.getValueName(cat, value);
+
+            const list = document.createElement('div');
+            list.id = 'values-container';
+            list.className = 'category-list';
+            viewer.appendChild(list);
+            viewer.style.display = 'flex';
+
+            function ringText(answered, value) {
+                if (!answered) return I18n.t('noCategoryValue');
+                const chosen = answered.find(item => item.value === value);
+                return chosen ? `${I18n.t('yourStance')}: ${HV.signed(chosen.agree)}` : I18n.t('notChosen');
+            }
+
+            categories.forEach(cat => {
+                const section = document.createElement('div');
+                section.className = 'category-section';
+                const title = document.createElement('h2');
+                title.className = 'category-title';
+                title.textContent = I18n.getCategoryTitle(cat);
+                const flex = document.createElement('div');
+                flex.className = 'values-flex-container';
+
+                const items = stances[cat] || [];
+                if (!items.length) {                            // the definition says nothing in this category
+                    const tile = document.createElement('div');
+                    tile.className = 'result-item';
+                    const circle = document.createElement('div');
+                    circle.className = 'result-icon result-none';
+                    tile.appendChild(circle);
+                    flex.appendChild(tile);
+                }
+                items.forEach(item => {
+                    const value = item.value;
+                    const tile = document.createElement('a');
+                    tile.className = 'result-item';
+                    tile.href = `description.html?id=${value}&cat=${cat}`;
+                    tile.style.textDecoration = 'none';
+                    tile.style.color = 'inherit';
+
+                    const img = document.createElement('img');
+                    img.src = `icons/${cat}/${value}.svg`;
+                    img.className = 'result-icon';
+                    img.alt = '';
+                    img.style.borderRadius = '50%';
+                    img.onerror = () => { img.style.display = 'none'; };
+
+                    const name = document.createElement('p');
+                    name.className = 'result-text';
+                    setName(name, nameOf(cat, value));
+
+                    tile.appendChild(img);
+                    tile.appendChild(name);
+
+                    const stance = document.createElement('p');
+                    stance.className = 'result-agree';
+                    stance.textContent = HV.signed(item.stance);
+                    tile.appendChild(stance);
+
+                    let hint = `${nameOf(cat, value)}: ${I18n.t('ideologyStance')} ${HV.signed(item.stance)}`;
+                    if (hasResults) {
+                        const score = HV.valueScore(value, answers, item.stance);
+                        img.style.boxShadow = `0 0 0 3px var(--bg-color), 0 0 0 6px ${HV.ringColor(score)}`;
+                        hint += `. ${ringText(answers[cat], value)}; ${I18n.t('fit')} ${HV.signed(score)}`;
+                    }
+                    tile.title = hint;
+                    flex.appendChild(tile);
+                });
+                section.appendChild(title);
+                section.appendChild(flex);
+                list.appendChild(section);
+            });
+            fitNames(list);
+        }
+
+        // opened from the list of your values: a slider from -1 to +1 and a button to remove the value
+        if (itemId && type !== 'ideology' && urlParams.get('edit') === '1') {
+            const answers = HV.loadAnswers();
+            const list = answers[category] || [];
+            const item = list.find(entry => entry.value === itemId);
+            if (item) {
+                const holder = document.getElementById('value-edit');
+                holder.style.display = 'flex';
+                holder.appendChild(makeSlider(item.agree, value => {
+                    item.agree = value;
+                    HV.saveAnswers(answers);
+                }));
+
+                const remove = document.getElementById('remove-value-btn');
+                remove.style.display = '';
+                remove.onclick = () => {
+                    list.splice(list.indexOf(item), 1);
+                    if (!list.length) delete answers[category];
+                    HV.saveAnswers(answers);
+                    window.location.href = `results.html#cat-${category}`;
+                };
+                document.getElementById('back-btn').dataset.i18n = 'done';
+                document.getElementById('back-btn').innerText = I18n.t('done');
+            }
+        }
+
+        function openIconSource() {
+            const sourceUrl = iconSources[itemId];
+            if (sourceUrl && /^https?:\/\//i.test(sourceUrl)) window.open(sourceUrl, '_blank', 'noopener,noreferrer');
+        }
+    </script>
+</body>
+</html>
