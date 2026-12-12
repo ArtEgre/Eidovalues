@@ -93,7 +93,7 @@ function buildClassicControls() {
 // Quick jump: press / or Ctrl+K (Cmd+K) to search pages and ideologies
 function paletteItems() {
     const pages = [['Take the test', 'Instruction.html'], ['Values', 'values.html'], ['Ideologies', 'ideologies.html'], ['Compare ideologies', 'compare.html#m=i'],
-        ['Your tensions', 'tensions.html'], ['Custom axes', 'axes.html'], ['Custom results', 'Instruction.html?mode=custom'], ['Changelog', 'changelog.html'], ['Credits & license', 'licpage.html'], ['Contact', 'contact.html'], ['Classic multilingual version', 'legacy-4.1/index.html']];
+        ['Your tensions', 'tensions.html'], ['Custom axes', 'axes.html'], ['Custom results', 'Instruction.html?mode=custom'], ['Changelog', 'changelog.html'], ['Credits & license', 'licpage.html'], ['Contact', 'contact.html'], ['Support Ukraine', 'support.html']];
     const items = pages.map(([label, href]) => ({ label: HVLocale.t(label), original: label, href, kind: 'Page' }));
     items.push({ label: 'Switch light / dark mode', action: () => toggleTheme(), kind: 'Action' });
     if (typeof ideologyScores !== 'undefined') {
