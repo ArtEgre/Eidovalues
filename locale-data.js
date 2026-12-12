@@ -754,6 +754,12 @@ const HV_LOCALE_DATA = {
       "Xenocapitalism": "Спирається на ранні роботи Ніка Ланда (1990-ті–2000-ні). Розглядає капіталізм як безособовий технико-економічний інтелект, що самопосилюється, петлі зворотного зв'язку якого виходять з-під людського контролю й ведуть до постлюдської сингулярності. Виступає за мінімальний уряд, вільні ринки та контрекономічну діяльність, що оминає державний контроль, і байдужий до людиноцентричної моралі."
     },
     "questions": {
+      "Whether reality has one, two, or many fundamental kinds of things": "Чи має реальність одну, дві або багато фундаментальних складових",
+      "Use sales taxes or import tariffs": "Використовувати податки з продажів або імпортні мита",
+      "Use public enterprises, collective distribution, or in-kind contributions": "Спиратися на державні підприємства, колективний розподіл або натуральні внески",
+      "What role should sales taxes and tariffs play?": "Яку роль мають відігравати податки з продажів та мита?",
+      "Put individual freedom, a borderless world, or loyalty to a dynasty ahead of national identity": "Ставити свободу особи, світ без кордонів або вірність династії вище за національну ідентичність",
+      "What should take priority over national identity?": "Що має бути важливішим за національну ідентичність?",
       "What should be the foundation of the economy?": "Що має бути основою економіки?",
       "Private enterprise operating in a free or regulated market": "Приватне підприємництво на вільному або регульованому ринку",
       "Publicly planned industries or worker-run cooperatives and communes": "Державно спланована промисловість або робітничі кооперативи й комуни",
@@ -1256,7 +1262,6 @@ const HV_LOCALE_DATA = {
       "Market firms run for all stakeholders, not only shareholders": "Ринкові фірми працюють на всіх зацікавлених сторін, а не лише на акціонерів",
       "An economy where some people are owned as property and forced to work": "Економіка, де одних людей тримають як власність і примушують працювати",
       "A more specific or alternative model": "Більш конкретна або альтернативна модель",
-      "Explore other HyperValues positions in this category": "Розглянути інші позиції HyperValues у цій категорії",
       "How should income and wealth taxes be structured?": "Як мають бути влаштовані податки на доходи та багатство?",
       "Place a higher effective tax burden on lower earners through fixed head taxes, income caps, or levies on basic goods": "Покласти вище ефективне податкове навантаження на людей із нижчими доходами через фіксовані подушні податки або збори на базові товари",
       "Tax personal incomes, corporate profits, and capital": "Оподатковувати особисті доходи, прибутки корпорацій і капітал",
@@ -1503,8 +1508,7 @@ const HV_LOCALE_DATA = {
       "Cities should be the main sovereign or self-governing units": "Міста мають бути основними суверенними чи самоврядними одиницями",
       "Political units should follow natural regions and watersheds": "Політичні одиниці мають відповідати природним регіонам і водозборам",
       "States should pool sovereignty in larger unions": "Держави мають об'єднувати суверенітет у більших союзах",
-      "Cities, natural regions, or larger unions": "Міста, природні регіони або більші союзи",
-      "Which of these additional positions fits your view?": "Яка з цих додаткових позицій відповідає вашому погляду?"
+      "Cities, natural regions, or larger unions": "Міста, природні регіони або більші союзи"
     },
     "ui": {
       "Work through 12 categories. Follow the questions to a value, then rate it Match, Neutral, or Opposite. Skip anything you want to leave unanswered. You can view your results at any time.": "Пройдіть 12 категорій. Відповідайте на питання, щоб знайти цінність, і виберіть «Збіг», «Нейтрально» або «Протилежність». Можна пропустити будь-яку відповідь і переглянути результати в будь-який момент.",
@@ -2396,6 +2400,12 @@ const HV_LOCALE_DATA = {
       "Xenocapitalism": "Опирается на ранние работы Ника Ланда (1990-е–2000-е). Рассматривает капитализм как безличный, самоусиливающийся технико-экономический интеллект, чьи петли обратной связи выходят из-под человеческого контроля и ведут к постчеловеческой сингулярности. Выступает за минимальное правительство, свободные рынки и контрэкономическую деятельность, обходящую государственный контроль, и безразличен к человекоцентричной морали."
     },
     "questions": {
+      "Whether reality has one, two, or many fundamental kinds of things": "Существует ли один, два или много фундаментальных видов сущего",
+      "Use sales taxes or import tariffs": "Использовать налоги с продаж или импортные пошлины",
+      "Use public enterprises, collective distribution, or in-kind contributions": "Опираться на государственные предприятия, коллективное распределение или взносы в натуральной форме",
+      "What role should sales taxes and tariffs play?": "Какую роль должны играть налоги с продаж и пошлины?",
+      "Put individual freedom, a borderless world, or loyalty to a dynasty ahead of national identity": "Ставить личную свободу, мир без границ или верность династии выше национальной идентичности",
+      "What should take priority over national identity?": "Что должно иметь приоритет над национальной идентичностью?",
       "What should be the foundation of the economy?": "Что должно быть основой экономики?",
       "Private enterprise operating in a free or regulated market": "Частное предпринимательство на свободном или регулируемом рынке",
       "Publicly planned industries or worker-run cooperatives and communes": "Государственно планируемая промышленность или рабочие кооперативы и коммуны",
@@ -2898,7 +2908,6 @@ const HV_LOCALE_DATA = {
       "Market firms run for all stakeholders, not only shareholders": "Рыночные компании работают на всех заинтересованных сторон, а не только на акционеров",
       "An economy where some people are owned as property and forced to work": "Экономика, где одних людей держат как собственность и принуждают работать",
       "A more specific or alternative model": "Более конкретная или альтернативная модель",
-      "Explore other HyperValues positions in this category": "Рассмотреть другие позиции HyperValues в этой категории",
       "How should income and wealth taxes be structured?": "Как должны быть устроены налоги на доходы и богатство?",
       "Place a higher effective tax burden on lower earners through fixed head taxes, income caps, or levies on basic goods": "Возложить более высокую эффективную налоговую нагрузку на людей с низкими доходами через фиксированные подушные налоги или сборы на базовые товары",
       "Tax personal incomes, corporate profits, and capital": "Облагать налогами личные доходы, прибыль компаний и капитал",
@@ -3145,8 +3154,7 @@ const HV_LOCALE_DATA = {
       "Cities should be the main sovereign or self-governing units": "Города должны быть основными суверенными или самоуправляемыми единицами",
       "Political units should follow natural regions and watersheds": "Политические единицы должны следовать природным регионам и водосборам",
       "States should pool sovereignty in larger unions": "Государства должны объединять суверенитет в более крупных союзах",
-      "Cities, natural regions, or larger unions": "Города, природные регионы или более крупные союзы",
-      "Which of these additional positions fits your view?": "Какая из этих дополнительных позиций соответствует вашему взгляду?"
+      "Cities, natural regions, or larger unions": "Города, природные регионы или более крупные союзы"
     },
     "ui": {
       "Work through 12 categories. Follow the questions to a value, then rate it Match, Neutral, or Opposite. Skip anything you want to leave unanswered. You can view your results at any time.": "Пройдите 12 категорий. Ответьте на вопросы, чтобы найти ценность, и выберите «Совпадение», «Нейтрально» или «Противоположность». Можно пропустить любой ответ и посмотреть результаты в любой момент.",
@@ -4038,6 +4046,12 @@ const HV_LOCALE_DATA = {
       "Xenocapitalism": "Beruht auf Nick Lands frühem Werk (1990er–2000er). Betrachtet den Kapitalismus als unpersönliche, sich selbst verstärkende technoökonomische Intelligenz, deren Rückkopplungsschleifen sich menschlicher Kontrolle entziehen und auf eine posthumane Singularität zusteuern. Sie bevorzugt eine minimale Regierung, freie Märkte und gegenwirtschaftliche Aktivitäten, die staatliche Kontrolle umgehen, und steht menschenzentrierter Moral gleichgültig gegenüber."
     },
     "questions": {
+      "Whether reality has one, two, or many fundamental kinds of things": "Ob es in der Wirklichkeit eine, zwei oder viele grundlegende Arten des Seins gibt",
+      "Use sales taxes or import tariffs": "Verkaufssteuern oder Einfuhrzölle erheben",
+      "Use public enterprises, collective distribution, or in-kind contributions": "Öffentliche Unternehmen, kollektive Verteilung oder Sachabgaben nutzen",
+      "What role should sales taxes and tariffs play?": "Welche Rolle sollten Verkaufssteuern und Zölle spielen?",
+      "Put individual freedom, a borderless world, or loyalty to a dynasty ahead of national identity": "Individuelle Freiheit, eine grenzenlose Welt oder dynastische Loyalität über nationale Identität stellen",
+      "What should take priority over national identity?": "Was sollte Vorrang vor nationaler Identität haben?",
       "What should be the foundation of the economy?": "Was soll die Grundlage der Wirtschaft sein?",
       "Private enterprise operating in a free or regulated market": "Privatunternehmen auf einem freien oder regulierten Markt",
       "Publicly planned industries or worker-run cooperatives and communes": "Öffentlich geplante Industrien oder von Arbeitern geführte Genossenschaften und Kommunen",
@@ -4540,7 +4554,6 @@ const HV_LOCALE_DATA = {
       "Market firms run for all stakeholders, not only shareholders": "Marktunternehmen dienen allen Interessengruppen, nicht nur den Aktionären",
       "An economy where some people are owned as property and forced to work": "Eine Wirtschaft, in der Menschen als Eigentum gehalten und zur Arbeit gezwungen werden",
       "A more specific or alternative model": "Ein spezifischeres oder alternatives Modell",
-      "Explore other HyperValues positions in this category": "Weitere HyperValues-Positionen in dieser Kategorie erkunden",
       "How should income and wealth taxes be structured?": "Wie sollten Einkommen- und Vermögensteuern aufgebaut sein?",
       "Place a higher effective tax burden on lower earners through fixed head taxes, income caps, or levies on basic goods": "Geringverdiener durch pauschale Kopfsteuern, Einkommensobergrenzen oder Abgaben auf Grundgüter effektiver stärker belasten",
       "Tax personal incomes, corporate profits, and capital": "Persönliche Einkommen, Unternehmensgewinne und Kapital besteuern",
@@ -4787,8 +4800,7 @@ const HV_LOCALE_DATA = {
       "Cities should be the main sovereign or self-governing units": "Städte sollten die wichtigsten souveränen oder selbstverwalteten Einheiten sein",
       "Political units should follow natural regions and watersheds": "Politische Einheiten sollten natürlichen Regionen und Einzugsgebieten folgen",
       "States should pool sovereignty in larger unions": "Staaten sollten Souveränität in größeren Unionen bündeln",
-      "Cities, natural regions, or larger unions": "Städte, Naturregionen oder größere Unionen",
-      "Which of these additional positions fits your view?": "Welche dieser zusätzlichen Positionen entspricht Ihrer Ansicht?"
+      "Cities, natural regions, or larger unions": "Städte, Naturregionen oder größere Unionen"
     },
     "ui": {
       "Work through 12 categories. Follow the questions to a value, then rate it Match, Neutral, or Opposite. Skip anything you want to leave unanswered. You can view your results at any time.": "Gehe durch 12 Kategorien. Folge den Fragen bis zu einem Wert und wähle „Übereinstimmung“, „Neutral“ oder „Gegenteil“. Du kannst alles überspringen, was du unbeantwortet lassen möchtest, und jederzeit deine Ergebnisse ansehen.",
@@ -5680,6 +5692,12 @@ const HV_LOCALE_DATA = {
       "Xenocapitalism": "Se basa en la obra temprana de Nick Land (décadas de 1990 y 2000). Concibe el capitalismo como una inteligencia tecnoeconómica impersonal y autoamplificadora cuyos bucles de retroalimentación escapan al control humano y se dirigen hacia una singularidad poshumana. Favorece un gobierno mínimo, mercados libres y actividad contraeconómica que eluda el control estatal, y es indiferente a la moral centrada en lo humano."
     },
     "questions": {
+      "Whether reality has one, two, or many fundamental kinds of things": "Si la realidad consta de uno, dos o muchos tipos fundamentales de cosas",
+      "Use sales taxes or import tariffs": "Utilizar impuestos sobre las ventas o aranceles de importación",
+      "Use public enterprises, collective distribution, or in-kind contributions": "Recurrir a empresas públicas, distribución colectiva o aportaciones en especie",
+      "What role should sales taxes and tariffs play?": "¿Qué papel deberían desempeñar los impuestos sobre las ventas y los aranceles?",
+      "Put individual freedom, a borderless world, or loyalty to a dynasty ahead of national identity": "Anteponer la libertad individual, un mundo sin fronteras o la lealtad a una dinastía a la identidad nacional",
+      "What should take priority over national identity?": "¿Qué debería tener prioridad sobre la identidad nacional?",
       "What should be the foundation of the economy?": "¿Cuál debe ser la base de la economía?",
       "Private enterprise operating in a free or regulated market": "Empresa privada operando en un mercado libre o regulado",
       "Publicly planned industries or worker-run cooperatives and communes": "Industrias planificadas públicamente o cooperativas y comunas gestionadas por trabajadores",
@@ -6182,7 +6200,6 @@ const HV_LOCALE_DATA = {
       "Market firms run for all stakeholders, not only shareholders": "Empresas de mercado gestionadas para todas las partes interesadas, no solo para los accionistas",
       "An economy where some people are owned as property and forced to work": "Una economía en la que algunas personas son propiedad de otras y se las obliga a trabajar",
       "A more specific or alternative model": "Un modelo más específico o alternativo",
-      "Explore other HyperValues positions in this category": "Explorar otras posiciones de HyperValues en esta categoría",
       "How should income and wealth taxes be structured?": "¿Cómo deberían estructurarse los impuestos sobre la renta y la riqueza?",
       "Place a higher effective tax burden on lower earners through fixed head taxes, income caps, or levies on basic goods": "Imponer una carga fiscal efectiva mayor a quienes ganan menos mediante impuestos fijos por cabeza, topes de ingresos o gravámenes sobre bienes básicos",
       "Tax personal incomes, corporate profits, and capital": "Gravar los ingresos personales, los beneficios corporativos y el capital",
@@ -6429,8 +6446,7 @@ const HV_LOCALE_DATA = {
       "Cities should be the main sovereign or self-governing units": "Las ciudades deberían ser las principales unidades soberanas o autónomas",
       "Political units should follow natural regions and watersheds": "Las unidades políticas deberían seguir las regiones naturales y las cuencas",
       "States should pool sovereignty in larger unions": "Los Estados deberían compartir su soberanía en uniones más amplias",
-      "Cities, natural regions, or larger unions": "Ciudades, regiones naturales o uniones más grandes",
-      "Which of these additional positions fits your view?": "¿Cuál de estas posturas adicionales se acerca a tu opinión?"
+      "Cities, natural regions, or larger unions": "Ciudades, regiones naturales o uniones más grandes"
     },
     "ui": {
       "Work through 12 categories. Follow the questions to a value, then rate it Match, Neutral, or Opposite. Skip anything you want to leave unanswered. You can view your results at any time.": "Recorre 12 categorías. Sigue las preguntas hasta llegar a un valor y elige Coincidencia, Neutral u Opuesto. Puedes omitir lo que quieras dejar sin responder y consultar tus resultados en cualquier momento.",
@@ -7160,6 +7176,12 @@ const HV_LOCALE_DATA = {
       "rehabilitationism": "Laki ja järjestys -lähestymistapa, joka asettaa etusijalle rikoksentekijöiden kuntouttamisen ja uusintarikollisuuden ehkäisyn terapian, lääketieteellisen hoidon, koulutuksen tai ohjatun työn avulla rankaisevan koston sijaan."
     },
     "questions": {
+      "Whether reality has one, two, or many fundamental kinds of things": "Onko todellisuudessa yksi, kaksi vai monta perustavanlaatuista asioiden lajia",
+      "Use sales taxes or import tariffs": "Käytä myyntiveroja tai tuontitulleja",
+      "Use public enterprises, collective distribution, or in-kind contributions": "Hyödynnä julkisia yrityksiä, yhteistä jakelua tai luontoissuorituksia",
+      "What role should sales taxes and tariffs play?": "Mikä rooli myyntiveroilla ja tulleilla pitäisi olla?",
+      "Put individual freedom, a borderless world, or loyalty to a dynasty ahead of national identity": "Aseta yksilönvapaus, rajaton maailma tai uskollisuus hallitsijasuvulle kansallisen identiteetin edelle",
+      "What should take priority over national identity?": "Mikä pitäisi asettaa kansallisen identiteetin edelle?",
       "What should be the foundation of the economy?": "Mikä tulisi olla talouden perusta?",
       "Private enterprise operating in a free or regulated market": "Vapailla tai säännellyillä markkinoilla toimiva yksityisyrittäjyys",
       "Publicly planned industries or worker-run cooperatives and communes": "Julkisesti suunniteltu teollisuus tai työntekijöiden hallinnoimat osuuskunnat ja kommuunit",
@@ -7489,9 +7511,7 @@ const HV_LOCALE_DATA = {
       "Individuals and communities should freely establish their own social relationships and norms, without compulsory conformity or imposed social rules": "Social Autonomy — Individuals and communities should freely establish their own social relationships and norms, without compulsory conformity or imposed social rules",
       "Not tied to territory at all: overlapping governments that people join or leave freely, wherever they live, each with its own laws and services": "Panarchy — Not tied to territory at all: overlapping governments that people join or leave freely, wherever they live, each with its own laws and services",
       "One unitary state that keeps sovereignty and one set of laws, but hands most administration and spending to local governments without constitutionally guaranteeing their powers": "Decentralised Unitarism — One unitary state that keeps sovereignty and one set of laws, but hands most administration and spending to local governments without constitutionally guaranteeing their powers",
-      "Explore philosophical schools, traditions and approaches": "Tutki filosofisia koulukuntia, perinteitä ja lähestymistapoja",
-      "Explore other HyperValues positions in this category": "Tutustu muihin HyperValues-kantoihin tässä luokassa",
-      "Which of these additional positions fits your view?": "Mikä näistä muista kannoista vastaa näkemystäsi?"
+      "Explore philosophical schools, traditions and approaches": "Tutki filosofisia koulukuntia, perinteitä ja lähestymistapoja"
     }
   },
   "sq": {
@@ -8087,6 +8107,12 @@ const HV_LOCALE_DATA = {
       "rehabilitationism": "Një qasje e rendit dhe ligjit që u jep përparësi reformimit të shkelësve dhe parandalimit të përsëritjes së krimit përmes terapisë, trajtimit mjekësor, arsimit ose punës së strukturuar në vend të hakmarrjes ndëshkuese."
     },
     "questions": {
+      "Whether reality has one, two, or many fundamental kinds of things": "Nëse realiteti përbëhet nga një, dy apo shumë lloje themelore gjërash",
+      "Use sales taxes or import tariffs": "Përdor taksa mbi shitjet ose tarifa importi",
+      "Use public enterprises, collective distribution, or in-kind contributions": "Përdor ndërmarrje publike, shpërndarje kolektive ose kontribute në natyrë",
+      "What role should sales taxes and tariffs play?": "Çfarë roli duhet të kenë taksat e shitjeve dhe tarifat doganore?",
+      "Put individual freedom, a borderless world, or loyalty to a dynasty ahead of national identity": "Vendos lirinë individuale, një botë pa kufij ose besnikërinë ndaj një dinastie para identitetit kombëtar",
+      "What should take priority over national identity?": "Çfarë duhet të ketë përparësi ndaj identitetit kombëtar?",
       "What should be the foundation of the economy?": "Cili duhet të jetë themeli i ekonomisë?",
       "Private enterprise operating in a free or regulated market": "Sipërmarrja private që vepron në një treg të lirë ose të rregulluar",
       "Publicly planned industries or worker-run cooperatives and communes": "Industri të planifikuara publikisht ose kooperativa dhe komuna të drejtuara nga punëtorët",
@@ -8416,9 +8442,7 @@ const HV_LOCALE_DATA = {
       "Individuals and communities should freely establish their own social relationships and norms, without compulsory conformity or imposed social rules": "Social Autonomy — Individuals and communities should freely establish their own social relationships and norms, without compulsory conformity or imposed social rules",
       "Not tied to territory at all: overlapping governments that people join or leave freely, wherever they live, each with its own laws and services": "Panarchy — Not tied to territory at all: overlapping governments that people join or leave freely, wherever they live, each with its own laws and services",
       "One unitary state that keeps sovereignty and one set of laws, but hands most administration and spending to local governments without constitutionally guaranteeing their powers": "Decentralised Unitarism — One unitary state that keeps sovereignty and one set of laws, but hands most administration and spending to local governments without constitutionally guaranteeing their powers",
-      "Explore philosophical schools, traditions and approaches": "Shqyrto shkollat, traditat dhe qasjet filozofike",
-      "Explore other HyperValues positions in this category": "Shqyrto qëndrime të tjera të HyperValues në këtë kategori",
-      "Which of these additional positions fits your view?": "Cili prej këtyre qëndrimeve të tjera përputhet me pikëpamjen tënde?"
+      "Explore philosophical schools, traditions and approaches": "Shqyrto shkollat, traditat dhe qasjet filozofike"
     }
   }
 };
