@@ -95,6 +95,25 @@ const sample = HV.rankIdeologies(answersFrom(strongest(4)(labels[0])));
 check(Math.abs(sample.reduce((sum, item) => sum + item.probability, 0) - 1) < 1e-9, 'probabilities add up to 1');
 check(HV.percent(0.8432) === '84.3%' && HV.percent(0.00004) === '<0.1%' && HV.percent(1) === '>99.9%', 'probabilities are written with one decimal');
 
+// A sparse positive match to the custom profile should not pay for its long list
+// of opposition positions. Explicitly shared opposition can still refine the match.
+const legionarismSupport = [
+    ['religious_nationalism', 1], ['alternative_modernism', 1], ['ethical_statism', 1]
+];
+const legionarismOpposition = Object.entries(stances.Legionarism).filter(([, score]) => score < 0);
+const positiveRank = HV.rankIdeologies(answersFrom(legionarismSupport));
+const differentiatedRank = HV.rankIdeologies(answersFrom([...legionarismSupport, ...legionarismOpposition]));
+const legionarismScore = items => items.find(item => item.label === 'Legionarism').rankScore;
+const sharedOppositionGain = legionarismScore(differentiatedRank) - legionarismScore(positiveRank);
+check(positiveRank[0].label === 'Legionarism',
+    'shared positive positions can put Legionarism first without answering any anti positions');
+check(sharedOppositionGain > 0 && sharedOppositionGain < Math.LN2,
+    'shared opposition improves the same positive fit within the adjustment bound');
+const agreed = answersFrom([...legionarismSupport, ['reactionaryism', 1]]);
+const against = answersFrom([...legionarismSupport, ['reactionaryism', -1]]);
+check(legionarismScore(HV.rankIdeologies(against)) > legionarismScore(HV.rankIdeologies(agreed)),
+    'opposing what a profile opposes improves its rank score compared with supporting it');
+
 // 4. An ideology's own definition as answers should find that ideology
 function rate(entriesOf) {
     let top1 = 0, top3 = 0, n = 0;

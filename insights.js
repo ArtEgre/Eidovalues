@@ -294,7 +294,7 @@ const HVInsights = (function () {
         const intro = el('p', 'ins-intro', `Each value ${W.subj} added is compared with what an ideology stands for. A value pulls ${W.obj} toward an ideology when ${W.subj} and the ideology lean the same way, and away from it when ${W.subj} lean opposite ways.`);
         const formula = el('p', 'ins-intro ins-formula');
         formula.append(el('strong', '', 'How the score works: '),
-            `fit = ${W.poss} answer × the ideology's score for that value, both from −1 to +1. A fit of +1.00 is a strong alignment, −1.00 a strong conflict (for example an answer of +1 against a score of −1), and anything within ±${HVInsights.BAND.toFixed(2)} counts as neutral. A score marked "estimated" is not stated in the ideology's definition but guessed from similar ideologies. The ranking itself uses a fuller probability model; this is a value-by-value reading of the same answers.`);
+            `fit = ${W.poss} answer × the ideology's score for that value, both from −1 to +1. A fit of +1.00 is a strong alignment, −1.00 a strong conflict (for example an answer of +1 against a score of −1), and anything within ±${HVInsights.BAND.toFixed(2)} counts as neutral. A score marked "estimated" is not stated in the ideology's definition but guessed from similar ideologies. The ranking weighs shared support first. Agreement or disagreement on opposition helps separate close matches. The fit shown here describes each value individually.`);
         const tabs = el('div', 'ins-tabs');
         tabs.setAttribute('role', 'tablist');
         tabs.setAttribute('aria-label', 'Ideology to explain');
