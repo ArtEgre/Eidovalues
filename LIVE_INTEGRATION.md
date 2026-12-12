@@ -300,3 +300,7 @@ Source: user-provided live exports from neovalues.app on 12 December 2026. Prese
 ## Final quiz routing correction
 
 Fork-only choices are placed in their closest upstream question using the previous fork's original explicit answer wording, not generic one-click shortcuts. The nation root wording is adapted to refer to individual autonomy rather than Egoism (kept in Philosophy). The 13 fork-only answer texts retain English with translated value-name prefixes where available. Final counts: {"questions":82,"answers":276,"terminals":204}. All 204 values are reachable.
+
+## Encoding and cache review
+
+Recovered 24 remaining Ukrainian/Russian strings whose copied UTF-8 bytes had been misread as Windows-1252 and nonbreaking-space bytes normalized to ordinary spaces. No remaining matching mojibake signatures were found in the active localization catalog. The quiz data URL is release-versioned so browser caches do not retain the prior question tree.
