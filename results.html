@@ -66,6 +66,7 @@
         </div>
     </div>
 
+    <script src="value-icons.js?v=nbv-artwork-1"></script>
     <script src="data.js?v=5.1.0-icons2"></script>
     <script src="pictures/pictures_data.js"></script>
     <script src="pictures.js"></script>
@@ -75,8 +76,8 @@
     <script src="scoring.js?v=5.1.0"></script>
     <script src="share.js"></script>
     <script src="profiles.js"></script>
-    <script src="insights.js?v=nv-live-20261212-b"></script>
-    <script src="share_image.js?v=nv-live-20261212-b"></script>
+    <script src="insights.js?v=nbv-artwork-1"></script>
+    <script src="share_image.js?v=nbv-artwork-1"></script>
     <script>
         let answers = HV.loadAnswers();
         const isCustomResult = () => HV.getMode() === 'custom';
@@ -119,7 +120,7 @@
                         `${HV.nameOf(category, item.value)}: ${HV.signed(item.agree)}`);
 
                     const img = document.createElement('img');
-                    img.src = `icons/${category}/${item.value}.svg?v=nv-live-20261212-b`;
+                    img.src = getValueIconPath(category, item.value);
                     img.className = 'result-icon';
                     img.alt = '';
                     img.style.borderRadius = '50%';

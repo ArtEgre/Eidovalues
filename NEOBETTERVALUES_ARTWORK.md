@@ -1,4 +1,8 @@
-# Icon credits
+# NeoBetterValues artwork
+
+HyperValuesForked incorporates 35 value icons from the supplied [NeoBetterValues distribution](https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197) under its [CC BY-NC-SA 4.0 license](https://github.com/incelibate/NeoBetterValues/blob/c9977070e8d506a2af8ae3cee4726ee89dc9c197/NeoBetterValues-GitHub-Pages.zip). The original icon credits below cover the wider donor set. Value descriptions link to the donor’s references where available.
+
+## Original icon credits
 
 The badge-style icons added to NeoBetterValues for the newer Philosophical Values (Kantianism through Burkeanism and the other schools added after the original set) and the Ethical Values icons (the regenerated set plus the newer Contractualism, Care Ethics, Divine Command Ethics, Natural Law, Eudaimonism, Natural Rights, Ecocentrism, Authenticity Ethics, Nonviolence, Moral Sentimentalism, and Honor Ethics) (regenerated set: Altruism, Asceticism, Collectivism, Compassionism, Consequentialism, Deontology, Individualism, Moral Absolutism, Moral Relativism, Perfectionism, Reciprocal Ethics, Virtue Ethics) were generated for this project. Each one is a circular badge built to match the existing artwork: black-and-white rings or a gold or colored ring, solid or two-tone discs, and sunburst, cog, or laurel-wreath settings, with a white, gold, or black glyph in the center.
 

@@ -109,7 +109,7 @@ const HVImage = (function () {
             const img = new Image();
             img.onload = () => resolve(img);
             img.onerror = () => resolve(null);
-            img.src = `icons/${category}/${value}.svg?v=nv-live-20261212-b`;
+            img.src = getValueIconPath(category, value);
         });
     }
 

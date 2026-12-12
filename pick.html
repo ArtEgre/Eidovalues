@@ -22,6 +22,7 @@
         <div id="buttons"></div>
     </div>
 
+    <script src="value-icons.js?v=nbv-artwork-1"></script>
     <script src="data.js?v=5.1.0-icons2"></script>
     <script src="scoring.js?v=5.1.0"></script>
     <script>
@@ -58,7 +59,7 @@
                 };
 
                 const img = document.createElement('img');
-                img.src = `icons/${category}/${id}.svg?v=nv-live-20261212-b`;
+                img.src = getValueIconPath(category, id);
                 img.className = 'result-icon';
                 img.alt = '';
                 img.onerror = () => { img.style.display = 'none'; };

@@ -245,7 +245,7 @@ const HVInsights = (function () {
         const link = el('a', 'ins-chip');
         link.href = `description.html?id=${encodeURIComponent(row.value)}&cat=${encodeURIComponent(row.category)}`;
         const img = el('img', 'ins-chip-icon');
-        img.src = `icons/${row.category}/${row.value}.svg?v=nv-live-20261212-b`;
+        img.src = getValueIconPath(row.category, row.value);
         img.alt = '';
         if (row.score !== undefined) img.style.boxShadow = `0 0 0 2px var(--card-bg), 0 0 0 4px ${HV.ringColor(row.score)}`;
         img.onerror = () => { img.style.display = 'none'; };
@@ -552,7 +552,7 @@ const HVInsights = (function () {
                 tile.style.color = 'inherit';
                 tile.title = `${HV.nameOf(category, item.value)}: ${HV.signed(item.agree)}`;
                 const img = el('img', 'result-icon');
-                img.src = `icons/${category}/${item.value}.svg?v=nv-live-20261212-b`;
+                img.src = getValueIconPath(category, item.value);
                 img.alt = '';
                 img.style.borderRadius = '50%';
                 img.style.boxShadow = `0 0 0 3px var(--bg-color), 0 0 0 6px ${HV.ringColor(item.agree)}`;

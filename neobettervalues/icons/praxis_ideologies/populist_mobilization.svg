@@ -1,3 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="populist mobilization"><defs><clipPath id="d"><circle cx="256" cy="256" r="232"/></clipPath></defs>
-<circle cx="256" cy="256" r="256" fill="#000"/><circle cx="256" cy="256" r="244" fill="#fff"/><circle cx="256" cy="256" r="232" fill="#d08a2a"/><g clip-path="url(#d)"><polygon points="512,0 512,512 0,512" fill="#684515"/></g><g fill="#fff" stroke="#fff" stroke-width="0" transform="translate(111.00 111.00) scale(1.1328)"><path d="M80,128V64a48,48,0,0,1,96,0v64a48,48,0,0,1-96,0Zm128,0a8,8,0,0,0-16,0,64,64,0,0,1-128,0,8,8,0,0,0-16,0,80.11,80.11,0,0,0,72,79.6V240a8,8,0,0,0,16,0V207.6A80.11,80.11,0,0,0,208,128Z"></path></g>
-</svg>
