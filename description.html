@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ideology Description</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=value-rating-1">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <script src="locale-data.js?v=nbv-content-1"></script>
+    <script src="locale-data.js?v=value-rating-1"></script>
     <script src="locale.js?v=5.1.0"></script>
     <script src="theme.js?v=5.1.0"></script>
     <script src="linebreak.js"></script>
@@ -40,7 +40,7 @@
     <script src="ideology_history.js"></script>
     <script src="ideology_map_3d.js"></script>
     <script src="scoring.js?v=positive-first-1"></script>
-    <script src="slider.js"></script>
+    <script src="value-rating.js"></script>
     <script>
         const urlParams = new URLSearchParams(window.location.search);
         const itemId = urlParams.get('id') === 'Legionarianism' ? 'Legionarism' : urlParams.get('id');
@@ -166,7 +166,7 @@
             renderStances();
         }
 
-        // opened from the list of your values: a slider from -1 to +1 and a button to remove the value
+        // Edit a saved value from the results list.
         if (itemId && category && type !== 'ideology' && urlParams.get('edit') === '1') {
             const answers = HV.loadAnswers();
             const list = answers[category] || [];
@@ -174,12 +174,17 @@
             if (item) {
                 const holder = document.getElementById('value-edit');
                 holder.style.display = 'flex';
-                holder.appendChild(makeSlider(item.agree, value => {
+                holder.appendChild(makeValueRating(item.agree, value => {
                     const fresh = HV.loadAnswers();
                     const entry = (fresh[category] || []).find(x => x.value === itemId);
-                    if (!entry) { alert('This value was removed in another tab. Reopen your results to edit it.'); return; }
+                    if (!entry) {
+                        alert(HVLocale.t('This value was removed in another tab. Reopen your results to edit it.'));
+                        return false;
+                    }
                     entry.agree = value;
-                    if (!HV.saveAnswers(fresh)) alert('Could not save your changes. Browser storage may be unavailable.');
+                    if (HV.saveAnswers(fresh)) return true;
+                    alert(HVLocale.t('Could not save your changes. Browser storage may be unavailable.'));
+                    return false;
                 }));
 
                 const remove = document.getElementById('remove-value-btn');

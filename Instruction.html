@@ -6,7 +6,7 @@
     <title>HyperValuesForked</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <script src="locale-data.js?v=nbv-content-1"></script>
+    <script src="locale-data.js?v=value-rating-1"></script>
     <script src="locale.js?v=5.1.0"></script>
     <script src="theme.js?v=5.1.0"></script>
     <script defer src="data.js?v=nbv-content-1"></script>
@@ -14,7 +14,7 @@
 <body>
     <div class="main-container">
     <div class="question-container">
-        <h2 id="question">You will see a list of categories. In each one, click "Add new value" and answer its questions with your opinion. You can add several values per category and click any value to say how much it matches you, from -1 (opposite) to +1 (match). Your closest ideologies update as you go.</h2>
+        <h2 id="question">Choose a category, click "Add new value", and answer its questions. You can add several values per category. Click a value to rate it as Opposite, Neutral, or Match. Your closest ideologies update as you go.</h2>
     </div>
     
     <div id="buttons">
@@ -24,7 +24,7 @@
     </div>
     <script>
         const customMode = new URLSearchParams(location.search).get('mode') === 'custom';
-        if (customMode) document.getElementById('question').innerText = 'Pick values directly and adjust their signed weights. Your custom profile is saved separately from your quiz.';
+        if (customMode) document.getElementById('question').innerText = 'Pick values directly and rate them as Opposite, Neutral, or Match. Your custom profile is saved separately from your quiz.';
         function startQuiz() {
             const mode = customMode ? 'custom' : 'quiz';
             try { sessionStorage.setItem('hv5_mode', mode); } catch (e) { /* URL carries the selected mode */ }
