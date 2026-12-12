@@ -200,3 +200,7 @@ The active image catalog omits three entries whose supplied Commons file title c
 ## 5.0.2 localization and image quality review
 
 The display-label catalog reuses translations from the preserved 4.1 release and [NeoValues 4.2 (b8dce4ef)](https://github.com/neomediavalist/neovalues/tree/b8dce4ef53d507763baddd7bcb634bcccd31eb88), with additional UI and value-name translations. Changed source definitions and question text are not silently replaced by older translations. Further linguistic and historical review is needed. The image review records caption/source-title mismatches; it does not certify every image license or identification.
+
+## Classic UI restoration
+
+Original NeoValues 4.0 interface and stylesheet by neomediavalist, from [commit 7587312](https://github.com/neomediavalist/neovalues/tree/758731216547ae66ae7259309cb791305778e315), under the existing CC BY-NC-SA 4.0 license. The archived stylesheet is kept unmodified; the fork adds compatible visual styles for its newer tools.

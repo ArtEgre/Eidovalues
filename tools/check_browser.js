@@ -20,9 +20,16 @@ async function run(){
   await context.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
   function watch(page){page.on('pageerror',err=>errors.push(page.url()+': '+err.message));page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)errors.push(r.status()+' '+r.url());});page.on('dialog',d=>d.accept());}
   const page=await context.newPage();watch(page);
-  async function visit(p,file){await p.goto(base+file,{waitUntil:'domcontentloaded'});await p.locator('.hv-topbar').waitFor({state:'visible'});}
+  async function visit(p,file){await p.goto(base+file,{waitUntil:'domcontentloaded'});await p.locator('.classic-tools').waitFor({state:'visible'});}
   await visit(page,'index.html');
   assert(await page.locator('#hv-language').count(),'Language control missing');
+  assert.strictEqual(await page.locator('h1').innerText(),'HyperValuesForked');
+  await page.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(24, 24, 27)');
+  assert.strictEqual(await page.locator('#buttons').evaluate(el=>getComputedStyle(el).maxWidth),'480px');
+  await page.locator('.theme-toggle-corner').click({position:{x:65,y:12}});
+  await page.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(244, 244, 246)');
+  await page.locator('.theme-toggle-corner').click({position:{x:65,y:12}});
+  await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
   await page.locator('.hv-search').click();await page.locator('.hv-palette-input').fill('Legionarism');
   await page.locator('.hv-palette-list').getByText('Legionarism',{exact:true}).waitFor();
   await page.keyboard.press('Escape');
@@ -49,7 +56,7 @@ async function run(){
   const central=page.locator('a[data-basis="N"]').filter({has:page.locator('img[src="icons/territorial_organization/centralism.svg"]')});
   assert.strictEqual(await central.count(),1);
   await visit(page,'results.html?mode=custom');
-  const shared=await page.evaluate(()=>HVShare.link('shared.html',HV.loadAnswers()));await page.goto(shared,{waitUntil:'domcontentloaded'});await page.locator('.hv-topbar').waitFor();
+  const shared=await page.evaluate(()=>HVShare.link('shared.html',HV.loadAnswers()));await page.goto(shared,{waitUntil:'domcontentloaded'});await page.locator('.classic-tools').waitFor();
   for(const file of ['compare.html#m=i','tensions.html','axes.html','values.html','ideologies.html','licpage.html','changelog.html'])await visit(page,file);
   await page.locator('#hv-language').selectOption('de');await page.waitForFunction(()=>document.documentElement.lang==='de');
   await visit(page,'values.html');assert.strictEqual(await page.locator('#hv-language').inputValue(),'de');
@@ -58,11 +65,11 @@ async function run(){
   await page.setViewportSize({width:375,height:812});
   for(const file of ['index.html','results.html?mode=custom','values.html','compare.html#m=i','axes.html','description.html?id=Legionarism&type=ideology']){
     await visit(page,file);
-    const geometry=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,header:[...document.querySelectorAll('.hv-brand,.hv-search,.hv-language-control,.theme-toggle-corner,.hv-burger')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.right]})}));
+    const geometry=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,header:[...document.querySelectorAll('.classic-tools .hv-search,.hv-language-control,.theme-toggle-corner')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.right]})}));
     assert(geometry.scroll<=geometry.width+3,file+' has horizontal overflow '+JSON.stringify(geometry));
     assert(geometry.header.every(([l,r])=>l>=-1&&r<=geometry.width+1),file+' toolbar overflows '+JSON.stringify(geometry));
   }
-  await visit(page,'index.html');await page.locator('.hv-burger').click();await page.locator('.hv-nav a').first().waitFor({state:'visible'});await page.keyboard.press('Escape');
+  await visit(page,'index.html');await page.locator('.classic-advanced summary').click();await page.getByRole('button',{name:'Custom axes',exact:true}).waitFor({state:'visible'});
   assert.deepStrictEqual(errors,[],'Browser errors or broken local assets');
   console.log('Chromium: navigation, custom editor, saved profiles, independent tabs, stance filters, share links, languages and mobile widths passed.');
   await context.close();

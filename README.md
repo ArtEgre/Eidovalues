@@ -1,4 +1,4 @@
-# HyperValuesForked 5.0.2
+# HyperValuesForked 5.0.3
 
 This branch imports the full [Kia Hypervalues 4.21.1 snapshot](https://github.com/kiatheprogrammr/Hypervalues/tree/448d6f86671851178686b3c17c88296f589f447f), matching the uploaded archive's Git tree, while keeping the complete preceding release under [legacy-4.1/](legacy-4.1/index.html).
 
@@ -16,3 +16,7 @@ Quiz and custom answers use independent versioned storage keys and a tab-local m
 
 ## Checks
 Run `node tools/check_pages.js`, `node tools/check_scoring.js`, `node tools/check_matrix.js`, `node tools/check_share.js`, and `node tools/check_axes.js`. The imported CI workflow runs these on pushes and pull requests.
+
+## Classic interface
+
+The default UI restores the original NeoValues 4.0 (commit `758731216547ae66ae7259309cb791305778e315`) stylesheet, centered menu, corner theme toggle, and single-column quiz controls. Modern tools and scoring remain intact and use the original neutral palette. `style-neovalues-4.0.css` is the unmodified upstream stylesheet; `style-hv.css` adapts additional features to it. The advanced tools are accessible from the home menu and quick search.
