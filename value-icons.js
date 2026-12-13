@@ -1,4 +1,40 @@
 const valueIconExtensions = {
+    "metamodernism": "png",
+    "ethnocracy": "png",
+    "ethnopluralism": "png",
+    "cellular_democracy": "png",
+    "archeofuturism": "png",
+    "herrenvolk_democracy": "png",
+    "post_civilizationalism": "png",
+    "anationalism": "png",
+    "constitutional_republicanism": "png",
+    "classical_republicanism": "png",
+    "neo_republicanism": "png",
+    "crowned_republicanism": "png",
+    "constitutional_dictatorship": "png",
+    "sovereign_dictatorship": "png",
+    "caesarism": "png",
+    "deterrence": "png",
+    "restorative_justice": "png",
+    "incapacitation": "png",
+    "penal_abolitionism": "png",
+    "judicial_independence": "png",
+    "judicial_supremacy": "png",
+    "legal_pluralism": "png",
+    "customary_justice": "png",
+    "community_justice": "png",
+    "penal_minimalism": "png",
+    "procedural_justice": "png",
+    "sufficientarianism": "png",
+    "egalitarianism": "png",
+    "prioritarianism": "png",
+    "luck_egalitarianism": "png",
+    "relational_egalitarianism": "png",
+    "rawlsian_justice": "png",
+    "entitlement_theory": "png",
+    "desert_based_justice": "png",
+    "capability_approach": "png",
+    "limitarianism": "png",
     "statolatry": "png",
     "theonomy": "png",
     "absolutism": "png",
@@ -36,7 +72,7 @@ function getValueIconPath(category, id) {
     return `icons/${category}/${id}.${extension}?v=${revision}`;
 }
 
-const pendingValueArtwork = new Set(["metamodernism","ethnocracy","ethnopluralism","cellular_democracy","archeofuturism","herrenvolk_democracy","post_civilizationalism","anationalism","constitutional_republicanism","classical_republicanism","neo_republicanism","crowned_republicanism","constitutional_dictatorship","sovereign_dictatorship","caesarism","deterrence","restorative_justice","incapacitation","penal_abolitionism","judicial_independence","judicial_supremacy","legal_pluralism","customary_justice","community_justice","penal_minimalism","procedural_justice","sufficientarianism","egalitarianism","prioritarianism","luck_egalitarianism","relational_egalitarianism","rawlsian_justice","entitlement_theory","desert_based_justice","capability_approach","limitarianism"]);
+const pendingValueArtwork = new Set();
 function isValueArtworkPending(id) { return pendingValueArtwork.has(id); }
 function makeValueIcon(category, id) {
     if (isValueArtworkPending(id)) {
