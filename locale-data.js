@@ -1666,7 +1666,8 @@ const HV_LOCALE_DATA = {
       "Benefits and burdens according to morally relevant desert": "Справедливість за заслугами",
       "Equal liberties, fair opportunity and benefit to the least advantaged": "Справедливість за Ролзом",
       "Substantive freedoms and opportunities to live worthwhile lives": "Підхід спроможностей",
-      "Political power exercised predominantly by large corporations": "Політична влада, яку здійснюють переважно великі корпорації"
+      "Political power exercised predominantly by large corporations": "Політична влада, яку здійснюють переважно великі корпорації",
+      "Crainic's ethnocratic state combining Romanian ethnic primacy, Orthodoxy, monarchy and corporatism": "Етнократична держава Крайніка, що поєднує перевагу румунського етносу, православ’я, монархію та корпоративізм"
     },
     "ui": {
       "Contact & Feedback": "Контакти та зворотний зв’язок",
@@ -3474,7 +3475,8 @@ const HV_LOCALE_DATA = {
       "Benefits and burdens according to morally relevant desert": "Справедливость по заслугам",
       "Equal liberties, fair opportunity and benefit to the least advantaged": "Справедливость по Ролзу",
       "Substantive freedoms and opportunities to live worthwhile lives": "Подход возможностей",
-      "Political power exercised predominantly by large corporations": "Политическая власть, осуществляемая преимущественно крупными корпорациями"
+      "Political power exercised predominantly by large corporations": "Политическая власть, осуществляемая преимущественно крупными корпорациями",
+      "Crainic's ethnocratic state combining Romanian ethnic primacy, Orthodoxy, monarchy and corporatism": "Этнократическое государство Крайника, сочетающее главенство румынского этноса, православие, монархию и корпоративизм"
     },
     "ui": {
       "Contact & Feedback": "Контакты и обратная связь",
@@ -5282,7 +5284,8 @@ const HV_LOCALE_DATA = {
       "Benefits and burdens according to morally relevant desert": "Verdienstgerechtigkeit",
       "Equal liberties, fair opportunity and benefit to the least advantaged": "Rawls’sche Gerechtigkeit",
       "Substantive freedoms and opportunities to live worthwhile lives": "Befähigungsansatz",
-      "Political power exercised predominantly by large corporations": "Politische Macht, die überwiegend von großen Konzernen ausgeübt wird"
+      "Political power exercised predominantly by large corporations": "Politische Macht, die überwiegend von großen Konzernen ausgeübt wird",
+      "Crainic's ethnocratic state combining Romanian ethnic primacy, Orthodoxy, monarchy and corporatism": "Crainics ethnokratischer Staat mit rumänischem ethnischem Vorrang, Orthodoxie, Monarchie und Korporatismus"
     },
     "ui": {
       "Contact & Feedback": "Kontakt & Feedback",
@@ -7090,7 +7093,8 @@ const HV_LOCALE_DATA = {
       "Benefits and burdens according to morally relevant desert": "Justicia basada en el merecimiento",
       "Equal liberties, fair opportunity and benefit to the least advantaged": "Justicia rawlsiana",
       "Substantive freedoms and opportunities to live worthwhile lives": "Enfoque de las capacidades",
-      "Political power exercised predominantly by large corporations": "Poder político ejercido principalmente por grandes corporaciones"
+      "Political power exercised predominantly by large corporations": "Poder político ejercido principalmente por grandes corporaciones",
+      "Crainic's ethnocratic state combining Romanian ethnic primacy, Orthodoxy, monarchy and corporatism": "Estado etnocrático de Crainic que combina la primacía étnica rumana, la ortodoxia, la monarquía y el corporativismo"
     },
     "ui": {
       "Contact & Feedback": "Contacto y comentarios",
@@ -8337,7 +8341,8 @@ const HV_LOCALE_DATA = {
       "Benefits and burdens according to morally relevant desert": "Ansioihin perustuva oikeudenmukaisuus",
       "Equal liberties, fair opportunity and benefit to the least advantaged": "Rawlsilainen oikeudenmukaisuus",
       "Substantive freedoms and opportunities to live worthwhile lives": "Toimintamahdollisuuksien lähestymistapa",
-      "Political power exercised predominantly by large corporations": "Poliittinen valta, jota käyttävät pääasiassa suuret yritykset"
+      "Political power exercised predominantly by large corporations": "Poliittinen valta, jota käyttävät pääasiassa suuret yritykset",
+      "Crainic's ethnocratic state combining Romanian ethnic primacy, Orthodoxy, monarchy and corporatism": "Crainicin etnokraattinen valtio, jossa yhdistyvät romanialaisten etninen ensisijaisuus, ortodoksisuus, monarkia ja korporatismi"
     }
   },
   "sq": {
@@ -9446,7 +9451,8 @@ const HV_LOCALE_DATA = {
       "Benefits and burdens according to morally relevant desert": "Drejtësia sipas meritës",
       "Equal liberties, fair opportunity and benefit to the least advantaged": "Drejtësia rawlsiane",
       "Substantive freedoms and opportunities to live worthwhile lives": "Qasja e aftësive",
-      "Political power exercised predominantly by large corporations": "Pushteti politik i ushtruar kryesisht nga korporatat e mëdha"
+      "Political power exercised predominantly by large corporations": "Pushteti politik i ushtruar kryesisht nga korporatat e mëdha",
+      "Crainic's ethnocratic state combining Romanian ethnic primacy, Orthodoxy, monarchy and corporatism": "Shteti etnokratik i Crainic-ut që ndërthur përparësinë etnike rumune, ortodoksinë, monarkinë dhe korporatizmin"
     }
   }
 };

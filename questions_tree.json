@@ -1064,6 +1064,10 @@
         {
           "text": "Political power exercised predominantly by large corporations",
           "next": "corporatocracy"
+        },
+        {
+          "text": "Crainic's ethnocratic state combining Romanian ethnic primacy, Orthodoxy, monarchy and corporatism",
+          "next": "ethnocracy"
         }
       ]
     },
@@ -1123,6 +1127,9 @@
     },
     {
       "id": "corporatocracy"
+    },
+    {
+      "id": "ethnocracy"
     }
   ],
   "state_theory": [
@@ -1302,10 +1309,6 @@
         {
           "text": "A joint-stock corporation run by an appointed CEO and board of directors",
           "next": "neocameralism"
-        },
-        {
-          "text": "Crainic's ethnocratic state combining Romanian ethnic primacy, Orthodoxy, monarchy and corporatism",
-          "next": "ethnocracy"
         }
       ]
     },
@@ -1405,9 +1408,6 @@
     },
     {
       "id": "caesarism"
-    },
-    {
-      "id": "ethnocracy"
     },
     {
       "id": "cellular_democracy"

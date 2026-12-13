@@ -150,7 +150,8 @@ const resultsMapping = {
         "kratocracy": "Kratocracy",
         "kritarchy": "Kritarchy",
         "demarchy": "Demarchy",
-        "corporatocracy": "Corporatocracy"
+        "corporatocracy": "Corporatocracy",
+        "ethnocracy": "Ethnocracy"
     },
     "state_theory": {
         "ethical_statism": "Ethical Statism",
@@ -191,7 +192,6 @@ const resultsMapping = {
         "anocracy": "Anocracy",
         "participatory_democracy": "Participatory Democracy",
         "caesarism": "Caesarism",
-        "ethnocracy": "Ethnocracy",
         "cellular_democracy": "Cellular Democracy",
         "herrenvolk_democracy": "Herrenvolk Democracy"
     },
