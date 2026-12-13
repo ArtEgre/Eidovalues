@@ -99,6 +99,8 @@ for (let i = 0; i < 30; i++) {
     const answeredStated = info.toward.concat(info.away, info.flat).filter(r => r.basis === 'S').length;
     if (info.toward.length + info.away.length + info.flat.length !== answered) sumsOk = false;
     if (answeredStated + info.missing.length !== listed) sumsOk = false;
+    if (info.coverage.rated !== answered || info.coverage.ratedWithStatedSupport !== answeredStated ||
+        info.coverage.profilePositions !== listed) sumsOk = false;
     if (info.toward.some(r => r.score <= HVInsights.BAND) || info.away.some(r => r.score >= -HVInsights.BAND) || info.flat.some(r => Math.abs(r.score) > HVInsights.BAND)) sumsOk = false;
 }
 check(sumsOk, 'explain() sorts every answered value into toward, away or neutral, keeps unanswered stated values apart, with the right signs (30 random cases)');

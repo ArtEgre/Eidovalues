@@ -110,6 +110,30 @@ check(labels.every(label => {
         && Math.abs(onlyAgainst.get(label) + expected) < 1e-10;
 }), 'an Opposite answer penalizes exactly the ideologies that state support');
 
+// Holding the same answered position earns the same score regardless of what
+// a profile lists elsewhere. Extra positions in the answered category still matter.
+const breadthFixture = {
+    resultsMapping: {
+        economics: { common: 'Common', otherEconomic: 'Other economic' },
+        culture: { otherCultural: 'Other cultural' }
+    },
+    labelMapping: { common: 'Sparse', 'common|otherCultural': 'Other category', 'common|otherEconomic': 'Same category' },
+    ideologyScores: {
+        Sparse: 'common:1',
+        'Other category': 'common:1|otherCultural:1',
+        'Same category': 'common:1|otherEconomic:1'
+    }
+};
+const fixtureContext = vm.createContext(breadthFixture);
+vm.runInContext(fs.readFileSync(path.join(root, 'scoring.js'), 'utf8').replace(/^const /gm, 'var '), fixtureContext);
+const fixtureRanks = new Map(fixtureContext.HV.rankIdeologies({
+    economics: [{ value: 'common', agree: 1 }]
+}).map(item => [item.label, item.rankScore]));
+check(fixtureRanks.get('Sparse') === fixtureRanks.get('Other category'),
+    'extra positions in an unanswered category do not change the stated match');
+check(fixtureRanks.get('Same category') < fixtureRanks.get('Sparse'),
+    'the choice penalty still applies within the category that was answered');
+
 // 4. An ideology's own definition as answers should find that ideology
 function rate(entriesOf) {
     let top1 = 0, top3 = 0, n = 0;

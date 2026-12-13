@@ -173,6 +173,7 @@ async function run(){
   await inline.getByRole('radio',{name:'Match'}).check();
   assert(await page.evaluate(()=>HV.loadAnswers().resource_management.some(item=>item.value==='wealth_tax'&&item.agree===1)));
   await page.getByRole('heading',{name:/Shared support/}).waitFor();
+  await page.getByText(/The profile lists \d+ stated positions across \d+ categories/).waitFor();
   await inline.getByRole('button',{name:'Leave unanswered'}).click();
   assert(!(await page.evaluate(()=>HV.loadAnswers().resource_management.some(item=>item.value==='wealth_tax'))));
   await visit(page,'description.html?id=Network%20State&type=ideology');
