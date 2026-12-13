@@ -1,6 +1,9 @@
 const HV_LOCALE_DATA = {
   "uk": {
     "values": {
+      "statolatry": "Статолатрія",
+      "theonomy": "Теономія",
+      "absolutism": "Абсолютизм",
       "negative_secularism": "Негативний секуляризм",
       "positive_secularism": "Позитивний секуляризм",
       "laicism": "Лаїцизм",
@@ -1810,6 +1813,9 @@ const HV_LOCALE_DATA = {
   },
   "ru": {
     "values": {
+      "statolatry": "Статолатрия",
+      "theonomy": "Теономия",
+      "absolutism": "Абсолютизм",
       "negative_secularism": "Негативный секуляризм",
       "positive_secularism": "Позитивный секуляризм",
       "laicism": "Лаицизм",
@@ -3619,6 +3625,9 @@ const HV_LOCALE_DATA = {
   },
   "de": {
     "values": {
+      "statolatry": "Staatsvergötterung",
+      "theonomy": "Theonomie",
+      "absolutism": "Absolutismus",
       "negative_secularism": "Negativer Säkularismus",
       "positive_secularism": "Positiver Säkularismus",
       "laicism": "Laizismus",
@@ -5428,6 +5437,9 @@ const HV_LOCALE_DATA = {
   },
   "es": {
     "values": {
+      "statolatry": "Estatolatría",
+      "theonomy": "Teonomía",
+      "absolutism": "Absolutismo",
       "negative_secularism": "Secularismo negativo",
       "positive_secularism": "Secularismo positivo",
       "laicism": "Laicismo",
@@ -7307,6 +7319,9 @@ const HV_LOCALE_DATA = {
       "theories_of_justice": "Oikeudenmukaisuusteoriat"
     },
     "values": {
+      "statolatry": "Valtionpalvonta",
+      "theonomy": "Teonomia",
+      "absolutism": "Absolutismi",
       "negative_secularism": "Negatiivinen sekularismi",
       "positive_secularism": "Positiivinen sekularismi",
       "laicism": "Laïsismi",
@@ -8417,6 +8432,9 @@ const HV_LOCALE_DATA = {
       "theories_of_justice": "Teoritë e drejtësisë"
     },
     "values": {
+      "statolatry": "Statolatria",
+      "theonomy": "Teonomia",
+      "absolutism": "Absolutizmi",
       "negative_secularism": "Sekularizmi negativ",
       "positive_secularism": "Sekularizmi pozitiv",
       "laicism": "Laicizmi",
