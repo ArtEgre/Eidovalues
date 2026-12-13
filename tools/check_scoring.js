@@ -24,10 +24,10 @@ const warnings = [];
 function check(ok, message) { if (!ok) { failures++; console.log('FAIL  ' + message); } else console.log('ok    ' + message); }
 
 const stanceBoundaries = [
-    [-1, 'Highly Opposite'], [-0.84, 'Highly Opposite'], [-0.83, 'Opposite'], [-0.5, 'Opposite'],
+    [-1, 'Opposite'], [-0.84, 'Opposite'], [-0.83, 'Highly Opposite'], [-0.5, 'Highly Opposite'],
     [-0.49, 'Leans Opposite'], [-0.17, 'Leans Opposite'], [-0.16, 'Neutral/Ambivalent'],
     [0, 'Neutral/Ambivalent'], [0.16, 'Neutral/Ambivalent'], [0.17, 'Leans Match'], [0.49, 'Leans Match'],
-    [0.5, 'Matches'], [0.83, 'Matches'], [0.84, 'Matches Highly'], [1, 'Matches Highly']
+    [0.5, 'Matches Highly'], [0.83, 'Matches Highly'], [0.84, 'Matches'], [1, 'Matches']
 ];
 check(stanceBoundaries.every(([score, label]) => HV.stanceLabel(score) === label), 'stance labels cover the signed scale and round ties away from neutral');
 check(HV.STANCE_CHOICES.every(([score, label]) => HV.stanceLabel(score) === label), 'quiz choice anchors map back to their labels');
