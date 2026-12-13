@@ -106,13 +106,13 @@ const HV = (function () {
     }
 
     const STANCE_CHOICES = [
-        [-1, 'Highly Opposite'],
-        [-0.67, 'Opposite'],
+        [-1, 'Opposite'],
+        [-0.67, 'Highly Opposite'],
         [-0.33, 'Leans Opposite'],
         [0, 'Neutral/Ambivalent'],
         [0.33, 'Leans Match'],
-        [0.67, 'Matches'],
-        [1, 'Matches Highly']
+        [0.67, 'Matches Highly'],
+        [1, 'Matches']
     ];
 
     // Map legacy answers and profile weights to the nearest choice, with ties away from neutral.

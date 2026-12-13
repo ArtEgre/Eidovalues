@@ -125,18 +125,18 @@ async function run(){
   });
   await page.locator('#cat-territorial_organization a').filter({has:page.locator('img[src="icons/territorial_organization/regionalism.svg?v=nbv-content-1"]')}).click();
   const rating = page.getByRole('group', {name:'How much does this value match you?'});
-  await rating.getByText('Saved rating Matches').waitFor();
+  await rating.getByText('Saved rating Matches Highly').waitFor();
   const savedRating = () => page.evaluate(() => HV.loadAnswers().territorial_organization[0].agree);
   assert.strictEqual(await savedRating(), 0.7);
   assert.strictEqual(await rating.locator(':checked').count(), 0);
-  await rating.getByRole('radio', {name:'Highly Opposite',exact:true}).check();
+  await rating.getByRole('radio', {name:'Opposite',exact:true}).check();
   assert.strictEqual(await savedRating(), -1);
-  await rating.getByRole('radio', {name:'Highly Opposite',exact:true}).press('ArrowRight');
+  await rating.getByRole('radio', {name:'Opposite',exact:true}).press('ArrowRight');
   assert.strictEqual(await savedRating(), -0.67);
-  assert(await rating.getByRole('radio', {name:'Opposite',exact:true}).isChecked());
+  assert(await rating.getByRole('radio', {name:'Highly Opposite',exact:true}).isChecked());
   await page.reload();
-  assert(await rating.getByRole('radio', {name:'Opposite',exact:true}).isChecked());
-  await rating.getByRole('radio', {name:'Matches Highly',exact:true}).check();
+  assert(await rating.getByRole('radio', {name:'Highly Opposite',exact:true}).isChecked());
+  await rating.getByRole('radio', {name:'Matches',exact:true}).check();
   assert.strictEqual(await savedRating(), 1);
   assert(!(await rating.getByText('Saved rating').isVisible()));
   await visit(page,'description.html?id=Legionarism&type=ideology');
@@ -166,7 +166,7 @@ async function run(){
   await page.getByText('Use sales taxes or import tariffs',{exact:true}).click();
   await page.getByRole('heading',{name:'What role should sales taxes and tariffs play?',exact:true}).waitFor();
   await page.getByText('Protect domestic industries and producers through tariffs, import restrictions, subsidies and other trade barriers',{exact:true}).click();
-  for (const name of ['Highly Opposite', 'Opposite', 'Leans Opposite', 'Neutral/Ambivalent', 'Leans Match', 'Matches', 'Matches Highly']) {
+  for (const name of ['Opposite', 'Highly Opposite', 'Leans Opposite', 'Neutral/Ambivalent', 'Leans Match', 'Matches Highly', 'Matches']) {
     await page.getByRole('button',{name,exact:true}).waitFor();
   }
   await page.getByRole('button',{name:'Leans Match',exact:true}).click();
@@ -180,7 +180,7 @@ async function run(){
   assert(await page.evaluate(()=>HV.loadAnswers().resource_management.some(item=>item.value==='wealth_tax'&&item.agree===0)));
   await page.getByLabel('Edit rating for Wealth Tax').click();
   const inline = page.locator('.result-rating-card').filter({has:page.getByLabel('Edit rating for Wealth Tax')});
-  await inline.getByRole('radio',{name:'Matches Highly',exact:true}).check();
+  await inline.getByRole('radio',{name:'Matches',exact:true}).check();
   assert(await page.evaluate(()=>HV.loadAnswers().resource_management.some(item=>item.value==='wealth_tax'&&item.agree===1)));
   await page.getByRole('heading',{name:/Shared support/}).waitFor();
   await page.getByText(/The profile lists \d+ stated positions across \d+ categories/).waitFor();
