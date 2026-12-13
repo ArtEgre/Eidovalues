@@ -31,4 +31,15 @@ for(const id of Object.keys(a.resultsMapping.church_state_relations)){
   assert(Object.values(matrix.ideologies).every(profile=>['S','N'].includes(profile.b[i])));
 }
 assert.strictEqual(matrix.ideologies.Hoxhaism.b[matrix.values.indexOf('state_atheism')],'S');
+const revised=a.HV.cleanAnswers({authority:[{value:'ethical_statism',agree:0.67},{value:'organic_statism',agree:1},{value:'minarchism',agree:-0.33},{value:'anarchism',agree:-1},{value:'polycentrism',agree:0},{value:'meritocracy',agree:0.33},{value:'constitutional',agree:1}],nation:[{value:'individualism',agree:0},{value:'communitarianism',agree:0.67}],ethical_values:[{value:'collectivism',agree:-0.67}]});
+assert.strictEqual(revised.state_theory.length,5);
+assert.strictEqual(revised.societal_values.length,4);
+assert.strictEqual(revised.authority.length,1);
+assert.strictEqual(revised.societal_values.find(x=>x.value==='collectivism').agree,-0.67);
+assert.strictEqual(revised.state_theory.find(x=>x.value==='polycentrism').agree,0);
+assert.strictEqual(a.HV.categoryOf.political_meritocracy,'authority');
+assert.strictEqual(a.HV.categoryOf.contractualism,'ethical_values');
+assert.strictEqual(a.HV.categoryOf.social_contract_theory,'state_theory');
+assert.strictEqual(a.HV.stancesByCategory('Combinationism').state_theory.some(x=>x.value==='organic_statism'),true);
+assert.strictEqual(a.HV.stancesByCategory('Combinationism').societal_values.some(x=>x.value==='organic_individualism'),true);
 console.log('Migration, independent tabs and custom profile passed.');
