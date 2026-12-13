@@ -55,7 +55,7 @@ The following records reproduce the source links supplied in the upstream iconSo
 | Residualism | [residualism.svg](./icons/economics/residualism.svg) | [Source](https://wiki.polcompball.co.uk/Welfarism) |
 | Basic Income Capitalism | [basic_income_capitalism.svg](./icons/economics/basic_income_capitalism.svg) | [Source](https://wiki.polcompball.co.uk/Social_Libertarianism) |
 | Laissez-Faire | [laissez_faire.svg](./icons/economics/laissez_faire.svg) | No original source or artist supplied upstream. |
-| Counter-Economics | [countereconomics.svg](./icons/economics/countereconomics.svg) | [Source](https://commons.wikimedia.org/wiki/File:Agorism-symbol.svg) |
+| Counter-Economics | [countereconomics.svg](./icons/praxis_ideologies/countereconomics.svg) | [Source](https://commons.wikimedia.org/wiki/File:Agorism-symbol.svg) |
 | State Capitalism | [state_capitalism.svg](./icons/economics/state_capitalism.svg) | No original source or artist supplied upstream. |
 | State Socialism | [state_socialism.svg](./icons/economics/state_socialism.svg) | [Source](https://polcompball.wiki/Socialism) |
 | Dirigisme | [dirigisme.svg](./icons/economics/dirigisme.svg) | [Source](https://quark88.github.io/ideosorter/) |

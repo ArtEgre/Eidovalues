@@ -33,11 +33,6 @@
         {
           "text": "Combine private enterprise with government regulation, public services, and oversight",
           "next": "nbv_e_market_mixed"
-        },
-        {
-          "key": "e_free_o2",
-          "text": "Use grey and black markets to bypass, starve, and replace the state",
-          "next": "countereconomics"
         }
       ]
     },
@@ -418,9 +413,6 @@
     },
     {
       "id": "laissez_faire"
-    },
-    {
-      "id": "countereconomics"
     },
     {
       "id": "state_capitalism"
@@ -3499,6 +3491,11 @@
         {
           "text": "Stepping back to build self-sufficient communities and preserve a way of life",
           "next": "strategic_withdrawal"
+        },
+        {
+          "key": "e_free_o2",
+          "text": "Use grey and black markets to bypass, starve, and replace the state",
+          "next": "countereconomics"
         }
       ]
     },
@@ -3560,6 +3557,9 @@
     },
     {
       "id": "dual_power"
+    },
+    {
+      "id": "countereconomics"
     },
     {
       "id": "civil_disobedience"
