@@ -81,6 +81,12 @@ async function run(){
   assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().praxis_ideologies),undefined);
   await visit(page,'index.html');
   assert.strictEqual(await page.locator('#hv-language option').count(),7,'Main quiz language options changed');
+  const release = await page.locator('[data-release-version]').innerText();
+  assert.match(release,/^v\d+\.\d+\.\d+$/);
+  await visit(page,'changelog.html');
+  assert.strictEqual(await page.locator('[data-release-version]').innerText(),release);
+  assert.strictEqual(await page.getByRole('heading',{name:'Previous releases',exact:true}).count(),1);
+  await visit(page,'index.html');
   assert.strictEqual(await page.locator('.classic-advanced').count(),0);
   assert.deepStrictEqual((await page.locator('.classic-home-menu button').allTextContents()).slice(0,2),
     ['Start','Custom results']);
@@ -115,6 +121,7 @@ async function run(){
   await page.locator('a.result-item').filter({has:page.locator('img[src="icons/territorial_organization/regionalism.svg?v=nbv-content-1"]')}).click();
   await page.waitForURL(/results\.html/);
   assert.strictEqual(await page.evaluate(()=>HV.getMode()),'custom');
+  assert.strictEqual(await page.locator('[data-release-version]').innerText(),release);
   assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().territorial_organization[0].value),'regionalism');
   await page.locator('#profile-name').fill('Browser test');await page.locator('#save-profile').click();
   assert((await page.locator('#saved-profiles-list').innerText()).includes('Browser test'));
