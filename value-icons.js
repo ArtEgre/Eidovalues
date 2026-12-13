@@ -1,4 +1,6 @@
 const valueIconExtensions = {
+    "leviathan_statism": "png",
+    "moral_statism": "png",
     "phyletism": "png",
     "royal_dictatorship": "png",
 
