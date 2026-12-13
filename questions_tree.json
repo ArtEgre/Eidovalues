@@ -143,8 +143,8 @@
           "next": "neo_corporatism"
         },
         {
-          "text": "Grant state-backed monopolies and legal privileges to dominant megacorporations",
-          "next": "corporatocracy"
+          "text": "Private businesses gain advantages through political connections and preferential treatment",
+          "next": "crony_capitalism"
         }
       ]
     },
@@ -497,9 +497,6 @@
       "id": "parecon"
     },
     {
-      "id": "corporatocracy"
-    },
-    {
       "id": "hierarchical_communism"
     },
     {
@@ -537,6 +534,9 @@
     },
     {
       "id": "slavery_system"
+    },
+    {
+      "id": "crony_capitalism"
     }
   ],
   "resource_management": [
@@ -877,6 +877,10 @@
         {
           "text": "Create a revolutionary, avant-garde modernity that completely replaces bourgeois culture",
           "next": "alternative_modernism"
+        },
+        {
+          "text": "Faye's combination of archaic social hierarchies with advanced technology",
+          "next": "archeofuturism"
         }
       ]
     },
@@ -887,6 +891,10 @@
         {
           "text": "Deconstruct all claims of objective truth and progress as artificial power constructs",
           "next": "postmodernism"
+        },
+        {
+          "text": "Oscillation between modern sincerity and postmodern skepticism",
+          "next": "metamodernism"
         }
       ]
     },
@@ -977,6 +985,12 @@
     },
     {
       "id": "folk_traditionalism"
+    },
+    {
+      "id": "metamodernism"
+    },
+    {
+      "id": "archeofuturism"
     }
   ],
   "governance_principles": [
@@ -1046,6 +1060,10 @@
           "key": "a_hybrid_force_o3",
           "text": "Raw physical strength and combat supremacy proven by those able to seize and hold power",
           "next": "kratocracy"
+        },
+        {
+          "text": "Political power exercised predominantly by large corporations",
+          "next": "corporatocracy"
         }
       ]
     },
@@ -1102,6 +1120,9 @@
     },
     {
       "id": "demarchy"
+    },
+    {
+      "id": "corporatocracy"
     }
   ],
   "state_theory": [
@@ -1224,6 +1245,10 @@
           "key": "fork_value_productive_democracy",
           "text": "Producers, such as workers, farmers, builders and entrepreneurs, whose political voice follows their productive contribution and whose decisions are judged by what they produce",
           "next": "productive_democracy"
+        },
+        {
+          "text": "Democratic participation restricted to a dominant ethnic or racial group",
+          "next": "herrenvolk_democracy"
         }
       ]
     },
@@ -1255,6 +1280,10 @@
           "key": "fork_value_deliberative_democracy",
           "text": "Reasoned public deliberation: informed, structured debate among free and equal citizens, such as citizens' assemblies and deliberative polls, before anything is decided",
           "next": "deliberative_democracy"
+        },
+        {
+          "text": "Small self-governing local democratic cells coordinating through delegated representation",
+          "next": "cellular_democracy"
         }
       ]
     },
@@ -1273,6 +1302,10 @@
         {
           "text": "A joint-stock corporation run by an appointed CEO and board of directors",
           "next": "neocameralism"
+        },
+        {
+          "text": "Crainic's ethnocratic state combining Romanian ethnic primacy, Orthodoxy, monarchy and corporatism",
+          "next": "ethnocracy"
         }
       ]
     },
@@ -1372,6 +1405,15 @@
     },
     {
       "id": "caesarism"
+    },
+    {
+      "id": "ethnocracy"
+    },
+    {
+      "id": "cellular_democracy"
+    },
+    {
+      "id": "herrenvolk_democracy"
     }
   ],
   "nation": [
@@ -1462,6 +1504,14 @@
         {
           "text": "A broad civilizational sphere or continental realm uniting related peoples",
           "next": "civilizationism"
+        },
+        {
+          "text": "Preservation of distinct ethnocultural groups through separation",
+          "next": "ethnopluralism"
+        },
+        {
+          "text": "Collective identities beyond fixed civilizational blocs",
+          "next": "post_civilizationalism"
         }
       ]
     },
@@ -1568,6 +1618,12 @@
     },
     {
       "id": "assimilationism"
+    },
+    {
+      "id": "ethnopluralism"
+    },
+    {
+      "id": "post_civilizationalism"
     }
   ],
   "foreign": [

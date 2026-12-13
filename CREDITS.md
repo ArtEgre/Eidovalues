@@ -80,8 +80,8 @@ The following records reproduce the source links supplied in the upstream iconSo
 | Cameralism | [cameralism.svg](./icons/economics/cameralism.svg) | No original source or artist supplied upstream. |
 | Free Market Distributism | [free_market_distributism.svg](./icons/economics/free_market_distributism.svg) | No original source or artist supplied upstream. |
 | Participatory Economics | [parecon.svg](./icons/economics/parecon.svg) | [Source](https://libcom.org/article/parecon-or-libertarian-communism) |
-| Corporatocracy | [corporatocracy.svg](./icons/economics/corporatocracy.svg) | [Source](https://quark88.github.io/ideosorter/) |
-| Hierarchical Communism | [hierarchical_communism.svg](./icons/economics/hierarchical_communism.svg) | Marked AI-generated upstream; no artist attribution supplied. |
+| Corporatocracy | [corporatocracy.svg](./icons/governance_principles/corporatocracy.svg) | [Source](https://quark88.github.io/ideosorter/) |
+| Proprietary Corporatism (also referred to as Hierarchical Communism) | [hierarchical_communism.svg](./icons/economics/hierarchical_communism.svg) | Marked AI-generated upstream; no artist attribution supplied. |
 | Voluntaryism | [Voluntaryism.svg](./icons/resource_management/Voluntaryism.svg) | [Source](https://en.wikipedia.org/wiki/File:VforVoluntary_normal.svg) |
 | Land Value Tax | [lvt.svg](./icons/resource_management/lvt.svg) | [Source](https://www.reddit.com/r/georgism/comments/ffs4yt/inspired_by_uwufflytimes_design_on_rvexillology_i/) |
 | Mixed Land Tax | [mixed_lvt.svg](./icons/resource_management/mixed_lvt.svg) | [Source](https://quark88.github.io/ideosorter/) |

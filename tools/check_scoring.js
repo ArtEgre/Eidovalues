@@ -68,6 +68,7 @@ Object.keys(tree).forEach(cat => tree[cat].forEach(node => { if (!node.options) 
 const quizDead = Object.keys(inQuiz).filter(value => !used[value]);
 // These values are reachable even where the catalog has no documented profile stance.
 const unprofiledValues = new Set([
+    "metamodernism", "crony_capitalism", "ethnocracy", "ethnopluralism", "cellular_democracy", "archeofuturism", "herrenvolk_democracy", "post_civilizationalism",
     'anationalism', 'freiwirtschaft',
     'slavery_system', 'negative_secularism', 'positive_secularism', 'religious_establishment',
     'caesaropapism', 'papocaesarism', 'symphonia', 'gelasian_two_powers',

@@ -76,8 +76,7 @@ const resultsMapping = {
         "cameralism": "Cameralism",
         "free_market_distributism": "Free Market Distributism",
         "parecon": "Participatory Economics",
-        "corporatocracy": "Corporatocracy",
-        "hierarchical_communism": "Hierarchical Communism",
+        "hierarchical_communism": "Proprietary Corporatism",
         "cybernetic_socialism": "Cybernetic Socialism",
         "ghent_system": "Ghent System",
         "national_distributism": "National Distributism",
@@ -89,7 +88,8 @@ const resultsMapping = {
         "gift_economy": "Gift Economy",
         "energy_accounting": "Energy Accounting",
         "stakeholder_capitalism": "Stakeholder Capitalism",
-        "slavery_system": "Slavery System"
+        "slavery_system": "Slavery System",
+        "crony_capitalism": "Crony Capitalism"
     },
     "resource_management": {
         "Voluntaryism": "Voluntaryism",
@@ -133,7 +133,9 @@ const resultsMapping = {
         "traditional_progressivism": "Traditional Progressivism",
         "libertinism": "Libertinism",
         "puritanism": "Puritanism",
-        "folk_traditionalism": "Folk Traditionalism"
+        "folk_traditionalism": "Folk Traditionalism",
+        "metamodernism": "Metamodernism",
+        "archeofuturism": "Archeofuturism"
     },
     "governance_principles": {
         "meritocracy": "Meritocracy",
@@ -147,7 +149,8 @@ const resultsMapping = {
         "oligarchy": "Oligarchy",
         "kratocracy": "Kratocracy",
         "kritarchy": "Kritarchy",
-        "demarchy": "Demarchy"
+        "demarchy": "Demarchy",
+        "corporatocracy": "Corporatocracy"
     },
     "state_theory": {
         "ethical_statism": "Ethical Statism",
@@ -187,7 +190,10 @@ const resultsMapping = {
         "presidential_democracy": "Presidential Democracy",
         "anocracy": "Anocracy",
         "participatory_democracy": "Participatory Democracy",
-        "caesarism": "Caesarism"
+        "caesarism": "Caesarism",
+        "ethnocracy": "Ethnocracy",
+        "cellular_democracy": "Cellular Democracy",
+        "herrenvolk_democracy": "Herrenvolk Democracy"
     },
     "nation": {
         "Cosmopolitanism": "Cosmopolitanism",
@@ -207,7 +213,9 @@ const resultsMapping = {
         "dynastic_loyalty": "Dynastic Loyalty",
         "constitutional_patriotism": "Constitutional Patriotism",
         "localism": "Localism",
-        "assimilationism": "Assimilationism"
+        "assimilationism": "Assimilationism",
+        "ethnopluralism": "Ethnopluralism",
+        "post_civilizationalism": "Post-Civilizationalism"
     },
     "foreign": {
         "Isolationism": "Isolationism",
@@ -442,6 +450,14 @@ const resultsMapping = {
 
 // Value IDs added by the NeoBetterValues questionnaire expansion.
 const expandedValueIds = new Set([
+    "metamodernism",
+    "crony_capitalism",
+    "ethnocracy",
+    "ethnopluralism",
+    "cellular_democracy",
+    "archeofuturism",
+    "herrenvolk_democracy",
+    "post_civilizationalism",
     "anationalism",
     "freiwirtschaft",
     "epicureanism",
@@ -2107,6 +2123,14 @@ const labelColors = {
 };
 
 const descriptions = {
+    "metamodernism": "A cultural sensibility that oscillates between modernist hope, sincerity and constructive ambition and postmodern skepticism, irony and awareness of complexity. It seeks renewed meaning without assuming certainty.",
+    "crony_capitalism": "A form of capitalism in which business success depends disproportionately on political connections, preferential regulation, subsidies, government contracts or other favoritism rather than open competition. It describes a system of patronage and rent-seeking, not necessarily direct corporate control of government.",
+    "ethnocracy": "In Nichifor Crainic's interwar Romanian conception, an authoritarian nationalist state grounded in the political primacy of ethnic Romanians, Romanian Orthodox identity, monarchy and corporatist organization. His program proposed ethnic proportionality in professions and restricted the rights and participation of minorities, including Jews; it was part of the interwar far right, not a general doctrine of Orthodox Christianity.",
+    "ethnopluralism": "A doctrine associated with the European New Right that treats distinct ethnocultural communities as entities to be preserved through territorial and cultural separation. Although proponents frame it as respect for cultural difference, it is criticized for legitimizing exclusion, segregation and unequal belonging.",
+    "cellular_democracy": "A decentralized model of democracy organized through small local deliberative cells that exercise authority directly and coordinate through higher-level representative or federated bodies. The term has no single standardized institutional definition.",
+    "archeofuturism": "Guillaume Faye's radical-right cultural doctrine combining a return to archaic or traditional social values and hierarchies with advanced technology and futuristic development. It rejects egalitarian liberal modernity and is associated with identitarian nationalism.",
+    "herrenvolk_democracy": "A system that grants democratic political rights to a dominant ethnic or racial group while excluding or subordinating other groups. It is an analytical term for racially or ethnically restricted democracy, historically associated with systems such as apartheid South Africa.",
+    "post_civilizationalism": "A provisional term for a view that treats established civilizational blocs as neither fixed nor ultimate forms of collective identity, emphasizing new overlapping or trans-civilizational affiliations. The term is not a standardized political doctrine and can have other meanings.",
     "negative_secularism": "The state should remain institutionally separate from religion, protect freedom of conscience and generally avoid sponsoring or funding religious activity.",
     "positive_secularism": "The state should have no official faith and may accommodate or cooperate with religious and nonreligious communities on equal terms.",
     "laicism": "Public institutions should maintain formal religious neutrality, with stricter rules for officials acting in their public capacity, while protecting freedom of conscience.",
@@ -2528,8 +2552,8 @@ const descriptions = {
     "National-Socialism": "A racial-nationalist doctrine holding that the nation is a community of blood, that races are unequal, and that the state exists to preserve and expand the German or Aryan people under a single leader and party. Society is to be organized as a unified people's community in which all institutions are brought into line with the party under the leader principle, and individual rights and class interests are subordinate to the race and the nation. Private enterprise is permitted only so far as it serves state goals, and the economy is directed toward rearmament, self-sufficiency and expansion; territory (living space) is to be won for the race through war. Supporters oppose liberal democracy, Marxism, internationalism and Jews, whom they regard as the race's enemy.",
     "Neo-Nazism": "Postwar revival of National Socialism: holds that the nation is defined by race, that races are unequal, and that a total state under one leader should preserve the white or Aryan race. It is a loose set of groups and movements, not a regime, that adopts the symbols, leader principle and racial doctrine of the Third Reich and often extends its idea of the nation beyond Germany to a shared white or European identity. Supporters oppose liberal democracy, communism, immigration and multiculturalism, and are hostile to Jews. It arises after the fall of the Third Reich and operates from outside state power as a set of organizations and movements.",
     "parecon": "An anti-market, decentralized socialist model where nested worker and consumer councils democratically plan production and allocate goods based on individual effort and sacrifice, rather than state decrees or market prices.",
-    "corporatocracy": "An economic order where politically entrenched megacorporations monopolize key industries through state subsidies, regulatory capture and legal privileges, subordinating free competition to corporate cartels.",
-    "hierarchical_communism": "The corporatist doctrine of Ugo Spirito: private corporations pass into collective worker ownership, while technical hierarchy, merit-based management and organic integration with the state remain in place.",
+    "corporatocracy": "A form of governance in which powerful corporations exercise disproportionate control over political institutions and public policy, often through regulatory capture, lobbying, economic leverage or direct control of state functions. Unlike crony capitalism, it concerns who effectively governs.",
+    "hierarchical_communism": "The proprietary corporatism of Ugo Spirito, also referred to as Hierarchical Communism: private corporations pass into collective worker ownership, while technical hierarchy, merit-based management and organic integration with the state remain in place.",
     "cybernetic_socialism": "A planned socialist model in which production and distribution are coordinated in real time through computer networks, algorithmic optimization and data feedback, rather than market prices or rigid bureaucracy.",
     "ghent_system": "A welfare model in which unemployment insurance and social benefit funds are run mainly by trade unions rather than by state bureaucracies, encouraging high union membership and worker solidarity alongside a market economy.",
     "regressive_taxation": "A tax system in which the effective tax rate falls as income or wealth rises, through head taxes, payroll caps or heavy levies on basic necessities, placing the larger burden on lower earners.",
@@ -3327,6 +3351,14 @@ const secretIdeologies = [
 ];
 
 const iconSources = {
+    "metamodernism": "",
+    "crony_capitalism": "",
+    "ethnocracy": "",
+    "ethnopluralism": "",
+    "cellular_democracy": "",
+    "archeofuturism": "",
+    "herrenvolk_democracy": "",
+    "post_civilizationalism": "",
     "caesaropapism": "ai",
     "clericalism": "ai",
     "confessionalism": "ai",
