@@ -49,3 +49,9 @@ assert.strictEqual(a.HV.categoryOf.social_contract_theory,undefined);
 assert.strictEqual(a.HV.stancesByCategory('Combinationism').state_theory.some(x=>x.value==='organic_statism'),true);
 assert.strictEqual(a.HV.categoryOf.organic_individualism,undefined);
 console.log('Migration, independent tabs and custom profile passed.');
+
+const justiceMigration=a.HV.cleanAnswers({social_control:[{value:'retributivism',agree:0.67},{value:'rehabilitationism',agree:-0.33},{value:'zero_tolerance',agree:0}]});
+assert.strictEqual(justiceMigration.justice_system.length,3);
+assert.strictEqual(justiceMigration.justice_system.find(x=>x.value==='rehabilitationism').agree,-0.33);
+assert.strictEqual(a.HV.categoryOf.sufficientarianism,'theories_of_justice');
+assert.strictEqual(a.HV.categoryOf.restorative_justice,'justice_system');

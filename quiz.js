@@ -27,7 +27,7 @@ valueIcon.onerror = () => { valueIcon.hidden = true; };
 
 async function start() {
   try {
-    const response = await fetch('questions_tree.json?v=constitutional-1');
+    const response = await fetch('questions_tree.json?v=justice-1');
     if (!response.ok) throw new Error('Questionnaire unavailable');
     trees = await response.json();
 
@@ -144,12 +144,12 @@ function renderRating(value) {
   for (const [rating, label] of HV.STANCE_CHOICES) {
     buttons.append(makeButton(label, () => saveValue(value, rating), 'quiz-rate'));
   }
-  if (category === 'constitutional_values') {
+  if (['constitutional_values', 'justice_system', 'theories_of_justice'].includes(category)) {
     const label = document.createElement('label');
     label.className = 'quiz-repeat-label';
     const repeat = document.createElement('input');
     repeat.type = 'checkbox'; repeat.id = 'quiz-repeat-constitutional';
-    label.append(repeat, document.createTextNode(' ' + HVLocale.t('Rate another constitutional value before continuing')));
+    label.append(repeat, document.createTextNode(' ' + HVLocale.t('Rate another value in this category before continuing')));
     buttons.append(label);
   }
   buttons.append(makeButton(previous ? 'Keep saved rating' : 'Skip', advance, 'quiz-skip-value'));
@@ -162,7 +162,7 @@ function saveValue(value, rating) {
   if (existing) existing.agree = rating;
   else values.push({ value, agree: rating });
   if (HV.saveAnswers(answers)) {
-    if (category === 'constitutional_values' && document.getElementById('quiz-repeat-constitutional')?.checked) openCategory(category);
+    if (['constitutional_values', 'justice_system', 'theories_of_justice'].includes(category) && document.getElementById('quiz-repeat-constitutional')?.checked) openCategory(category);
     else advance();
   }
   else status.textContent = HVLocale.t('Could not save your changes. Browser storage may be unavailable.');

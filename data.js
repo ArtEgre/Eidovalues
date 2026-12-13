@@ -3,6 +3,8 @@ const categories = [
     "technology",
     "culture",
     "social_control",
+    "justice_system",
+    "theories_of_justice",
     "state_theory",
     "constitutional_values",
     "authority",
@@ -33,7 +35,9 @@ const categoryTitles = {
     "ethical_values": "Ethical Values",
     "praxis_ideologies": "Praxis Ideologies",
     "church_state_relations": "Church–State Relations",
-    "constitutional_values": "Constitutional Values"
+    "constitutional_values": "Constitutional Values",
+    "justice_system": "Justice System",
+    "theories_of_justice": "Theories of Justice"
 };
 
 const resultsMapping = {
@@ -256,11 +260,36 @@ const resultsMapping = {
         "disciplinarianism": "Disciplinarianism",
         "regimentalism": "Regimentalism",
         "totalism": "Totalism",
-        "retributivism": "Retributivism",
         "reputationalism": "Reputationalism",
+        "harm_reduction": "Harm Reduction"
+    },
+    "justice_system": {
+        "retributivism": "Retributivism",
         "rehabilitationism": "Rehabilitationism",
-        "harm_reduction": "Harm Reduction",
-        "zero_tolerance": "Zero Tolerance"
+        "zero_tolerance": "Zero Tolerance",
+        "deterrence": "Deterrence",
+        "restorative_justice": "Restorative Justice",
+        "incapacitation": "Incapacitation",
+        "penal_abolitionism": "Penal Abolitionism",
+        "judicial_independence": "Judicial Independence",
+        "judicial_supremacy": "Judicial Supremacy",
+        "legal_pluralism": "Legal Pluralism",
+        "customary_justice": "Customary Justice",
+        "community_justice": "Community Justice",
+        "penal_minimalism": "Penal Minimalism",
+        "procedural_justice": "Procedural Justice"
+    },
+    "theories_of_justice": {
+        "sufficientarianism": "Sufficientarianism",
+        "egalitarianism": "Egalitarianism",
+        "prioritarianism": "Prioritarianism",
+        "luck_egalitarianism": "Luck Egalitarianism",
+        "relational_egalitarianism": "Relational Egalitarianism",
+        "rawlsian_justice": "Rawlsian Justice",
+        "entitlement_theory": "Entitlement Theory",
+        "desert_based_justice": "Desert-Based Justice",
+        "capability_approach": "Capability Approach",
+        "limitarianism": "Limitarianism"
     },
     "territorial_organization": {
         "municipalism": "Municipalism",
@@ -2518,7 +2547,7 @@ const descriptions = {
     "mercantilism": "An economic-nationalist foreign policy that maximizes state power through trade surpluses, protective tariffs, export subsidies and strategic control over critical resources and supply chains.",
     "containment": "A foreign policy strategy of preventing a rival power or hostile ideology from spreading its influence, by means of alliances, military bases, economic aid, diplomatic pressure and deterrence, without seeking its conquest or open war. Associated with George Kennan and the Truman Doctrine, it accepts the rival's existence within its own borders while resisting every attempt to extend them.",
     "convivialism": "A technological philosophy that favors decentralized, repairable, open-source and human-scale tools, which enhance personal creativity and local autonomy without industrial alienation or ecological ruin.",
-    "retributivism": "A law-and-order approach built on strict deterrence, proportional punishment, harsh sentencing and visible street policing, upholding public safety without total surveillance.",
+    "retributivism": "Wrongdoing warrants punishment in proportion to culpability and the seriousness of the offense. Retribution justifies punishment by desert, distinct from deterrence, rehabilitation or harshness for its own sake.",
     "reputationalism": "A decentralized model of social order kept by community trust networks, voluntary association covenants, peer accountability and social ostracism instead of state police.",
     "subsidiarity": "A territorial principle that political and social matters should be handled by the smallest, lowest or least centralized competent authority, with higher authority acting only in tasks local communities cannot perform.",
     "suzerainty": "An asymmetric imperial arrangement in which a dominant core state holds overarching hegemony and control of foreign policy over semi-autonomous vassals, protectorates or tributary realms.",
@@ -2828,7 +2857,28 @@ const descriptions = {
     "crowned_republicanism": "A constitutional ideal combining a monarchical head of state with republican principles of public office, the rule of law and civic self-government. It differs from constitutional monarchy as such by emphasizing the republican character of the political community rather than only limiting royal powers.",
     "constitutional_dictatorship": "A temporary concentration of extraordinary public powers under an existing constitutional or legal framework to address a serious emergency and restore ordinary government. In its limited ideal form, the delegation has defined purposes, oversight and an endpoint; emergency power can also be abused.",
     "sovereign_dictatorship": "In Carl Schmitt's terminology, an exceptional concentration of political power directed toward founding a new constitutional order rather than preserving an existing one, claiming authorization from constituent power. It differs from temporary emergency authority under the existing constitution.",
-    "caesarism": "A mode of concentrated personal rule in which a dominant executive claims a direct relationship with the people, often through plebiscites or popular mobilization, and stands above ordinary representative institutions. Unlike autocracy in general, it emphasizes personal leadership and claimed popular legitimacy."
+    "caesarism": "A mode of concentrated personal rule in which a dominant executive claims a direct relationship with the people, often through plebiscites or popular mobilization, and stands above ordinary representative institutions. Unlike autocracy in general, it emphasizes personal leadership and claimed popular legitimacy.",
+    "deterrence": "Punishment is justified by its capacity to discourage future wrongdoing, either by the person sanctioned or by others. Its justification depends on preventive effects rather than deserved suffering alone.",
+    "restorative_justice": "Justice should respond to wrongdoing by repairing harm, recognizing victims' needs, encouraging offender accountability and, where appropriate, facilitating voluntary participation and restitution.",
+    "incapacitation": "Criminal sanctions should protect others by limiting an offender's ability to commit further offenses. Restrictions should be assessed against their necessity, proportionality and public-safety purpose.",
+    "penal_abolitionism": "Conventional punitive institutions, especially prisons, should be substantially dismantled or replaced with non-carceral ways of preventing and responding to harm. Approaches differ on the extent of abolition.",
+    "judicial_independence": "Courts should decide cases impartially according to law, free from improper political, executive, private or institutional interference.",
+    "judicial_supremacy": "Courts should have final authoritative responsibility for constitutional interpretation in legal disputes, including review of legislation and executive action.",
+    "legal_pluralism": "Multiple legal orders may coexist within the same society, including state law, customary norms and other recognized systems of adjudication.",
+    "customary_justice": "Established communal customs and inherited legal practices should play a substantive role in adjudicating disputes, subject to the applicable rules governing their recognition.",
+    "community_justice": "Local communities should participate in preventing harm and resolving disputes through accountable, locally responsive justice institutions and processes.",
+    "penal_minimalism": "Criminalization and punitive sanctions should be used sparingly, as a last resort when less restrictive measures are inadequate.",
+    "procedural_justice": "The legitimacy of legal proceedings depends on fair, impartial and transparent procedures, including meaningful participation and consistent treatment.",
+    "sufficientarianism": "Distributive justice gives special moral importance to ensuring that everyone reaches a threshold of adequate resources, opportunities or capabilities. Equality above that threshold need not itself be the primary aim.",
+    "egalitarianism": "Equality in morally relevant circumstances is an important requirement of justice. Egalitarian theories differ over what should be equal and how equality should be balanced with other values.",
+    "prioritarianism": "Benefits have greater moral weight when they accrue to people who are worse off. Priority to the disadvantaged does not require equality for its own sake.",
+    "luck_egalitarianism": "Justice should correct disadvantage arising from circumstances beyond individuals' reasonable control, while distinguishing these inequalities from those arising from responsible choices.",
+    "relational_egalitarianism": "Justice requires people to relate as equals, without oppression, domination, stigmatization or social relations of inferior status.",
+    "rawlsian_justice": "Justice as fairness requires equal basic liberties, fair equality of opportunity and social and economic inequalities arranged to benefit the least advantaged, with priority given to liberty and fair opportunity.",
+    "entitlement_theory": "Holdings are just when acquired and transferred legitimately, with injustice in acquisition or transfer rectified. Justice concerns the history of holdings rather than a predetermined distributive pattern.",
+    "desert_based_justice": "Benefits and burdens should correspond to what individuals deserve on morally relevant grounds, such as contribution, effort or responsibility; theories differ about the proper grounds of desert.",
+    "capability_approach": "Justice should evaluate people's substantive freedoms and opportunities to achieve valuable ways of being and doing, not merely their resources, income or reported satisfaction.",
+    "limitarianism": "There should be morally significant upper limits on personal wealth or resource holdings, particularly where excess holdings undermine equal political standing or prevent urgent needs from being addressed."
 };
 
 const philosophyDescriptions = {
@@ -3213,7 +3263,7 @@ const ideologyScores = {
     "Platonic Guardianship": "meritocracy:Matches|technocracy:Matches|aristocracy:Matches|epistocracy:Matches|disciplinarianism:Matches|civic_paternalism:Matches|platonism:Matches|virtue_ethics:Matches|perfectionism:Matches|eudaimonism:Matches|popular_education:Matches",
     "Neo-Authoritarianism": "state_capitalism:Matches|conservatism:Matches|autocracy:Matches|technocracy:Matches|cultural_nationalism:Matches|Realpolitik:Matches|industrialism:Matches|regimentalism:Matches|zero_tolerance:Matches|centralism:Matches|legalism:Matches|hobbesianism:Matches|ethical_statism:Matches|reformism:Matches",
     "Confucian Meritocracy": "paternalistic_capitalism:Matches|progressive_conservatism:Matches|meritocracy:Matches|epistocracy:Matches|civilizationism:Matches|Realpolitik:Matches|civic_paternalism:Matches|confucianism:Matches|virtue_ethics:Matches|perfectionism:Matches|eudaimonism:Matches|reformism:Matches",
-    "Rawlsianism": "basic_income_capitalism:Matches|social_market:Matches|Progressive_Taxation:Matches|civil_liberalism:Matches|constitutional:Matches|civic_nationalism:Matches|Cosmopolitanism:Matches|constitutional_patriotism:Matches|Internationalism:Matches|civil_libertarianism:Matches|federalism:Matches|kantianism:Matches|deontology:Matches|reciprocal_ethics:Matches|contractualism:Matches|reformism:Matches",
+    "Rawlsianism": "basic_income_capitalism:Matches|social_market:Matches|Progressive_Taxation:Matches|civil_liberalism:Matches|constitutional:Matches|civic_nationalism:Matches|Cosmopolitanism:Matches|constitutional_patriotism:Matches|Internationalism:Matches|civil_libertarianism:Matches|federalism:Matches|kantianism:Matches|deontology:Matches|reciprocal_ethics:Matches|contractualism:Matches|reformism:Matches|rawlsian_justice:Matches",
     "Liberal Internationalism": "third_way:Matches|civil_liberalism:Matches|constitutional:Matches|Cosmopolitanism:Matches|constitutional_patriotism:Matches|Globalism:Matches|Internationalism:Matches|collective_security:Matches|civil_libertarianism:Matches|federalism:Matches|supranational_union:Matches|kantianism:Matches|deontology:Matches|reciprocal_ethics:Matches|contractualism:Matches|reformism:Matches",
     "Civic Republicanism": "conservative_liberalism:Matches|constitutional:Matches|civic_nationalism:Matches|civic_paternalism:Matches|municipalism:Matches|city_state:Matches|machiavellianism:Matches|aristotelianism:Matches|virtue_ethics:Matches|reciprocal_ethics:Matches|contractualism:Matches|eudaimonism:Matches|reformism:Matches|popular_education:Matches|classical_republicanism:Matches|neo_republicanism:Matches Highly",
     "Progressivism": "keynesianism:Matches|social_market:Matches|Progressive_Taxation:Matches|progressivism:Matches|technocracy:Matches|civic_nationalism:Matches|civic_paternalism:Matches|pragmatism:Matches|utilitarianism:Matches|reformism:Matches",

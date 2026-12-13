@@ -2023,8 +2023,8 @@
           "next": "nbv_sc_intervention"
         },
         {
-          "text": "Rehabilitation, harm reduction, or strict enforcement",
-          "next": "nbv_sc_more"
+          "text": "Reduce the damage of risky behavior instead of criminalizing it",
+          "next": "harm_reduction"
         }
       ]
     },
@@ -2084,10 +2084,6 @@
         {
           "text": "Organize citizens' daily lives directly around the collective goals of the state",
           "next": "nbv_sc_regime"
-        },
-        {
-          "text": "Enforce strict criminal law, harsh prison sentences, and strong street policing",
-          "next": "retributivism"
         }
       ]
     },
@@ -2102,24 +2098,6 @@
         {
           "text": "Eliminate private life completely so that family, thought, and conscience belong to the state",
           "next": "totalism"
-        }
-      ]
-    },
-    {
-      "id": "nbv_sc_more",
-      "text": "How should society handle crime and risky behavior?",
-      "options": [
-        {
-          "text": "Punishment should aim to rehabilitate people and restore them to society",
-          "next": "rehabilitationism"
-        },
-        {
-          "text": "Reduce the damage of risky behavior instead of criminalizing it",
-          "next": "harm_reduction"
-        },
-        {
-          "text": "Enforce rules strictly, including for minor offenses, to deter disorder",
-          "next": "zero_tolerance"
         }
       ]
     },
@@ -2151,19 +2129,10 @@
       "id": "totalism"
     },
     {
-      "id": "retributivism"
-    },
-    {
       "id": "reputationalism"
     },
     {
-      "id": "rehabilitationism"
-    },
-    {
       "id": "harm_reduction"
-    },
-    {
-      "id": "zero_tolerance"
     }
   ],
   "territorial_organization": [
@@ -3875,6 +3844,260 @@
     },
     {
       "id": "sovereign_dictatorship"
+    }
+  ],
+  "justice_system": [
+    {
+      "id": "js_root",
+      "text": "How should society administer justice?",
+      "options": [
+        {
+          "text": "Penal philosophy",
+          "next": "js_penal"
+        },
+        {
+          "text": "Judicial organization",
+          "next": "js_judicial"
+        },
+        {
+          "text": "Enforcement and procedures",
+          "next": "js_enforcement"
+        }
+      ]
+    },
+    {
+      "id": "js_penal",
+      "text": "What should justify the response to wrongdoing?",
+      "options": [
+        {
+          "next": "retributivism",
+          "text": "Proportionate punishment deserved for wrongdoing"
+        },
+        {
+          "next": "rehabilitationism",
+          "text": "Reform and reintegration of offenders"
+        },
+        {
+          "next": "deterrence",
+          "text": "Prevent wrongdoing through the anticipated consequences"
+        },
+        {
+          "next": "restorative_justice",
+          "text": "Repair harm through accountability and restitution"
+        },
+        {
+          "next": "incapacitation",
+          "text": "Protect others by restricting the ability to reoffend"
+        },
+        {
+          "next": "penal_abolitionism",
+          "text": "Replace conventional penal institutions with alternatives"
+        }
+      ]
+    },
+    {
+      "id": "js_judicial",
+      "text": "How should legal adjudication be organized?",
+      "options": [
+        {
+          "next": "judicial_independence",
+          "text": "Independent and impartial courts"
+        },
+        {
+          "next": "judicial_supremacy",
+          "text": "Courts have final authority over constitutional interpretation"
+        },
+        {
+          "next": "legal_pluralism",
+          "text": "Allow multiple legal orders to coexist"
+        },
+        {
+          "next": "customary_justice",
+          "text": "Recognize established communal customs"
+        },
+        {
+          "next": "community_justice",
+          "text": "Involve local communities in resolving disputes"
+        }
+      ]
+    },
+    {
+      "id": "js_enforcement",
+      "text": "Which principle should guide legal enforcement?",
+      "options": [
+        {
+          "next": "zero_tolerance",
+          "text": "Enforce rules strictly, including minor offenses"
+        },
+        {
+          "next": "penal_minimalism",
+          "text": "Use criminal sanctions sparingly and as a last resort"
+        },
+        {
+          "next": "procedural_justice",
+          "text": "Ensure fair, impartial and transparent procedures"
+        }
+      ]
+    },
+    {
+      "id": "retributivism"
+    },
+    {
+      "id": "rehabilitationism"
+    },
+    {
+      "id": "deterrence"
+    },
+    {
+      "id": "restorative_justice"
+    },
+    {
+      "id": "incapacitation"
+    },
+    {
+      "id": "penal_abolitionism"
+    },
+    {
+      "id": "judicial_independence"
+    },
+    {
+      "id": "judicial_supremacy"
+    },
+    {
+      "id": "legal_pluralism"
+    },
+    {
+      "id": "customary_justice"
+    },
+    {
+      "id": "community_justice"
+    },
+    {
+      "id": "zero_tolerance"
+    },
+    {
+      "id": "penal_minimalism"
+    },
+    {
+      "id": "procedural_justice"
+    }
+  ],
+  "theories_of_justice": [
+    {
+      "id": "tj_root",
+      "text": "What makes the distribution of benefits and burdens just?",
+      "options": [
+        {
+          "text": "Sufficiency and limits",
+          "next": "tj_sufficiency"
+        },
+        {
+          "text": "Equality and priority",
+          "next": "tj_equality"
+        },
+        {
+          "text": "Entitlement and desert",
+          "next": "tj_entitlement"
+        },
+        {
+          "text": "Institutional justice and opportunity",
+          "next": "tj_institutions"
+        }
+      ]
+    },
+    {
+      "id": "tj_sufficiency",
+      "text": "Which threshold should justice emphasize?",
+      "options": [
+        {
+          "next": "sufficientarianism",
+          "text": "Ensure everyone has enough to reach an adequate threshold"
+        },
+        {
+          "next": "limitarianism",
+          "text": "Set morally significant upper limits on wealth or resources"
+        }
+      ]
+    },
+    {
+      "id": "tj_equality",
+      "text": "What should matter when comparing people's circumstances?",
+      "options": [
+        {
+          "next": "egalitarianism",
+          "text": "Equality in morally relevant circumstances"
+        },
+        {
+          "next": "prioritarianism",
+          "text": "Give greater weight to benefits for worse-off people"
+        },
+        {
+          "next": "luck_egalitarianism",
+          "text": "Correct disadvantages beyond individual control"
+        },
+        {
+          "next": "relational_egalitarianism",
+          "text": "Ensure people relate as equals without oppression"
+        }
+      ]
+    },
+    {
+      "id": "tj_entitlement",
+      "text": "What makes individual holdings or rewards just?",
+      "options": [
+        {
+          "next": "entitlement_theory",
+          "text": "Legitimate acquisition, transfer and rectification"
+        },
+        {
+          "next": "desert_based_justice",
+          "text": "Benefits and burdens according to morally relevant desert"
+        }
+      ]
+    },
+    {
+      "id": "tj_institutions",
+      "text": "Which institutional ideal should guide justice?",
+      "options": [
+        {
+          "next": "rawlsian_justice",
+          "text": "Equal liberties, fair opportunity and benefit to the least advantaged"
+        },
+        {
+          "next": "capability_approach",
+          "text": "Substantive freedoms and opportunities to live worthwhile lives"
+        }
+      ]
+    },
+    {
+      "id": "sufficientarianism"
+    },
+    {
+      "id": "limitarianism"
+    },
+    {
+      "id": "egalitarianism"
+    },
+    {
+      "id": "prioritarianism"
+    },
+    {
+      "id": "luck_egalitarianism"
+    },
+    {
+      "id": "relational_egalitarianism"
+    },
+    {
+      "id": "entitlement_theory"
+    },
+    {
+      "id": "desert_based_justice"
+    },
+    {
+      "id": "rawlsian_justice"
+    },
+    {
+      "id": "capability_approach"
     }
   ]
 }

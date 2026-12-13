@@ -18,6 +18,8 @@ jobs:
           for f in *.js tools/*.js; do
             node --check "$f" || exit 1
           done
+      - name: Syntax of inline page scripts
+        run: node tools/check_inline_scripts.js
       - name: JSON files are valid
         run: |
           for f in *.json; do

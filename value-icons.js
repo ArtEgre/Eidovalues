@@ -29,7 +29,7 @@ function getValueIconPath(category, id) {
     return `icons/${category}/${id}.${extension}?v=nbv-content-1`;
 }
 
-const pendingValueArtwork = new Set(["constitutional_republicanism","classical_republicanism","neo_republicanism","crowned_republicanism","constitutional_dictatorship","sovereign_dictatorship","caesarism"]);
+const pendingValueArtwork = new Set(["constitutional_republicanism","classical_republicanism","neo_republicanism","crowned_republicanism","constitutional_dictatorship","sovereign_dictatorship","caesarism","deterrence","restorative_justice","incapacitation","penal_abolitionism","judicial_independence","judicial_supremacy","legal_pluralism","customary_justice","community_justice","penal_minimalism","procedural_justice","sufficientarianism","egalitarianism","prioritarianism","luck_egalitarianism","relational_egalitarianism","rawlsian_justice","entitlement_theory","desert_based_justice","capability_approach","limitarianism"]);
 function isValueArtworkPending(id) { return pendingValueArtwork.has(id); }
 function makeValueIcon(category, id) {
     if (isValueArtworkPending(id)) {

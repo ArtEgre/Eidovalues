@@ -70,7 +70,8 @@ const quizDead = Object.keys(inQuiz).filter(value => !used[value]);
 const unprofiledValues = new Set([
     'slavery_system', 'negative_secularism', 'positive_secularism', 'religious_establishment',
     'caesaropapism', 'papocaesarism', 'symphonia', 'gelasian_two_powers',
-    'crowned_republicanism', 'constitutional_dictatorship'
+    'crowned_republicanism', 'constitutional_dictatorship',
+    'deterrence', 'restorative_justice', 'incapacitation', 'penal_abolitionism', 'judicial_independence', 'judicial_supremacy', 'legal_pluralism', 'customary_justice', 'community_justice', 'penal_minimalism', 'procedural_justice', 'sufficientarianism', 'egalitarianism', 'prioritarianism', 'luck_egalitarianism', 'relational_egalitarianism', 'entitlement_theory', 'desert_based_justice', 'capability_approach', 'limitarianism'
 ]);
 const unprofiled = quizDead.filter(value => !unprofiledValues.has(value));
 check(unprofiled.length === 0, 'every other quiz value is held by an ideology' + (unprofiled.length ? ': ' + unprofiled.join(', ') : ''));
