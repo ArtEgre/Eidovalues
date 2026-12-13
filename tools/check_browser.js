@@ -30,10 +30,11 @@ async function run(){
   const bytes=await iconResponse.body();
   const sha=require('crypto').createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
   assert.strictEqual(sha,'7226b3f3f0f2fd8d7cc0cf8d0ce11cd3f0d37223');
-  for(const [id,expected] of Object.entries({"territorial_organization/patchwork":"bc272f7d1092bf944ddb50d1e989068e09a0a616","resource_management/circulus":"1bcdb2ba2f516f12f6adc06ee6c86797c3dc7e66","foreign/neo_colonialism":"c0af69550b955de02348181544c005fa581a0a03","authority/presidential_democracy":"d109fd56c0335c299243da507f95ed919af8895b","authority/semi_presidential_democracy":"90a411176b45bc6db0c2f5977238c77d98aa6e81","authority/parliamentary_democracy":"2970859cd6a87653ec69dc51cc7909a6930006e9","authority/minarchism":"bba18ba0bd7ec315f66722ad1c61198a008d0583","culture/paleoconservatism":"5bca6b6fb85f26e746889728a41ec189cad4329c","culture/conservatism":"7226b3f3f0f2fd8d7cc0cf8d0ce11cd3f0d37223","economics/cybernetic_socialism":"bbb3740426f2b4aa6f22a0bb299fe373674adafe","economics/ghent_system":"6c82f269399070a144d7e7a5d2ce52e1be07ffc1"})){
+  for(const [id,expected] of Object.entries({"territorial_organization/patchwork":"bc272f7d1092bf944ddb50d1e989068e09a0a616","resource_management/circulus":"1bcdb2ba2f516f12f6adc06ee6c86797c3dc7e66","foreign/neo_colonialism":"c0af69550b955de02348181544c005fa581a0a03","authority/presidential_democracy":"d109fd56c0335c299243da507f95ed919af8895b","authority/semi_presidential_democracy":"90a411176b45bc6db0c2f5977238c77d98aa6e81","authority/parliamentary_democracy":"2970859cd6a87653ec69dc51cc7909a6930006e9","state_theory/minarchism":"bba18ba0bd7ec315f66722ad1c61198a008d0583","culture/paleoconservatism":"5bca6b6fb85f26e746889728a41ec189cad4329c","culture/conservatism":"7226b3f3f0f2fd8d7cc0cf8d0ce11cd3f0d37223","economics/cybernetic_socialism":"bbb3740426f2b4aa6f22a0bb299fe373674adafe","economics/ghent_system":"6c82f269399070a144d7e7a5d2ce52e1be07ffc1"})){
     const src='icons/'+id+'.svg?v=nbv-content-1';
     const response=await page.request.get(base+src);assert.strictEqual(response.status(),200,src);
     const data=await response.body();assert.strictEqual(require('crypto').createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex'),expected,src);
+    await page.locator(`img[src="${src}"]`).scrollIntoViewIfNeeded();
     await page.waitForFunction(src=>[...document.images].some(img=>img.getAttribute('src')===src&&img.complete&&img.naturalWidth>0),src);
   }
   const raster = 'icons/ethical_values/hedonism.png?v=nbv-content-1';
