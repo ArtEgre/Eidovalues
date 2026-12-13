@@ -3704,8 +3704,8 @@
           "next": "csr_jurisdiction"
         },
         {
-          "text": "Officially promote atheism and restrict organized religion",
-          "next": "state_atheism"
+          "text": "Give the state supreme authority or an official civic creed",
+          "next": "csr_state"
         }
       ]
     },
@@ -3744,8 +3744,12 @@
           "next": "clericalism"
         },
         {
-          "text": "Give religious law or religious office final governing authority",
+          "text": "Give religious leaders or offices final governing authority",
           "next": "theocracy"
+        },
+        {
+          "text": "Require civil legislation to follow revealed religious law, including under lay rulers",
+          "next": "theonomy"
         }
       ]
     },
@@ -3768,6 +3772,24 @@
         {
           "text": "Spiritual and temporal powers should each have their own jurisdiction and defer to the other within it",
           "next": "gelasian_two_powers"
+        }
+      ]
+    },
+    {
+      "id": "csr_state",
+      "text": "Which principle should guide the state's authority over religion?",
+      "options": [
+        {
+          "text": "Give the civil sovereign undivided authority without a separate religious veto",
+          "next": "absolutism"
+        },
+        {
+          "text": "Treat the state as sacred and make devotion to it the highest public loyalty",
+          "next": "statolatry"
+        },
+        {
+          "text": "Officially promote atheism and restrict organized religion",
+          "next": "state_atheism"
         }
       ]
     },
@@ -3806,6 +3828,15 @@
     },
     {
       "id": "theocracy"
+    },
+    {
+      "id": "statolatry"
+    },
+    {
+      "id": "theonomy"
+    },
+    {
+      "id": "absolutism"
     }
   ],
   "constitutional_values": [

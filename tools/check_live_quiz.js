@@ -16,13 +16,20 @@ for(const [cat,values] of Object.entries(ctx.resultsMapping)){
  assert(ctx.isValueArtworkPending(id)?!exists:exists,cat+' unexpected artwork state '+id);
  }
 }
+for(const id of Object.keys(ctx.resultsMapping.church_state_relations)){
+ const icon=ctx.getValueIconPath('church_state_relations',id).split('?')[0];
+ if(!icon.endsWith('.png'))continue;
+ const buffer=fs.readFileSync(path.join(root,icon));
+ assert.strictEqual(buffer.toString('ascii',12,16),'IHDR',id+' PNG header');
+ assert.deepStrictEqual([buffer.readUInt32BE(16),buffer.readUInt32BE(20)],[320,320],id+' badge dimensions');
+}
 for(const lang of langs.slice(1)){const l=ctx.HV_LOCALE_DATA[lang];assert(l);for(const nodes of Object.values(tree))for(const n of nodes){if(!n.options)continue;if(dicts.en[n.id])assert(l.questions[n.text],lang+' missing '+n.id);for(const o of n.options)if(o.key)assert(l.questions[o.text],lang+' missing '+o.key);}}
 for(const lang of langs.slice(1))for(const cat of ['state_theory','constitutional_values','governance_principles','justice_system','theories_of_justice']){
  const l=ctx.HV_LOCALE_DATA[lang];assert(l.categories[cat],lang+' '+cat);
  for(const n of tree[cat])if(n.options){assert(l.questions[n.text],lang+' '+n.id);for(const o of n.options)assert(l.questions[o.text],lang+' '+o.next);}
 }
 assert.strictEqual(ctx.categories.length,18);
-assert.strictEqual(Object.values(ctx.resultsMapping).reduce((n,v)=>n+Object.keys(v).length,0),369);
+assert.strictEqual(Object.values(ctx.resultsMapping).reduce((n,v)=>n+Object.keys(v).length,0),372);
 for(const [cat,values] of Object.entries({justice_system:{retributivism:'social_control',rehabilitationism:'social_control',zero_tolerance:'social_control'},constitutional_values:{absolute:'authority',constitutional:'authority',semi_constitutional:'authority',elective_monarchy:'authority'},state_theory:{anarcho_monarchism:'authority',ethical_statism:'authority',organic_statism:'authority',minarchism:'authority',anarchism:'authority',polycentrism:'authority'},governance_principles:{"meritocracy":"authority","syndicracy":"authority","technocracy":"authority","scientocracy":"authority","noocracy":"authority","epistocracy":"authority","aristocracy":"authority","stratocracy":"authority","oligarchy":"authority","kratocracy":"authority","kritarchy":"authority","demarchy":"authority"}}))for(const [id,old] of Object.entries(values)){
  const newPath=ctx.getValueIconPath(cat,id).split('?')[0];const oldPath=ctx.getValueIconPath(old,id).split('?')[0];
  assert(fs.readFileSync(path.join(root,newPath)).equals(fs.readFileSync(path.join(root,oldPath))),id+' original artwork changed');
