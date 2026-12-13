@@ -1511,6 +1511,9 @@ const HV_LOCALE_DATA = {
       "Cities, natural regions, or larger unions": "Міста, природні регіони або більші союзи"
     },
     "ui": {
+      "Contact & Feedback": "Контакти та зворотний зв’язок",
+      "Report bugs or suggest changes on GitHub Issues.": "Повідомляйте про помилки або пропонуйте зміни через GitHub Issues.",
+      "Humanitarian and medical aid links from the original NeoValues support page.": "Посилання на гуманітарну й медичну допомогу з оригінальної сторінки підтримки NeoValues.",
       "Work through 12 categories. Follow the questions to a value, then rate it Match, Neutral, or Opposite. Skip anything you want to leave unanswered. You can view your results at any time.": "Пройдіть 12 категорій. Відповідайте на питання, щоб знайти цінність, і виберіть «Збіг», «Нейтрально» або «Протилежність». Можна пропустити будь-яку відповідь і переглянути результати в будь-який момент.",
       "Quiz category": "Категорія тесту",
       "Category {current} of {total}": "Категорія {current} з {total}",
@@ -1599,7 +1602,6 @@ const HV_LOCALE_DATA = {
       "Match": "Збіг",
       "Credits & license": "Автори та ліцензія",
       "Credits": "Автори",
-      "Classic multilingual version": "Класична багатомовна версія",
       "Support Ukraine": "Підтримати Україну",
       "Jump to…": "Перейти до…",
       "Quick jump (press /)": "Швидкий перехід (/)",
@@ -3157,6 +3159,9 @@ const HV_LOCALE_DATA = {
       "Cities, natural regions, or larger unions": "Города, природные регионы или более крупные союзы"
     },
     "ui": {
+      "Contact & Feedback": "Контакты и обратная связь",
+      "Report bugs or suggest changes on GitHub Issues.": "Сообщайте об ошибках и предлагайте изменения через GitHub Issues.",
+      "Humanitarian and medical aid links from the original NeoValues support page.": "Ссылки на гуманитарную и медицинскую помощь с исходной страницы поддержки NeoValues.",
       "Work through 12 categories. Follow the questions to a value, then rate it Match, Neutral, or Opposite. Skip anything you want to leave unanswered. You can view your results at any time.": "Пройдите 12 категорий. Ответьте на вопросы, чтобы найти ценность, и выберите «Совпадение», «Нейтрально» или «Противоположность». Можно пропустить любой ответ и посмотреть результаты в любой момент.",
       "Quiz category": "Категория теста",
       "Category {current} of {total}": "Категория {current} из {total}",
@@ -3245,7 +3250,6 @@ const HV_LOCALE_DATA = {
       "Match": "Совпадение",
       "Credits & license": "Авторы и лицензия",
       "Credits": "Авторы",
-      "Classic multilingual version": "Классическая многоязычная версия",
       "Support Ukraine": "Поддержать Украину",
       "Jump to…": "Перейти к…",
       "Quick jump (press /)": "Быстрый переход (/)",
@@ -4803,6 +4807,9 @@ const HV_LOCALE_DATA = {
       "Cities, natural regions, or larger unions": "Städte, Naturregionen oder größere Unionen"
     },
     "ui": {
+      "Contact & Feedback": "Kontakt & Feedback",
+      "Report bugs or suggest changes on GitHub Issues.": "Melde Fehler oder schlage Änderungen über GitHub Issues vor.",
+      "Humanitarian and medical aid links from the original NeoValues support page.": "Links zu humanitärer und medizinischer Hilfe von der ursprünglichen NeoValues-Unterstützungsseite.",
       "Work through 12 categories. Follow the questions to a value, then rate it Match, Neutral, or Opposite. Skip anything you want to leave unanswered. You can view your results at any time.": "Gehe durch 12 Kategorien. Folge den Fragen bis zu einem Wert und wähle „Übereinstimmung“, „Neutral“ oder „Gegenteil“. Du kannst alles überspringen, was du unbeantwortet lassen möchtest, und jederzeit deine Ergebnisse ansehen.",
       "Quiz category": "Quizkategorie",
       "Category {current} of {total}": "Kategorie {current} von {total}",
@@ -4891,7 +4898,6 @@ const HV_LOCALE_DATA = {
       "Match": "Übereinstimmung",
       "Credits & license": "Mitwirkende und Lizenz",
       "Credits": "Mitwirkende",
-      "Classic multilingual version": "Klassische mehrsprachige Version",
       "Support Ukraine": "Ukraine unterstützen",
       "Jump to…": "Springe zu…",
       "Quick jump (press /)": "Schnellsuche (/)",
@@ -6449,6 +6455,9 @@ const HV_LOCALE_DATA = {
       "Cities, natural regions, or larger unions": "Ciudades, regiones naturales o uniones más grandes"
     },
     "ui": {
+      "Contact & Feedback": "Contacto y comentarios",
+      "Report bugs or suggest changes on GitHub Issues.": "Informa de errores o sugiere cambios en GitHub Issues.",
+      "Humanitarian and medical aid links from the original NeoValues support page.": "Enlaces de ayuda humanitaria y médica de la página de apoyo original de NeoValues.",
       "Work through 12 categories. Follow the questions to a value, then rate it Match, Neutral, or Opposite. Skip anything you want to leave unanswered. You can view your results at any time.": "Recorre 12 categorías. Sigue las preguntas hasta llegar a un valor y elige Coincidencia, Neutral u Opuesto. Puedes omitir lo que quieras dejar sin responder y consultar tus resultados en cualquier momento.",
       "Quiz category": "Categoría del test",
       "Category {current} of {total}": "Categoría {current} de {total}",
@@ -6537,7 +6546,6 @@ const HV_LOCALE_DATA = {
       "Match": "Coincidencia",
       "Credits & license": "Créditos y licencia",
       "Credits": "Créditos",
-      "Classic multilingual version": "Versión clásica multilingüe",
       "Support Ukraine": "Apoyar a Ucrania",
       "Jump to…": "Ir a…",
       "Quick jump (press /)": "Búsqueda rápida (/)",
@@ -6585,6 +6593,10 @@ const HV_LOCALE_DATA = {
   },
   "fi": {
     "ui": {
+      "Contact & Feedback": "Yhteystiedot ja palaute",
+      "Report bugs or suggest changes on GitHub Issues.": "Ilmoita virheistä tai ehdota muutoksia GitHub Issues -palvelussa.",
+      "Humanitarian and medical aid links from the original NeoValues support page.": "Humanitaarisen ja lääkinnällisen avun linkit NeoValuesin alkuperäiseltä tukisivulta.",
+      "Support Ukraine": "Tue Ukrainaa",
       "Work through 12 categories. Follow the questions to a value, then rate it Match, Neutral, or Opposite. Skip anything you want to leave unanswered. You can view your results at any time.": "Käy läpi 12 luokkaa. Seuraa kysymyksiä arvoon asti ja valitse Vastaa, Neutraali tai Vastakkainen. Voit ohittaa kohdat, joihin et halua vastata, ja katsoa tuloksesi milloin tahansa.",
       "Quiz category": "Testin luokka",
       "Category {current} of {total}": "Luokka {current}/{total}",
@@ -7516,6 +7528,10 @@ const HV_LOCALE_DATA = {
   },
   "sq": {
     "ui": {
+      "Contact & Feedback": "Kontakt dhe komente",
+      "Report bugs or suggest changes on GitHub Issues.": "Raporto gabime ose sugjero ndryshime te GitHub Issues.",
+      "Humanitarian and medical aid links from the original NeoValues support page.": "Lidhje për ndihmë humanitare dhe mjekësore nga faqja origjinale e mbështetjes së NeoValues.",
+      "Support Ukraine": "Mbështet Ukrainën",
       "Work through 12 categories. Follow the questions to a value, then rate it Match, Neutral, or Opposite. Skip anything you want to leave unanswered. You can view your results at any time.": "Kalo nëpër 12 kategori. Ndiq pyetjet deri te një vlerë dhe zgjidh Përputhet, Asnjanëse ose E kundërt. Mund të kalosh çfarëdo që dëshiron ta lësh pa përgjigje dhe t’i shohësh rezultatet kur të duash.",
       "Quiz category": "Kategoria e testit",
       "Category {current} of {total}": "Kategoria {current} nga {total}",
