@@ -106,18 +106,20 @@ const HV = (function () {
     }
 
     const STANCE_CHOICES = [
-        [-1, 'Opposite'],
-        [-0.5, 'Leans Opposite'],
+        [-1, 'Highly Opposite'],
+        [-0.67, 'Opposite'],
+        [-0.33, 'Leans Opposite'],
         [0, 'Neutral/Ambivalent'],
-        [0.5, 'Leans Match'],
-        [1, 'Matches']
+        [0.33, 'Leans Match'],
+        [0.67, 'Matches'],
+        [1, 'Matches Highly']
     ];
 
     // Map legacy answers and profile weights to the nearest choice, with ties away from neutral.
     function stanceLabel(score) {
         const magnitude = Math.abs(score);
-        const steps = magnitude >= 0.75 ? 2 : magnitude >= 0.25 ? 1 : 0;
-        return STANCE_CHOICES[2 + Math.sign(score) * steps][1];
+        const steps = Math.round(magnitude * 3);
+        return STANCE_CHOICES[3 + Math.sign(score) * steps][1];
     }
 
     // An agreement or a score as text: +0.60, 0.00, \u22120.40

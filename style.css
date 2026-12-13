@@ -213,10 +213,10 @@ button:active { transform: translateY(0); }
 #values-container .category-section { margin-bottom: 32px; scroll-margin-top: calc(var(--topbar-h) + 12px); }
 
 /* Value rating */
-.value-rating { min-width: 0; width: 100%; max-width: 555px; container-type: inline-size; border: 0; margin: 4px 0 10px; padding: 0; }
+.value-rating { min-width: 0; width: 100%; max-width: 680px; container-type: inline-size; border: 0; margin: 4px 0 10px; padding: 0; }
 .value-rating legend { padding: 0; margin: 0 auto 10px; color: var(--text-dim); text-align: center; }
-.value-rating-choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-@container (max-width: 480px) {
+.value-rating-choices { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+@container (max-width: 620px) {
   .value-rating-choices { grid-template-columns: minmax(0, 1fr); }
 }
 .value-rating-choices label { position: relative; display: grid; margin: 0; }
