@@ -99,7 +99,8 @@ for (let i = 0; i < 30; i++) {
     const info = HVInsights.explain(answers, label);
     const listed = Object.values(HV.stancesByCategory(label)).reduce((n, list) => n + list.length, 0);
     const answered = Object.values(answers).reduce((n, list) => n + list.length, 0);
-    const answeredStated = info.toward.concat(info.away, info.flat).filter(r => r.basis === 'S').length;
+    const positiveStated = new Set(Object.values(HV.stancesByCategory(label)).flatMap(list => list.map(item => item.value)));
+    const answeredStated = info.toward.concat(info.away, info.flat).filter(r => positiveStated.has(r.value)).length;
     if (info.toward.length + info.away.length + info.flat.length !== answered) sumsOk = false;
     if (answeredStated + info.missing.length !== listed) sumsOk = false;
     if (info.coverage.rated !== answered || info.coverage.ratedWithStatedSupport !== answeredStated ||
