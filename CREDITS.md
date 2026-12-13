@@ -217,6 +217,6 @@ User-supplied public exports from [NeoValues.app](https://neovalues.app/) dated 
 
 Eleven new user-supplied SVGs supersede the corresponding active icons, including Conservatism, Paleoconservatism and Minarchism. The source metadata is updated from the supplied NeoValues live catalog; prior asset credit tables remain historical. See [verified icon refresh manifest](ICON_REFRESH.md).
 
-## Eidovalues 5.1 taxonomy additions
+## Eidovalues 5.1 taxonomy revision
 
-Fifteen new value icons are original geometric SVG symbols created for this update with AI-assisted coding; they are part of the project's existing license. Moved values retain their original icon references and artwork byte-for-byte, including the legacy file paths. See `STATE_THEORY_AND_SOCIETY.md` for the category and profile changes.
+Existing relocated value icons retain their original artwork and credit. The temporary 5.1.0 additions were removed in 5.1.1.

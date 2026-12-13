@@ -164,7 +164,7 @@ async function run(){
   assert(!legionarismDescription.includes('custom stance profile'));
   assert.strictEqual(await page.locator('#stance-filter').inputValue(),'stated');
   assert(await page.locator('a[data-basis="S"]').count()>0);assert.strictEqual(await page.locator('a[data-basis="E"]').count(),0);
-  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),346);
+  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),331);
   const central=page.locator('a[data-basis="N"]').filter({has:page.locator('img[src="icons/territorial_organization/centralism.svg?v=nbv-content-1"]')});
   assert.strictEqual(await central.count(),1);
   assert.strictEqual(await central.locator('.hv-basis').innerText(),'Unassigned');
