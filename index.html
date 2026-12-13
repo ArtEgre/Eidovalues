@@ -5,34 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eidovalues</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="style-hv.css?v=5.0.3">
+    <link rel="stylesheet" href="style-hv.css?v=constructivist-1">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="locale-data.js?v=main-edition-1"></script>
-    <script src="locale.js?v=5.1.0"></script>
-    <script src="theme.js?v=support-only-1"></script>
+    <script src="locale.js?v=constructivist-1"></script>
+    <script src="theme.js?v=constructivist-1"></script>
     <script defer src="release.js?rev=2"></script>
     <script defer src="data.js?v=categorical-profiles-1"></script>
 </head>
 <body class="classic-home">
-    <div class="main-container">
-        <h1>Eidovalues</h1>
-        <p class="version-text" data-release-version></p>
-        <div id="buttons" class="classic-home-menu">
-            <button onclick="location.href='Instruction.html'" data-i18n="start">Start</button>
-            <button onclick="location.href='Instruction.html?mode=custom'">Custom results</button>
-            <button onclick="location.href='values.html'" data-i18n="values">Values</button>
-            <button onclick="location.href='ideologies.html'" data-i18n="ideologies">Ideologies</button>
-            <button onclick="location.href='changelog.html'" data-i18n="changelog">Changelog</button>
-            <button onclick="location.href='licpage.html'" data-i18n="license">License</button>
-            <button onclick="location.href='https://neomediavalist.github.io/mytests/'" data-i18n="otherTests">Other tests</button>
-        </div>
-
-        <div class="footer-icons">
+    <main class="main-container">
+        <section class="home-poster" aria-labelledby="home-title">
+            <div class="home-content">
+                <p class="version-text" data-release-version></p>
+                <h1 id="home-title">Eidovalues</h1>
+                <p class="home-intro intro-text">A political values quiz across 12 categories.</p>
+                <nav id="buttons" class="classic-home-menu" aria-label="Main menu">
+                    <button class="home-start" onclick="location.href='Instruction.html'" data-i18n="start">Start</button>
+                    <button class="home-custom" onclick="location.href='Instruction.html?mode=custom'">Custom results</button>
+                    <button onclick="location.href='values.html'" data-i18n="values">Values</button>
+                    <button onclick="location.href='ideologies.html'" data-i18n="ideologies">Ideologies</button>
+                    <button onclick="location.href='changelog.html'" data-i18n="changelog">Changelog</button>
+                    <button onclick="location.href='licpage.html'" data-i18n="license">License</button>
+                    <button onclick="location.href='https://neomediavalist.github.io/mytests/'" data-i18n="otherTests">Other tests</button>
+                </nav>
+            </div>
+            <div class="home-art" aria-hidden="true">
+                <img src="assets/theme/civic-structure.webp" width="800" height="1000" alt="" fetchpriority="high">
+            </div>
+        </section>
+        <footer class="home-footer">
+            <p class="classic-credit">Original NeoValues 4.0 interface adapted for Eidovalues.</p>
             <a href="https://github.com/ArtEgre/Eidovalues" target="_blank" rel="noopener noreferrer" title="GitHub" class="footer-icon-link">
                 <img src="github.svg" alt="GitHub" class="footer-icon">
             </a>
-        </div>
-        <p class="classic-credit">Original NeoValues 4.0 interface adapted for Eidovalues.</p>
-    </div>
+        </footer>
+    </main>
 </body>
 </html>

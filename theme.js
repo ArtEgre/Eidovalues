@@ -1,16 +1,16 @@
-// Original NeoValues 4.0 corner controls, with the current fork's quick search and language support.
+// Shared appearance, language controls and quick search.
 (function loadScheme() {
     if (document.querySelector('link[href^="style-hv.css"]')) return;
     const link = document.createElement('link');
-    link.rel = 'stylesheet'; link.href = 'style-hv.css?v=5.0.3';
+    link.rel = 'stylesheet'; link.href = 'style-hv.css?v=constructivist-1';
     document.head.appendChild(link);
 })();
 
 (function () {
     let saved = null;
     try { saved = localStorage.getItem('nv_theme'); } catch (e) { /* storage is not available */ }
-    // no saved choice: follow the system setting (dark if it cannot be read)
-    const preferred = 'dark';
+    // Start in the printed-paper palette until the visitor chooses a mode.
+    const preferred = 'light';
     document.documentElement.setAttribute('data-theme', saved === 'light' || saved === 'dark' ? saved : preferred);
 })();
 
@@ -25,7 +25,7 @@ function syncThemeButtons() {
 }
 
 function toggleTheme() {
-    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
     const newTheme = currentTheme === 'light' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', newTheme);
     try { localStorage.setItem('nv_theme', newTheme); } catch (e) { /* storage is not available */ }
@@ -36,7 +36,7 @@ function toggleTheme() {
 // pills) is mixed toward white or black until it reaches a 4.5:1 contrast, one color for each theme; text on a
 // filled bubble is white or near-black, whichever contrasts more.
 const hvInk = (function () {
-    const DARK_BG = '#18181b', LIGHT_BG = '#f4f4f6';
+    const DARK_BG = '#20201e', LIGHT_BG = '#f2eee4';
     const parse = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
     const luminance = rgb => {
         const [r, g, b] = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
