@@ -9,75 +9,26 @@
     <script src="locale-data.js?v=nbv-content-1"></script>
     <script src="locale.js?v=5.1.0"></script>
     <script src="theme.js?v=support-only-1"></script>
-<script defer src="data.js?v=categorical-profiles-1"></script>
+    <script defer src="release.js"></script>
+    <script defer src="data.js?v=categorical-profiles-1"></script>
 </head>
 <body>
     <div class="main-container">
         <h1>Changelog</h1>
         <div class="description-box">
-            <h3>5.4.5 - Eidovalues</h3>
-            <p>The site and result downloads now use the Eidovalues name. The Legionarism entry now gives the historical description directly.</p>
-        </div>
-        <div class="description-box">
-            <h3>5.4.4 - Category-aware matching</h3>
-            <p>The profile-size adjustment applies within categories with positive answers. Match explanations show how many rated values the profile explicitly supports and how broad the profile is.</p>
-        </div>
-        <div class="description-box">
-            <h3>5.4.3 - Support-only ideology profiles</h3>
-            <p>Ideology profiles list support. Opposite answers lower matches only for ideologies that state support for the rejected value. Removed Contact and Support Ukraine from navigation.</p>
-        </div>
-        <div class="description-box">
-            <h3>5.4.2 - Single multilingual edition</h3>
-            <p>The main quiz offers all seven languages. Contact and Support Ukraine now open directly in the main site.</p>
-        </div>
-        <div class="description-box">
-            <h3>5.4.1 - Integrated quiz choices</h3>
-            <p>HyperValues-specific choices now appear with related answers in the main questionnaire. Every value remains reachable.</p>
-        </div>
-        <div class="description-box">
-            <h3>5.4.0 - Guided quiz</h3>
+            <h2>Eidovalues <span data-release-version></span></h2>
+            <p><time datetime="2026-12-12">12</time>–<time datetime="2026-12-13">13 December 2026</time></p>
             <ul>
-                <li>Work through all 12 categories with a category picker, progress, and a preview before rating each value.</li>
-                <li>Skip a category or value, view results at any point, and edit ratings directly on the results page.</li>
-                <li>See shared support, shared opposition, conflicts, and estimated positions separately in the match explanation.</li>
+                <li><strong>Name and site.</strong> Renamed HyperValuesForked to Eidovalues across the site, GitHub repository, and result downloads.</li>
+                <li><strong>Values and ideologies.</strong> Integrated NeoValues and NeoBetterValues content, bringing the catalog to 320 values and 412 ideologies. Expanded Philosophical Values and added Ethical Values and Praxis Ideologies. Kept original artwork where entries matched and imported artwork for new entries. Updated the Legionarism profile and description.</li>
+                <li><strong>Guided quiz.</strong> Reworked questions across all 12 categories and integrated fork-specific choices into their related questions. You can pick a category, skip a category or value, view results mid-quiz, and edit ratings afterward. The main quiz offers seven languages.</li>
+                <li><strong>Stance scale.</strong> Added seven labeled choices from Opposite to Matches, including leaning and highly rated positions on both sides. Converted 6,251 stated ideology positions to the same scale.</li>
+                <li><strong>Ideology matching.</strong> Ranking starts from shared support and adjusts for profile breadth within categories you answered positively. Opposite answers lower matches for ideologies that explicitly support the value. Match explanations distinguish stated support, estimates, and unassigned values.</li>
+                <li><strong>Navigation.</strong> Moved Custom results directly below Start and removed the Advanced tools panel from the homepage. Retired the separate classic edition and removed the Contact and Support Ukraine navigation links.</li>
             </ul>
         </div>
-        <div class="description-box">
-            <h3>5.3.2 - Quick value ratings</h3>
-            <p>Rate a value with Opposite, Neutral, or Match. Earlier ratings between those choices remain visible until you select a new rating.</p>
-        </div>
-        <div class="description-box">
-            <h3>5.3.1 - Positive-first ranking</h3>
-            <ul>
-                <li>The ranking starts with shared support. Explicit opposition and conflicts help distinguish close matches.</li>
-                <li>A profile's unanswered opposition positions do not count against its positive match.</li>
-            </ul>
-        </div>
-        <div class="description-box">
-            <h3>5.3.0 - Updated ideologies and quiz</h3>
-            <ul>
-                <li>Added 95 NeoBetterValues ideology profiles and 30 values, bringing the totals to 412 profiles and 320 values.</li>
-                <li>Updated the question trees for all 12 categories and kept paths to the other HyperValues positions.</li>
-                <li>Kept original icons for existing values and preserved existing signed ideology stances.</li>
-            </ul>
-        </div>
-        <div class="description-box">
-            <h3>5.2.0 - Expanded values</h3>
-            <ul>
-                <li>Added 86 values across the expanded Philosophical Values category and the new Ethical Values and Praxis Ideologies categories.</li>
-                <li>Kept the original HyperValues artwork for existing values and used NeoBetterValues artwork for new entries.</li>
-                <li>Added donor associations for the new values while keeping existing signed stances.</li>
-            </ul>
-        </div>
-        <div class="description-box"><h3>5.1.0 - Supplied icon refresh</h3><ul><li>Replaced eleven active icons with the supplied NeoValues SVGs, including the three republic classifications.</li><li>Updated source credits and image cache keys; existing value IDs, quiz and scores are unchanged.</li></ul></div>
-        <div class="description-box"><h3>5.1.0 - Live NeoValues content</h3><ul><li>Added nine values and 24 ideology profiles, bringing totals to 204 values and 312 profiles.</li><li>Imported the current branching quiz and seven original question dictionaries; Finnish and Albanian join the existing languages.</li><li>Kept all existing explicit scores, the Philosophy category, original 4.0 UI and restored assets. New source assignments are adapted to the weighted model.</li><li>Added eight original supplied SVGs and verified all value endpoints and icon paths.</li></ul></div>
-        <div class="description-box"><h3>5.0.3 - Original NeoValues interface</h3><ul><li>Restored the original NeoValues 4.0 monochrome light and dark themes, centered menu, corner theme switch, value grids and vertical answer buttons.</li><li>Kept all newer tools, scores, translations and saved results. Advanced tools are accessible from the menu and quick search.</li></ul></div>
-        <div class="description-box"><h3>5.0.2 - Integration quality and consistency</h3><ul><li>Regenerated all model estimates and the complete 288-by-195 score matrix.</li><li>Separate tab-local quiz and custom modes; safer editing and profile restoration.</li><li>Stated, estimated and unassigned values are visibly distinguished and filterable.</li><li>Restored a five-language selector, using reviewed source labels and English fallback for untranslated text.</li><li>Corrected misleading image metadata by holding questionable entries for verification.</li><li>Added browser-based and data consistency regression checks.</li></ul></div>
-        <div class="description-box"><h3>5.0.1 - Integration corrections</h3><ul><li>Corrected inconsistent version labels and contact icon.</li><li>Enabled ideology search on the homepage and preserved the active profile mode until Continue is selected.</li><li>Improved narrow-screen branding, saved-profile capacity handling and result-image text.</li><li>Restored GitHub Pages deployment.</li></ul></div>
-        <div class="description-box"><h3>HyperValuesForked 5.0 integration preview</h3><ul><li>Imports Kia Hypervalues 4.21.1 code, data, assets and checks.</li><li>Preserves the customized Legionarism profile and the classic multilingual 4.1 release.</li></ul></div>
 
-        <p class="description-box" style="margin-bottom:16px;">Took over latest updates from <a href="https://neovalues.app" target="_blank" rel="noopener">neovalues</a>.</p>
-
+        <h2>Previous releases</h2>
         <div class="description-box">
             <h3>4.21.1 - 29.11.2026</h3>
             <ul>
