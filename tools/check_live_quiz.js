@@ -22,7 +22,7 @@ for(const lang of langs.slice(1))for(const cat of ['state_theory','constitutiona
  for(const n of tree[cat])if(n.options){assert(l.questions[n.text],lang+' '+n.id);for(const o of n.options)assert(l.questions[o.text],lang+' '+o.next);}
 }
 assert.strictEqual(ctx.categories.length,18);
-assert.strictEqual(Object.values(ctx.resultsMapping).reduce((n,v)=>n+Object.keys(v).length,0),359);
+assert.strictEqual(Object.values(ctx.resultsMapping).reduce((n,v)=>n+Object.keys(v).length,0),361);
 for(const [cat,values] of Object.entries({justice_system:{retributivism:'social_control',rehabilitationism:'social_control',zero_tolerance:'social_control'},constitutional_values:{absolute:'authority',constitutional:'authority',semi_constitutional:'authority',elective_monarchy:'authority'},state_theory:{anarcho_monarchism:'authority',ethical_statism:'authority',organic_statism:'authority',minarchism:'authority',anarchism:'authority',polycentrism:'authority'},governance_principles:{"meritocracy":"authority","syndicracy":"authority","technocracy":"authority","scientocracy":"authority","noocracy":"authority","epistocracy":"authority","aristocracy":"authority","stratocracy":"authority","oligarchy":"authority","kratocracy":"authority","kritarchy":"authority","demarchy":"authority"}}))for(const [id,old] of Object.entries(values)){
  const newPath=ctx.getValueIconPath(cat,id).split('?')[0];const oldPath=ctx.getValueIconPath(old,id).split('?')[0];
  assert(fs.readFileSync(path.join(root,newPath)).equals(fs.readFileSync(path.join(root,oldPath))),id+' original artwork changed');

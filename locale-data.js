@@ -359,7 +359,9 @@ const HV_LOCALE_DATA = {
       "entitlement_theory": "Теорія правомірного володіння",
       "desert_based_justice": "Справедливість за заслугами",
       "capability_approach": "Підхід спроможностей",
-      "limitarianism": "Лімітаризм"
+      "limitarianism": "Лімітаризм",
+      "anationalism": "Анаціоналізм",
+      "freiwirtschaft": "Вільна економіка (Freiwirtschaft)"
     },
     "ideologies": {
       "National Syndicalism": "Націонал-синдикалізм",
@@ -2156,7 +2158,9 @@ const HV_LOCALE_DATA = {
       "entitlement_theory": "Теория правомерного владения",
       "desert_based_justice": "Справедливость по заслугам",
       "capability_approach": "Подход возможностей",
-      "limitarianism": "Лимитаризм"
+      "limitarianism": "Лимитаризм",
+      "anationalism": "Анационализм",
+      "freiwirtschaft": "Свободная экономика (Freiwirtschaft)"
     },
     "ideologies": {
       "National Syndicalism": "Национал-синдикализм",
@@ -3953,7 +3957,9 @@ const HV_LOCALE_DATA = {
       "entitlement_theory": "Anspruchstheorie",
       "desert_based_justice": "Verdienstgerechtigkeit",
       "capability_approach": "Befähigungsansatz",
-      "limitarianism": "Limitarismus"
+      "limitarianism": "Limitarismus",
+      "anationalism": "Anationalismus",
+      "freiwirtschaft": "Freiwirtschaft"
     },
     "ideologies": {
       "National Syndicalism": "Nationalsyndikalismus",
@@ -5750,7 +5756,9 @@ const HV_LOCALE_DATA = {
       "entitlement_theory": "Teoría de la titularidad",
       "desert_based_justice": "Justicia basada en el merecimiento",
       "capability_approach": "Enfoque de las capacidades",
-      "limitarianism": "Limitarianismo"
+      "limitarianism": "Limitarianismo",
+      "anationalism": "Anacionalismo",
+      "freiwirtschaft": "Economía libre (Freiwirtschaft)"
     },
     "ideologies": {
       "National Syndicalism": "Nacionalsindicalismo",
@@ -7506,7 +7514,9 @@ const HV_LOCALE_DATA = {
       "entitlement_theory": "Oikeutusteoria",
       "desert_based_justice": "Ansioihin perustuva oikeudenmukaisuus",
       "capability_approach": "Toimintamahdollisuuksien lähestymistapa",
-      "limitarianism": "Limitarianismi"
+      "limitarianism": "Limitarianismi",
+      "anationalism": "Anationalismi",
+      "freiwirtschaft": "Vapaatalous (Freiwirtschaft)"
     },
     "ideologies": {
       "National Syndicalism": "Kansallissindikalismi",
@@ -8604,7 +8614,9 @@ const HV_LOCALE_DATA = {
       "entitlement_theory": "Teoria e titullaritetit",
       "desert_based_justice": "Drejtësia sipas meritës",
       "capability_approach": "Qasja e aftësive",
-      "limitarianism": "Limitarianizmi"
+      "limitarianism": "Limitarianizmi",
+      "anationalism": "Anacionalizmi",
+      "freiwirtschaft": "Ekonomia e lirë (Freiwirtschaft)"
     },
     "ideologies": {
       "National Syndicalism": "Sindikalizmi kombëtar",

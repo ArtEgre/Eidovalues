@@ -50,6 +50,7 @@ const resultsMapping = {
         "residualism": "Residualism",
         "basic_income_capitalism": "Basic Income Capitalism",
         "laissez_faire": "Laissez-Faire",
+        "freiwirtschaft": "Freiwirtschaft",
         "state_capitalism": "State Capitalism",
         "state_socialism": "State Socialism",
         "dirigisme": "Dirigisme",
@@ -190,6 +191,7 @@ const resultsMapping = {
     },
     "nation": {
         "Cosmopolitanism": "Cosmopolitanism",
+        "anationalism": "Anationalism",
         "civic_nationalism": "Civic Nationalism",
         "cultural_nationalism": "Cultural Nationalism",
         "religious_nationalism": "Religious Nationalism",
@@ -440,6 +442,8 @@ const resultsMapping = {
 
 // Value IDs added by the NeoBetterValues questionnaire expansion.
 const expandedValueIds = new Set([
+    "anationalism",
+    "freiwirtschaft",
     "epicureanism",
     "absurdism",
     "humanism",
@@ -2396,6 +2400,7 @@ const descriptions = {
     "residualism": "An Anglo-liberal safety net model where the state acts strictly as a fallback of last resort, relying on targeted, means-tested poverty relief for the destitute while keeping markets flexible and taxes low. Welfare is limited and residual, and conservative and liberal governments leave most provision to families, charities and markets.",
     "basic_income_capitalism": "A market framework that replaces minimum wage laws, paternalistic welfare bureaucracies, and labor regulations with an unconditional cash floor (such as a Negative Income Tax or citizen dividend), leaving commerce deregulated.",
     "laissez_faire": "An arms-off economic environment where transactions between private parties are free from government intervention, including regulations, privileges, tariffs and subsidies. Free markets, voluntary exchange and private enterprise operate without state direction or economic planning.",
+    "freiwirtschaft": "An economic framework developed by Silvio Gesell that combines competitive markets and free trade with public ownership and leasing of land (Freiland) and money subject to a periodic holding charge (Freigeld). It aims to remove privileges arising from land ownership and money hoarding, encourage circulation, and reduce unearned rents and interest while preserving private enterprise.",
     "countereconomics": "A revolutionary market-based anarchist outlook that advocates a society built on voluntary exchange through black and grey markets, beyond state control, taxes and regulation. People trade privately and peacefully, avoid the state's economy and protect their privacy in order to free themselves from it and to starve the state of revenue.",
     "state_capitalism": "A system where the state undertakes commercial economic activity and the means of production are organized and managed as state-owned enterprises. The state owns strategic sectors, as in a single-party state or a world state, and pragmatically combines market operation with state ownership.",
     "dirigisme": "An economic system where the state exerts strong directive influence over investment and the market, rather than merely regulating it, as in French and Turkish state-led development. The state plans, leads industrialization and steers key sectors toward national goals.",
@@ -2467,6 +2472,7 @@ const descriptions = {
     "anarcho_monarchism": "A social arrangement where a monarch exists solely to prevent the formation of a state, acting as a symbolic protector of a society based on individual liberty and voluntary cooperation.",
     "neocameralism": "A structure where the state functions as a high-performance joint-stock corporation, managed by a professional executive and owned by shareholders to ensure maximum administrative efficiency and social order.",
     "Cosmopolitanism": "The idea that all human beings are members of a single community, based on a shared morality that transcends national and local boundaries. Cosmopolitan outlooks value global citizenship, openness to other cultures and universal human rights, and look beyond national loyalties.",
+    "anationalism": "A radical rejection of nations and national identity as organizing principles of society. Associated with Eugène Lanti and the workers' Esperanto movement, it seeks a unified humanity beyond national borders, cultures and loyalties, with a common international language and global solidarity rather than cooperation between separate nations.",
     "civic_nationalism": "A form of nationalism based on shared political values and citizenship within a state, rather than shared ethnicity or race. The nation is a community of equal citizens who share a secular, constitutional order and a common civic identity, open to anyone who adopts its civic creed.",
     "cultural_nationalism": "A form of nationalism where the nation is defined by a shared culture, language, traditions and heritage, rather than ancestry or race. Preserving national culture and conservative customs, including in the face of immigration and foreign influence, is its central aim.",
     "ethnic_nationalism": "A form of nationalism wherein the nation is defined in terms of ethnicity, which always includes some element of shared descent or ancestry. The national community is a people of common blood and tribal ties, rooted in rural homeland and kinship.",
@@ -3340,6 +3346,7 @@ const iconSources = {
     "residualism": "https://wiki.polcompball.co.uk/Welfarism",
     "basic_income_capitalism": "https://wiki.polcompball.co.uk/Social_Libertarianism",
     "laissez_faire": "",
+    "freiwirtschaft": "",
     "countereconomics": "https://commons.wikimedia.org/wiki/File:Agorism-symbol.svg",
     "state_capitalism": "",
     "dirigisme": "https://quark88.github.io/ideosorter/",
@@ -3411,6 +3418,7 @@ const iconSources = {
     "anarcho_monarchism": "https://www.reddit.com/r/vexillology/comments/aqt0of/flag_of_anarchomonarchy/",
     "neocameralism": "",
     "Cosmopolitanism": "https://commons.wikimedia.org/wiki/File:International_Flag_of_Planet_Earth.svg",
+    "anationalism": "",
     "civic_nationalism": "https://polcompball.wiki/Civic_Nationalism",
     "cultural_nationalism": "https://polcompball.wiki/Cultural_Nationalism",
     "ethnic_nationalism": "https://polcompball.wiki/Ethnonationalism",

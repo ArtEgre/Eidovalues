@@ -31,6 +31,10 @@
           "next": "laissez_faire"
         },
         {
+          "text": "Combine free trade and competitive markets with publicly leased land and money that loses value when held",
+          "next": "freiwirtschaft"
+        },
+        {
           "text": "Combine private enterprise with government regulation, public services, and oversight",
           "next": "nbv_e_market_mixed"
         }
@@ -413,6 +417,9 @@
     },
     {
       "id": "laissez_faire"
+    },
+    {
+      "id": "freiwirtschaft"
     },
     {
       "id": "state_capitalism"
@@ -1399,6 +1406,10 @@
           "next": "Cosmopolitanism"
         },
         {
+          "text": "Replace nations and national identities with a single human community and a shared international language",
+          "next": "anationalism"
+        },
+        {
           "key": "n_non_national_o3",
           "text": "Personal loyalty to a ruling dynasty, crown, or hereditary lord rather than a nation",
           "next": "dynastic_loyalty"
@@ -1506,6 +1517,9 @@
     },
     {
       "id": "Cosmopolitanism"
+    },
+    {
+      "id": "anationalism"
     },
     {
       "id": "civic_nationalism"
