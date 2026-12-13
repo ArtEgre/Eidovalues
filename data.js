@@ -160,6 +160,8 @@ const resultsMapping = {
     "state_theory": {
         "ethical_statism": "Ethical Statism",
         "organic_statism": "Organic Statism",
+        "leviathan_statism": "Leviathan Statism",
+        "moral_statism": "Moral Statism",
         "minarchism": "Minarchism",
         "anarchism": "Anarchism",
         "polycentrism": "Polycentrism",
@@ -2488,6 +2490,8 @@ const descriptions = {
     "alternative_modernism": "A path to technological and social modernization outside the status quo: a modernity of its own, distinct from the dominant model, that combines technology, civilizational identity and political order into an alternative course, often under strong central direction.",
     "theocracy": "Religious authority should exercise final governing power through clergy, religious office or institutions with a sacred mandate. Civil administration is subordinate to that authority.",
     "absolute": "A form of monarchy in which the monarch holds supreme autocratic authority, not restricted by written laws, a constitution or custom. The crown rules by hereditary right, with no parliament or charter limiting the monarch's decisions, and often claims religious or traditional legitimacy for royal law.",
+    "leviathan_statism": "A common sovereign should hold final political authority to secure civil peace and protect people from violence. Inspired by Hobbes’s Leviathan, this view grounds the sovereign’s authority in its ability to protect those who obey it.",
+    "moral_statism": "The state should enforce reciprocal rights and secure the conditions people need to act as free and independent persons. Inspired by Fichte’s theory of right, this view includes securing the conditions for people to support themselves through their work.",
     "ethical_statism": "The theory that the state is the ultimate moral authority and spiritual organization, an organic ethical entity that transcends and unites individuals into a higher collective consciousness. The nation realizes its moral ends through the state, often under a leader.",
     "religious_authoritarianism": "A system where a dictator seeks political legitimacy by positioning themselves as the primary defender of a specific religion. The church and religious authority uphold the ruler, religious identity unifies the state, and dissent is suppressed in the name of the faith.",
     "autocracy": "A system of government by one person with absolute power, where the ruler's decisions are subject to neither external legal restraints nor regularized mechanisms of popular control. A strong leader holds centralized authority over the state and decides policy personally.",

@@ -1194,6 +1194,14 @@
           "next": "st_moral"
         },
         {
+          "text": "Give a common sovereign final authority to maintain civil peace and protect people from violence",
+          "next": "leviathan_statism"
+        },
+        {
+          "text": "Secure reciprocal rights and the conditions people need to act independently",
+          "next": "moral_statism"
+        },
+        {
           "text": "Restrict the state to protecting rights, property, contracts and security",
           "next": "minarchism"
         }
@@ -1236,6 +1244,12 @@
     },
     {
       "id": "organic_statism"
+    },
+    {
+      "id": "leviathan_statism"
+    },
+    {
+      "id": "moral_statism"
     },
     {
       "id": "minarchism"

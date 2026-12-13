@@ -2,6 +2,7 @@ const params = new URLSearchParams(location.search);
 const requestedCategory = params.get('cat');
 const guided = !params.has('cat');
 const progressKey = 'hv5_guidedQuiz';
+const repeatRatingCategories = ['state_theory', 'constitutional_values', 'justice_system', 'theories_of_justice'];
 const question = document.getElementById('question');
 const buttons = document.getElementById('buttons');
 const categoryPicker = document.getElementById('quiz-category');
@@ -27,7 +28,7 @@ valueIcon.onerror = () => { valueIcon.hidden = true; };
 
 async function start() {
   try {
-    const response = await fetch('questions_tree.json?v=catalog-374');
+    const response = await fetch('questions_tree.json?v=catalog-376');
     if (!response.ok) throw new Error('Questionnaire unavailable');
     trees = await response.json();
 
@@ -144,7 +145,7 @@ function renderRating(value) {
   for (const [rating, label] of HV.STANCE_CHOICES) {
     buttons.append(makeButton(label, () => saveValue(value, rating), 'quiz-rate'));
   }
-  if (['constitutional_values', 'justice_system', 'theories_of_justice'].includes(category)) {
+  if (repeatRatingCategories.includes(category)) {
     const label = document.createElement('label');
     label.className = 'quiz-repeat-label';
     const repeat = document.createElement('input');
@@ -162,7 +163,7 @@ function saveValue(value, rating) {
   if (existing) existing.agree = rating;
   else values.push({ value, agree: rating });
   if (HV.saveAnswers(answers)) {
-    if (['constitutional_values', 'justice_system', 'theories_of_justice'].includes(category) && document.getElementById('quiz-repeat-constitutional')?.checked) openCategory(category);
+    if (repeatRatingCategories.includes(category) && document.getElementById('quiz-repeat-constitutional')?.checked) openCategory(category);
     else advance();
   }
   else status.textContent = HVLocale.t('Could not save your changes. Browser storage may be unavailable.');
