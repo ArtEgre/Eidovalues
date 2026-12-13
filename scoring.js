@@ -196,12 +196,11 @@ const HV = (function () {
 
     const rounded = score => Math.round(score * 1e9);
 
-    // Higher likelihood first; then more values you picked that it holds; then more values listed.
+    // Higher likelihood first, then more shared answers.
     // Equal in all: the order in data.js decides.
     function compareItems(a, b) {
         return (rounded(b.rankScore) - rounded(a.rankScore)) ||
             (b.identicalCount - a.identicalCount) ||
-            (b.totalRequired - a.totalRequired) ||
             (labelOrder[a.label] - labelOrder[b.label]);
     }
 
@@ -341,12 +340,16 @@ const HV = (function () {
             Object.keys(own).forEach(value => { if (value in valueIndex) row[valueIndex[value]] = own[value]; });
             return row;
         });
-        const listed = stance.map(row => row.reduce((count, s) => count + (s !== 0 ? 1 : 0), 0));
-        // The questionnaire may include a value with no profile data. Keep it in saved answers
-        // and the catalog, but omit it from the likelihood calculation.
-        const hasProfileData = values.map((value, i) => stance.some(row => row[i] !== 0));
-        const isExpanded = values.map(value => expandedValueIds.has(value));
-        const listedExpanded = stance.map(row => row.reduce((count, s, i) => count + (s !== 0 && isExpanded[i] ? 1 : 0), 0));
+        const categoryCount = Object.keys(resultsMapping).length;
+        const categoryIndex = new Map(Object.keys(resultsMapping).map((category, i) => [category, i]));
+        const valueCategory = values.map(value => categoryIndex.get(categoryOf[value]));
+        const listedByCategory = stance.map(row => {
+            const counts = new Uint16Array(categoryCount);
+            row.forEach((value, i) => { if (value > 0) counts[valueCategory[i]]++; });
+            return counts;
+        });
+        // Keep values with no profile data in saved answers and the catalog.
+        const hasProfileData = values.map((value, i) => stance.some(row => row[i] > 0));
         let sum = 0;
         let count = 0;
         stance.forEach(row => row.forEach(value => {
@@ -367,7 +370,7 @@ const HV = (function () {
         const logFactorial = [0];
         for (let k = 1; k <= V; k++) logFactorial[k] = logFactorial[k - 1] + Math.log(k);
 
-        return { labels, values, valueIndex, N, V, stance, hasProfileData, listed, isExpanded, listedExpanded, support, typicalSupport, logFactorial };
+        return { labels, values, valueIndex, N, V, stance, hasProfileData, listedByCategory, valueCategory, support, typicalSupport, logFactorial };
     })();
 
     // Every ideology, best first. rankScore: ln of the average likelihood; probability: its share among all
@@ -380,9 +383,10 @@ const HV = (function () {
             if (i === undefined || !model.hasProfileData[i] || item.agree === null || item.agree === undefined || !Number.isFinite(level)) return;
             given.push([i, Math.max(-1, Math.min(1, level))]);
         }));
-        const { labels, N, stance, listed, isExpanded, listedExpanded, support, typicalSupport, logFactorial } = model;
+        const { labels, N, stance, listedByCategory, valueCategory, support, typicalSupport, logFactorial } = model;
         const primary = given.filter(([, answer]) => answer > 0);
         const other = given.filter(([, answer]) => answer <= 0);
+        const answeredCategories = [...new Set(primary.map(([i]) => valueCategory[i]))];
         const taus = BAYES.taus;
         // epsilon_eff = epsilon ^ (m0 / max(m, m0)): unchanged for up to m0 answers, softer for more
         const exponent = BAYES.epsilonBase / Math.max(primary.length, BAYES.epsilonBase);
@@ -394,7 +398,6 @@ const HV = (function () {
 
         for (let j = 0; j < N; j++) {
             let matched = 0;
-            let matchedExpanded = 0;
             let squares = 0;
             silent.fill(0);
             for (let g = 0; g < primary.length; g++) {
@@ -403,7 +406,6 @@ const HV = (function () {
                 const s = stance[j][i];
                 if (s > 0) {
                     matched++;
-                    if (isExpanded[i]) matchedExpanded++;
                     squares += (x - s) * (x - s);
                 } else {
                     const estimatedSupport = support[j][i];
@@ -416,10 +418,10 @@ const HV = (function () {
             }
             let likelihood = 0;
             if (primary.length) {
-                const originalListed = listed[j] - listedExpanded[j];
-                const originalMatched = matched - matchedExpanded;
-                const choice = 0.5 * (logChoice(originalListed, originalMatched) +
-                    logChoice(listedExpanded[j], matchedExpanded));
+                // A long list in an unanswered category supplies no extra choices for this response.
+                let listed = 0;
+                for (const category of answeredCategories) listed += listedByCategory[j][category];
+                const choice = 0.5 * logChoice(listed, matched);
                 const terms = [];
                 taus.forEach((tau, t) => {
                     const perMatch = -Math.log(tau) - 0.5 * Math.log(2 * Math.PI) + Math.log(2);

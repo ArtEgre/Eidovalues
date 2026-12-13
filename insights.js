@@ -93,7 +93,15 @@ const HVInsights = (function () {
         away.sort((x, y) => x.score - y.score);
         flat.sort((x, y) => Math.abs(y.stance) - Math.abs(x.stance));
         missing.sort((x, y) => Math.abs(y.stance) - Math.abs(x.stance));
-        return { toward, away, flat, missing };
+        const profileCategories = Object.keys(stated);
+        const profilePositions = profileCategories.reduce((total, category) => total + stated[category].length, 0);
+        const coverage = {
+            rated: answered.size,
+            ratedWithStatedSupport: profilePositions - missing.length,
+            profilePositions,
+            profileCategories: profileCategories.length
+        };
+        return { toward, away, flat, missing, coverage };
     }
 
     // For your answers, what separates two ideologies: values where `a` fits better than `b`, and the other way round
@@ -298,7 +306,7 @@ const HVInsights = (function () {
         const intro = el('p', 'ins-intro', `Each value ${W.subj} added is compared with what an ideology stands for. A value pulls ${W.obj} toward an ideology when ${W.subj} and the ideology lean the same way, and away from it when ${W.subj} lean opposite ways.`);
         const formula = el('p', 'ins-intro ins-formula');
         formula.append(el('strong', '', 'How the score works: '),
-            `Each profile lists positions it supports. Positive answers supply evidence for a match. An Opposite answer lowers the score of a profile that explicitly supports that value. Unlisted values carry no opposition penalty. The fit shown here describes each value individually.`);
+            `Each profile lists positions it supports. Positive answers supply evidence for a match. An Opposite answer lowers the score of a profile that explicitly supports that value. Unlisted values carry no opposition penalty. The ranking considers profile breadth within categories with positive answers. The fit shown here describes each value individually.`);
         const tabs = el('div', 'ins-tabs');
         tabs.setAttribute('role', 'tablist');
         tabs.setAttribute('aria-label', 'Ideology to explain');
@@ -319,7 +327,11 @@ const HVInsights = (function () {
 
             const summary = el('p', 'ins-summary');
             summary.append(el('strong', '', item.label), ` · ${pct(item.probability)} match`);
-            panel.append(summary);
+            const { rated, ratedWithStatedSupport, profilePositions, profileCategories } = info.coverage;
+            const coverage = el('p', 'ins-note',
+                `Stated support for ${ratedWithStatedSupport} of ${rated} rated values. ` +
+                `The profile lists ${profilePositions} stated positions across ${profileCategories} categories.`);
+            panel.append(summary, coverage);
 
             const stated = row => row.basis === 'S' || row.basis === 'M';
             const support = info.toward.filter(row => stated(row) && row.agree > 0);
