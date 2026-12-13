@@ -1,6 +1,17 @@
 const HV_LOCALE_DATA = {
   "uk": {
     "values": {
+      "negative_secularism": "Негативний секуляризм",
+      "positive_secularism": "Позитивний секуляризм",
+      "laicism": "Лаїцизм",
+      "religious_establishment": "Державна релігія",
+      "clericalism": "Клерикалізм",
+      "confessionalism": "Конфесіоналізм",
+      "caesaropapism": "Цезаропапізм",
+      "papocaesarism": "Папоцезаризм",
+      "symphonia": "Симфонія",
+      "gelasian_two_powers": "Дві влади (за Геласієм)",
+      "state_atheism": "Державний атеїзм",
       "social_market": "Соціальний ринок",
       "rhine_capitalism": "Рейнський капіталізм",
       "paternalistic_capitalism": "Патерналістський капіталізм",
@@ -665,6 +676,7 @@ const HV_LOCALE_DATA = {
       "Dystopian": "Антиутопії"
     },
     "categories": {
+      "church_state_relations": "Церковно-державні відносини",
       "economics": "Економіка",
       "resource_management": "Управління ресурсами",
       "culture": "Культура",
@@ -1649,6 +1661,17 @@ const HV_LOCALE_DATA = {
   },
   "ru": {
     "values": {
+      "negative_secularism": "Негативный секуляризм",
+      "positive_secularism": "Позитивный секуляризм",
+      "laicism": "Лаицизм",
+      "religious_establishment": "Государственная религия",
+      "clericalism": "Клерикализм",
+      "confessionalism": "Конфессионализм",
+      "caesaropapism": "Цезаропапизм",
+      "papocaesarism": "Папоцезаризм",
+      "symphonia": "Симфония",
+      "gelasian_two_powers": "Две власти (по Геласию)",
+      "state_atheism": "Государственный атеизм",
       "social_market": "Социальный рынок",
       "rhine_capitalism": "Рейнский капитализм",
       "paternalistic_capitalism": "Патерналистский капитализм",
@@ -2313,6 +2336,7 @@ const HV_LOCALE_DATA = {
       "Dystopian": "Антиутопии"
     },
     "categories": {
+      "church_state_relations": "Церковно-государственные отношения",
       "economics": "Экономика",
       "resource_management": "Управление ресурсами",
       "culture": "Культура",
@@ -3297,6 +3321,17 @@ const HV_LOCALE_DATA = {
   },
   "de": {
     "values": {
+      "negative_secularism": "Negativer Säkularismus",
+      "positive_secularism": "Positiver Säkularismus",
+      "laicism": "Laizismus",
+      "religious_establishment": "Staatsreligion",
+      "clericalism": "Klerikalismus",
+      "confessionalism": "Konfessionalismus",
+      "caesaropapism": "Cäsaropapismus",
+      "papocaesarism": "Papocäsarismus",
+      "symphonia": "Symphonia",
+      "gelasian_two_powers": "Zwei Gewalten (gelasianisch)",
+      "state_atheism": "Staatsatheismus",
       "social_market": "Soziale Marktwirtschaft",
       "rhine_capitalism": "Rheinischer Kapitalismus",
       "paternalistic_capitalism": "Paternalistischer Kapitalismus",
@@ -3961,6 +3996,7 @@ const HV_LOCALE_DATA = {
       "Dystopian": "Dystopisch"
     },
     "categories": {
+      "church_state_relations": "Verhältnis von Kirche und Staat",
       "economics": "Wirtschaft",
       "resource_management": "Ressourcenverwaltung",
       "culture": "Kultur",
@@ -4945,6 +4981,17 @@ const HV_LOCALE_DATA = {
   },
   "es": {
     "values": {
+      "negative_secularism": "Secularismo negativo",
+      "positive_secularism": "Secularismo positivo",
+      "laicism": "Laicismo",
+      "religious_establishment": "Religión oficial",
+      "clericalism": "Clericalismo",
+      "confessionalism": "Confesionalismo",
+      "caesaropapism": "Cesaropapismo",
+      "papocaesarism": "Papocesarismo",
+      "symphonia": "Sinfonía",
+      "gelasian_two_powers": "Dos potestades (gelasiana)",
+      "state_atheism": "Ateísmo de Estado",
       "social_market": "Mercado social",
       "rhine_capitalism": "Capitalismo renano",
       "paternalistic_capitalism": "Capitalismo paternalista",
@@ -5609,6 +5656,7 @@ const HV_LOCALE_DATA = {
       "Dystopian": "Distópicas"
     },
     "categories": {
+      "church_state_relations": "Relaciones Iglesia-Estado",
       "economics": "Economía",
       "resource_management": "Gestión de recursos",
       "culture": "Cultura",
@@ -6641,6 +6689,7 @@ const HV_LOCALE_DATA = {
       "Language": "Kieli"
     },
     "categories": {
+      "church_state_relations": "Kirkon ja valtion suhteet",
       "economics": "Talous",
       "resource_management": "Resurssien hallinta",
       "culture": "Kulttuuri",
@@ -6655,6 +6704,17 @@ const HV_LOCALE_DATA = {
       "praxis_ideologies": "Praksisideologiat"
     },
     "values": {
+      "negative_secularism": "Negatiivinen sekularismi",
+      "positive_secularism": "Positiivinen sekularismi",
+      "laicism": "Laïsismi",
+      "religious_establishment": "Valtionuskonto",
+      "clericalism": "Klerikalismi",
+      "confessionalism": "Tunnustuksellisuus",
+      "caesaropapism": "Keisaripapismi",
+      "papocaesarism": "Paavinen ylin valta",
+      "symphonia": "Symfonia",
+      "gelasian_two_powers": "Kaksi valtaa (Gelasius)",
+      "state_atheism": "Valtioateismi",
       "social_market": "Sosiaalinen markkinatalous",
       "rhine_capitalism": "Reinin kapitalismi",
       "paternalistic_capitalism": "Paternalistinen kapitalismi",
@@ -7576,6 +7636,7 @@ const HV_LOCALE_DATA = {
       "Language": "Gjuha"
     },
     "categories": {
+      "church_state_relations": "Marrëdhëniet Kishë–Shtet",
       "economics": "Ekonomia",
       "resource_management": "Menaxhimi i burimeve",
       "culture": "Kultura",
@@ -7590,6 +7651,17 @@ const HV_LOCALE_DATA = {
       "praxis_ideologies": "Ideologjitë e praksisit"
     },
     "values": {
+      "negative_secularism": "Sekularizmi negativ",
+      "positive_secularism": "Sekularizmi pozitiv",
+      "laicism": "Laicizmi",
+      "religious_establishment": "Feja shtetërore",
+      "clericalism": "Klerikalizmi",
+      "confessionalism": "Konfesionalizmi",
+      "caesaropapism": "Cezaropapizmi",
+      "papocaesarism": "Papocesarizmi",
+      "symphonia": "Simfonia",
+      "gelasian_two_powers": "Dy pushtetet (Gelazi)",
+      "state_atheism": "Ateizmi shtetëror",
       "social_market": "Tregu social",
       "rhine_capitalism": "Kapitalizmi rinian",
       "paternalistic_capitalism": "Kapitalizmi paternalist",

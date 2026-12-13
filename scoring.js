@@ -386,6 +386,10 @@ const HV = (function () {
         }));
         const typicalSupport = count ? sum / count : 0.6;
         const support = pooledGuesses(labels, V, stance);
+        // Church–state positions need an explicit profile assignment.
+        const churchStateIndices = Object.keys(resultsMapping.church_state_relations || {})
+            .map(value => valueIndex[value]);
+        support.forEach(row => churchStateIndices.forEach(index => { row[index] = 0; }));
         labels.forEach((label, index) => {
             Object.entries(statedStancesOf[label]).forEach(([value, weight]) => {
                 if (weight <= 0) support[index][valueIndex[value]] = 0;

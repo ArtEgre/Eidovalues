@@ -1,4 +1,16 @@
 const valueIconExtensions = {
+    "caesaropapism": "png",
+    "clericalism": "png",
+    "confessionalism": "png",
+    "gelasian_two_powers": "png",
+    "laicism": "png",
+    "negative_secularism": "png",
+    "papocaesarism": "png",
+    "positive_secularism": "png",
+    "religious_establishment": "png",
+    "state_atheism": "png",
+    "symphonia": "png",
+
     "epicureanism": "png",
     "absurdism": "png",
     "humanism": "png",

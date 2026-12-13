@@ -66,8 +66,12 @@ const tree = JSON.parse(fs.readFileSync(path.join(root, 'questions_tree.json'), 
 const inQuiz = {};
 Object.keys(tree).forEach(cat => tree[cat].forEach(node => { if (!node.options) inQuiz[node.id] = true; }));
 const quizDead = Object.keys(inQuiz).filter(value => !used[value]);
-// The donor includes Slavery System as a questionnaire endpoint without assigning it to a profile.
-const unprofiled = quizDead.filter(value => value !== 'slavery_system');
+// These values are reachable even where the catalog has no documented profile stance.
+const unprofiledValues = new Set([
+    'slavery_system', 'negative_secularism', 'positive_secularism', 'religious_establishment',
+    'caesaropapism', 'papocaesarism', 'symphonia', 'gelasian_two_powers'
+]);
+const unprofiled = quizDead.filter(value => !unprofiledValues.has(value));
 check(unprofiled.length === 0, 'every other quiz value is held by an ideology' + (unprofiled.length ? ': ' + unprofiled.join(', ') : ''));
 const unusedElsewhere = Object.keys(categoryOf).filter(value => !used[value] && !inQuiz[value]);
 if (unusedElsewhere.length) warnings.push(unusedElsewhere.length + ' values are held by no ideology and are not in the quiz: ' + unusedElsewhere.join(', '));
