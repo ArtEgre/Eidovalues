@@ -4,7 +4,15 @@ const HVLocale = (() => {
     let lang='en';
     try { const saved=localStorage.getItem('hv_lang') || localStorage.getItem('nv_lang'); if (Object.hasOwn(languages,saved)) lang=saved; } catch(e) {}
     const data=typeof HV_LOCALE_DATA!=='undefined' ? HV_LOCALE_DATA[lang] || {} : {};
-    const t = text => typeof text==='string' ? data.ui?.[text] || text : text;
+    const stanceLabels = {
+        uk: {"Leans Opposite": "Скоріше протилежне", "Neutral/Ambivalent": "Нейтральне/неоднозначне", "Leans Match": "Скоріше відповідає", "Matches": "Відповідає"},
+        ru: {"Leans Opposite": "Скорее противоположно", "Neutral/Ambivalent": "Нейтрально/двояко", "Leans Match": "Скорее совпадает", "Matches": "Совпадает"},
+        de: {"Leans Opposite": "Eher gegensätzlich", "Neutral/Ambivalent": "Neutral/ambivalent", "Leans Match": "Eher passend", "Matches": "Passt"},
+        es: {"Leans Opposite": "Más bien opuesto", "Neutral/Ambivalent": "Neutral/ambivalente", "Leans Match": "Más bien afín", "Matches": "Coincide"},
+        fi: {"Leans Opposite": "Jokseenkin vastakkainen", "Neutral/Ambivalent": "Neutraali/ristiriitainen", "Leans Match": "Jokseenkin sopiva", "Matches": "Sopii"},
+        sq: {"Leans Opposite": "Anon nga e kundërta", "Neutral/Ambivalent": "Neutral/ambivalent", "Leans Match": "Anon nga përputhja", "Matches": "Përputhet"}
+    };
+    const t = text => typeof text==='string' ? data.ui?.[text] || stanceLabels[lang]?.[text] || text : text;
     const value=(category,id,fallback)=>data.values?.[id] || fallback || id;
     const category=(id,fallback)=>data.categories?.[id] || fallback || id;
     const ideology=name=>data.ideologies?.[name] || name;

@@ -105,6 +105,21 @@ const HV = (function () {
         return best ? best.value : null;
     }
 
+    const STANCE_CHOICES = [
+        [-1, 'Opposite'],
+        [-0.5, 'Leans Opposite'],
+        [0, 'Neutral/Ambivalent'],
+        [0.5, 'Leans Match'],
+        [1, 'Matches']
+    ];
+
+    // Map legacy answers and profile weights to the nearest choice, with ties away from neutral.
+    function stanceLabel(score) {
+        const magnitude = Math.abs(score);
+        const steps = magnitude >= 0.75 ? 2 : magnitude >= 0.25 ? 1 : 0;
+        return STANCE_CHOICES[2 + Math.sign(score) * steps][1];
+    }
+
     // An agreement or a score as text: +0.60, 0.00, \u22120.40
     function signed(number) {
         const rounded = Math.round(number * 100) / 100;
@@ -478,6 +493,6 @@ const HV = (function () {
 
     return {
         categoryOf, cleanAnswers, getMode, setMode, loadAnswers, saveAnswers, primaryOf, signed, percent, stancesByCategory, valueOrder, nameOf, CLOSEST_COUNT, rankIdeologies, closestIdeologies,
-        guessedValues, valueScore, ringColor
+        guessedValues, valueScore, ringColor, STANCE_CHOICES, stanceLabel
     };
 })();

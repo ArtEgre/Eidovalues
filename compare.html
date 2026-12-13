@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="locale-data.js?v=guided-quiz-1"></script>
-    <script src="locale.js?v=guided-quiz-1"></script>
+    <script src="locale.js?v=stance-labels-1"></script>
     <script src="theme.js?v=support-only-1"></script>
     <script src="linebreak.js"></script>
 </head>
@@ -72,9 +72,9 @@
     <script src="value-icons.js?v=nbv-content-1"></script>
     <script src="data.js?v=eidovalues-1"></script>
     <script src="ideology_matrix.js?v=eidovalues-1"></script>
-    <script src="scoring.js?v=category-aware-1"></script>
+    <script src="scoring.js?v=stance-labels-1"></script>
     <script src="share.js"></script>
-    <script src="insights.js?v=category-aware-1"></script>
+    <script src="insights.js?v=stance-labels-1"></script>
     <script>
         const byId = id => document.getElementById(id);
         const el = HVInsights.el;
@@ -261,11 +261,11 @@
                 details.append(summary);
 
                 const body = el('div', 'compare-cat-body');
-                const both = r => `${nameA} ${HV.signed(r.a)}, ${nameB} ${HV.signed(r.b)}`;
+                const both = r => `${nameA} ${HVLocale.t(HV.stanceLabel(r.a))}, ${nameB} ${HVLocale.t(HV.stanceLabel(r.b))}`;
                 if (agree.length) body.append(HVInsights.chipGroup('Agree', agree, both, '', 6));
                 if (differ.length) body.append(HVInsights.chipGroup('Differ', differ, both, '', 6));
-                if (onlyA.length) body.append(HVInsights.chipGroup(`Only ${nameA}`, onlyA, r => `${nameA} ${HV.signed(r.a)}`, '', 6));
-                if (onlyB.length) body.append(HVInsights.chipGroup(`Only ${nameB}`, onlyB, r => `${nameB} ${HV.signed(r.b)}`, '', 6));
+                if (onlyA.length) body.append(HVInsights.chipGroup(`Only ${nameA}`, onlyA, r => `${nameA} ${HVLocale.t(HV.stanceLabel(r.a))}`, '', 6));
+                if (onlyB.length) body.append(HVInsights.chipGroup(`Only ${nameB}`, onlyB, r => `${nameB} ${HVLocale.t(HV.stanceLabel(r.b))}`, '', 6));
                 details.append(body);
                 byCategory.append(details);
             });
@@ -365,7 +365,7 @@
             const average = rows.length ? rows.reduce((sum, r) => sum + r.score, 0) / rows.length : 0;
             const ranked = HV.rankIdeologies(A);
             const place = ranked.findIndex(r => r.label === label);
-            const noteFor = r => `${nameA} ${HV.signed(r.agree)}, ${label} ${HV.signed(r.stance)}${r.basis === 'E' ? ' (estimated)' : ''}, ${r.strength} ${r.kind === 'align' ? 'alignment' : r.kind === 'conflict' ? 'conflict' : 'neutral'}`;
+            const noteFor = r => `${nameA}: ${HVLocale.t(HV.stanceLabel(r.agree))}, ${label}: ${r.basis === 'N' ? HVLocale.t('Unassigned') : HVLocale.t(HV.stanceLabel(r.stance))}${r.basis === 'E' ? ' (estimated)' : ''}, ${r.strength} ${r.kind === 'align' ? 'alignment' : r.kind === 'conflict' ? 'conflict' : 'neutral'}`;
 
             // ---- overall
             const overall = section(`${nameA} and ${label}`);
@@ -375,8 +375,8 @@
             s1.append(el('div', 'compare-score-number', place >= 0 ? HV.percent(ranked[place].probability) : 'n/a'),
                 el('div', 'compare-score-label', place >= 0 ? `Probability that ${label} is the best match for ${nameA}: rank ${place + 1} of ${ranked.length}.` : 'No ranking is possible without answers.'));
             const s2 = el('div', 'compare-score');
-            s2.append(el('div', 'compare-score-number', rows.length ? HV.signed(average) : 'None'),
-                el('div', 'compare-score-label', rows.length ? `Average fit over the ${rows.length} value${rows.length === 1 ? '' : 's'} answered (+1.00 full alignment, −1.00 full conflict).` : 'No values answered yet, so there is nothing to compare value by value.'));
+            s2.append(el('div', 'compare-score-number', rows.length ? HVLocale.t(HV.stanceLabel(average)) : 'None'),
+                el('div', 'compare-score-label', rows.length ? `Average fit over the ${rows.length} value${rows.length === 1 ? '' : 's'} answered.` : 'No values answered yet, so there is nothing to compare value by value.'));
             scores.append(s1, s2);
             overall.append(scores);
             if (rows.length) {
@@ -408,7 +408,7 @@
                     summary.append(el('span', 'compare-cat-name', categoryTitles[cat] || cat));
                     const bar = el('div', 'compare-bar');
                     bar.setAttribute('role', 'img');
-                    bar.setAttribute('aria-label', mean === null ? 'No value answered' : `Average fit ${HV.signed(mean)}`);
+                    bar.setAttribute('aria-label', mean === null ? 'No value answered' : `Average fit ${HVLocale.t(HV.stanceLabel(mean))}`);
                     const fill = el('span');
                     fill.style.width = mean === null ? '0%' : percent((mean + 1) / 2);
                     bar.append(fill);
@@ -418,7 +418,7 @@
                     if (a.length) body.append(HVInsights.chipGroup('Align', a, noteFor, '', 6));
                     if (c.length) body.append(HVInsights.chipGroup('Conflict', c, noteFor, '', 6));
                     if (n.length) body.append(HVInsights.chipGroup('Neutral', n, noteFor, '', 6));
-                    if (notAnswered.length) body.append(HVInsights.chipGroup(`Stated by ${label}, not answered`, notAnswered, r => `${label} ${HV.signed(r.stance)}`, '', 6));
+                    if (notAnswered.length) body.append(HVInsights.chipGroup(`Stated by ${label}, not answered`, notAnswered, r => `${label} ${HVLocale.t(HV.stanceLabel(r.stance))}`, '', 6));
                     details.append(body);
                     byCategory.append(details);
                 });

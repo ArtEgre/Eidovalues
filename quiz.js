@@ -138,10 +138,10 @@ function renderRating(value) {
   valueIcon.src = getValueIconPath(category, value);
   valueIcon.hidden = false;
   savedRating.hidden = !previous;
-  if (previous) savedRating.textContent = HVLocale.t('Saved rating') + ' ' + HV.signed(previous.agree);
+  if (previous) savedRating.textContent = HVLocale.t('Saved rating') + ' ' + HVLocale.t(HV.stanceLabel(previous.agree));
 
   buttons.className = 'quiz-rating';
-  for (const [label, rating] of [['Match', 1], ['Neutral', 0], ['Opposite', -1]]) {
+  for (const [rating, label] of HV.STANCE_CHOICES) {
     buttons.append(makeButton(label, () => saveValue(value, rating), 'quiz-rate'));
   }
   buttons.append(makeButton(previous ? 'Keep saved rating' : 'Skip', advance, 'quiz-skip-value'));

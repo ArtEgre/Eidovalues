@@ -125,18 +125,18 @@ async function run(){
   });
   await page.locator('#cat-territorial_organization a').filter({has:page.locator('img[src="icons/territorial_organization/regionalism.svg?v=nbv-content-1"]')}).click();
   const rating = page.getByRole('group', {name:'How much does this value match you?'});
-  await rating.getByText('Saved rating +0.70').waitFor();
+  await rating.getByText('Saved rating Leans Match').waitFor();
   const savedRating = () => page.evaluate(() => HV.loadAnswers().territorial_organization[0].agree);
   assert.strictEqual(await savedRating(), 0.7);
   assert.strictEqual(await rating.locator(':checked').count(), 0);
-  await rating.getByRole('radio', {name:'Opposite'}).check();
+  await rating.getByRole('radio', {name:'Opposite',exact:true}).check();
   assert.strictEqual(await savedRating(), -1);
-  await rating.getByRole('radio', {name:'Opposite'}).press('ArrowRight');
-  assert.strictEqual(await savedRating(), 0);
-  assert(await rating.getByRole('radio', {name:'Neutral'}).isChecked());
+  await rating.getByRole('radio', {name:'Opposite',exact:true}).press('ArrowRight');
+  assert.strictEqual(await savedRating(), -0.5);
+  assert(await rating.getByRole('radio', {name:'Leans Opposite',exact:true}).isChecked());
   await page.reload();
-  assert(await rating.getByRole('radio', {name:'Neutral'}).isChecked());
-  await rating.getByRole('radio', {name:'Match'}).check();
+  assert(await rating.getByRole('radio', {name:'Leans Opposite',exact:true}).isChecked());
+  await rating.getByRole('radio', {name:'Matches',exact:true}).check();
   assert.strictEqual(await savedRating(), 1);
   assert(!(await rating.getByText('Saved rating').isVisible()));
   await visit(page,'description.html?id=Legionarism&type=ideology');
@@ -148,6 +148,9 @@ async function run(){
   await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),320);
   const central=page.locator('a[data-basis="N"]').filter({has:page.locator('img[src="icons/territorial_organization/centralism.svg?v=nbv-content-1"]')});
   assert.strictEqual(await central.count(),1);
+  assert.strictEqual(await central.locator('.hv-basis').innerText(),'Unassigned');
+  assert.strictEqual(await central.locator('.result-agree').innerText(),'');
+  assert.match(await page.locator('a[data-basis="S"] .result-agree').first().innerText(),/^(Matches|Leans Match|Neutral\/Ambivalent)$/);
   await visit(page,'results.html?mode=custom');
   const shared=await page.evaluate(()=>HVShare.link('shared.html',HV.loadAnswers()));await page.goto(shared,{waitUntil:'domcontentloaded'});await page.locator('.classic-tools').waitFor();
   for(const file of ['compare.html#m=i','tensions.html','axes.html','values.html','ideologies.html','licpage.html','changelog.html'])await visit(page,file);
@@ -163,17 +166,21 @@ async function run(){
   await page.getByText('Use sales taxes or import tariffs',{exact:true}).click();
   await page.getByRole('heading',{name:'What role should sales taxes and tariffs play?',exact:true}).waitFor();
   await page.getByText('Protect domestic industries and producers through tariffs, import restrictions, subsidies and other trade barriers',{exact:true}).click();
-  await page.getByRole('button',{name:'Match',exact:true}).click();
+  for (const name of ['Opposite', 'Leans Opposite', 'Neutral/Ambivalent', 'Leans Match', 'Matches']) {
+    await page.getByRole('button',{name,exact:true}).waitFor();
+  }
+  await page.getByRole('button',{name:'Leans Match',exact:true}).click();
   await page.waitForURL(/results\.html/);assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().resource_management[0].value),'protectionism');
+  assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().resource_management[0].agree),0.5);
   await visit(page,'quiz.html?cat=resource_management&mode=quiz');
   await page.getByText('Taxing or sharing wealth and public assets more directly',{exact:true}).click();
   await page.getByText('An annual tax on large accumulated wealth',{exact:true}).click();
-  await page.getByRole('button',{name:'Neutral',exact:true}).click();
+  await page.getByRole('button',{name:'Neutral/Ambivalent',exact:true}).click();
   await page.waitForURL(/results\.html/);
   assert(await page.evaluate(()=>HV.loadAnswers().resource_management.some(item=>item.value==='wealth_tax'&&item.agree===0)));
   await page.getByLabel('Edit rating for Wealth Tax').click();
   const inline = page.locator('.result-rating-card').filter({has:page.getByLabel('Edit rating for Wealth Tax')});
-  await inline.getByRole('radio',{name:'Match'}).check();
+  await inline.getByRole('radio',{name:'Matches',exact:true}).check();
   assert(await page.evaluate(()=>HV.loadAnswers().resource_management.some(item=>item.value==='wealth_tax'&&item.agree===1)));
   await page.getByRole('heading',{name:/Shared support/}).waitFor();
   await page.getByText(/The profile lists \d+ stated positions across \d+ categories/).waitFor();
@@ -194,7 +201,7 @@ async function run(){
   await visit(page,'description.html?id=regionalism&cat=territorial_organization&edit=1&mode=custom');
   const dimensions = await page.getByRole('radio').evaluateAll(options =>
     options.map(option => ({ width: option.offsetWidth, height: option.offsetHeight })));
-  assert(dimensions.length === 3 && dimensions.every(({ width, height }) => width >= 44 && height >= 44));
+  assert(dimensions.length === 5 && dimensions.every(({ width, height }) => width >= 44 && height >= 44));
   for(const file of ['index.html','results.html?mode=custom','values.html','compare.html#m=i','axes.html','description.html?id=Legionarism&type=ideology']){
     await visit(page,file);
     const geometry=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,header:[...document.querySelectorAll('.classic-tools .hv-search,.hv-language-control,.theme-toggle-corner')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.right]})}));
