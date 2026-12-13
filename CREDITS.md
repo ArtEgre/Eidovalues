@@ -225,8 +225,12 @@ Existing relocated value icons retain their original artwork and credit. The tem
 
 ## 5.2.0 constitutional values
 
-The seven new values have no artwork yet. Existing icons relocated to State Theory and Constitutional Values retain their original artwork and credit.
+Existing icons relocated to State Theory and Constitutional Values retain their original artwork and credit.
 
 ## 5.3.0 justice categories
 
-New justice values use text-only Image W.I.P. placeholders; moved values retain existing artwork and credits.
+Moved values retain their original artwork and credit.
+
+## Completed value badges
+
+Thirty-six value icons were generated for Eidovalues and cropped to fill the standard circular rating rings. Their entries are marked as AI-generated in the value catalog.
