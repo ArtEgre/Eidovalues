@@ -81,7 +81,9 @@ async function run(){
   assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().praxis_ideologies),undefined);
   await visit(page,'index.html');
   assert.strictEqual(await page.locator('#hv-language option').count(),7,'Main quiz language options changed');
-  await page.locator('.classic-advanced summary').click();
+  assert.strictEqual(await page.locator('.classic-advanced').count(),0);
+  assert.deepStrictEqual((await page.locator('.classic-home-menu button').allTextContents()).slice(0,2),
+    ['Start','Custom results']);
   assert.strictEqual(await page.getByRole('button',{name:'Classic multilingual version',exact:true}).count(),0);
   await page.locator('.hv-search').click();
   await page.locator('.hv-palette-input').fill('classic multilingual');
@@ -105,7 +107,8 @@ async function run(){
   await page.locator('.hv-search').click();await page.locator('.hv-palette-input').fill('Legionarism');
   await page.locator('.hv-palette-list').getByText('Legionarism',{exact:true}).waitFor();
   await page.keyboard.press('Escape');
-  await visit(page,'Instruction.html?mode=custom');
+  await page.getByRole('button',{name:'Custom results',exact:true}).click();
+  await page.waitForURL(/Instruction\.html\?mode=custom/);
   await page.getByRole('button',{name:'Continue',exact:true}).click();
   await page.waitForURL(/results\.html\?mode=custom/);
   await page.locator('#cat-territorial_organization a').last().click();await page.waitForURL(/pick\.html/);
@@ -208,7 +211,6 @@ async function run(){
     assert(geometry.scroll<=geometry.width+3,file+' has horizontal overflow '+JSON.stringify(geometry));
     assert(geometry.header.every(([l,r])=>l>=-1&&r<=geometry.width+1),file+' toolbar overflows '+JSON.stringify(geometry));
   }
-  await visit(page,'index.html');await page.locator('.classic-advanced summary').click();await page.getByRole('button',{name:'Custom axes',exact:true}).waitFor({state:'visible'});
   assert.deepStrictEqual(errors,[],'Browser errors or broken local assets');
   console.log('Chromium: navigation, custom editor, saved profiles, independent tabs, stance filters, share links, languages and mobile widths passed.');
   await context.close();
