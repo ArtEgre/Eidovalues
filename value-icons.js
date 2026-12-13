@@ -73,7 +73,8 @@ const valueIconExtensions = {
 
 function getValueIconPath(category, id) {
     const extension = Object.hasOwn(valueIconExtensions, id) ? valueIconExtensions[id] : "svg";
-    const revision = category === "church_state_relations" ? "church-state-2" : "nbv-content-1";
+    let revision = category === "church_state_relations" ? "church-state-2" : "nbv-content-1";
+    if (id === "leviathan_statism" || id === "moral_statism") revision = "state-theory-2";
     return `icons/${category}/${id}.${extension}?v=${revision}`;
 }
 
