@@ -10,6 +10,6 @@ for(const code of ['uk','ru','de','es']){
 }
 for(const code of ['uk','ru','de','es','fi','sq']){
  const lang=ctx.HV_LOCALE_DATA[code];
- for(const cat of ['state_theory','societal_values']){assert(lang.categories[cat]);for(const id of Object.keys(ctx.resultsMapping[cat]))assert(lang.values[id],code+' '+id);}
+ for(const cat of ['state_theory','governance_principles']){assert(lang.categories[cat]);for(const id of Object.keys(ctx.resultsMapping[cat]))assert(lang.values[id],code+' '+id);}
 }
 console.log('Display language coverage, stable IDs and JSON export parity passed.');

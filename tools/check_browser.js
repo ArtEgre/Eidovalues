@@ -44,10 +44,10 @@ async function run(){
   await page.waitForFunction(src => [...document.images].some(img =>
     img.getAttribute('src') === src && img.complete && img.naturalWidth > 0), raster);
   await visit(page,'values.html');
-  for (const heading of ['Philosophical Values', 'Ethical Values', 'Praxis Ideologies', 'State Theory', 'Societal Values', 'Church–State Relations']) {
+  for (const heading of ['Philosophical Values', 'Ethical Values', 'Praxis Ideologies', 'State Theory', 'Governance Principles', 'Church–State Relations']) {
     await page.getByRole('heading', { name: heading, exact: true }).waitFor();
   }
-  for (const category of ['philosophy', 'ethical_values', 'praxis_ideologies', 'state_theory', 'societal_values', 'church_state_relations']) {
+  for (const category of ['philosophy', 'ethical_values', 'praxis_ideologies', 'state_theory', 'governance_principles', 'church_state_relations']) {
     await visit(page,'quiz.html?cat='+category+'&mode=quiz');
     for (let step=0; step<8 && page.url().includes('quiz.html'); step++) {
       await page.locator('#buttons .answer-card, #buttons .quiz-rate').first().click();
@@ -56,7 +56,7 @@ async function run(){
     assert(await page.evaluate(cat => HV.loadAnswers().hasOwnProperty(cat), category));
   }
   await visit(page,'description.html?id=meritocracy&cat=authority');
-  assert.match(await page.locator('#ideology-icon').getAttribute('src'),/icons\/societal_values\/meritocracy\.svg/);
+  assert.match(await page.locator('#ideology-icon').getAttribute('src'),/icons\/governance_principles\/meritocracy\.svg/);
   await visit(page,'description.html?id=organic_statism&cat=authority');
   assert.match(await page.locator('#ideology-icon').getAttribute('src'),/icons\/state_theory\/organic_statism\.svg/);
   await visit(page,'description.html?id=theocracy&cat=authority');

@@ -33,7 +33,9 @@ for(const id of Object.keys(a.resultsMapping.church_state_relations)){
 assert.strictEqual(matrix.ideologies.Hoxhaism.b[matrix.values.indexOf('state_atheism')],'S');
 const revised=a.HV.cleanAnswers({authority:[{value:'ethical_statism',agree:0.67},{value:'organic_statism',agree:1},{value:'minarchism',agree:-0.33},{value:'anarchism',agree:-1},{value:'polycentrism',agree:0},{value:'meritocracy',agree:0.33},{value:'constitutional',agree:1}],nation:[{value:'individualism',agree:0},{value:'communitarianism',agree:0.67}],ethical_values:[{value:'collectivism',agree:-0.67}]});
 assert.strictEqual(revised.state_theory.length,5);
-assert.strictEqual(revised.societal_values.length,1);
+assert.strictEqual(revised.governance_principles.length,1);
+for(const id of ["meritocracy","syndicracy","technocracy","scientocracy","noocracy","epistocracy","aristocracy","stratocracy","oligarchy","kratocracy","kritarchy","demarchy"]) assert.strictEqual(a.HV.categoryOf[id],'governance_principles');
+assert.strictEqual(a.HV.cleanAnswers({societal_values:[{value:'meritocracy',agree:0.67}],authority:[{value:'technocracy',agree:-0.33}]}).governance_principles.length,2);
 assert.strictEqual(revised.authority.length,1);
 assert.strictEqual(revised.ethical_values.find(x=>x.value==='collectivism').agree,-0.67);
 assert.strictEqual(revised.state_theory.find(x=>x.value==='polycentrism').agree,0);

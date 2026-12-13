@@ -1,11 +1,10 @@
-# State Theory and Societal Values (5.1.1)
+# State Theory and Governance Principles (5.1.2)
 
-The revision is strictly a reclassification of the existing catalog. No new values are introduced.
+This revision reclassifies existing values only. Governance Principles replaces Societal Values and covers qualifications for political power and functional representation.
 
+- Governance Principles: Meritocracy, Syndicracy, Technocracy, Scientocracy, Noocracy, Epistocracy, Aristocracy, Stratocracy, Oligarchy, Kratocracy, Kritarchy, Demarchy.
 - State Theory: Ethical Statism, Organic Statism, Minarchism, Anarchism, Polycentrism.
-- Societal Values: Meritocracy.
-- Authority: remaining original government forms and selection mechanisms.
-- Nation: Individualism and Communitarianism restored to their original positions.
-- Ethical Values: Collectivism restored to its original position.
+- Authority: remaining 22 original governmental systems.
+- Nation and Ethical Values remain unchanged from 5.1.1.
 
-All 331 original value IDs remain intact. The 15 temporary 5.1.0 additions are removed from the active catalog, question trees, localized text, score matrix and icons. Ratings and share codes for surviving IDs remain compatible; removed IDs are ignored by the existing migration logic.
+All 331 original value IDs and 412 ideologies are preserved. Saved ratings and share links continue to resolve by value ID. Old icon paths are retained for compatibility. The quiz, language dictionaries and scoring matrix reflect the revised categories.

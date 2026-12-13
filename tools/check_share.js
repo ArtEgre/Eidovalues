@@ -55,7 +55,7 @@ check(collisions.length === 0, `no two of the ${valueIds.length} values share a 
 
 // Version-1 share code written with the pre-5.1 category layout; value IDs and ratings must survive.
 const oldTaxonomy=HVShare.decode('AThrJ6dyCOTIXPv-Q9m_7QAvrXxkQ7xthdQ1i8j1FaVk9Utrp-rGmSE');
-check(oldTaxonomy&&oldTaxonomy.state_theory.length===5&&oldTaxonomy.societal_values.length===1&&oldTaxonomy.nation.length===2&&oldTaxonomy.authority.length===1&&oldTaxonomy.ethical_values.find(x=>x.value==='collectivism').agree===-0.67&&oldTaxonomy.state_theory.find(x=>x.value==='polycentrism').agree===0,'legacy share links migrate into the new categories without losing signed ratings');
+check(oldTaxonomy&&oldTaxonomy.state_theory.length===5&&oldTaxonomy.governance_principles.length===1&&oldTaxonomy.nation.length===2&&oldTaxonomy.authority.length===1&&oldTaxonomy.ethical_values.find(x=>x.value==='collectivism').agree===-0.67&&oldTaxonomy.state_theory.find(x=>x.value==='polycentrism').agree===0,'legacy share links migrate into the new categories without losing signed ratings');
 let roundTripOk = true;
 for (let i = 0; i < 200; i++) {
     const answers = randomAnswers(1 + Math.floor(random() * 60));

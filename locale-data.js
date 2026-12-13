@@ -690,7 +690,7 @@ const HV_LOCALE_DATA = {
       "ethical_values": "Етичні цінності",
       "praxis_ideologies": "Ідеології праксису",
       "state_theory": "Теорія держави",
-      "societal_values": "Суспільні цінності"
+      "governance_principles": "Принципи врядування"
     },
     "descriptions": {
       "social_market": "Економічна система, яка балансує приватне підприємництво та вільну ринкову конкуренцію з конституційними гарантіями соціальної справедливості, обов'язковим загальним страхуванням солідарності та суворим антимонопольним контролем.",
@@ -1537,7 +1537,15 @@ const HV_LOCALE_DATA = {
       "How should political authority be organized?": "Як має бути організована політична влада?",
       "Other selection and participation mechanisms": "Інші механізми відбору та участі",
       "A symbolic, non-ruling monarch in a stateless society": "Символічний монарх без владних повноважень у бездержавному суспільстві",
-      "The state as an ethical or organic community": "Держава як етична або органічна спільнота"
+      "The state as an ethical or organic community": "Держава як етична або органічна спільнота",
+      "What should be the basis of political power and representation?": "Що має бути основою політичної влади та представництва?",
+      "Competence, knowledge and expertise": "Компетентність, знання та фаховість",
+      "Rank, wealth, military authority or strength": "Ранг, багатство, військова влада або сила",
+      "Occupational representation, courts or random selection": "Професійне представництво, суди або жеребкування",
+      "What kind of competence should qualify people to govern?": "Яка компетентність має давати право керувати?",
+      "What kind of status or power should qualify people to govern?": "Який статус або влада мають давати право керувати?",
+      "How should governing responsibilities be allocated?": "Як слід розподіляти управлінські обов'язки?",
+      "Other forms of monarchy and democratic participation": "Інші форми монархії та демократичної участі"
     },
     "ui": {
       "Contact & Feedback": "Контакти та зворотний зв’язок",
@@ -2367,7 +2375,7 @@ const HV_LOCALE_DATA = {
       "ethical_values": "Этические ценности",
       "praxis_ideologies": "Идеологии праксиса",
       "state_theory": "Теория государства",
-      "societal_values": "Общественные ценности"
+      "governance_principles": "Принципы управления"
     },
     "descriptions": {
       "social_market": "Экономическая система, которая балансирует частное предпринимательство и свободную рыночную конкуренцию с конституционными гарантиями социальной справедливости, обязательным всеобщим страхованием солидарности и строгим антимонопольным контролем.",
@@ -3214,7 +3222,15 @@ const HV_LOCALE_DATA = {
       "How should political authority be organized?": "Как должна быть организована политическая власть?",
       "Other selection and participation mechanisms": "Другие механизмы отбора и участия",
       "A symbolic, non-ruling monarch in a stateless society": "Символический монарх без властных полномочий в безгосударственном обществе",
-      "The state as an ethical or organic community": "Государство как этическое или органическое сообщество"
+      "The state as an ethical or organic community": "Государство как этическое или органическое сообщество",
+      "What should be the basis of political power and representation?": "Что должно быть основой политической власти и представительства?",
+      "Competence, knowledge and expertise": "Компетентность, знания и профессионализм",
+      "Rank, wealth, military authority or strength": "Ранг, богатство, военная власть или сила",
+      "Occupational representation, courts or random selection": "Профессиональное представительство, суды или жеребьёвка",
+      "What kind of competence should qualify people to govern?": "Какая компетентность должна давать право управлять?",
+      "What kind of status or power should qualify people to govern?": "Какой статус или власть должны давать право управлять?",
+      "How should governing responsibilities be allocated?": "Как следует распределять управленческие обязанности?",
+      "Other forms of monarchy and democratic participation": "Другие формы монархии и демократического участия"
     },
     "ui": {
       "Contact & Feedback": "Контакты и обратная связь",
@@ -4044,7 +4060,7 @@ const HV_LOCALE_DATA = {
       "ethical_values": "Ethische Werte",
       "praxis_ideologies": "Praxisideologien",
       "state_theory": "Staatstheorie",
-      "societal_values": "Gesellschaftliche Werte"
+      "governance_principles": "Regierungsprinzipien"
     },
     "descriptions": {
       "social_market": "Ein Wirtschaftsrahmen, der Privatinitiative und freien Wettbewerb mit verfassungsmäßigen Garantien sozialer Gerechtigkeit, universeller Solidarversicherung und strenger Kartellaufsicht verbindet.",
@@ -4891,7 +4907,15 @@ const HV_LOCALE_DATA = {
       "How should political authority be organized?": "Wie soll politische Herrschaft organisiert sein?",
       "Other selection and participation mechanisms": "Andere Auswahl- und Beteiligungsmechanismen",
       "A symbolic, non-ruling monarch in a stateless society": "Ein symbolischer, nicht herrschender Monarch in einer staatenlosen Gesellschaft",
-      "The state as an ethical or organic community": "Der Staat als ethische oder organische Gemeinschaft"
+      "The state as an ethical or organic community": "Der Staat als ethische oder organische Gemeinschaft",
+      "What should be the basis of political power and representation?": "Was soll die Grundlage politischer Macht und Repräsentation sein?",
+      "Competence, knowledge and expertise": "Kompetenz, Wissen und Fachkenntnisse",
+      "Rank, wealth, military authority or strength": "Rang, Reichtum, militärische Autorität oder Stärke",
+      "Occupational representation, courts or random selection": "Berufsvertretung, Gerichte oder Losverfahren",
+      "What kind of competence should qualify people to govern?": "Welche Kompetenz soll zur Regierung befähigen?",
+      "What kind of status or power should qualify people to govern?": "Welcher Status oder welche Macht soll zur Regierung berechtigen?",
+      "How should governing responsibilities be allocated?": "Wie sollen Regierungsaufgaben verteilt werden?",
+      "Other forms of monarchy and democratic participation": "Weitere Formen der Monarchie und demokratischen Beteiligung"
     },
     "ui": {
       "Contact & Feedback": "Kontakt & Feedback",
@@ -5721,7 +5745,7 @@ const HV_LOCALE_DATA = {
       "ethical_values": "Valores éticos",
       "praxis_ideologies": "Ideologías de la praxis",
       "state_theory": "Teoría del Estado",
-      "societal_values": "Valores sociales"
+      "governance_principles": "Principios de gobernanza"
     },
     "descriptions": {
       "social_market": "Un marco económico que equilibra la empresa privada y la competencia de libre mercado con garantías constitucionales de equidad social, seguros solidarios universales obligatorios y una estricta supervisión antimonopolio.",
@@ -6568,7 +6592,15 @@ const HV_LOCALE_DATA = {
       "How should political authority be organized?": "¿Cómo debe organizarse la autoridad política?",
       "Other selection and participation mechanisms": "Otros mecanismos de selección y participación",
       "A symbolic, non-ruling monarch in a stateless society": "Un monarca simbólico sin poder de gobierno en una sociedad sin Estado",
-      "The state as an ethical or organic community": "El Estado como comunidad ética u orgánica"
+      "The state as an ethical or organic community": "El Estado como comunidad ética u orgánica",
+      "What should be the basis of political power and representation?": "¿Cuál debe ser la base del poder político y la representación?",
+      "Competence, knowledge and expertise": "Competencia, conocimiento y experiencia",
+      "Rank, wealth, military authority or strength": "Rango, riqueza, autoridad militar o fuerza",
+      "Occupational representation, courts or random selection": "Representación profesional, tribunales o sorteo",
+      "What kind of competence should qualify people to govern?": "¿Qué tipo de competencia debe habilitar para gobernar?",
+      "What kind of status or power should qualify people to govern?": "¿Qué tipo de estatus o poder debe habilitar para gobernar?",
+      "How should governing responsibilities be allocated?": "¿Cómo deben asignarse las responsabilidades de gobierno?",
+      "Other forms of monarchy and democratic participation": "Otras formas de monarquía y participación democrática"
     },
     "ui": {
       "Contact & Feedback": "Contacto y comentarios",
@@ -6771,7 +6803,7 @@ const HV_LOCALE_DATA = {
       "ethical_values": "Eettiset arvot",
       "praxis_ideologies": "Praksisideologiat",
       "state_theory": "Valtioteoria",
-      "societal_values": "Yhteiskunnalliset arvot"
+      "governance_principles": "Hallinnon periaatteet"
     },
     "values": {
       "negative_secularism": "Negatiivinen sekularismi",
@@ -7669,7 +7701,24 @@ const HV_LOCALE_DATA = {
       "How should political authority be organized?": "Miten poliittinen valta tulee järjestää?",
       "Other selection and participation mechanisms": "Muut valinta- ja osallistumismekanismit",
       "A symbolic, non-ruling monarch in a stateless society": "Symbolinen, hallitsematon monarkki valtiottomassa yhteiskunnassa",
-      "The state as an ethical or organic community": "Valtio eettisenä tai orgaanisena yhteisönä"
+      "The state as an ethical or organic community": "Valtio eettisenä tai orgaanisena yhteisönä",
+      "What should be the basis of political power and representation?": "Mihin poliittisen vallan ja edustuksen tulee perustua?",
+      "Competence, knowledge and expertise": "Pätevyys, tieto ja asiantuntemus",
+      "Rank, wealth, military authority or strength": "Asema, varallisuus, sotilasvalta tai voima",
+      "Occupational representation, courts or random selection": "Ammattiryhmien edustus, tuomioistuimet tai arvonta",
+      "What kind of competence should qualify people to govern?": "Millaisen pätevyyden tulee oikeuttaa hallitsemaan?",
+      "What kind of status or power should qualify people to govern?": "Millaisen aseman tai vallan tulee oikeuttaa hallitsemaan?",
+      "How should governing responsibilities be allocated?": "Miten hallintovastuut tulee jakaa?",
+      "Other forms of monarchy and democratic participation": "Muut monarkian ja demokraattisen osallistumisen muodot",
+      "Proven talent, personal achievement, and tested intellectual ability": "Meritokratia",
+      "Representation is organized through trade unions, guilds, and occupational syndicates": "Syndikratia",
+      "Scientific expertise, engineering skill, and data-driven management": "Teknokratia",
+      "Those with the most knowledge and competence should have more say": "Epistocracy",
+      "Inherited noble lineage and long-term stewardship of society": "Aristokratia",
+      "High military command, martial discipline, and strategic leadership": "Stratokratia",
+      "Concentrated wealth, corporate ownership, and entrenched economic influence": "Oligarkia",
+      "Independent judges and courts should rule through law": "Kritarchy",
+      "Lawmakers and councils are chosen by random civic lottery (sortition) from ordinary citizens": "Demarkia"
     }
   },
   "sq": {
@@ -7736,7 +7785,7 @@ const HV_LOCALE_DATA = {
       "ethical_values": "Vlerat etike",
       "praxis_ideologies": "Ideologjitë e praksisit",
       "state_theory": "Teoria e shtetit",
-      "societal_values": "Vlerat shoqërore"
+      "governance_principles": "Parimet e qeverisjes"
     },
     "values": {
       "negative_secularism": "Sekularizmi negativ",
@@ -8634,7 +8683,24 @@ const HV_LOCALE_DATA = {
       "How should political authority be organized?": "Si duhet të organizohet autoriteti politik?",
       "Other selection and participation mechanisms": "Mekanizma të tjerë përzgjedhjeje dhe pjesëmarrjeje",
       "A symbolic, non-ruling monarch in a stateless society": "Një monark simbolik që nuk qeveris në një shoqëri pa shtet",
-      "The state as an ethical or organic community": "Shteti si bashkësi etike ose organike"
+      "The state as an ethical or organic community": "Shteti si bashkësi etike ose organike",
+      "What should be the basis of political power and representation?": "Cila duhet të jetë baza e pushtetit politik dhe përfaqësimit?",
+      "Competence, knowledge and expertise": "Kompetenca, njohuritë dhe ekspertiza",
+      "Rank, wealth, military authority or strength": "Rangu, pasuria, autoriteti ushtarak ose forca",
+      "Occupational representation, courts or random selection": "Përfaqësimi profesional, gjykatat ose shorti",
+      "What kind of competence should qualify people to govern?": "Çfarë kompetence duhet t'i kualifikojë njerëzit për të qeverisur?",
+      "What kind of status or power should qualify people to govern?": "Çfarë statusi ose pushteti duhet t'i kualifikojë njerëzit për të qeverisur?",
+      "How should governing responsibilities be allocated?": "Si duhet të ndahen përgjegjësitë qeverisëse?",
+      "Other forms of monarchy and democratic participation": "Forma të tjera të monarkisë dhe pjesëmarrjes demokratike",
+      "Proven talent, personal achievement, and tested intellectual ability": "Meritokracia",
+      "Representation is organized through trade unions, guilds, and occupational syndicates": "Sindikracia",
+      "Scientific expertise, engineering skill, and data-driven management": "Teknokracia",
+      "Those with the most knowledge and competence should have more say": "Epistocracy",
+      "Inherited noble lineage and long-term stewardship of society": "Aristokracia",
+      "High military command, martial discipline, and strategic leadership": "Stratokracia",
+      "Concentrated wealth, corporate ownership, and entrenched economic influence": "Oligarkia",
+      "Independent judges and courts should rule through law": "Kritarchy",
+      "Lawmakers and councils are chosen by random civic lottery (sortition) from ordinary citizens": "Demarkia"
     }
   }
 };

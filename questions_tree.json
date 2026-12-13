@@ -980,19 +980,129 @@
       "id": "folk_traditionalism"
     }
   ],
-  "societal_values": [
+  "governance_principles": [
     {
-      "id": "soc_root",
-      "text": "What should determine people's social standing and opportunities?",
+      "id": "gov_root",
+      "text": "What should be the basis of political power and representation?",
       "options": [
         {
-          "text": "Social roles, advancement and responsibilities should depend on demonstrated ability and achievement rather than inherited rank or wealth; this can apply to education, work and civil service under different governments.",
+          "text": "Competence, knowledge and expertise",
+          "next": "gov_knowledge"
+        },
+        {
+          "text": "Rank, wealth, military authority or strength",
+          "next": "gov_status"
+        },
+        {
+          "text": "Occupational representation, courts or random selection",
+          "next": "gov_selection"
+        }
+      ]
+    },
+    {
+      "id": "gov_knowledge",
+      "text": "What kind of competence should qualify people to govern?",
+      "options": [
+        {
+          "text": "Proven talent, personal achievement, and tested intellectual ability",
           "next": "meritocracy"
+        },
+        {
+          "text": "Scientific expertise, engineering skill, and data-driven management",
+          "next": "technocracy"
+        },
+        {
+          "key": "a_epistemic_o2",
+          "text": "Strict grounding of policy in the scientific method, empirical data, and peer-reviewed consensus",
+          "next": "scientocracy"
+        },
+        {
+          "key": "a_epistemic_o4",
+          "text": "Philosophical wisdom, contemplative truth, and moral stewardship by philosopher-rulers",
+          "next": "noocracy"
+        },
+        {
+          "text": "Those with the most knowledge and competence should have more say",
+          "next": "epistocracy"
+        }
+      ]
+    },
+    {
+      "id": "gov_status",
+      "text": "What kind of status or power should qualify people to govern?",
+      "options": [
+        {
+          "text": "Inherited noble lineage and long-term stewardship of society",
+          "next": "aristocracy"
+        },
+        {
+          "text": "High military command, martial discipline, and strategic leadership",
+          "next": "stratocracy"
+        },
+        {
+          "text": "Concentrated wealth, corporate ownership, and entrenched economic influence",
+          "next": "oligarchy"
+        },
+        {
+          "key": "a_hybrid_force_o3",
+          "text": "Raw physical strength and combat supremacy proven by those able to seize and hold power",
+          "next": "kratocracy"
+        }
+      ]
+    },
+    {
+      "id": "gov_selection",
+      "text": "How should governing responsibilities be allocated?",
+      "options": [
+        {
+          "text": "Representation is organized through trade unions, guilds, and occupational syndicates",
+          "next": "syndicracy"
+        },
+        {
+          "text": "Independent judges and courts should rule through law",
+          "next": "kritarchy"
+        },
+        {
+          "text": "Lawmakers and councils are chosen by random civic lottery (sortition) from ordinary citizens",
+          "next": "demarchy"
         }
       ]
     },
     {
       "id": "meritocracy"
+    },
+    {
+      "id": "syndicracy"
+    },
+    {
+      "id": "technocracy"
+    },
+    {
+      "id": "scientocracy"
+    },
+    {
+      "id": "noocracy"
+    },
+    {
+      "id": "epistocracy"
+    },
+    {
+      "id": "aristocracy"
+    },
+    {
+      "id": "stratocracy"
+    },
+    {
+      "id": "oligarchy"
+    },
+    {
+      "id": "kratocracy"
+    },
+    {
+      "id": "kritarchy"
+    },
+    {
+      "id": "demarchy"
     }
   ],
   "state_theory": [
@@ -1068,15 +1178,11 @@
           "next": "nbv_a_popular"
         },
         {
-          "text": "A small elite defined by wealth, merit, expertise, birth, or rank",
-          "next": "nbv_a_elite"
-        },
-        {
           "text": "A single supreme leader, ruling party, or corporate executive",
           "next": "nbv_a_concentrated"
         },
         {
-          "text": "Other selection and participation mechanisms",
+          "text": "Other forms of monarchy and democratic participation",
           "next": "nbv_a_more"
         },
         {
@@ -1120,10 +1226,6 @@
         {
           "text": "An elected parliament shares power with a monarch bound by a constitution",
           "next": "nbv_a_monarchy_const"
-        },
-        {
-          "text": "Representation is organized through trade unions, guilds, and occupational syndicates",
-          "next": "syndicracy"
         }
       ]
     },
@@ -1162,10 +1264,6 @@
           "next": "digital_democracy"
         },
         {
-          "text": "Lawmakers and councils are chosen by random civic lottery (sortition) from ordinary citizens",
-          "next": "demarchy"
-        },
-        {
           "text": "Unrestrained majority rule driven directly by mass crowds and popular will without constitutional limits",
           "next": "ochlocracy"
         },
@@ -1173,38 +1271,6 @@
           "key": "fork_value_deliberative_democracy",
           "text": "Reasoned public deliberation: informed, structured debate among free and equal citizens, such as citizens' assemblies and deliberative polls, before anything is decided",
           "next": "deliberative_democracy"
-        }
-      ]
-    },
-    {
-      "id": "nbv_a_elite",
-      "text": "What qualification should give the ruling elite the right to govern?",
-      "options": [
-        {
-          "text": "Scientific expertise, engineering skill, and data-driven management",
-          "next": "technocracy"
-        },
-        {
-          "text": "Inherited noble lineage and long-term stewardship of society",
-          "next": "aristocracy"
-        },
-        {
-          "text": "High military command, martial discipline, and strategic leadership",
-          "next": "stratocracy"
-        },
-        {
-          "text": "Concentrated wealth, corporate ownership, and entrenched economic influence",
-          "next": "oligarchy"
-        },
-        {
-          "key": "a_epistemic_o2",
-          "text": "Strict grounding of policy in the scientific method, empirical data, and peer-reviewed consensus",
-          "next": "scientocracy"
-        },
-        {
-          "key": "a_epistemic_o4",
-          "text": "Philosophical wisdom, contemplative truth, and moral stewardship by philosopher-rulers",
-          "next": "noocracy"
         }
       ]
     },
@@ -1223,11 +1289,6 @@
         {
           "text": "A joint-stock corporation run by an appointed CEO and board of directors",
           "next": "neocameralism"
-        },
-        {
-          "key": "a_hybrid_force_o3",
-          "text": "Raw physical strength and combat supremacy proven by those able to seize and hold power",
-          "next": "kratocracy"
         }
       ]
     },
@@ -1268,14 +1329,6 @@
       "id": "nbv_a_more",
       "text": "Who should hold authority?",
       "options": [
-        {
-          "text": "Those with the most knowledge and competence should have more say",
-          "next": "epistocracy"
-        },
-        {
-          "text": "Independent judges and courts should rule through law",
-          "next": "kritarchy"
-        },
         {
           "text": "A monarch chosen by election or by a council of nobles",
           "next": "elective_monarchy"
@@ -1335,28 +1388,10 @@
       "id": "constitutional"
     },
     {
-      "id": "technocracy"
-    },
-    {
-      "id": "stratocracy"
-    },
-    {
-      "id": "aristocracy"
-    },
-    {
       "id": "anarcho_monarchism"
     },
     {
       "id": "neocameralism"
-    },
-    {
-      "id": "syndicracy"
-    },
-    {
-      "id": "demarchy"
-    },
-    {
-      "id": "oligarchy"
     },
     {
       "id": "semi_constitutional"
@@ -1383,22 +1418,7 @@
       "id": "presidential_democracy"
     },
     {
-      "id": "kratocracy"
-    },
-    {
-      "id": "noocracy"
-    },
-    {
       "id": "anocracy"
-    },
-    {
-      "id": "scientocracy"
-    },
-    {
-      "id": "epistocracy"
-    },
-    {
-      "id": "kritarchy"
     },
     {
       "id": "elective_monarchy"
