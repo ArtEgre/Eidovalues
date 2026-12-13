@@ -1009,6 +1009,10 @@
         {
           "text": "Occupational representation, courts or random selection",
           "next": "gov_selection"
+        },
+        {
+          "text": "Allocate power by party control, ownership, or political membership",
+          "next": "gov_control"
         }
       ]
     },
@@ -1090,6 +1094,28 @@
       ]
     },
     {
+      "id": "gov_control",
+      "text": "Who should hold power or qualify to participate?",
+      "options": [
+        {
+          "text": "Give the ruling party control over state institutions",
+          "next": "partocracy"
+        },
+        {
+          "text": "Give shareholders ownership of the state and a professional executive responsibility for governing it",
+          "next": "neocameralism"
+        },
+        {
+          "text": "Let an unrestrained popular majority govern directly",
+          "next": "ochlocracy"
+        },
+        {
+          "text": "Restrict democratic rights to a dominant ethnic or racial group",
+          "next": "herrenvolk_democracy"
+        }
+      ]
+    },
+    {
       "id": "meritocracy"
     },
     {
@@ -1130,6 +1156,18 @@
     },
     {
       "id": "ethnocracy"
+    },
+    {
+      "id": "partocracy"
+    },
+    {
+      "id": "neocameralism"
+    },
+    {
+      "id": "ochlocracy"
+    },
+    {
+      "id": "herrenvolk_democracy"
     }
   ],
   "state_theory": [
@@ -1252,10 +1290,6 @@
           "key": "fork_value_productive_democracy",
           "text": "Producers, such as workers, farmers, builders and entrepreneurs, whose political voice follows their productive contribution and whose decisions are judged by what they produce",
           "next": "productive_democracy"
-        },
-        {
-          "text": "Democratic participation restricted to a dominant ethnic or racial group",
-          "next": "herrenvolk_democracy"
         }
       ]
     },
@@ -1280,10 +1314,6 @@
           "next": "digital_democracy"
         },
         {
-          "text": "Unrestrained majority rule driven directly by mass crowds and popular will without constitutional limits",
-          "next": "ochlocracy"
-        },
-        {
           "key": "fork_value_deliberative_democracy",
           "text": "Reasoned public deliberation: informed, structured debate among free and equal citizens, such as citizens' assemblies and deliberative polls, before anything is decided",
           "next": "deliberative_democracy"
@@ -1305,10 +1335,6 @@
         {
           "text": "A modern political leader, vanguard party, or strong centralized state",
           "next": "nbv_a_secular_auth"
-        },
-        {
-          "text": "A joint-stock corporation run by an appointed CEO and board of directors",
-          "next": "neocameralism"
         }
       ]
     },
@@ -1316,10 +1342,6 @@
       "id": "nbv_a_secular_auth",
       "text": "How should this centralized secular power be organized?",
       "options": [
-        {
-          "text": "A single vanguard party directs the state and mobilizes society",
-          "next": "partocracy"
-        },
         {
           "text": "A supreme autocrat holds firm personal control over the state apparatus",
           "next": "autocracy"
@@ -1362,9 +1384,6 @@
       "id": "autocracy"
     },
     {
-      "id": "partocracy"
-    },
-    {
       "id": "referendum_democracy"
     },
     {
@@ -1375,12 +1394,6 @@
     },
     {
       "id": "digital_democracy"
-    },
-    {
-      "id": "neocameralism"
-    },
-    {
-      "id": "ochlocracy"
     },
     {
       "id": "deliberative_democracy"
@@ -1411,9 +1424,6 @@
     },
     {
       "id": "cellular_democracy"
-    },
-    {
-      "id": "herrenvolk_democracy"
     }
   ],
   "nation": [
@@ -3750,6 +3760,10 @@
         {
           "text": "Require civil legislation to follow revealed religious law, including under lay rulers",
           "next": "theonomy"
+        },
+        {
+          "text": "Organize church jurisdictions by ethnicity or nationality, even within the same territory",
+          "next": "phyletism"
         }
       ]
     },
@@ -3837,6 +3851,9 @@
     },
     {
       "id": "absolutism"
+    },
+    {
+      "id": "phyletism"
     }
   ],
   "constitutional_values": [
@@ -3877,6 +3894,10 @@
         {
           "text": "The monarch is chosen by election rather than automatic hereditary succession",
           "next": "elective_monarchy"
+        },
+        {
+          "text": "Give the Crown dictatorial power while curtailing representative oversight and party competition",
+          "next": "royal_dictatorship"
         }
       ]
     },
@@ -3945,6 +3966,9 @@
     },
     {
       "id": "sovereign_dictatorship"
+    },
+    {
+      "id": "royal_dictatorship"
     }
   ],
   "justice_system": [

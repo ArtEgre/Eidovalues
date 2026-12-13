@@ -48,6 +48,9 @@ assert.strictEqual(a.HV.categoryOf.contractualism,'ethical_values');
 assert.strictEqual(a.HV.categoryOf.social_contract_theory,undefined);
 assert.strictEqual(a.HV.stancesByCategory('Combinationism').state_theory.some(x=>x.value==='organic_statism'),true);
 assert.strictEqual(a.HV.categoryOf.organic_individualism,undefined);
+const migratedPrinciples=a.HV.cleanAnswers({authority:['partocracy','neocameralism','ochlocracy','herrenvolk_democracy'].map(value=>({value,agree:0.33}))});
+assert.strictEqual(migratedPrinciples.governance_principles.length,4);
+assert.strictEqual(migratedPrinciples.authority,undefined);
 console.log('Migration, independent tabs and custom profile passed.');
 
 const justiceMigration=a.HV.cleanAnswers({social_control:[{value:'retributivism',agree:0.67},{value:'rehabilitationism',agree:-0.33},{value:'zero_tolerance',agree:0}]});

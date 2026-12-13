@@ -1,4 +1,7 @@
 const valueIconExtensions = {
+    "phyletism": "png",
+    "royal_dictatorship": "png",
+
     "metamodernism": "png",
     "ethnocracy": "png",
     "ethnopluralism": "png",
