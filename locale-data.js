@@ -1,6 +1,8 @@
 const HV_LOCALE_DATA = {
   "uk": {
     "values": {
+      "phyletism": "Філетизм",
+      "royal_dictatorship": "Королівська диктатура",
       "statolatry": "Статолатрія",
       "theonomy": "Теономія",
       "absolutism": "Абсолютизм",
@@ -821,6 +823,14 @@ const HV_LOCALE_DATA = {
       "retributivism": "Правопорушення заслуговує на покарання, пропорційне вині та тяжкості діяння. Виправданням є заслуженість, а не стримування, реабілітація чи суворість сама по собі."
     },
     "questions": {
+      "Allocate power by party control, ownership, or political membership": "Розподіляти владу за партійним контролем, власністю або політичною належністю",
+      "Who should hold power or qualify to participate?": "Хто має здійснювати владу або мати право на участь?",
+      "Give the ruling party control over state institutions": "Передати контроль над державними установами правлячій партії",
+      "Give shareholders ownership of the state and a professional executive responsibility for governing it": "Передати державу у власність акціонерів і доручити управління професійному керівникові",
+      "Let an unrestrained popular majority govern directly": "Дозволити необмеженій народній більшості керувати безпосередньо",
+      "Restrict democratic rights to a dominant ethnic or racial group": "Обмежити демократичні права панівною етнічною або расовою групою",
+      "Organize church jurisdictions by ethnicity or nationality, even within the same territory": "Організувати церковні юрисдикції за етнічністю або національністю, навіть на одній території",
+      "Give the Crown dictatorial power while curtailing representative oversight and party competition": "Надати Короні диктаторську владу й обмежити представницький контроль і партійну конкуренцію",
       "Whether reality has one, two, or many fundamental kinds of things": "Чи має реальність одну, дві або багато фундаментальних складових",
       "Use sales taxes or import tariffs": "Використовувати податки з продажів або імпортні мита",
       "Use public enterprises, collective distribution, or in-kind contributions": "Спиратися на державні підприємства, колективний розподіл або натуральні внески",
@@ -1813,6 +1823,8 @@ const HV_LOCALE_DATA = {
   },
   "ru": {
     "values": {
+      "phyletism": "Филетизм",
+      "royal_dictatorship": "Королевская диктатура",
       "statolatry": "Статолатрия",
       "theonomy": "Теономия",
       "absolutism": "Абсолютизм",
@@ -2633,6 +2645,14 @@ const HV_LOCALE_DATA = {
       "retributivism": "Правонарушение заслуживает наказания, соразмерного вине и тяжести деяния. Основание — заслуженность, а не устрашение, реабилитация или суровость сама по себе."
     },
     "questions": {
+      "Allocate power by party control, ownership, or political membership": "Распределять власть по партийному контролю, собственности или политической принадлежности",
+      "Who should hold power or qualify to participate?": "Кто должен обладать властью или правом участия?",
+      "Give the ruling party control over state institutions": "Отдать контроль над государственными институтами правящей партии",
+      "Give shareholders ownership of the state and a professional executive responsibility for governing it": "Передать государство в собственность акционеров и поручить управление профессиональному руководителю",
+      "Let an unrestrained popular majority govern directly": "Позволить неограниченному народному большинству править напрямую",
+      "Restrict democratic rights to a dominant ethnic or racial group": "Ограничить демократические права господствующей этнической или расовой группой",
+      "Organize church jurisdictions by ethnicity or nationality, even within the same territory": "Организовать церковные юрисдикции по этническому или национальному признаку, даже на одной территории",
+      "Give the Crown dictatorial power while curtailing representative oversight and party competition": "Наделить Корону диктаторской властью, ограничив представительный контроль и партийную конкуренцию",
       "Whether reality has one, two, or many fundamental kinds of things": "Существует ли один, два или много фундаментальных видов сущего",
       "Use sales taxes or import tariffs": "Использовать налоги с продаж или импортные пошлины",
       "Use public enterprises, collective distribution, or in-kind contributions": "Опираться на государственные предприятия, коллективное распределение или взносы в натуральной форме",
@@ -3625,6 +3645,8 @@ const HV_LOCALE_DATA = {
   },
   "de": {
     "values": {
+      "phyletism": "Phyletismus",
+      "royal_dictatorship": "Königsdiktatur",
       "statolatry": "Staatsvergötterung",
       "theonomy": "Theonomie",
       "absolutism": "Absolutismus",
@@ -4445,6 +4467,14 @@ const HV_LOCALE_DATA = {
       "retributivism": "Unrecht verdient eine Strafe, die Schuld und Schwere der Tat entspricht. Die Begründung liegt im Verdienst, nicht in Abschreckung, Rehabilitation oder Härte um ihrer selbst willen."
     },
     "questions": {
+      "Allocate power by party control, ownership, or political membership": "Macht nach Parteikontrolle, Eigentum oder politischer Zugehörigkeit verteilen",
+      "Who should hold power or qualify to participate?": "Wer soll Macht ausüben oder politisch mitwirken dürfen?",
+      "Give the ruling party control over state institutions": "Der Regierungspartei die Kontrolle über staatliche Institutionen geben",
+      "Give shareholders ownership of the state and a professional executive responsibility for governing it": "Den Staat in das Eigentum von Aktionären überführen und die Leitung einer professionellen Führung übertragen",
+      "Let an unrestrained popular majority govern directly": "Eine unbeschränkte Volksmehrheit direkt regieren lassen",
+      "Restrict democratic rights to a dominant ethnic or racial group": "Demokratische Rechte auf eine dominante ethnische oder rassisch definierte Gruppe beschränken",
+      "Organize church jurisdictions by ethnicity or nationality, even within the same territory": "Kirchliche Zuständigkeiten nach Ethnie oder Nationalität organisieren, auch im selben Gebiet",
+      "Give the Crown dictatorial power while curtailing representative oversight and party competition": "Der Krone diktatorische Macht geben und parlamentarische Kontrolle sowie Parteienwettbewerb beschränken",
       "Whether reality has one, two, or many fundamental kinds of things": "Ob es in der Wirklichkeit eine, zwei oder viele grundlegende Arten des Seins gibt",
       "Use sales taxes or import tariffs": "Verkaufssteuern oder Einfuhrzölle erheben",
       "Use public enterprises, collective distribution, or in-kind contributions": "Öffentliche Unternehmen, kollektive Verteilung oder Sachabgaben nutzen",
@@ -5437,6 +5467,8 @@ const HV_LOCALE_DATA = {
   },
   "es": {
     "values": {
+      "phyletism": "Filetismo",
+      "royal_dictatorship": "Dictadura real",
       "statolatry": "Estatolatría",
       "theonomy": "Teonomía",
       "absolutism": "Absolutismo",
@@ -6257,6 +6289,14 @@ const HV_LOCALE_DATA = {
       "retributivism": "La infracción merece un castigo proporcional a la culpabilidad y gravedad del acto. Se justifica por el merecimiento, no por la disuasión, la rehabilitación ni la severidad en sí misma."
     },
     "questions": {
+      "Allocate power by party control, ownership, or political membership": "Distribuir el poder por control partidario, propiedad o pertenencia política",
+      "Who should hold power or qualify to participate?": "¿Quién debe ejercer el poder o tener derecho a participar?",
+      "Give the ruling party control over state institutions": "Dar al partido gobernante el control de las instituciones estatales",
+      "Give shareholders ownership of the state and a professional executive responsibility for governing it": "Dar a los accionistas la propiedad del Estado y encomendar su gestión a una dirección profesional",
+      "Let an unrestrained popular majority govern directly": "Permitir que una mayoría popular sin restricciones gobierne directamente",
+      "Restrict democratic rights to a dominant ethnic or racial group": "Restringir los derechos democráticos al grupo étnico o racial dominante",
+      "Organize church jurisdictions by ethnicity or nationality, even within the same territory": "Organizar las jurisdicciones eclesiásticas por etnia o nacionalidad, incluso en un mismo territorio",
+      "Give the Crown dictatorial power while curtailing representative oversight and party competition": "Dar a la Corona poderes dictatoriales y restringir el control representativo y la competencia entre partidos",
       "Whether reality has one, two, or many fundamental kinds of things": "Si la realidad consta de uno, dos o muchos tipos fundamentales de cosas",
       "Use sales taxes or import tariffs": "Utilizar impuestos sobre las ventas o aranceles de importación",
       "Use public enterprises, collective distribution, or in-kind contributions": "Recurrir a empresas públicas, distribución colectiva o aportaciones en especie",
@@ -7319,6 +7359,8 @@ const HV_LOCALE_DATA = {
       "theories_of_justice": "Oikeudenmukaisuusteoriat"
     },
     "values": {
+      "phyletism": "Fyleetismi",
+      "royal_dictatorship": "Kuninkaallinen diktatuuri",
       "statolatry": "Valtionpalvonta",
       "theonomy": "Teonomia",
       "absolutism": "Absolutismi",
@@ -7918,6 +7960,14 @@ const HV_LOCALE_DATA = {
       "retributivism": "Väärinteko ansaitsee syyllisyyteen ja teon vakavuuteen suhteutetun rangaistuksen. Perusteena on ansaittu seuraamus, ei pelote, kuntoutus tai ankaruus sinänsä."
     },
     "questions": {
+      "Allocate power by party control, ownership, or political membership": "Jaa valta puoluehallinnan, omistuksen tai poliittisen jäsenyyden perusteella",
+      "Who should hold power or qualify to participate?": "Kenellä tulisi olla valtaa tai oikeus osallistua?",
+      "Give the ruling party control over state institutions": "Anna hallitsevalle puolueelle valtion instituutioiden hallinta",
+      "Give shareholders ownership of the state and a professional executive responsibility for governing it": "Anna valtion omistus osakkeenomistajille ja hallinto ammattijohtajalle",
+      "Let an unrestrained popular majority govern directly": "Anna rajoittamattoman kansanenemmistön hallita suoraan",
+      "Restrict democratic rights to a dominant ethnic or racial group": "Rajaa demokraattiset oikeudet hallitsevalle etniselle tai rodullistetulle ryhmälle",
+      "Organize church jurisdictions by ethnicity or nationality, even within the same territory": "Järjestä kirkolliset toimialueet etnisyyden tai kansallisuuden mukaan myös samalla alueella",
+      "Give the Crown dictatorial power while curtailing representative oversight and party competition": "Anna kruunulle diktatorinen valta ja rajoita edustuksellista valvontaa ja puoluekilpailua",
       "Whether reality has one, two, or many fundamental kinds of things": "Onko todellisuudessa yksi, kaksi vai monta perustavanlaatuista asioiden lajia",
       "Use sales taxes or import tariffs": "Käytä myyntiveroja tai tuontitulleja",
       "Use public enterprises, collective distribution, or in-kind contributions": "Hyödynnä julkisia yrityksiä, yhteistä jakelua tai luontoissuorituksia",
@@ -8432,6 +8482,8 @@ const HV_LOCALE_DATA = {
       "theories_of_justice": "Teoritë e drejtësisë"
     },
     "values": {
+      "phyletism": "Filetizmi",
+      "royal_dictatorship": "Diktatura mbretërore",
       "statolatry": "Statolatria",
       "theonomy": "Teonomia",
       "absolutism": "Absolutizmi",
@@ -9031,6 +9083,14 @@ const HV_LOCALE_DATA = {
       "retributivism": "Shkelja meriton dënim proporcional me fajësinë dhe rëndësinë e veprës. Baza është meritimi, jo parandalimi, rehabilitimi apo ashpërsia në vetvete."
     },
     "questions": {
+      "Allocate power by party control, ownership, or political membership": "Ndaje pushtetin sipas kontrollit partiak, pronësisë ose anëtarësisë politike",
+      "Who should hold power or qualify to participate?": "Kush duhet ta ushtrojë pushtetin ose të ketë të drejtë të marrë pjesë?",
+      "Give the ruling party control over state institutions": "Jepja partisë në pushtet kontrollin e institucioneve shtetërore",
+      "Give shareholders ownership of the state and a professional executive responsibility for governing it": "Jepua aksionarëve pronësinë e shtetit dhe një drejtuesi profesionist përgjegjësinë për qeverisjen",
+      "Let an unrestrained popular majority govern directly": "Lejo një shumicë popullore të pakufizuar të qeverisë drejtpërdrejt",
+      "Restrict democratic rights to a dominant ethnic or racial group": "Kufizoji të drejtat demokratike tek grupi dominues etnik ose racor",
+      "Organize church jurisdictions by ethnicity or nationality, even within the same territory": "Organizo juridiksionet kishtare sipas etnisë ose kombësisë, edhe brenda të njëjtit territor",
+      "Give the Crown dictatorial power while curtailing representative oversight and party competition": "Jepi Kurorës pushtet diktatorial dhe kufizo mbikëqyrjen përfaqësuese e konkurrencën partiake",
       "Whether reality has one, two, or many fundamental kinds of things": "Nëse realiteti përbëhet nga një, dy apo shumë lloje themelore gjërash",
       "Use sales taxes or import tariffs": "Përdor taksa mbi shitjet ose tarifa importi",
       "Use public enterprises, collective distribution, or in-kind contributions": "Përdor ndërmarrje publike, shpërndarje kolektive ose kontribute në natyrë",

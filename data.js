@@ -151,7 +151,11 @@ const resultsMapping = {
         "kritarchy": "Kritarchy",
         "demarchy": "Demarchy",
         "corporatocracy": "Corporatocracy",
-        "ethnocracy": "Ethnocracy"
+        "ethnocracy": "Ethnocracy",
+        "partocracy": "Partocracy",
+        "neocameralism": "Neocameralism",
+        "ochlocracy": "Ochlocracy",
+        "herrenvolk_democracy": "Herrenvolk Democracy"
     },
     "state_theory": {
         "ethical_statism": "Ethical Statism",
@@ -171,18 +175,16 @@ const resultsMapping = {
         "neo_republicanism": "Neo-Republicanism",
         "crowned_republicanism": "Crowned Republicanism",
         "constitutional_dictatorship": "Constitutional Dictatorship",
-        "sovereign_dictatorship": "Sovereign Dictatorship"
+        "sovereign_dictatorship": "Sovereign Dictatorship",
+        "royal_dictatorship": "Royal Dictatorship"
     },
     "authority": {
         "religious_authoritarianism": "Religious Authoritarianism",
         "autocracy": "Autocracy",
-        "partocracy": "Partocracy",
         "referendum_democracy": "Referendum Democracy",
         "councilism": "Councilism",
         "communalism": "Communalism",
         "digital_democracy": "Digital Democracy",
-        "neocameralism": "Neocameralism",
-        "ochlocracy": "Ochlocracy",
         "deliberative_democracy": "Deliberative Democracy",
         "organic_democracy": "Organic Democracy",
         "productive_democracy": "Productive Democracy",
@@ -192,8 +194,7 @@ const resultsMapping = {
         "anocracy": "Anocracy",
         "participatory_democracy": "Participatory Democracy",
         "caesarism": "Caesarism",
-        "cellular_democracy": "Cellular Democracy",
-        "herrenvolk_democracy": "Herrenvolk Democracy"
+        "cellular_democracy": "Cellular Democracy"
     },
     "nation": {
         "Cosmopolitanism": "Cosmopolitanism",
@@ -447,7 +448,8 @@ const resultsMapping = {
         "theocracy": "Theocracy",
         "statolatry": "Statolatry",
         "theonomy": "Theonomy",
-        "absolutism": "Absolutism"
+        "absolutism": "Absolutism",
+        "phyletism": "Phyletism"
     }
 };
 
@@ -2126,6 +2128,8 @@ const labelColors = {
 };
 
 const descriptions = {
+    "phyletism": "Organize church jurisdiction by ethnic or national identity, allowing separate churches for different groups in the same territory. The Orthodox synod held at Constantinople in 1872 condemned this principle, also called ethnophyletism.",
+    "royal_dictatorship": "A reigning monarch concentrates executive and legislative authority in the Crown, curtails representative oversight, and restricts political competition. Carol II’s Romanian regime of 1938–1940 is the reference case.",
     "statolatry": "The state should be treated as an object of quasi-religious devotion, with loyalty to it taking precedence over loyalty to independent religious institutions.",
     "theonomy": "Divinely revealed law should bind civil legislation. Here the term covers proposals to make religious law, such as a particular interpretation of Sharia or Halakha, authoritative in civil government, including where lay officials govern.",
     "absolutism": "The civil sovereign should hold supreme, undivided public authority without an independent ecclesiastical veto. This position concerns the limits of civil sovereignty and can apply to a monarch or another ruler.",
@@ -3358,6 +3362,8 @@ const secretIdeologies = [
 ];
 
 const iconSources = {
+    "phyletism": "ai",
+    "royal_dictatorship": "ai",
     "statolatry": "ai",
     "theonomy": "ai",
     "absolutism": "ai",
