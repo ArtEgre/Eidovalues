@@ -229,7 +229,7 @@ const HV3DMap = (() => {
     zoomIn.onclick = () => setZoom(zoom * 1.25);
     zoomOut.onclick = () => setZoom(zoom / 1.25);
     reset.onclick = () => { yaw = -.62; pitch = .42; zoom = 1; clearPinned(); };
-    save.onclick = () => { const a = document.createElement('a'); a.download = 'hypervalues-ideology-map.png'; a.href = canvas.toDataURL('image/png'); a.click(); };
+    save.onclick = () => { const a = document.createElement('a'); a.download = 'eidovalues-ideology-map.png'; a.href = canvas.toDataURL('image/png'); a.click(); };
     paint();
     if ('ResizeObserver' in window) {
       const observer = new ResizeObserver(paint);
