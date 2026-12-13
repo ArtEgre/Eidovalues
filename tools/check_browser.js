@@ -30,10 +30,11 @@ async function run(){
   const bytes=await iconResponse.body();
   const sha=require('crypto').createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
   assert.strictEqual(sha,'7226b3f3f0f2fd8d7cc0cf8d0ce11cd3f0d37223');
-  for(const [id,expected] of Object.entries({"territorial_organization/patchwork":"bc272f7d1092bf944ddb50d1e989068e09a0a616","resource_management/circulus":"1bcdb2ba2f516f12f6adc06ee6c86797c3dc7e66","foreign/neo_colonialism":"c0af69550b955de02348181544c005fa581a0a03","authority/presidential_democracy":"d109fd56c0335c299243da507f95ed919af8895b","authority/semi_presidential_democracy":"90a411176b45bc6db0c2f5977238c77d98aa6e81","authority/parliamentary_democracy":"2970859cd6a87653ec69dc51cc7909a6930006e9","authority/minarchism":"bba18ba0bd7ec315f66722ad1c61198a008d0583","culture/paleoconservatism":"5bca6b6fb85f26e746889728a41ec189cad4329c","culture/conservatism":"7226b3f3f0f2fd8d7cc0cf8d0ce11cd3f0d37223","economics/cybernetic_socialism":"bbb3740426f2b4aa6f22a0bb299fe373674adafe","economics/ghent_system":"6c82f269399070a144d7e7a5d2ce52e1be07ffc1"})){
+  for(const [id,expected] of Object.entries({"territorial_organization/patchwork":"bc272f7d1092bf944ddb50d1e989068e09a0a616","resource_management/circulus":"1bcdb2ba2f516f12f6adc06ee6c86797c3dc7e66","foreign/neo_colonialism":"c0af69550b955de02348181544c005fa581a0a03","authority/presidential_democracy":"d109fd56c0335c299243da507f95ed919af8895b","authority/semi_presidential_democracy":"90a411176b45bc6db0c2f5977238c77d98aa6e81","authority/parliamentary_democracy":"2970859cd6a87653ec69dc51cc7909a6930006e9","state_theory/minarchism":"bba18ba0bd7ec315f66722ad1c61198a008d0583","culture/paleoconservatism":"5bca6b6fb85f26e746889728a41ec189cad4329c","culture/conservatism":"7226b3f3f0f2fd8d7cc0cf8d0ce11cd3f0d37223","economics/cybernetic_socialism":"bbb3740426f2b4aa6f22a0bb299fe373674adafe","economics/ghent_system":"6c82f269399070a144d7e7a5d2ce52e1be07ffc1"})){
     const src='icons/'+id+'.svg?v=nbv-content-1';
     const response=await page.request.get(base+src);assert.strictEqual(response.status(),200,src);
     const data=await response.body();assert.strictEqual(require('crypto').createHash('sha1').update('blob '+data.length+'\0').update(data).digest('hex'),expected,src);
+    await page.locator(`img[src="${src}"]`).scrollIntoViewIfNeeded();
     await page.waitForFunction(src=>[...document.images].some(img=>img.getAttribute('src')===src&&img.complete&&img.naturalWidth>0),src);
   }
   const raster = 'icons/ethical_values/hedonism.png?v=nbv-content-1';
@@ -43,10 +44,10 @@ async function run(){
   await page.waitForFunction(src => [...document.images].some(img =>
     img.getAttribute('src') === src && img.complete && img.naturalWidth > 0), raster);
   await visit(page,'values.html');
-  for (const heading of ['Philosophical Values', 'Ethical Values', 'Praxis Ideologies', 'Church–State Relations']) {
+  for (const heading of ['Philosophical Values', 'Ethical Values', 'Praxis Ideologies', 'State Theory', 'Societal Values', 'Church–State Relations']) {
     await page.getByRole('heading', { name: heading, exact: true }).waitFor();
   }
-  for (const category of ['philosophy', 'ethical_values', 'praxis_ideologies', 'church_state_relations']) {
+  for (const category of ['philosophy', 'ethical_values', 'praxis_ideologies', 'state_theory', 'societal_values', 'church_state_relations']) {
     await visit(page,'quiz.html?cat='+category+'&mode=quiz');
     for (let step=0; step<8 && page.url().includes('quiz.html'); step++) {
       await page.locator('#buttons .answer-card, #buttons .quiz-rate').first().click();
@@ -54,6 +55,10 @@ async function run(){
     await page.waitForURL(/results\.html/);
     assert(await page.evaluate(cat => HV.loadAnswers().hasOwnProperty(cat), category));
   }
+  await visit(page,'description.html?id=meritocracy&cat=authority');
+  assert.match(await page.locator('#ideology-icon').getAttribute('src'),/icons\/societal_values\/meritocracy\.svg/);
+  await visit(page,'description.html?id=organic_statism&cat=authority');
+  assert.match(await page.locator('#ideology-icon').getAttribute('src'),/icons\/state_theory\/organic_statism\.svg/);
   await visit(page,'description.html?id=theocracy&cat=authority');
   assert.match(await page.locator('#ideology-title').innerText(),/THEOCRACY/);
   assert.match(await page.locator('#ideology-icon').getAttribute('src'),/icons\/church_state_relations\/theocracy\.svg/);
@@ -61,7 +66,7 @@ async function run(){
   await visit(page,'Instruction.html');
   await page.getByRole('button',{name:'Continue',exact:true}).click();
   await page.waitForURL(/quiz\.html\?mode=quiz/);
-  await page.getByText('Category 1 of 13',{exact:true}).waitFor();
+  await page.getByText('Category 1 of 15',{exact:true}).waitFor();
   await page.locator('#buttons .answer-card').first().click();
   const subquestion = await page.locator('#question').innerText();
   await page.reload();
@@ -71,10 +76,10 @@ async function run(){
   await page.getByRole('link',{name:'Continue quiz',exact:true}).click();
   await page.getByRole('heading',{name:subquestion,exact:true}).waitFor();
   await page.getByRole('button',{name:'Skip category',exact:true}).click();
-  await page.getByText('Category 2 of 13',{exact:true}).waitFor();
+  await page.getByText('Category 2 of 15',{exact:true}).waitFor();
   assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().economics),undefined);
   await page.getByLabel('Quiz category').selectOption('church_state_relations');
-  await page.getByText('Category 13 of 13',{exact:true}).waitFor();
+  await page.getByText('Category 15 of 15',{exact:true}).waitFor();
   await page.locator('#buttons .answer-card').first().click();
   while (await page.locator('#buttons .answer-card').count()) {
     await page.locator('#buttons .answer-card').first().click();
@@ -99,6 +104,7 @@ async function run(){
   assert.strictEqual(await page.locator('.hv-palette-list').getByText('Classic multilingual version',{exact:true}).count(),0);
   await page.keyboard.press('Escape');
   assert.strictEqual(await page.getByRole('button',{name:'Contact',exact:true}).count(),0);
+  assert.strictEqual(await page.getByRole('button',{name:'Other tests',exact:true}).count(),0);
   assert.strictEqual(await page.getByRole('link',{name:'Support Ukraine',exact:true}).count(),0);
   await page.locator('.hv-search').click();
   for (const name of ['Contact','Support Ukraine']) {
@@ -158,7 +164,7 @@ async function run(){
   assert(!legionarismDescription.includes('custom stance profile'));
   assert.strictEqual(await page.locator('#stance-filter').inputValue(),'stated');
   assert(await page.locator('a[data-basis="S"]').count()>0);assert.strictEqual(await page.locator('a[data-basis="E"]').count(),0);
-  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),331);
+  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),346);
   const central=page.locator('a[data-basis="N"]').filter({has:page.locator('img[src="icons/territorial_organization/centralism.svg?v=nbv-content-1"]')});
   assert.strictEqual(await central.count(),1);
   assert.strictEqual(await central.locator('.hv-basis').innerText(),'Unassigned');
@@ -205,8 +211,8 @@ async function run(){
   await second.close();
   await page.setViewportSize({width:375,height:812});
   await visit(page,'quiz.html?mode=quiz');
-  for (let category=1; category<=13; category++) {
-    await page.getByText('Category '+category+' of 13',{exact:true}).waitFor();
+  for (let category=1; category<=15; category++) {
+    await page.getByText('Category '+category+' of 15',{exact:true}).waitFor();
     assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+3));
     await page.getByRole('button',{name:'Skip category',exact:true}).click();
   }

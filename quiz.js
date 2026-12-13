@@ -26,7 +26,7 @@ valueIcon.onerror = () => { valueIcon.hidden = true; };
 
 async function start() {
   try {
-    const response = await fetch('questions_tree.json?v=church-state-1');
+    const response = await fetch('questions_tree.json?v=state-societal-1');
     if (!response.ok) throw new Error('Questionnaire unavailable');
     trees = await response.json();
 
