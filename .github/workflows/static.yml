@@ -33,6 +33,28 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Version deployed assets by commit
+        env:
+          ASSET_REVISION: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+          revision = os.environ["ASSET_REVISION"]
+          # All root pages use the same release of the catalog, quiz and scoring scripts.
+          pattern = re.compile(r'((?:src|href)=["\'])(?!https?:|//|/)([A-Za-z0-9_./-]+\.(?:js|css))(?:\?[^"\']*)?(["\'])')
+          for page in Path(".").glob("*.html"):
+              original = page.read_text(encoding="utf-8")
+              updated = pattern.sub(lambda m: m[1] + m[2] + "?v=" + revision + m[3], original)
+              if updated != original:
+                  page.write_text(updated, encoding="utf-8")
+          quiz = Path("quiz.js")
+          original = quiz.read_text(encoding="utf-8")
+          updated = re.sub(r'questions_tree\.json(?:\?v=[^"\']*)?', "questions_tree.json?v=" + revision, original)
+          if updated != original:
+              quiz.write_text(updated, encoding="utf-8")
+          PY
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -27,4 +27,9 @@ for(const [cat,values] of Object.entries({justice_system:{retributivism:'social_
  const newPath=ctx.getValueIconPath(cat,id).split('?')[0];const oldPath=ctx.getValueIconPath(old,id).split('?')[0];
  assert(fs.readFileSync(path.join(root,newPath)).equals(fs.readFileSync(path.join(root,oldPath))),id+' original artwork changed');
 }
+
+for(const [id,cat,old] of [['corporatocracy','governance_principles','economics'],['countereconomics','praxis_ideologies','economics']]){
+ const newPath=ctx.getValueIconPath(cat,id).split('?')[0];const oldPath=ctx.getValueIconPath(old,id).split('?')[0];
+ assert(fs.readFileSync(path.join(root,newPath)).equals(fs.readFileSync(path.join(root,oldPath))),id+' original artwork changed');
+}
 console.log('Live quiz: all catalog values reachable; no generic shortcuts; original dictionaries complete; translated upstream strings and icon paths validated.');
