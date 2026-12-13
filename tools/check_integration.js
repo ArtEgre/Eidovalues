@@ -36,7 +36,7 @@ assert.strictEqual(revised.state_theory.length,5);
 assert.strictEqual(revised.governance_principles.length,1);
 for(const id of ["meritocracy","syndicracy","technocracy","scientocracy","noocracy","epistocracy","aristocracy","stratocracy","oligarchy","kratocracy","kritarchy","demarchy"]) assert.strictEqual(a.HV.categoryOf[id],'governance_principles');
 assert.strictEqual(a.HV.cleanAnswers({societal_values:[{value:'meritocracy',agree:0.67}],authority:[{value:'technocracy',agree:-0.33}]}).governance_principles.length,2);
-assert.strictEqual(revised.authority.length,1);
+assert.strictEqual(revised.constitutional_values.length,1);
 assert.strictEqual(revised.ethical_values.find(x=>x.value==='collectivism').agree,-0.67);
 assert.strictEqual(revised.state_theory.find(x=>x.value==='polycentrism').agree,0);
 assert.strictEqual(a.HV.categoryOf.political_meritocracy,undefined);

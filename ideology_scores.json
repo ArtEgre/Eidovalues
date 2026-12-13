@@ -117,7 +117,7 @@
  },
  "Social-Bonapartism": {
   "d": "Leader-centered populism: an autocratic head of state backed by the people through plebiscites (referendum democracy) uses a centralist state, dirigisme, industrialism and civic paternalism of social programs to unite classes and extend national power (imperialism).",
-  "s": "autocracy:Matches|referendum_democracy:Leans Match|dirigisme:Matches Highly|industrialism:Matches Highly|civic_paternalism:Matches Highly|centralism:Matches Highly|Imperialism:Matches Highly|state_corporatism:Leans Match|monism:Leans Match|materialism:Neutral/Ambivalent|machiavellianism:Matches Highly|collectivism:Matches Highly|populist_mobilization:Matches Highly|coup_detat:Matches Highly"
+  "s": "autocracy:Matches|referendum_democracy:Leans Match|dirigisme:Matches Highly|industrialism:Matches Highly|civic_paternalism:Matches Highly|centralism:Matches Highly|Imperialism:Matches Highly|state_corporatism:Leans Match|monism:Leans Match|materialism:Neutral/Ambivalent|machiavellianism:Matches Highly|collectivism:Matches Highly|populist_mobilization:Matches Highly|coup_detat:Matches Highly|caesarism:Matches Highly"
  },
  "Tridemism": {
   "d": "Doctrine of the Three Principles of the People: nationalism, democracy and people's livelihood. Democracy includes a meritocracy in which an examination branch recruits officials by merit and a control branch audits them, and livelihood means a state-guided economy (dirigisme) that equalizes land rights through a land value tax and gives the people civic paternalism of public support for material welfare.",
@@ -285,7 +285,7 @@
  },
  "Bonapartist Gaullism": {
   "d": "Gaullist doctrine built around a strong leader above parties who appeals directly to the people. Autocratic in style, it favors hypercentralism, a strongly centralized state, with dirigisme (state direction of the economy) and industrialism for national grandeur, cultural nationalism that treats the nation's culture as its foundation, and an independent foreign policy of armed neutrality that keeps the nation free of the power blocs.",
-  "s": "autocracy:Matches Highly|hypercentralism:Matches Highly|dirigisme:Matches Highly|industrialism:Matches Highly|armed_neutrality:Matches Highly|cultural_nationalism:Matches Highly|pragmatism:Matches Highly|idealism:Leans Match|stoicism:Leans Match|machiavellianism:Matches Highly|virtue_ethics:Matches Highly|reciprocal_ethics:Matches Highly|populist_mobilization:Matches Highly"
+  "s": "autocracy:Matches Highly|hypercentralism:Matches Highly|dirigisme:Matches Highly|industrialism:Matches Highly|armed_neutrality:Matches Highly|cultural_nationalism:Matches Highly|pragmatism:Matches Highly|idealism:Leans Match|stoicism:Leans Match|machiavellianism:Matches Highly|virtue_ethics:Matches Highly|reciprocal_ethics:Matches Highly|populist_mobilization:Matches Highly|caesarism:Matches Highly"
  },
  "Conservative Atlanticism": {
   "d": "Conservative support for the transatlantic alliance as the foundation of Western security. Civilizationism holds the West is a shared civilization with a common heritage; liberal conservatism combines market economy with the rule of law; representative democracy is defended; and a realist (Realpolitik), cautious foreign policy rests on alliances, deterrence and stability.",
@@ -1357,7 +1357,7 @@
  },
  "Jacobinism": {
   "d": "The radical republicanism of the Jacobin Club in the French Revolution: popular sovereignty, civic virtue, a unitary republic, and, under the Terror, emergency centralized rule to defend the revolution.",
-  "s": "secular_humanism:Matches|referendum_democracy:Matches|civic_nationalism:Matches|assimilationism:Matches|Interventionism:Matches|disciplinarianism:Matches|hypercentralism:Matches|rousseauianism:Matches|cartesianism:Matches|virtue_ethics:Matches|collectivism:Matches|revolutionary_vanguardism:Matches"
+  "s": "secular_humanism:Matches|referendum_democracy:Matches|civic_nationalism:Matches|assimilationism:Matches|Interventionism:Matches|disciplinarianism:Matches|hypercentralism:Matches|rousseauianism:Matches|cartesianism:Matches|virtue_ethics:Matches|collectivism:Matches|revolutionary_vanguardism:Matches|classical_republicanism:Matches Highly|sovereign_dictatorship:Leans Match"
  },
  "Young Hegelianism": {
   "d": "The Left Hegelians (Bruno Bauer, Ludwig Feuerbach, the early Marx) who applied Hegelian dialectics to critique religion and the state, calling for human emancipation and secular, democratic reform.",
@@ -1457,7 +1457,7 @@
  },
  "Civic Republicanism": {
   "d": "A tradition (Aristotle, Cicero, Machiavelli, Harrington) in which freedom means non-domination, sustained by civic virtue, active citizens, mixed government, and the rule of law.",
-  "s": "conservative_liberalism:Matches|constitutional:Matches|civic_nationalism:Matches|civic_paternalism:Matches|municipalism:Matches|city_state:Matches|machiavellianism:Matches|aristotelianism:Matches|virtue_ethics:Matches|reciprocal_ethics:Matches|contractualism:Matches|eudaimonism:Matches|reformism:Matches|popular_education:Matches"
+  "s": "conservative_liberalism:Matches|constitutional:Matches|civic_nationalism:Matches|civic_paternalism:Matches|municipalism:Matches|city_state:Matches|machiavellianism:Matches|aristotelianism:Matches|virtue_ethics:Matches|reciprocal_ethics:Matches|contractualism:Matches|eudaimonism:Matches|reformism:Matches|popular_education:Matches|classical_republicanism:Matches|neo_republicanism:Matches Highly"
  },
  "Progressivism": {
   "d": "The early-20th-century American reform movement: antitrust action, regulation, direct-democracy reforms, expert administration, and labor and consumer protection to curb corporate and political corruption.",
@@ -1581,7 +1581,7 @@
  },
  "Republican Universalism": {
   "d": "The French republican tradition that citizens are equal individuals, not members of ethnic or religious groups, so public life is secular (laicite) and newcomers integrate into a common civic culture.",
-  "s": "secular_humanism:Matches|constitutional:Matches|assimilationism:Matches|civic_nationalism:Matches|civic_paternalism:Matches|centralism:Matches|cartesianism:Matches|rousseauianism:Matches|virtue_ethics:Matches|reformism:Matches"
+  "s": "secular_humanism:Matches|constitutional:Matches|assimilationism:Matches|civic_nationalism:Matches|civic_paternalism:Matches|centralism:Matches|cartesianism:Matches|rousseauianism:Matches|virtue_ethics:Matches|reformism:Matches|constitutional_republicanism:Matches Highly"
  },
  "Localism": {
   "d": "The view that power, economies, and identity should be rooted in local communities, with decisions made as close as possible to the people affected and local production and exchange favored.",

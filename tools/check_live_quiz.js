@@ -11,16 +11,19 @@ for(const [cat,values] of Object.entries(ctx.resultsMapping)){
  assert.strictEqual(map.size,nodes.length,cat+' duplicate node');
  function visit(id){assert(!active.has(id),'cycle '+id);if(seen.has(id))return;const n=map.get(id);assert(n,cat+' '+id);seen.add(id);active.add(id);if(n.options){assert(n.text?.trim());for(const o of n.options){assert(o.text?.trim());assert(o.text !== 'Explore other HyperValues positions in this category', 'retired catch-all option');assert(!o.key?.startsWith('fork_more_'),'generic shortcut');visit(o.next)}}else{assert(Object.hasOwn(values,id),cat+' invalid terminal '+id);terminal.add(id)}active.delete(id)}
  visit(nodes[0].id);assert.strictEqual(seen.size,nodes.length,cat+' unreachable nodes');assert.deepStrictEqual([...terminal].sort(),Object.keys(values).sort(),cat+' terminal coverage');
- for(const id of Object.keys(values))assert(fs.existsSync(path.join(root,ctx.getValueIconPath(cat,id).split('?')[0])),cat+' missing icon '+id);
+ for(const id of Object.keys(values)){
+ const exists=fs.existsSync(path.join(root,ctx.getValueIconPath(cat,id).split('?')[0]));
+ assert(ctx.isValueArtworkPending(id)?!exists:exists,cat+' unexpected artwork state '+id);
+ }
 }
 for(const lang of langs.slice(1)){const l=ctx.HV_LOCALE_DATA[lang];assert(l);for(const nodes of Object.values(tree))for(const n of nodes){if(!n.options)continue;if(dicts.en[n.id])assert(l.questions[n.text],lang+' missing '+n.id);for(const o of n.options)if(o.key)assert(l.questions[o.text],lang+' missing '+o.key);}}
-for(const lang of langs.slice(1))for(const cat of ['state_theory','governance_principles']){
+for(const lang of langs.slice(1))for(const cat of ['state_theory','constitutional_values','governance_principles']){
  const l=ctx.HV_LOCALE_DATA[lang];assert(l.categories[cat],lang+' '+cat);
  for(const n of tree[cat])if(n.options){assert(l.questions[n.text],lang+' '+n.id);for(const o of n.options)assert(l.questions[o.text],lang+' '+o.next);}
 }
-assert.strictEqual(ctx.categories.length,15);
-assert.strictEqual(Object.values(ctx.resultsMapping).reduce((n,v)=>n+Object.keys(v).length,0),331);
-for(const [cat,values] of Object.entries({state_theory:{ethical_statism:'authority',organic_statism:'authority',minarchism:'authority',anarchism:'authority',polycentrism:'authority'},governance_principles:{"meritocracy":"authority","syndicracy":"authority","technocracy":"authority","scientocracy":"authority","noocracy":"authority","epistocracy":"authority","aristocracy":"authority","stratocracy":"authority","oligarchy":"authority","kratocracy":"authority","kritarchy":"authority","demarchy":"authority"}}))for(const [id,old] of Object.entries(values)){
+assert.strictEqual(ctx.categories.length,16);
+assert.strictEqual(Object.values(ctx.resultsMapping).reduce((n,v)=>n+Object.keys(v).length,0),338);
+for(const [cat,values] of Object.entries({constitutional_values:{absolute:'authority',constitutional:'authority',semi_constitutional:'authority',elective_monarchy:'authority'},state_theory:{anarcho_monarchism:'authority',ethical_statism:'authority',organic_statism:'authority',minarchism:'authority',anarchism:'authority',polycentrism:'authority'},governance_principles:{"meritocracy":"authority","syndicracy":"authority","technocracy":"authority","scientocracy":"authority","noocracy":"authority","epistocracy":"authority","aristocracy":"authority","stratocracy":"authority","oligarchy":"authority","kratocracy":"authority","kritarchy":"authority","demarchy":"authority"}}))for(const [id,old] of Object.entries(values)){
  const newPath=ctx.getValueIconPath(cat,id).split('?')[0];const oldPath=ctx.getValueIconPath(old,id).split('?')[0];
  assert(fs.readFileSync(path.join(root,newPath)).equals(fs.readFileSync(path.join(root,oldPath))),id+' original artwork changed');
 }

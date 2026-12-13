@@ -1108,15 +1108,29 @@
   "state_theory": [
     {
       "id": "st_root",
-      "text": "What is the nature and purpose of the state?",
+      "text": "Should a sovereign state exist?",
+      "options": [
+        {
+          "text": "Yes, the state should exist",
+          "next": "st_yes"
+        },
+        {
+          "text": "No, or no single sovereign state should monopolize authority",
+          "next": "st_limits"
+        }
+      ]
+    },
+    {
+      "id": "st_yes",
+      "text": "What should be the nature and purpose of the state?",
       "options": [
         {
           "text": "The state as an ethical or organic community",
           "next": "st_moral"
         },
         {
-          "text": "Limit state power, disperse it among associations, or abolish the state",
-          "next": "st_limits"
+          "text": "Restrict the state to protecting rights, property, contracts and security",
+          "next": "minarchism"
         }
       ]
     },
@@ -1136,12 +1150,8 @@
     },
     {
       "id": "st_limits",
-      "text": "How should public authority be limited or replaced?",
+      "text": "How should society be organized without a sovereign state?",
       "options": [
-        {
-          "text": "Restrict the state to protecting rights, property, contracts and security",
-          "next": "minarchism"
-        },
         {
           "text": "Abolish the state and coercive hierarchies in favor of voluntary self-government",
           "next": "anarchism"
@@ -1149,6 +1159,10 @@
         {
           "text": "Replace a territorial monopoly on law with overlapping voluntary jurisdictions",
           "next": "polycentrism"
+        },
+        {
+          "text": "A symbolic, non-ruling monarch in a stateless society",
+          "next": "anarcho_monarchism"
         }
       ]
     },
@@ -1166,6 +1180,9 @@
     },
     {
       "id": "polycentrism"
+    },
+    {
+      "id": "anarcho_monarchism"
     }
   ],
   "authority": [
@@ -1182,12 +1199,8 @@
           "next": "nbv_a_concentrated"
         },
         {
-          "text": "Other forms of monarchy and democratic participation",
-          "next": "nbv_a_more"
-        },
-        {
-          "text": "A symbolic, non-ruling monarch in a stateless society",
-          "next": "anarcho_monarchism"
+          "text": "Broad citizen participation",
+          "next": "participatory_democracy"
         }
       ]
     },
@@ -1196,8 +1209,8 @@
       "text": "How should citizens exercise their political power?",
       "options": [
         {
-          "text": "By electing representatives to pass laws in a parliament",
-          "next": "nbv_a_parliamentary"
+          "text": "Through representative institutions and elected legislatures",
+          "next": "hv_a_rep_pub"
         },
         {
           "text": "By voting and deciding policies directly through referendums, councils, or assemblies",
@@ -1212,34 +1225,6 @@
           "key": "fork_value_productive_democracy",
           "text": "Producers, such as workers, farmers, builders and entrepreneurs, whose political voice follows their productive contribution and whose decisions are judged by what they produce",
           "next": "productive_democracy"
-        }
-      ]
-    },
-    {
-      "id": "nbv_a_parliamentary",
-      "text": "How should the representative parliament be structured?",
-      "options": [
-        {
-          "text": "Elected officials govern within a constitutional republic",
-          "next": "hv_a_rep_pub"
-        },
-        {
-          "text": "An elected parliament shares power with a monarch bound by a constitution",
-          "next": "nbv_a_monarchy_const"
-        }
-      ]
-    },
-    {
-      "id": "nbv_a_monarchy_const",
-      "text": "How much real governing power should the constitutional monarch hold?",
-      "options": [
-        {
-          "text": "The monarch serves strictly as a symbolic, ceremonial figurehead while the elected parliament governs",
-          "next": "constitutional"
-        },
-        {
-          "text": "The monarch retains real executive, appointment, or veto powers alongside the elected parliament",
-          "next": "semi_constitutional"
         }
       ]
     },
@@ -1279,8 +1264,8 @@
       "text": "What should be the foundation of this centralized executive power?",
       "options": [
         {
-          "text": "A dynastic royal bloodline or sacred religious authority",
-          "next": "nbv_a_trad_relig"
+          "text": "A ruler who derives political legitimacy from religious authority",
+          "next": "religious_authoritarianism"
         },
         {
           "text": "A modern political leader, vanguard party, or strong centralized state",
@@ -1289,20 +1274,6 @@
         {
           "text": "A joint-stock corporation run by an appointed CEO and board of directors",
           "next": "neocameralism"
-        }
-      ]
-    },
-    {
-      "id": "nbv_a_trad_relig",
-      "text": "How should this traditional or religious authority rule?",
-      "options": [
-        {
-          "text": "A hereditary monarch holds absolute, undivided power by dynastic right",
-          "next": "absolute"
-        },
-        {
-          "text": "A secular ruler holds power by enforcing and protecting religious orthodoxy",
-          "next": "religious_authoritarianism"
         }
       ]
     },
@@ -1322,30 +1293,19 @@
           "key": "a_hybrid_force_o1",
           "text": "A hybrid regime blending dominant executive authority with formal multiparty elections",
           "next": "anocracy"
-        }
-      ]
-    },
-    {
-      "id": "nbv_a_more",
-      "text": "Who should hold authority?",
-      "options": [
-        {
-          "text": "A monarch chosen by election or by a council of nobles",
-          "next": "elective_monarchy"
         },
         {
-          "text": "Citizens should take part directly in many decisions, not only vote",
-          "next": "participatory_democracy"
+          "text": "A dominant leader claiming direct popular legitimacy above ordinary representative institutions",
+          "next": "caesarism"
         }
       ]
     },
     {
       "id": "hv_a_rep_pub",
-      "text": "How should executive and legislative power be divided in a republic?",
+      "text": "How should executive and legislative power be organized?",
       "options": [
         {
-          "key": "a_rep_pub_o1",
-          "text": "Parliamentary supremacy, with a prime minister accountable to the legislature and a ceremonial president",
+          "text": "A government accountable to parliament, with a monarch or president as head of state",
           "next": "parliamentary_democracy"
         },
         {
@@ -1359,9 +1319,6 @@
           "next": "semi_presidential_democracy"
         }
       ]
-    },
-    {
-      "id": "absolute"
     },
     {
       "id": "religious_authoritarianism"
@@ -1385,16 +1342,7 @@
       "id": "digital_democracy"
     },
     {
-      "id": "constitutional"
-    },
-    {
-      "id": "anarcho_monarchism"
-    },
-    {
       "id": "neocameralism"
-    },
-    {
-      "id": "semi_constitutional"
     },
     {
       "id": "ochlocracy"
@@ -1421,10 +1369,10 @@
       "id": "anocracy"
     },
     {
-      "id": "elective_monarchy"
+      "id": "participatory_democracy"
     },
     {
-      "id": "participatory_democracy"
+      "id": "caesarism"
     }
   ],
   "nation": [
@@ -3819,6 +3767,114 @@
     },
     {
       "id": "theocracy"
+    }
+  ],
+  "constitutional_values": [
+    {
+      "id": "cv_root",
+      "text": "What constitutional form or constitutional principle should the state follow?",
+      "options": [
+        {
+          "text": "Monarchy",
+          "next": "cv_monarchy"
+        },
+        {
+          "text": "Republic",
+          "next": "cv_republic"
+        },
+        {
+          "text": "Crowned republicanism or exceptional constitutional powers",
+          "next": "cv_exception"
+        }
+      ]
+    },
+    {
+      "id": "cv_monarchy",
+      "text": "How should the monarchy be constituted?",
+      "options": [
+        {
+          "text": "The monarch holds supreme governing authority",
+          "next": "absolute"
+        },
+        {
+          "text": "A constitution limits the monarch to a predominantly ceremonial role",
+          "next": "constitutional"
+        },
+        {
+          "text": "A constitution limits the crown while retaining substantial royal powers",
+          "next": "semi_constitutional"
+        },
+        {
+          "text": "The monarch is chosen by election rather than automatic hereditary succession",
+          "next": "elective_monarchy"
+        }
+      ]
+    },
+    {
+      "id": "cv_republic",
+      "text": "Which republican constitutional ideal is closest to your view?",
+      "options": [
+        {
+          "text": "A non-monarchical order with constitutionally limited public offices",
+          "next": "constitutional_republicanism"
+        },
+        {
+          "text": "Civic virtue, the common good and mixed government",
+          "next": "classical_republicanism"
+        },
+        {
+          "text": "Freedom from arbitrary domination through law and public control",
+          "next": "neo_republicanism"
+        }
+      ]
+    },
+    {
+      "id": "cv_exception",
+      "text": "Which hybrid or exceptional constitutional principle do you favor?",
+      "options": [
+        {
+          "text": "Republican civic principles alongside a monarchical head of state",
+          "next": "crowned_republicanism"
+        },
+        {
+          "text": "Temporary extraordinary powers under the existing constitution to restore ordinary government",
+          "next": "constitutional_dictatorship"
+        },
+        {
+          "text": "Exceptional power to found a new constitutional order",
+          "next": "sovereign_dictatorship"
+        }
+      ]
+    },
+    {
+      "id": "absolute"
+    },
+    {
+      "id": "constitutional"
+    },
+    {
+      "id": "semi_constitutional"
+    },
+    {
+      "id": "elective_monarchy"
+    },
+    {
+      "id": "constitutional_republicanism"
+    },
+    {
+      "id": "classical_republicanism"
+    },
+    {
+      "id": "neo_republicanism"
+    },
+    {
+      "id": "crowned_republicanism"
+    },
+    {
+      "id": "constitutional_dictatorship"
+    },
+    {
+      "id": "sovereign_dictatorship"
     }
   ]
 }

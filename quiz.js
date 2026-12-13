@@ -10,6 +10,7 @@ const skipCategory = document.getElementById('quiz-skip');
 const status = document.getElementById('quiz-status');
 const definition = document.getElementById('quiz-definition');
 const valueIcon = document.getElementById('quiz-value-icon');
+const wip = document.getElementById('quiz-image-wip');
 const savedRating = document.getElementById('quiz-saved-rating');
 let trees;
 let category;
@@ -26,7 +27,7 @@ valueIcon.onerror = () => { valueIcon.hidden = true; };
 
 async function start() {
   try {
-    const response = await fetch('questions_tree.json?v=governance-1');
+    const response = await fetch('questions_tree.json?v=constitutional-1');
     if (!response.ok) throw new Error('Questionnaire unavailable');
     trees = await response.json();
 
@@ -104,7 +105,7 @@ function render(focusQuestion = true) {
   status.textContent = '';
   buttons.replaceChildren();
   buttons.className = '';
-  valueIcon.hidden = definition.hidden = savedRating.hidden = true;
+  valueIcon.hidden = wip.hidden = definition.hidden = savedRating.hidden = true;
   skipCategory.hidden = !guided || !node.options;
   back.textContent = HVLocale.t(path.length > 1 ? 'Previous Question' : 'Back');
 
@@ -135,14 +136,21 @@ function renderRating(value) {
     : text;
   definition.textContent = firstSentence?.trim() || '';
   definition.hidden = !definition.textContent;
-  valueIcon.src = getValueIconPath(category, value);
-  valueIcon.hidden = false;
+  showValueArtwork(valueIcon, wip, category, value);
   savedRating.hidden = !previous;
   if (previous) savedRating.textContent = HVLocale.t('Saved rating') + ' ' + HVLocale.t(HV.stanceLabel(previous.agree));
 
   buttons.className = 'quiz-rating';
   for (const [rating, label] of HV.STANCE_CHOICES) {
     buttons.append(makeButton(label, () => saveValue(value, rating), 'quiz-rate'));
+  }
+  if (category === 'constitutional_values') {
+    const label = document.createElement('label');
+    label.className = 'quiz-repeat-label';
+    const repeat = document.createElement('input');
+    repeat.type = 'checkbox'; repeat.id = 'quiz-repeat-constitutional';
+    label.append(repeat, document.createTextNode(' ' + HVLocale.t('Rate another constitutional value before continuing')));
+    buttons.append(label);
   }
   buttons.append(makeButton(previous ? 'Keep saved rating' : 'Skip', advance, 'quiz-skip-value'));
 }
@@ -153,7 +161,10 @@ function saveValue(value, rating) {
   const existing = values.find(item => item.value === value);
   if (existing) existing.agree = rating;
   else values.push({ value, agree: rating });
-  if (HV.saveAnswers(answers)) advance();
+  if (HV.saveAnswers(answers)) {
+    if (category === 'constitutional_values' && document.getElementById('quiz-repeat-constitutional')?.checked) openCategory(category);
+    else advance();
+  }
   else status.textContent = HVLocale.t('Could not save your changes. Browser storage may be unavailable.');
 }
 

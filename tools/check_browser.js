@@ -44,10 +44,10 @@ async function run(){
   await page.waitForFunction(src => [...document.images].some(img =>
     img.getAttribute('src') === src && img.complete && img.naturalWidth > 0), raster);
   await visit(page,'values.html');
-  for (const heading of ['Philosophical Values', 'Ethical Values', 'Praxis Ideologies', 'State Theory', 'Governance Principles', 'Church–State Relations']) {
+  for (const heading of ['Philosophical Values', 'Ethical Values', 'Praxis Ideologies', 'State Theory', 'Constitutional Values', 'Governance Principles', 'Church–State Relations']) {
     await page.getByRole('heading', { name: heading, exact: true }).waitFor();
   }
-  for (const category of ['philosophy', 'ethical_values', 'praxis_ideologies', 'state_theory', 'governance_principles', 'church_state_relations']) {
+  for (const category of ['philosophy', 'ethical_values', 'praxis_ideologies', 'state_theory', 'constitutional_values', 'governance_principles', 'church_state_relations']) {
     await visit(page,'quiz.html?cat='+category+'&mode=quiz');
     for (let step=0; step<8 && page.url().includes('quiz.html'); step++) {
       await page.locator('#buttons .answer-card, #buttons .quiz-rate').first().click();
@@ -55,6 +55,17 @@ async function run(){
     await page.waitForURL(/results\.html/);
     assert(await page.evaluate(cat => HV.loadAnswers().hasOwnProperty(cat), category));
   }
+  await visit(page,'description.html?id=constitutional_dictatorship&cat=constitutional_values');
+  await page.locator('#ideology-image-wip').filter({hasText:'Image W.I.P.'}).waitFor();
+  assert(await page.locator('#ideology-icon').isHidden());
+  await visit(page,'quiz.html?cat=constitutional_values&mode=quiz');
+  await page.locator('#buttons .answer-card').last().click();
+  await page.locator('#buttons .answer-card').nth(1).click();
+  await page.locator('#quiz-image-wip').waitFor({state:'visible'});
+  await page.locator('#quiz-repeat-constitutional').check();
+  await page.locator('#buttons .quiz-rate').first().click();
+  await page.locator('#buttons .answer-card').first().waitFor();
+  assert(await page.evaluate(()=>HV.loadAnswers().constitutional_values.some(x=>x.value==='constitutional_dictatorship')));
   await visit(page,'description.html?id=meritocracy&cat=authority');
   assert.match(await page.locator('#ideology-icon').getAttribute('src'),/icons\/governance_principles\/meritocracy\.svg/);
   await visit(page,'description.html?id=organic_statism&cat=authority');
@@ -66,7 +77,7 @@ async function run(){
   await visit(page,'Instruction.html');
   await page.getByRole('button',{name:'Continue',exact:true}).click();
   await page.waitForURL(/quiz\.html\?mode=quiz/);
-  await page.getByText('Category 1 of 15',{exact:true}).waitFor();
+  await page.getByText('Category 1 of 16',{exact:true}).waitFor();
   await page.locator('#buttons .answer-card').first().click();
   const subquestion = await page.locator('#question').innerText();
   await page.reload();
@@ -76,10 +87,10 @@ async function run(){
   await page.getByRole('link',{name:'Continue quiz',exact:true}).click();
   await page.getByRole('heading',{name:subquestion,exact:true}).waitFor();
   await page.getByRole('button',{name:'Skip category',exact:true}).click();
-  await page.getByText('Category 2 of 15',{exact:true}).waitFor();
+  await page.getByText('Category 2 of 16',{exact:true}).waitFor();
   assert.strictEqual(await page.evaluate(()=>HV.loadAnswers().economics),undefined);
   await page.getByLabel('Quiz category').selectOption('church_state_relations');
-  await page.getByText('Category 15 of 15',{exact:true}).waitFor();
+  await page.getByText('Category 16 of 16',{exact:true}).waitFor();
   await page.locator('#buttons .answer-card').first().click();
   while (await page.locator('#buttons .answer-card').count()) {
     await page.locator('#buttons .answer-card').first().click();
@@ -164,7 +175,7 @@ async function run(){
   assert(!legionarismDescription.includes('custom stance profile'));
   assert.strictEqual(await page.locator('#stance-filter').inputValue(),'stated');
   assert(await page.locator('a[data-basis="S"]').count()>0);assert.strictEqual(await page.locator('a[data-basis="E"]').count(),0);
-  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),331);
+  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),338);
   const central=page.locator('a[data-basis="N"]').filter({has:page.locator('img[src="icons/territorial_organization/centralism.svg?v=nbv-content-1"]')});
   assert.strictEqual(await central.count(),1);
   assert.strictEqual(await central.locator('.hv-basis').innerText(),'Unassigned');
@@ -211,8 +222,8 @@ async function run(){
   await second.close();
   await page.setViewportSize({width:375,height:812});
   await visit(page,'quiz.html?mode=quiz');
-  for (let category=1; category<=15; category++) {
-    await page.getByText('Category '+category+' of 15',{exact:true}).waitFor();
+  for (let category=1; category<=16; category++) {
+    await page.getByText('Category '+category+' of 16',{exact:true}).waitFor();
     assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+3));
     await page.getByRole('button',{name:'Skip category',exact:true}).click();
   }

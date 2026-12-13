@@ -10,6 +10,7 @@ for(const code of ['uk','ru','de','es']){
 }
 for(const code of ['uk','ru','de','es','fi','sq']){
  const lang=ctx.HV_LOCALE_DATA[code];
- for(const cat of ['state_theory','governance_principles']){assert(lang.categories[cat]);for(const id of Object.keys(ctx.resultsMapping[cat]))assert(lang.values[id],code+' '+id);}
+ for(const cat of ['state_theory','constitutional_values','governance_principles']){assert(lang.categories[cat]);for(const id of Object.keys(ctx.resultsMapping[cat]))assert(lang.values[id],code+' '+id);}
+ for(const id of ["constitutional_republicanism","classical_republicanism","neo_republicanism","crowned_republicanism","constitutional_dictatorship","sovereign_dictatorship","caesarism"]) assert(lang.values[id]&&lang.descriptions[id],code+' '+id);
 }
 console.log('Display language coverage, stable IDs and JSON export parity passed.');

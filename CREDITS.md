@@ -220,3 +220,7 @@ Eleven new user-supplied SVGs supersede the corresponding active icons, includin
 ## Eidovalues 5.1 taxonomy revision
 
 Existing relocated value icons retain their original artwork and credit. The temporary 5.1.0 additions were removed in 5.1.1.
+
+## 5.2.0 constitutional values
+
+The seven new values have no artwork yet. Existing icons relocated to State Theory and Constitutional Values retain their original artwork and credit.

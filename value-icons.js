@@ -28,3 +28,24 @@ function getValueIconPath(category, id) {
     const extension = Object.hasOwn(valueIconExtensions, id) ? valueIconExtensions[id] : "svg";
     return `icons/${category}/${id}.${extension}?v=nbv-content-1`;
 }
+
+const pendingValueArtwork = new Set(["constitutional_republicanism","classical_republicanism","neo_republicanism","crowned_republicanism","constitutional_dictatorship","sovereign_dictatorship","caesarism"]);
+function isValueArtworkPending(id) { return pendingValueArtwork.has(id); }
+function makeValueIcon(category, id) {
+    if (isValueArtworkPending(id)) {
+        const placeholder = document.createElement('span');
+        placeholder.dataset.imageWip = '';
+        placeholder.textContent = 'Image W.I.P.';
+        return placeholder;
+    }
+    const image = document.createElement('img');
+    image.src = getValueIconPath(category, id);
+    return image;
+}
+function showValueArtwork(image, placeholder, category, id) {
+    const pending = isValueArtworkPending(id);
+    image.hidden = pending;
+    placeholder.hidden = !pending;
+    if (pending) image.removeAttribute('src');
+    else image.src = getValueIconPath(category, id);
+}

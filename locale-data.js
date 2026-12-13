@@ -331,7 +331,14 @@ const HV_LOCALE_DATA = {
       "zero_tolerance": "Нульова толерантність",
       "city_state": "Місто-держава",
       "bioregionalism": "Біорегіоналізм",
-      "supranational_union": "Наднаціональний союз"
+      "supranational_union": "Наднаціональний союз",
+      "constitutional_republicanism": "Конституційний республіканізм",
+      "classical_republicanism": "Класичний республіканізм",
+      "neo_republicanism": "Неореспубліканізм",
+      "crowned_republicanism": "Коронований республіканізм",
+      "constitutional_dictatorship": "Конституційна диктатура",
+      "sovereign_dictatorship": "Суверенна диктатура",
+      "caesarism": "Цезаризм"
     },
     "ideologies": {
       "National Syndicalism": "Націонал-синдикалізм",
@@ -690,7 +697,8 @@ const HV_LOCALE_DATA = {
       "ethical_values": "Етичні цінності",
       "praxis_ideologies": "Ідеології праксису",
       "state_theory": "Теорія держави",
-      "governance_principles": "Принципи врядування"
+      "governance_principles": "Принципи врядування",
+      "constitutional_values": "Конституційні цінності"
     },
     "descriptions": {
       "social_market": "Економічна система, яка балансує приватне підприємництво та вільну ринкову конкуренцію з конституційними гарантіями соціальної справедливості, обов'язковим загальним страхуванням солідарності та суворим антимонопольним контролем.",
@@ -765,7 +773,15 @@ const HV_LOCALE_DATA = {
       "dynastic_loyalty": "Донаціональна модель, у якій політична належність і вірність визначаються особистою відданістю спадковому монарху, правлячій династії чи місцевому сеньйору, а не належністю до абстрактної національної держави.",
       "settlerism": "Експансіоністська зовнішня політика, згідно з якою країна повинна поширювати свою культуру та населення шляхом завоювання і заселення територій, позбавляючи прав, примусово асимілюючи або витісняючи місцеве населення.",
       "rehabilitationism": "Підхід «закону і порядку», що ставить у пріоритет виправлення правопорушників і запобігання рецидивам через терапію, медичну допомогу, освіту або організовану працю замість каральної відплати.",
-      "Xenocapitalism": "Спирається на ранні роботи Ніка Ланда (1990-ті–2000-ні). Розглядає капіталізм як безособовий технико-економічний інтелект, що самопосилюється, петлі зворотного зв'язку якого виходять з-під людського контролю й ведуть до постлюдської сингулярності. Виступає за мінімальний уряд, вільні ринки та контрекономічну діяльність, що оминає державний контроль, і байдужий до людиноцентричної моралі."
+      "Xenocapitalism": "Спирається на ранні роботи Ніка Ланда (1990-ті–2000-ні). Розглядає капіталізм як безособовий технико-економічний інтелект, що самопосилюється, петлі зворотного зв'язку якого виходять з-під людського контролю й ведуть до постлюдської сингулярності. Виступає за мінімальний уряд, вільні ринки та контрекономічну діяльність, що оминає державний контроль, і байдужий до людиноцентричної моралі.",
+      "constitutional_republicanism": "Республіканський лад, у якому публічна влада обмежена конституцією, законом, правами та підзвітністю, а посади не ґрунтуються на спадковій монархії.",
+      "classical_republicanism": "Традиція, що наголошує на громадянській чесноті, спільному благові, активному громадянстві, змішаному правлінні та верховенстві права.",
+      "neo_republicanism": "Сучасна теорія політичної свободи як відсутності свавільного панування, що потребує закону та дієвого громадського контролю.",
+      "crowned_republicanism": "Конституційний ідеал, що поєднує монарха як главу держави з республіканськими засадами публічної влади, закону й громадянського самоврядування.",
+      "constitutional_dictatorship": "Тимчасове зосередження надзвичайних повноважень у межах чинного правового ладу для подолання кризи та відновлення звичайного врядування; обмеження і контроль покликані запобігти зловживанням.",
+      "sovereign_dictatorship": "За Карлом Шміттом, надзвичайне зосередження влади задля заснування нового конституційного ладу, а не збереження чинного, з посиланням на установчу владу.",
+      "caesarism": "Персоналізована централізована влада, що претендує на безпосередню народну легітимність, часто через плебісцити або мобілізацію, понад звичайними представницькими інституціями.",
+      "parliamentary_democracy": "Представницька демократія, у якій уряд підзвітний парламенту й потребує його довіри; главою держави може бути монарх або президент."
     },
     "questions": {
       "Whether reality has one, two, or many fundamental kinds of things": "Чи має реальність одну, дві або багато фундаментальних складових",
@@ -1545,7 +1561,36 @@ const HV_LOCALE_DATA = {
       "What kind of competence should qualify people to govern?": "Яка компетентність має давати право керувати?",
       "What kind of status or power should qualify people to govern?": "Який статус або влада мають давати право керувати?",
       "How should governing responsibilities be allocated?": "Як слід розподіляти управлінські обов'язки?",
-      "Other forms of monarchy and democratic participation": "Інші форми монархії та демократичної участі"
+      "Other forms of monarchy and democratic participation": "Інші форми монархії та демократичної участі",
+      "Should a sovereign state exist?": "Чи має існувати суверенна держава?",
+      "Yes, the state should exist": "Так, держава має існувати",
+      "No, or no single sovereign state should monopolize authority": "Ні, або жодна держава не має монополізувати владу",
+      "What should be the nature and purpose of the state?": "Якими мають бути природа й мета держави?",
+      "How should society be organized without a sovereign state?": "Як організувати суспільство без суверенної держави?",
+      "What constitutional form or constitutional principle should the state follow?": "Якої конституційної форми чи засади має дотримуватися держава?",
+      "Monarchy": "Монархія",
+      "Republic": "Республіка",
+      "Crowned republicanism or exceptional constitutional powers": "Коронований республіканізм або надзвичайні конституційні повноваження",
+      "How should the monarchy be constituted?": "Як має бути влаштована монархія?",
+      "Which republican constitutional ideal is closest to your view?": "Який республіканський конституційний ідеал вам найближчий?",
+      "Which hybrid or exceptional constitutional principle do you favor?": "Якій змішаній або надзвичайній конституційній засаді ви віддаєте перевагу?",
+      "Broad citizen participation": "Широка участь громадян",
+      "Through representative institutions and elected legislatures": "Через представницькі установи й виборні законодавчі органи",
+      "A ruler who derives political legitimacy from religious authority": "Правитель, що черпає легітимність із релігійної влади",
+      "How should executive and legislative power be organized?": "Як організувати виконавчу й законодавчу владу?",
+      "A government accountable to parliament, with a monarch or president as head of state": "Уряд, підзвітний парламенту, з монархом або президентом як главою держави",
+      "Rate another constitutional value before continuing": "Оцінити ще одну конституційну цінність перед продовженням",
+      "The monarch holds supreme governing authority": "Абсолютна монархія",
+      "A constitution limits the monarch to a predominantly ceremonial role": "Конституційна монархія",
+      "A constitution limits the crown while retaining substantial royal powers": "Дуалістична монархія",
+      "The monarch is chosen by election rather than automatic hereditary succession": "Виборна монархія",
+      "A non-monarchical order with constitutionally limited public offices": "Конституційний республіканізм",
+      "Civic virtue, the common good and mixed government": "Класичний республіканізм",
+      "Freedom from arbitrary domination through law and public control": "Неореспубліканізм",
+      "Republican civic principles alongside a monarchical head of state": "Коронований республіканізм",
+      "Temporary extraordinary powers under the existing constitution to restore ordinary government": "Конституційна диктатура",
+      "Exceptional power to found a new constitutional order": "Суверенна диктатура",
+      "A dominant leader claiming direct popular legitimacy above ordinary representative institutions": "Цезаризм"
     },
     "ui": {
       "Contact & Feedback": "Контакти та зворотний зв’язок",
@@ -1681,7 +1726,8 @@ const HV_LOCALE_DATA = {
       "No match": "Немає збігу",
       "No stated stances in this category": "Немає заявлених позицій у цій категорії",
       "No values in this category for the selected filter.": "Немає цінностей у цій категорії для вибраного фільтра.",
-      "Legal Notice": "Правова інформація"
+      "Legal Notice": "Правова інформація",
+      "Rate another constitutional value before continuing": "Оцінити ще одну конституційну цінність перед продовженням"
     }
   },
   "ru": {
@@ -2016,7 +2062,14 @@ const HV_LOCALE_DATA = {
       "zero_tolerance": "Нулевая терпимость",
       "city_state": "Город-государство",
       "bioregionalism": "Биорегионализм",
-      "supranational_union": "Наднациональный союз"
+      "supranational_union": "Наднациональный союз",
+      "constitutional_republicanism": "Конституционный республиканизм",
+      "classical_republicanism": "Классический республиканизм",
+      "neo_republicanism": "Неореспубликанизм",
+      "crowned_republicanism": "Коронованный республиканизм",
+      "constitutional_dictatorship": "Конституционная диктатура",
+      "sovereign_dictatorship": "Суверенная диктатура",
+      "caesarism": "Цезаризм"
     },
     "ideologies": {
       "National Syndicalism": "Национал-синдикализм",
@@ -2375,7 +2428,8 @@ const HV_LOCALE_DATA = {
       "ethical_values": "Этические ценности",
       "praxis_ideologies": "Идеологии праксиса",
       "state_theory": "Теория государства",
-      "governance_principles": "Принципы управления"
+      "governance_principles": "Принципы управления",
+      "constitutional_values": "Конституционные ценности"
     },
     "descriptions": {
       "social_market": "Экономическая система, которая балансирует частное предпринимательство и свободную рыночную конкуренцию с конституционными гарантиями социальной справедливости, обязательным всеобщим страхованием солидарности и строгим антимонопольным контролем.",
@@ -2450,7 +2504,15 @@ const HV_LOCALE_DATA = {
       "dynastic_loyalty": "Донациональная модель, в которой политическая принадлежность и верность определяются личной преданностью наследственному монарху, правящей династии или местному сеньору, а не принадлежностью к абстрактному национальному государству.",
       "settlerism": "Экспансионистская внешняя политика, согласно которой страна должна распространять свою культуру и население путём завоевания и заселения территорий, лишая прав, принудительно ассимилируя или вытесняя существующее население.",
       "rehabilitationism": "Подход «закона и порядка», ставящий в приоритет исправление правонарушителей и предотвращение рецидивов через терапию, медицинскую помощь, образование или организованный труд вместо карательного возмездия.",
-      "Xenocapitalism": "Опирается на ранние работы Ника Ланда (1990-е–2000-е). Рассматривает капитализм как безличный, самоусиливающийся технико-экономический интеллект, чьи петли обратной связи выходят из-под человеческого контроля и ведут к постчеловеческой сингулярности. Выступает за минимальное правительство, свободные рынки и контрэкономическую деятельность, обходящую государственный контроль, и безразличен к человекоцентричной морали."
+      "Xenocapitalism": "Опирается на ранние работы Ника Ланда (1990-е–2000-е). Рассматривает капитализм как безличный, самоусиливающийся технико-экономический интеллект, чьи петли обратной связи выходят из-под человеческого контроля и ведут к постчеловеческой сингулярности. Выступает за минимальное правительство, свободные рынки и контрэкономическую деятельность, обходящую государственный контроль, и безразличен к человекоцентричной морали.",
+      "constitutional_republicanism": "Республиканский строй, в котором публичная власть ограничена конституцией, законом, правами и подотчётностью, а должности не основаны на наследственной монархии.",
+      "classical_republicanism": "Традиция, подчёркивающая гражданскую добродетель, общее благо, активное гражданство, смешанное правление и верховенство права.",
+      "neo_republicanism": "Современная теория политической свободы как отсутствия произвольного господства, требующая закона и действенного общественного контроля.",
+      "crowned_republicanism": "Конституционный идеал, сочетающий монарха как главу государства с республиканскими принципами публичной власти, закона и гражданского самоуправления.",
+      "constitutional_dictatorship": "Временная концентрация чрезвычайных полномочий в рамках действующего правового порядка для преодоления кризиса и восстановления обычного управления; ограничения и контроль призваны предотвратить злоупотребления.",
+      "sovereign_dictatorship": "По Карлу Шмитту, чрезвычайная концентрация власти для учреждения нового конституционного порядка, а не сохранения действующего, со ссылкой на учредительную власть.",
+      "caesarism": "Персонализированная централизованная власть, претендующая на прямую народную легитимность, часто через плебисциты или мобилизацию, над обычными представительными институтами.",
+      "parliamentary_democracy": "Представительная демократия, в которой правительство подотчётно парламенту и нуждается в его доверии; главой государства может быть монарх или президент."
     },
     "questions": {
       "Whether reality has one, two, or many fundamental kinds of things": "Существует ли один, два или много фундаментальных видов сущего",
@@ -3230,7 +3292,36 @@ const HV_LOCALE_DATA = {
       "What kind of competence should qualify people to govern?": "Какая компетентность должна давать право управлять?",
       "What kind of status or power should qualify people to govern?": "Какой статус или власть должны давать право управлять?",
       "How should governing responsibilities be allocated?": "Как следует распределять управленческие обязанности?",
-      "Other forms of monarchy and democratic participation": "Другие формы монархии и демократического участия"
+      "Other forms of monarchy and democratic participation": "Другие формы монархии и демократического участия",
+      "Should a sovereign state exist?": "Должно ли существовать суверенное государство?",
+      "Yes, the state should exist": "Да, государство должно существовать",
+      "No, or no single sovereign state should monopolize authority": "Нет, или ни одно государство не должно монополизировать власть",
+      "What should be the nature and purpose of the state?": "Каковы должны быть природа и цель государства?",
+      "How should society be organized without a sovereign state?": "Как организовать общество без суверенного государства?",
+      "What constitutional form or constitutional principle should the state follow?": "Какой конституционной формы или принципа должно придерживаться государство?",
+      "Monarchy": "Монархия",
+      "Republic": "Республика",
+      "Crowned republicanism or exceptional constitutional powers": "Коронованный республиканизм или чрезвычайные конституционные полномочия",
+      "How should the monarchy be constituted?": "Как должна быть устроена монархия?",
+      "Which republican constitutional ideal is closest to your view?": "Какой республиканский конституционный идеал вам ближе?",
+      "Which hybrid or exceptional constitutional principle do you favor?": "Какой смешанный или чрезвычайный конституционный принцип вы предпочитаете?",
+      "Broad citizen participation": "Широкое участие граждан",
+      "Through representative institutions and elected legislatures": "Через представительные учреждения и выборные законодательные органы",
+      "A ruler who derives political legitimacy from religious authority": "Правитель, черпающий легитимность из религиозной власти",
+      "How should executive and legislative power be organized?": "Как организовать исполнительную и законодательную власть?",
+      "A government accountable to parliament, with a monarch or president as head of state": "Правительство, подотчётное парламенту, с монархом или президентом во главе государства",
+      "Rate another constitutional value before continuing": "Оценить ещё одну конституционную ценность перед продолжением",
+      "The monarch holds supreme governing authority": "Абсолютная монархия",
+      "A constitution limits the monarch to a predominantly ceremonial role": "Конституционная монархия",
+      "A constitution limits the crown while retaining substantial royal powers": "Дуалистическая монархия",
+      "The monarch is chosen by election rather than automatic hereditary succession": "Выборная монархия",
+      "A non-monarchical order with constitutionally limited public offices": "Конституционный республиканизм",
+      "Civic virtue, the common good and mixed government": "Классический республиканизм",
+      "Freedom from arbitrary domination through law and public control": "Неореспубликанизм",
+      "Republican civic principles alongside a monarchical head of state": "Коронованный республиканизм",
+      "Temporary extraordinary powers under the existing constitution to restore ordinary government": "Конституционная диктатура",
+      "Exceptional power to found a new constitutional order": "Суверенная диктатура",
+      "A dominant leader claiming direct popular legitimacy above ordinary representative institutions": "Цезаризм"
     },
     "ui": {
       "Contact & Feedback": "Контакты и обратная связь",
@@ -3366,7 +3457,8 @@ const HV_LOCALE_DATA = {
       "No match": "Нет совпадения",
       "No stated stances in this category": "Нет заявленных позиций в этой категории",
       "No values in this category for the selected filter.": "Нет ценностей в этой категории для выбранного фильтра.",
-      "Legal Notice": "Правовая информация"
+      "Legal Notice": "Правовая информация",
+      "Rate another constitutional value before continuing": "Оценить ещё одну конституционную ценность перед продолжением"
     }
   },
   "de": {
@@ -3701,7 +3793,14 @@ const HV_LOCALE_DATA = {
       "zero_tolerance": "Null Toleranz",
       "city_state": "Stadtstaat",
       "bioregionalism": "Bioregionalismus",
-      "supranational_union": "Supranationale Union"
+      "supranational_union": "Supranationale Union",
+      "constitutional_republicanism": "Konstitutioneller Republikanismus",
+      "classical_republicanism": "Klassischer Republikanismus",
+      "neo_republicanism": "Neorepublikanismus",
+      "crowned_republicanism": "Gekrönter Republikanismus",
+      "constitutional_dictatorship": "Konstitutionelle Diktatur",
+      "sovereign_dictatorship": "Souveräne Diktatur",
+      "caesarism": "Cäsarismus"
     },
     "ideologies": {
       "National Syndicalism": "Nationalsyndikalismus",
@@ -4060,7 +4159,8 @@ const HV_LOCALE_DATA = {
       "ethical_values": "Ethische Werte",
       "praxis_ideologies": "Praxisideologien",
       "state_theory": "Staatstheorie",
-      "governance_principles": "Regierungsprinzipien"
+      "governance_principles": "Regierungsprinzipien",
+      "constitutional_values": "Verfassungswerte"
     },
     "descriptions": {
       "social_market": "Ein Wirtschaftsrahmen, der Privatinitiative und freien Wettbewerb mit verfassungsmäßigen Garantien sozialer Gerechtigkeit, universeller Solidarversicherung und strenger Kartellaufsicht verbindet.",
@@ -4135,7 +4235,15 @@ const HV_LOCALE_DATA = {
       "dynastic_loyalty": "Ein vornationales Ordnungsmodell, in dem politische Zugehörigkeit und Treue durch persönliche Gefolgschaft gegenüber einem Erbmonarchen, einem Herrscherhaus oder einem lokalen Lehnsherrn statt durch die Zugehörigkeit zu einem abstrakten Nationalstaat bestimmt werden.",
       "settlerism": "Eine expansionistische Außenpolitik, die besagt, dass ein Land seine Kultur und Bevölkerung durch die Eroberung und Besiedlung von Gebieten ausweiten muss, wobei die bestehende Bevölkerung entrechtet, zwangsassimiliert oder vertrieben wird.",
       "rehabilitationism": "Ein Law-and-Order-Ansatz, der die Resozialisierung von Straftätern und die Verhinderung von Rückfällen durch Therapie, medizinische Behandlung, Bildung oder strukturierte Arbeit statt vergeltender Strafe in den Vordergrund stellt.",
-      "Xenocapitalism": "Beruht auf Nick Lands frühem Werk (1990er–2000er). Betrachtet den Kapitalismus als unpersönliche, sich selbst verstärkende technoökonomische Intelligenz, deren Rückkopplungsschleifen sich menschlicher Kontrolle entziehen und auf eine posthumane Singularität zusteuern. Sie bevorzugt eine minimale Regierung, freie Märkte und gegenwirtschaftliche Aktivitäten, die staatliche Kontrolle umgehen, und steht menschenzentrierter Moral gleichgültig gegenüber."
+      "Xenocapitalism": "Beruht auf Nick Lands frühem Werk (1990er–2000er). Betrachtet den Kapitalismus als unpersönliche, sich selbst verstärkende technoökonomische Intelligenz, deren Rückkopplungsschleifen sich menschlicher Kontrolle entziehen und auf eine posthumane Singularität zusteuern. Sie bevorzugt eine minimale Regierung, freie Märkte und gegenwirtschaftliche Aktivitäten, die staatliche Kontrolle umgehen, und steht menschenzentrierter Moral gleichgültig gegenüber.",
+      "constitutional_republicanism": "Republikanische Ordnung, in der öffentliche Macht durch Verfassung, Recht, Grundrechte und Rechenschaft begrenzt wird und Ämter nicht auf Erbmonarchie beruhen.",
+      "classical_republicanism": "Tradition der Bürgertugend, des Gemeinwohls, aktiver Bürgerschaft, gemischter Regierungsformen und der Rechtsstaatlichkeit.",
+      "neo_republicanism": "Moderne Theorie politischer Freiheit als Nichtbeherrschung durch Recht und wirksame öffentliche Kontrolle.",
+      "crowned_republicanism": "Verfassungsideal, das ein monarchisches Staatsoberhaupt mit republikanischen Grundsätzen öffentlicher Ämter, Rechtsstaatlichkeit und bürgerschaftlicher Selbstregierung verbindet.",
+      "constitutional_dictatorship": "Vorübergehende Bündelung außerordentlicher Befugnisse im bestehenden Rechtsrahmen zur Krisenbewältigung und Rückkehr zur normalen Ordnung; Grenzen und Kontrolle sollen Missbrauch verhindern.",
+      "sovereign_dictatorship": "Nach Carl Schmitt außerordentliche Machtkonzentration zur Gründung einer neuen Verfassungsordnung statt zum Erhalt der bestehenden, unter Berufung auf verfassunggebende Gewalt.",
+      "caesarism": "Personalisierte Zentralgewalt, die unmittelbare Volkslegitimation, oft durch Plebiszite oder Mobilisierung, oberhalb gewöhnlicher Vertretungsorgane beansprucht.",
+      "parliamentary_democracy": "Repräsentative Demokratie, in der die Regierung dem Parlament verantwortlich ist und dessen Vertrauen benötigt; Staatsoberhaupt kann ein Monarch oder Präsident sein."
     },
     "questions": {
       "Whether reality has one, two, or many fundamental kinds of things": "Ob es in der Wirklichkeit eine, zwei oder viele grundlegende Arten des Seins gibt",
@@ -4915,7 +5023,36 @@ const HV_LOCALE_DATA = {
       "What kind of competence should qualify people to govern?": "Welche Kompetenz soll zur Regierung befähigen?",
       "What kind of status or power should qualify people to govern?": "Welcher Status oder welche Macht soll zur Regierung berechtigen?",
       "How should governing responsibilities be allocated?": "Wie sollen Regierungsaufgaben verteilt werden?",
-      "Other forms of monarchy and democratic participation": "Weitere Formen der Monarchie und demokratischen Beteiligung"
+      "Other forms of monarchy and democratic participation": "Weitere Formen der Monarchie und demokratischen Beteiligung",
+      "Should a sovereign state exist?": "Soll ein souveräner Staat existieren?",
+      "Yes, the state should exist": "Ja, der Staat soll existieren",
+      "No, or no single sovereign state should monopolize authority": "Nein, oder kein einzelner Staat soll die Gewalt monopolisieren",
+      "What should be the nature and purpose of the state?": "Was sollen Wesen und Zweck des Staates sein?",
+      "How should society be organized without a sovereign state?": "Wie soll die Gesellschaft ohne souveränen Staat organisiert sein?",
+      "What constitutional form or constitutional principle should the state follow?": "Welcher Verfassungsform oder welchem Verfassungsprinzip soll der Staat folgen?",
+      "Monarchy": "Monarchie",
+      "Republic": "Republik",
+      "Crowned republicanism or exceptional constitutional powers": "Gekrönter Republikanismus oder außerordentliche Verfassungsbefugnisse",
+      "How should the monarchy be constituted?": "Wie soll die Monarchie verfasst sein?",
+      "Which republican constitutional ideal is closest to your view?": "Welches republikanische Verfassungsideal entspricht Ihrer Ansicht?",
+      "Which hybrid or exceptional constitutional principle do you favor?": "Welches hybride oder außerordentliche Verfassungsprinzip bevorzugen Sie?",
+      "Broad citizen participation": "Breite Bürgerbeteiligung",
+      "Through representative institutions and elected legislatures": "Durch repräsentative Institutionen und gewählte Parlamente",
+      "A ruler who derives political legitimacy from religious authority": "Ein Herrscher, dessen Legitimität aus religiöser Autorität stammt",
+      "How should executive and legislative power be organized?": "Wie sollen Exekutive und Legislative organisiert sein?",
+      "A government accountable to parliament, with a monarch or president as head of state": "Eine dem Parlament verantwortliche Regierung mit Monarch oder Präsident als Staatsoberhaupt",
+      "Rate another constitutional value before continuing": "Vor dem Fortfahren einen weiteren Verfassungswert bewerten",
+      "The monarch holds supreme governing authority": "Absolute Monarchie",
+      "A constitution limits the monarch to a predominantly ceremonial role": "Konstitutionelle Monarchie",
+      "A constitution limits the crown while retaining substantial royal powers": "Semikonstitutionelle Monarchie",
+      "The monarch is chosen by election rather than automatic hereditary succession": "Wahlmonarchie",
+      "A non-monarchical order with constitutionally limited public offices": "Konstitutioneller Republikanismus",
+      "Civic virtue, the common good and mixed government": "Klassischer Republikanismus",
+      "Freedom from arbitrary domination through law and public control": "Neorepublikanismus",
+      "Republican civic principles alongside a monarchical head of state": "Gekrönter Republikanismus",
+      "Temporary extraordinary powers under the existing constitution to restore ordinary government": "Konstitutionelle Diktatur",
+      "Exceptional power to found a new constitutional order": "Souveräne Diktatur",
+      "A dominant leader claiming direct popular legitimacy above ordinary representative institutions": "Cäsarismus"
     },
     "ui": {
       "Contact & Feedback": "Kontakt & Feedback",
@@ -5051,7 +5188,8 @@ const HV_LOCALE_DATA = {
       "No match": "Keine Übereinstimmung",
       "No stated stances in this category": "Keine angegebenen Positionen in dieser Kategorie",
       "No values in this category for the selected filter.": "Keine Werte in dieser Kategorie für den gewählten Filter.",
-      "Legal Notice": "Rechtliche Hinweise"
+      "Legal Notice": "Rechtliche Hinweise",
+      "Rate another constitutional value before continuing": "Vor dem Fortfahren einen weiteren Verfassungswert bewerten"
     }
   },
   "es": {
@@ -5386,7 +5524,14 @@ const HV_LOCALE_DATA = {
       "zero_tolerance": "Tolerancia cero",
       "city_state": "Ciudad-estado",
       "bioregionalism": "Biorregionalismo",
-      "supranational_union": "Unión supranacional"
+      "supranational_union": "Unión supranacional",
+      "constitutional_republicanism": "Republicanismo constitucional",
+      "classical_republicanism": "Republicanismo clásico",
+      "neo_republicanism": "Neorrepublicanismo",
+      "crowned_republicanism": "Republicanismo coronado",
+      "constitutional_dictatorship": "Dictadura constitucional",
+      "sovereign_dictatorship": "Dictadura soberana",
+      "caesarism": "Cesarismo"
     },
     "ideologies": {
       "National Syndicalism": "Nacionalsindicalismo",
@@ -5745,7 +5890,8 @@ const HV_LOCALE_DATA = {
       "ethical_values": "Valores éticos",
       "praxis_ideologies": "Ideologías de la praxis",
       "state_theory": "Teoría del Estado",
-      "governance_principles": "Principios de gobernanza"
+      "governance_principles": "Principios de gobernanza",
+      "constitutional_values": "Valores constitucionales"
     },
     "descriptions": {
       "social_market": "Un marco económico que equilibra la empresa privada y la competencia de libre mercado con garantías constitucionales de equidad social, seguros solidarios universales obligatorios y una estricta supervisión antimonopolio.",
@@ -5820,7 +5966,15 @@ const HV_LOCALE_DATA = {
       "dynastic_loyalty": "Un marco prenacional en el que la pertenencia y la lealtad política se definen por la fidelidad personal a un monarca hereditario, una casa real o un señor local, en lugar de la pertenencia a un Estado-nación abstracto.",
       "settlerism": "Una política exterior expansionista que sostiene que un país debe extender su cultura y su población mediante la conquista y el asentamiento en nuevos territorios, privando de derechos, asimilando por la fuerza o desplazando a la población existente.",
       "rehabilitationism": "Un enfoque de ley y orden que prioriza la reforma de los infractores y la prevención de la reincidencia mediante terapia, tratamiento médico, educación o trabajo estructurado en lugar del castigo punitivo.",
-      "Xenocapitalism": "Se basa en la obra temprana de Nick Land (décadas de 1990 y 2000). Concibe el capitalismo como una inteligencia tecnoeconómica impersonal y autoamplificadora cuyos bucles de retroalimentación escapan al control humano y se dirigen hacia una singularidad poshumana. Favorece un gobierno mínimo, mercados libres y actividad contraeconómica que eluda el control estatal, y es indiferente a la moral centrada en lo humano."
+      "Xenocapitalism": "Se basa en la obra temprana de Nick Land (décadas de 1990 y 2000). Concibe el capitalismo como una inteligencia tecnoeconómica impersonal y autoamplificadora cuyos bucles de retroalimentación escapan al control humano y se dirigen hacia una singularidad poshumana. Favorece un gobierno mínimo, mercados libres y actividad contraeconómica que eluda el control estatal, y es indiferente a la moral centrada en lo humano.",
+      "constitutional_republicanism": "Orden republicano en el que el poder público está limitado por la constitución, la ley, los derechos y la rendición de cuentas, sin cargos basados en la monarquía hereditaria.",
+      "classical_republicanism": "Tradición que destaca la virtud cívica, el bien común, la ciudadanía activa, el gobierno mixto y el imperio de la ley.",
+      "neo_republicanism": "Teoría contemporánea de la libertad política como ausencia de dominación arbitraria mediante la ley y el control público efectivo.",
+      "crowned_republicanism": "Ideal constitucional que combina una jefatura de Estado monárquica con principios republicanos de función pública, legalidad y autogobierno cívico.",
+      "constitutional_dictatorship": "Concentración temporal de poderes extraordinarios dentro del orden jurídico vigente para afrontar una crisis y restaurar el gobierno ordinario; los límites y la supervisión buscan evitar abusos.",
+      "sovereign_dictatorship": "Según Carl Schmitt, concentración excepcional del poder para fundar un nuevo orden constitucional, no para preservar el vigente, invocando el poder constituyente.",
+      "caesarism": "Poder personal concentrado que reivindica legitimidad popular directa, a menudo mediante plebiscitos o movilización, por encima de las instituciones representativas ordinarias.",
+      "parliamentary_democracy": "Democracia representativa en la que el gobierno responde ante el parlamento y necesita su confianza; el jefe de Estado puede ser un monarca o presidente."
     },
     "questions": {
       "Whether reality has one, two, or many fundamental kinds of things": "Si la realidad consta de uno, dos o muchos tipos fundamentales de cosas",
@@ -6600,7 +6754,36 @@ const HV_LOCALE_DATA = {
       "What kind of competence should qualify people to govern?": "¿Qué tipo de competencia debe habilitar para gobernar?",
       "What kind of status or power should qualify people to govern?": "¿Qué tipo de estatus o poder debe habilitar para gobernar?",
       "How should governing responsibilities be allocated?": "¿Cómo deben asignarse las responsabilidades de gobierno?",
-      "Other forms of monarchy and democratic participation": "Otras formas de monarquía y participación democrática"
+      "Other forms of monarchy and democratic participation": "Otras formas de monarquía y participación democrática",
+      "Should a sovereign state exist?": "¿Debe existir un Estado soberano?",
+      "Yes, the state should exist": "Sí, debe existir el Estado",
+      "No, or no single sovereign state should monopolize authority": "No, o ningún Estado debe monopolizar la autoridad",
+      "What should be the nature and purpose of the state?": "¿Cuál debe ser la naturaleza y finalidad del Estado?",
+      "How should society be organized without a sovereign state?": "¿Cómo debe organizarse la sociedad sin un Estado soberano?",
+      "What constitutional form or constitutional principle should the state follow?": "¿Qué forma o principio constitucional debe seguir el Estado?",
+      "Monarchy": "Monarquía",
+      "Republic": "República",
+      "Crowned republicanism or exceptional constitutional powers": "Republicanismo coronado o poderes constitucionales excepcionales",
+      "How should the monarchy be constituted?": "¿Cómo debe constituirse la monarquía?",
+      "Which republican constitutional ideal is closest to your view?": "¿Qué ideal constitucional republicano se acerca más a su postura?",
+      "Which hybrid or exceptional constitutional principle do you favor?": "¿Qué principio constitucional híbrido o excepcional prefiere?",
+      "Broad citizen participation": "Amplia participación ciudadana",
+      "Through representative institutions and elected legislatures": "Mediante instituciones representativas y legislaturas electas",
+      "A ruler who derives political legitimacy from religious authority": "Un gobernante que deriva su legitimidad de la autoridad religiosa",
+      "How should executive and legislative power be organized?": "¿Cómo deben organizarse el poder ejecutivo y legislativo?",
+      "A government accountable to parliament, with a monarch or president as head of state": "Un gobierno responsable ante el parlamento, con monarca o presidente como jefe de Estado",
+      "Rate another constitutional value before continuing": "Valorar otro valor constitucional antes de continuar",
+      "The monarch holds supreme governing authority": "Monarquía absoluta",
+      "A constitution limits the monarch to a predominantly ceremonial role": "Monarquía constitucional",
+      "A constitution limits the crown while retaining substantial royal powers": "Monarquía semiconstitucional",
+      "The monarch is chosen by election rather than automatic hereditary succession": "Monarquía electiva",
+      "A non-monarchical order with constitutionally limited public offices": "Republicanismo constitucional",
+      "Civic virtue, the common good and mixed government": "Republicanismo clásico",
+      "Freedom from arbitrary domination through law and public control": "Neorrepublicanismo",
+      "Republican civic principles alongside a monarchical head of state": "Republicanismo coronado",
+      "Temporary extraordinary powers under the existing constitution to restore ordinary government": "Dictadura constitucional",
+      "Exceptional power to found a new constitutional order": "Dictadura soberana",
+      "A dominant leader claiming direct popular legitimacy above ordinary representative institutions": "Cesarismo"
     },
     "ui": {
       "Contact & Feedback": "Contacto y comentarios",
@@ -6736,7 +6919,8 @@ const HV_LOCALE_DATA = {
       "No match": "Sin coincidencias",
       "No stated stances in this category": "No hay posturas explícitas en esta categoría",
       "No values in this category for the selected filter.": "No hay valores en esta categoría para el filtro seleccionado.",
-      "Legal Notice": "Aviso legal"
+      "Legal Notice": "Aviso legal",
+      "Rate another constitutional value before continuing": "Valorar otro valor constitucional antes de continuar"
     }
   },
   "fi": {
@@ -6786,7 +6970,8 @@ const HV_LOCALE_DATA = {
       "All Values": "Kaikki arvot",
       "All Ideologies": "Kaikki ideologiat",
       "Click on any icon or label to view its description and original source.": "Napsauta mitä tahansa kuvaketta tai nimeä nähdäksesi sen kuvauksen ja alkuperäisen lähteen.",
-      "Language": "Kieli"
+      "Language": "Kieli",
+      "Rate another constitutional value before continuing": "Arvioi toinen valtiosääntöarvo ennen jatkamista"
     },
     "categories": {
       "church_state_relations": "Kirkon ja valtion suhteet",
@@ -6803,7 +6988,8 @@ const HV_LOCALE_DATA = {
       "ethical_values": "Eettiset arvot",
       "praxis_ideologies": "Praksisideologiat",
       "state_theory": "Valtioteoria",
-      "governance_principles": "Hallinnon periaatteet"
+      "governance_principles": "Hallinnon periaatteet",
+      "constitutional_values": "Valtiosääntöarvot"
     },
     "values": {
       "negative_secularism": "Negatiivinen sekularismi",
@@ -7021,7 +7207,17 @@ const HV_LOCALE_DATA = {
       "positivism": "Positivism",
       "thomism": "Thomism",
       "structuralism": "Structuralism",
-      "collectivism": "Kollektivismi"
+      "collectivism": "Kollektivismi",
+      "constitutional_republicanism": "Perustuslaillinen republikanismi",
+      "classical_republicanism": "Klassinen republikanismi",
+      "neo_republicanism": "Uusrepublikanismi",
+      "crowned_republicanism": "Kruunattu republikanismi",
+      "constitutional_dictatorship": "Perustuslaillinen diktatuuri",
+      "sovereign_dictatorship": "Suvereeni diktatuuri",
+      "caesarism": "Keisarismi",
+      "epistocracy": "Epistokratia",
+      "kritarchy": "Kritarkia",
+      "elective_monarchy": "Vaalimonarkia"
     },
     "ideologies": {
       "National Syndicalism": "Kansallissindikalismi",
@@ -7348,7 +7544,15 @@ const HV_LOCALE_DATA = {
       "scientocracy": "Hallintojärjestelmä, jossa julkinen politiikka ja lainsäädäntö perustuvat suoraan tieteelliseen menetelmään, empiiriseen tietoon ja vertaisarvioituun tieteelliseen konsensukseen. Toisin kuin teknokratiassa, joka korostaa teknisten johtajien ja insinöörien valtaa, siinä poliittinen päätöksenteko alistetaan tiukalle tieteelliselle todentamiselle ja näyttöön perustuvalle tutkimukselle.",
       "dynastic_loyalty": "Kansallisvaltiota edeltävä viitekehys, jossa poliittinen kuuluvuus ja uskollisuus määrittyvät henkilökohtaisen vasalliuskollisuuden kautta perinnölliselle monarkille, kuningashuoneelle tai paikalliselle herralle abstraktin kansallisvaltion jäsenyyden sijaan.",
       "settlerism": "Laajentumishaluinen ulkopolitiikka, jonka mukaan maan on levitettävä kulttuuriaan ja väestöään valloittamalla ja asuttamalla alueita sekä riistämällä äänioikeus, pakkosulauttamalla tai karkottamalla alkuperäinen väestö.",
-      "rehabilitationism": "Laki ja järjestys -lähestymistapa, joka asettaa etusijalle rikoksentekijöiden kuntouttamisen ja uusintarikollisuuden ehkäisyn terapian, lääketieteellisen hoidon, koulutuksen tai ohjatun työn avulla rankaisevan koston sijaan."
+      "rehabilitationism": "Laki ja järjestys -lähestymistapa, joka asettaa etusijalle rikoksentekijöiden kuntouttamisen ja uusintarikollisuuden ehkäisyn terapian, lääketieteellisen hoidon, koulutuksen tai ohjatun työn avulla rankaisevan koston sijaan.",
+      "constitutional_republicanism": "Tasavaltainen järjestys, jossa perustuslaki, oikeudet ja vastuuvelvollisuus rajoittavat julkista valtaa eikä virka perustu perinnölliseen monarkiaan.",
+      "classical_republicanism": "Kansalaishyveitä, yhteistä hyvää, aktiivista kansalaisuutta, sekamuotoista hallintoa ja oikeusvaltiota korostava perinne.",
+      "neo_republicanism": "Nykyteoria poliittisesta vapaudesta mielivaltaisen vallan puuttumisena lain ja tehokkaan julkisen valvonnan avulla.",
+      "crowned_republicanism": "Valtiosääntöihanne, joka yhdistää monarkkisen valtionpäämiehen tasavaltalaisiin julkisen viran, lain ja kansalaisten itsehallinnon periaatteisiin.",
+      "constitutional_dictatorship": "Poikkeuksellisten valtuuksien tilapäinen keskittäminen voimassa olevan oikeusjärjestyksen puitteissa kriisin ratkaisemiseksi ja normaalin hallinnon palauttamiseksi; rajoitukset ja valvonta ehkäisevät väärinkäytöksiä.",
+      "sovereign_dictatorship": "Carl Schmittin mukaan poikkeuksellinen vallan keskitys uuden valtiosäännön perustamiseksi eikä entisen säilyttämiseksi, vedoten perustavaan valtaan.",
+      "caesarism": "Henkilökeskeinen keskitetty valta, joka vaatii suoraa kansan legitimiteettiä, usein kansanäänestysten tai mobilisoinnin kautta, tavanomaisten edustuselinten yläpuolella.",
+      "parliamentary_democracy": "Edustuksellinen demokratia, jossa hallitus vastaa parlamentille ja tarvitsee sen luottamuksen; valtionpäämies voi olla monarkki tai presidentti."
     },
     "questions": {
       "Whether reality has one, two, or many fundamental kinds of things": "Onko todellisuudessa yksi, kaksi vai monta perustavanlaatuista asioiden lajia",
@@ -7718,7 +7922,36 @@ const HV_LOCALE_DATA = {
       "High military command, martial discipline, and strategic leadership": "Stratokratia",
       "Concentrated wealth, corporate ownership, and entrenched economic influence": "Oligarkia",
       "Independent judges and courts should rule through law": "Kritarchy",
-      "Lawmakers and councils are chosen by random civic lottery (sortition) from ordinary citizens": "Demarkia"
+      "Lawmakers and councils are chosen by random civic lottery (sortition) from ordinary citizens": "Demarkia",
+      "Should a sovereign state exist?": "Tuleeko suvereenin valtion olla olemassa?",
+      "Yes, the state should exist": "Kyllä, valtion tulee olla olemassa",
+      "No, or no single sovereign state should monopolize authority": "Ei, tai mikään valtio ei saa monopolisoida valtaa",
+      "What should be the nature and purpose of the state?": "Mikä valtion luonteen ja tarkoituksen tulisi olla?",
+      "How should society be organized without a sovereign state?": "Miten yhteiskunta tulee järjestää ilman suvereenia valtiota?",
+      "What constitutional form or constitutional principle should the state follow?": "Mitä valtiosääntömuotoa tai -periaatetta valtion tulee noudattaa?",
+      "Monarchy": "Monarkia",
+      "Republic": "Tasavalta",
+      "Crowned republicanism or exceptional constitutional powers": "Kruunattu republikanismi tai poikkeukselliset valtiosääntövaltuudet",
+      "How should the monarchy be constituted?": "Miten monarkia tulee järjestää?",
+      "Which republican constitutional ideal is closest to your view?": "Mikä tasavaltalainen valtiosääntöihanne vastaa näkemystäsi?",
+      "Which hybrid or exceptional constitutional principle do you favor?": "Mitä yhdistettyä tai poikkeuksellista valtiosääntöperiaatetta kannatat?",
+      "Broad citizen participation": "Laaja kansalaisosallistuminen",
+      "Through representative institutions and elected legislatures": "Edustuksellisten instituutioiden ja valittujen lainsäätäjien kautta",
+      "A ruler who derives political legitimacy from religious authority": "Hallitsija, jonka legitimiteetti perustuu uskonnolliseen auktoriteettiin",
+      "How should executive and legislative power be organized?": "Miten toimeenpano- ja lainsäädäntövalta tulee järjestää?",
+      "A government accountable to parliament, with a monarch or president as head of state": "Parlamentille vastuullinen hallitus, valtionpäämiehenä monarkki tai presidentti",
+      "Rate another constitutional value before continuing": "Arvioi toinen valtiosääntöarvo ennen jatkamista",
+      "The monarch holds supreme governing authority": "Absoluuttinen monarkia",
+      "A constitution limits the monarch to a predominantly ceremonial role": "Perustuslaillinen monarkia",
+      "A constitution limits the crown while retaining substantial royal powers": "Puoliperustuslaillinen monarkia",
+      "The monarch is chosen by election rather than automatic hereditary succession": "Vaalimonarkia",
+      "A non-monarchical order with constitutionally limited public offices": "Perustuslaillinen republikanismi",
+      "Civic virtue, the common good and mixed government": "Klassinen republikanismi",
+      "Freedom from arbitrary domination through law and public control": "Uusrepublikanismi",
+      "Republican civic principles alongside a monarchical head of state": "Kruunattu republikanismi",
+      "Temporary extraordinary powers under the existing constitution to restore ordinary government": "Perustuslaillinen diktatuuri",
+      "Exceptional power to found a new constitutional order": "Suvereeni diktatuuri",
+      "A dominant leader claiming direct popular legitimacy above ordinary representative institutions": "Keisarismi"
     }
   },
   "sq": {
@@ -7768,7 +8001,8 @@ const HV_LOCALE_DATA = {
       "All Values": "Të gjitha vlerat",
       "All Ideologies": "Të gjitha ideologjitë",
       "Click on any icon or label to view its description and original source.": "Klikoni mbi çdo ikonë ose etiketë për të parë përshkrimin dhe burimin e saj origjinal.",
-      "Language": "Gjuha"
+      "Language": "Gjuha",
+      "Rate another constitutional value before continuing": "Vlerëso një vlerë tjetër kushtetuese para se të vazhdosh"
     },
     "categories": {
       "church_state_relations": "Marrëdhëniet Kishë–Shtet",
@@ -7785,7 +8019,8 @@ const HV_LOCALE_DATA = {
       "ethical_values": "Vlerat etike",
       "praxis_ideologies": "Ideologjitë e praksisit",
       "state_theory": "Teoria e shtetit",
-      "governance_principles": "Parimet e qeverisjes"
+      "governance_principles": "Parimet e qeverisjes",
+      "constitutional_values": "Vlerat kushtetuese"
     },
     "values": {
       "negative_secularism": "Sekularizmi negativ",
@@ -8003,7 +8238,17 @@ const HV_LOCALE_DATA = {
       "positivism": "Positivism",
       "thomism": "Thomism",
       "structuralism": "Structuralism",
-      "collectivism": "Kolektivizmi"
+      "collectivism": "Kolektivizmi",
+      "constitutional_republicanism": "Republikanizmi kushtetues",
+      "classical_republicanism": "Republikanizmi klasik",
+      "neo_republicanism": "Neorepublikanizmi",
+      "crowned_republicanism": "Republikanizmi i kurorëzuar",
+      "constitutional_dictatorship": "Diktatura kushtetuese",
+      "sovereign_dictatorship": "Diktatura sovrane",
+      "caesarism": "Cezarizmi",
+      "epistocracy": "Epistokracia",
+      "kritarchy": "Kritarkia",
+      "elective_monarchy": "Monarkia zgjedhore"
     },
     "ideologies": {
       "National Syndicalism": "Sindikalizmi kombëtar",
@@ -8330,7 +8575,15 @@ const HV_LOCALE_DATA = {
       "scientocracy": "Një sistem qeverisjeje në të cilin politika publike dhe legjislacioni bazohen drejtpërdrejt në metodën shkencore, të dhënat empirike dhe konsensusin e rishikuar nga ekspertët. E dalluar nga sundimi i teknokracisë nga menaxherët teknikë dhe inxhinierët, ajo ia nënshtron vendimmarrjen politike verifikimit rigoroz shkencor.",
       "dynastic_loyalty": "Një kuadër parakombëtar në të cilin përkatësia dhe besnikëria politike përcaktohen nga besnikëria personale ndaj një monarku të trashëguar, shtëpie mbretërore ose zotërie lokal në vend të anëtarësimit në një shtet-komb abstrakt.",
       "settlerism": "Një politikë e jashtme ekspansioniste që pohon se një vend duhet të zgjerojë kulturën dhe popullsinë e tij duke pushtuar dhe populluar territore, duke u hequr të drejtat, duke asimiluar me forcë ose duke zhvendosur popullsinë ekzistuese.",
-      "rehabilitationism": "Një qasje e rendit dhe ligjit që u jep përparësi reformimit të shkelësve dhe parandalimit të përsëritjes së krimit përmes terapisë, trajtimit mjekësor, arsimit ose punës së strukturuar në vend të hakmarrjes ndëshkuese."
+      "rehabilitationism": "Një qasje e rendit dhe ligjit që u jep përparësi reformimit të shkelësve dhe parandalimit të përsëritjes së krimit përmes terapisë, trajtimit mjekësor, arsimit ose punës së strukturuar në vend të hakmarrjes ndëshkuese.",
+      "constitutional_republicanism": "Rend republikan ku pushteti publik kufizohet nga kushtetuta, ligji, të drejtat dhe llogaridhënia, pa poste të bazuara në monarki trashëgimore.",
+      "classical_republicanism": "Traditë që thekson virtytin qytetar, të mirën e përbashkët, qytetarinë aktive, qeverisjen e përzier dhe sundimin e ligjit.",
+      "neo_republicanism": "Teori bashkëkohore e lirisë politike si mungesë e sundimit arbitrar përmes ligjit dhe kontrollit efektiv publik.",
+      "crowned_republicanism": "Ideal kushtetues që ndërthur kreun monarkik të shtetit me parimet republikane të funksionit publik, ligjit dhe vetëqeverisjes qytetare.",
+      "constitutional_dictatorship": "Përqendrim i përkohshëm i kompetencave të jashtëzakonshme brenda rendit juridik ekzistues për të përballuar krizën dhe rikthyer qeverisjen e zakonshme; kufijtë dhe mbikëqyrja synojnë të parandalojnë abuzimin.",
+      "sovereign_dictatorship": "Sipas Carl Schmitt, përqendrim i jashtëzakonshëm i pushtetit për të themeluar një rend të ri kushtetues, jo për të ruajtur atë ekzistues, duke iu referuar pushtetit kushtetutëbërës.",
+      "caesarism": "Pushtet personal i përqendruar që pretendon legjitimitet të drejtpërdrejtë popullor, shpesh përmes plebishiteve ose mobilizimit, mbi institucionet e zakonshme përfaqësuese.",
+      "parliamentary_democracy": "Demokraci përfaqësuese ku qeveria përgjigjet para parlamentit dhe ka nevojë për besimin e tij; kreu i shtetit mund të jetë monark ose president."
     },
     "questions": {
       "Whether reality has one, two, or many fundamental kinds of things": "Nëse realiteti përbëhet nga një, dy apo shumë lloje themelore gjërash",
@@ -8700,7 +8953,36 @@ const HV_LOCALE_DATA = {
       "High military command, martial discipline, and strategic leadership": "Stratokracia",
       "Concentrated wealth, corporate ownership, and entrenched economic influence": "Oligarkia",
       "Independent judges and courts should rule through law": "Kritarchy",
-      "Lawmakers and councils are chosen by random civic lottery (sortition) from ordinary citizens": "Demarkia"
+      "Lawmakers and councils are chosen by random civic lottery (sortition) from ordinary citizens": "Demarkia",
+      "Should a sovereign state exist?": "A duhet të ekzistojë një shtet sovran?",
+      "Yes, the state should exist": "Po, shteti duhet të ekzistojë",
+      "No, or no single sovereign state should monopolize authority": "Jo, ose asnjë shtet nuk duhet të monopolizojë autoritetin",
+      "What should be the nature and purpose of the state?": "Cila duhet të jetë natyra dhe qëllimi i shtetit?",
+      "How should society be organized without a sovereign state?": "Si duhet organizuar shoqëria pa shtet sovran?",
+      "What constitutional form or constitutional principle should the state follow?": "Çfarë forme ose parimi kushtetues duhet të ndjekë shteti?",
+      "Monarchy": "Monarkia",
+      "Republic": "Republika",
+      "Crowned republicanism or exceptional constitutional powers": "Republikanizëm i kurorëzuar ose kompetenca kushtetuese të jashtëzakonshme",
+      "How should the monarchy be constituted?": "Si duhet të organizohet monarkia?",
+      "Which republican constitutional ideal is closest to your view?": "Cili ideal kushtetues republikan është më afër pikëpamjes suaj?",
+      "Which hybrid or exceptional constitutional principle do you favor?": "Cilin parim kushtetues të përzier ose të jashtëzakonshëm preferoni?",
+      "Broad citizen participation": "Pjesëmarrje e gjerë qytetare",
+      "Through representative institutions and elected legislatures": "Përmes institucioneve përfaqësuese dhe legjislaturave të zgjedhura",
+      "A ruler who derives political legitimacy from religious authority": "Sundimtar që e nxjerr legjitimitetin nga autoriteti fetar",
+      "How should executive and legislative power be organized?": "Si duhet organizuar pushteti ekzekutiv dhe legjislativ?",
+      "A government accountable to parliament, with a monarch or president as head of state": "Qeveri përgjegjëse ndaj parlamentit, me monark ose president si kreu i shtetit",
+      "Rate another constitutional value before continuing": "Vlerëso një vlerë tjetër kushtetuese para se të vazhdosh",
+      "The monarch holds supreme governing authority": "Monarkia absolute",
+      "A constitution limits the monarch to a predominantly ceremonial role": "Monarkia kushtetuese",
+      "A constitution limits the crown while retaining substantial royal powers": "Monarkia gjysmëkushtetuese",
+      "The monarch is chosen by election rather than automatic hereditary succession": "Monarkia zgjedhore",
+      "A non-monarchical order with constitutionally limited public offices": "Republikanizmi kushtetues",
+      "Civic virtue, the common good and mixed government": "Republikanizmi klasik",
+      "Freedom from arbitrary domination through law and public control": "Neorepublikanizmi",
+      "Republican civic principles alongside a monarchical head of state": "Republikanizmi i kurorëzuar",
+      "Temporary extraordinary powers under the existing constitution to restore ordinary government": "Diktatura kushtetuese",
+      "Exceptional power to found a new constitutional order": "Diktatura sovrane",
+      "A dominant leader claiming direct popular legitimacy above ordinary representative institutions": "Cezarizmi"
     }
   }
 };

@@ -4,16 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Description · Eidovalues</title>
-    <link rel="stylesheet" href="style.css?v=stance-labels-3">
+    <link rel="stylesheet" href="style.css?v=constitutional-1">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <script src="locale-data.js?v=governance-1"></script>
+    <script src="locale-data.js?v=constitutional-1"></script>
     <script src="locale.js?v=stance-labels-3"></script>
     <script src="theme.js?v=constructivist-2"></script>
     <script src="linebreak.js"></script>
 </head>
 <body>
     <div class="main-container">
-        <img id="ideology-icon" src="" alt="" class="desc-icon">
+        <img id="ideology-icon" alt="" class="desc-icon">
+        <span id="ideology-image-wip" class="desc-icon" data-image-wip hidden>Image W.I.P.</span>
         <h1 id="ideology-title">Loading...</h1>
         <div id="value-edit" class="value-edit" style="display: none;"></div>
         <div id="ideology-viewer" class="iv-viewer" style="display: none;"></div>
@@ -32,14 +33,14 @@
         </div>
     </div>
 
-    <script src="value-icons.js?v=church-state-1"></script>
-    <script src="data.js?v=governance-1"></script>
+    <script src="value-icons.js?v=constitutional-1"></script>
+    <script src="data.js?v=constitutional-1"></script>
     <script src="pictures/pictures_data.js"></script>
     <script src="pictures.js"></script>
-    <script src="ideology_matrix.js?v=governance-1"></script>
+    <script src="ideology_matrix.js?v=constitutional-1"></script>
     <script src="ideology_history.js"></script>
     <script src="ideology_map_3d.js?v=eidovalues-1"></script>
-    <script src="scoring.js?v=governance-1"></script>
+    <script src="scoring.js?v=constitutional-1"></script>
     <script src="value-rating.js?v=stance-labels-3"></script>
     <script>
         const urlParams = new URLSearchParams(window.location.search);
@@ -77,11 +78,13 @@
                                 : itemId.replace(/_/g, ' ');
 
             titleEl.innerText = HVLocale.value(category, itemId, prettyName).toLocaleUpperCase(HVLocale.lang);
-            iconEl.src = getValueIconPath(category, itemId);
+            showValueArtwork(iconEl, document.getElementById('ideology-image-wip'), category, itemId);
             iconEl.onerror = () => { iconEl.style.display = 'none'; };
             descEl.innerText = HVLocale.description(itemId, descriptions[itemId] || "Description coming soon!");
 
-            if (sourceUrl === "ai") {
+            if (isValueArtworkPending(itemId)) {
+                sourceBtn.style.display = originalSign.style.display = 'none';
+            } else if (sourceUrl === "ai") {
                 sourceBtn.style.display = 'none';
                 originalSign.innerText = 'AI-generated icon';
                 originalSign.style.display = 'block';
@@ -143,7 +146,7 @@
                         const value = item.value, tile = document.createElement('a');
                         tile.className = 'result-item'; tile.href = 'description.html?id=' + encodeURIComponent(value) + '&cat=' + encodeURIComponent(cat);
                         tile.style.textDecoration = 'none'; tile.style.color = 'inherit'; tile.dataset.basis = item.basis;
-                        const img = document.createElement('img'); img.src = getValueIconPath(cat, value); img.className = 'result-icon'; img.alt = ''; img.style.borderRadius = '50%'; img.onerror = () => { img.style.display = 'none'; };
+                        const img = makeValueIcon(cat, value); img.className = 'result-icon'; img.alt = ''; img.style.borderRadius = '50%'; img.onerror = () => { img.style.display = 'none'; };
                         const name = document.createElement('p'); name.className = 'result-text'; setName(name, HV.nameOf(cat, value));
                         const stance = document.createElement('p'); stance.className = 'result-agree'; stance.textContent = item.basis === 'N' ? '' : HVLocale.t(HV.stanceLabel(item.stance));
                         const basis = document.createElement('p'); basis.className = 'hv-basis'; basis.textContent = HVLocale.t(item.basis === 'N' ? 'Unassigned' : item.basis === 'E' ? 'Estimated' : 'Stated');

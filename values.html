@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eidovalues - All Values</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=constitutional-1">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <script src="locale-data.js?v=governance-1"></script>
+    <script src="locale-data.js?v=constitutional-1"></script>
     <script src="locale.js?v=5.1.0"></script>
     <script src="theme.js?v=constructivist-2"></script>
     <script src="linebreak.js"></script>
@@ -21,8 +21,8 @@
         </div>
     </div>
 
-    <script src="value-icons.js?v=church-state-1"></script>
-    <script src="data.js?v=governance-1"></script>
+    <script src="value-icons.js?v=constitutional-1"></script>
+    <script src="data.js?v=constitutional-1"></script>
 
     <script>
         const container = document.getElementById('values-container');
@@ -47,8 +47,7 @@
                 wrapper.style.textDecoration = 'none';
                 wrapper.style.color = 'inherit';
 
-                const img = document.createElement('img');
-                img.src = getValueIconPath(category, id);
+                const img = makeValueIcon(category, id);
                 img.className = 'result-icon'; 
                 img.alt = HVLocale.value(category, id, resultsMapping[category][id]);
 

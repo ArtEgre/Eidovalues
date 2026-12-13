@@ -3,9 +3,10 @@ const categories = [
     "technology",
     "culture",
     "social_control",
-    "governance_principles",
     "state_theory",
+    "constitutional_values",
     "authority",
+    "governance_principles",
     "foreign",
     "nation",
     "territorial_organization",
@@ -31,7 +32,8 @@ const categoryTitles = {
     "philosophy": "Philosophical Values",
     "ethical_values": "Ethical Values",
     "praxis_ideologies": "Praxis Ideologies",
-    "church_state_relations": "Church–State Relations"
+    "church_state_relations": "Church–State Relations",
+    "constitutional_values": "Constitutional Values"
 };
 
 const resultsMapping = {
@@ -148,10 +150,22 @@ const resultsMapping = {
         "organic_statism": "Organic Statism",
         "minarchism": "Minarchism",
         "anarchism": "Anarchism",
-        "polycentrism": "Polycentrism"
+        "polycentrism": "Polycentrism",
+        "anarcho_monarchism": "Anarcho-Monarchism"
+    },
+    "constitutional_values": {
+        "absolute": "Absolute Monarchy",
+        "constitutional": "Constitutional Monarchy",
+        "semi_constitutional": "Semi-Constitutional Monarchy",
+        "elective_monarchy": "Elective Monarchy",
+        "constitutional_republicanism": "Constitutional Republicanism",
+        "classical_republicanism": "Classical Republicanism",
+        "neo_republicanism": "Neo-Republicanism",
+        "crowned_republicanism": "Crowned Republicanism",
+        "constitutional_dictatorship": "Constitutional Dictatorship",
+        "sovereign_dictatorship": "Sovereign Dictatorship"
     },
     "authority": {
-        "absolute": "Absolute Monarchy",
         "religious_authoritarianism": "Religious Authoritarianism",
         "autocracy": "Autocracy",
         "partocracy": "Partocracy",
@@ -159,10 +173,7 @@ const resultsMapping = {
         "councilism": "Councilism",
         "communalism": "Communalism",
         "digital_democracy": "Digital Democracy",
-        "constitutional": "Constitutional Monarchy",
-        "anarcho_monarchism": "Anarcho-Monarchism",
         "neocameralism": "Neocameralism",
-        "semi_constitutional": "Semi-Constitutional Monarchy",
         "ochlocracy": "Ochlocracy",
         "deliberative_democracy": "Deliberative Democracy",
         "organic_democracy": "Organic Democracy",
@@ -171,8 +182,8 @@ const resultsMapping = {
         "semi_presidential_democracy": "Semi-Presidential Democracy",
         "presidential_democracy": "Presidential Democracy",
         "anocracy": "Anocracy",
-        "elective_monarchy": "Elective Monarchy",
-        "participatory_democracy": "Participatory Democracy"
+        "participatory_democracy": "Participatory Democracy",
+        "caesarism": "Caesarism"
     },
     "nation": {
         "Cosmopolitanism": "Cosmopolitanism",
@@ -2539,7 +2550,7 @@ const descriptions = {
     "social_credit": "An economic theory that advocates for the government paying dividends to consumers while providing subsidies and price adjustments to producers. This is to ensure purchasing power and production are aligned with each other.",
     "cyberunionism": "A decentralized version of cybernetic socialism. It believes the workers should directly own the means of production, but let AI plan production for them. That way workers can spend more time producing rather than relying on slow democratic processes.",
     "circulus": "A doctrine that taxes people's poop to boost agricultural production. This will boost the economy and lift farmers out of poverty. Or it could tax state-owned farms to boost the productivity of the state.",
-    "parliamentary_democracy": "A form of representative democracy where people vote for a local candidate either directly or via a party list. The Party who wins the most seats will have their leader become prime minister. There is also a ceremonial president, usually elected by a small number of government officials.",
+    "parliamentary_democracy": "A representative democratic system in which the government is responsible to parliament and must retain its confidence. The head of government is usually a prime minister; the head of state may be a monarch or a president.",
     "semi_presidential_democracy": "A form of representative democracy that has a directly elected executive president, but appoints a separate head of government This head of government and the president share power.",
     "presidential_democracy": "A form of representative democracy where the people directly elect an executive president who serves as both the head of state and the head of government.",
     "kratocracy": "A system of rule based on the principle that might makes right, in which supreme authority belongs to the physically strongest individual as proven through trial by combat.",
@@ -2810,7 +2821,14 @@ const descriptions = {
     "European Federalism": "The view that European states should unite in a democratic federation with shared institutions and law, a goal pursued by the European movement and by parts of the European Union project.",
     "World Federalism": "The view that humanity should be governed by a democratic world federation with limited but binding powers over matters such as peace, human rights, and the global environment.",
     "Municipal Socialism": "The approach, associated with the 'gas and water socialism' of 19th- and 20th-century cities, of using local government to own and run utilities, housing, transport, and services for the public benefit.",
-    "Cooperativism": "The view that businesses and services owned and democratically governed by their members, such as worker, consumer, and housing cooperatives, are the best way to organize economic life."
+    "Cooperativism": "The view that businesses and services owned and democratically governed by their members, such as worker, consumer, and housing cooperatives, are the best way to organize economic life.",
+    "constitutional_republicanism": "A republican constitutional order in which public offices derive their authority from law rather than hereditary monarchy, and governmental powers are limited by constitutional rules, rights and accountability. It does not prescribe a particular executive or electoral system.",
+    "classical_republicanism": "A tradition of republican thought emphasizing civic virtue, active citizenship, the common good, mixed government and the rule of law, drawing on classical Greek and Roman political thought. It is not identical to any single modern republican constitution.",
+    "neo_republicanism": "A contemporary republican theory that understands political liberty as freedom from arbitrary domination. Public institutions should be subject to law and effective public control, so that no person or authority can exercise unchecked power over others.",
+    "crowned_republicanism": "A constitutional ideal combining a monarchical head of state with republican principles of public office, the rule of law and civic self-government. It differs from constitutional monarchy as such by emphasizing the republican character of the political community rather than only limiting royal powers.",
+    "constitutional_dictatorship": "A temporary concentration of extraordinary public powers under an existing constitutional or legal framework to address a serious emergency and restore ordinary government. In its limited ideal form, the delegation has defined purposes, oversight and an endpoint; emergency power can also be abused.",
+    "sovereign_dictatorship": "In Carl Schmitt's terminology, an exceptional concentration of political power directed toward founding a new constitutional order rather than preserving an existing one, claiming authorization from constituent power. It differs from temporary emergency authority under the existing constitution.",
+    "caesarism": "A mode of concentrated personal rule in which a dominant executive claims a direct relationship with the people, often through plebiscites or popular mobilization, and stands above ordinary representative institutions. Unlike autocracy in general, it emphasizes personal leadership and claimed popular legitimacy."
 };
 
 const philosophyDescriptions = {
@@ -2862,7 +2880,7 @@ const ideologyScores = {
     "Social Nationalism": "cultural_nationalism:Matches Highly|social_market:Matches Highly|Progressive_Taxation:Matches Highly|absolute_idealism:Leans Match|pragmatism:Leans Match|utilitarianism:Leans Match|semi_presidential_democracy:Matches Highly|presidential_democracy:Matches Highly|fichteanism:Matches Highly|collectivism:Matches Highly|populist_mobilization:Matches Highly",
     "Ethnocacerismo": "ethnic_nationalism:Matches|stratocracy:Matches Highly|collective_distribution:Matches Highly|agrarian_socialism:Matches Highly|regimentalism:Matches Highly|racial_nationalism:Matches Highly|communalism:Leans Match|stoicism:Leans Match|monism:Leans Match|collectivism:Matches Highly|populist_mobilization:Matches Highly",
     "National Primitivism": "primitivism:Matches|ethnic_nationalism:Matches Highly|Tribalism:Matches Highly|monism:Leans Match|barter_trade:Matches|rousseauianism:Matches Highly|ecocentrism:Matches Highly|strategic_withdrawal:Matches Highly|folk_traditionalism:Matches Highly",
-    "Social-Bonapartism": "autocracy:Matches|referendum_democracy:Leans Match|dirigisme:Matches Highly|industrialism:Matches Highly|civic_paternalism:Matches Highly|centralism:Matches Highly|Imperialism:Matches Highly|state_corporatism:Leans Match|monism:Leans Match|materialism:Neutral/Ambivalent|machiavellianism:Matches Highly|collectivism:Matches Highly|populist_mobilization:Matches Highly|coup_detat:Matches Highly",
+    "Social-Bonapartism": "autocracy:Matches|referendum_democracy:Leans Match|dirigisme:Matches Highly|industrialism:Matches Highly|civic_paternalism:Matches Highly|centralism:Matches Highly|Imperialism:Matches Highly|state_corporatism:Leans Match|monism:Leans Match|materialism:Neutral/Ambivalent|machiavellianism:Matches Highly|collectivism:Matches Highly|populist_mobilization:Matches Highly|coup_detat:Matches Highly|caesarism:Matches Highly",
     "Tridemism": "meritocracy:Matches Highly|lvt:Matches Highly|dirigisme:Matches Highly|civic_paternalism:Matches Highly|parliamentary_democracy:Leans Match|semi_presidential_democracy:Leans Match|presidential_democracy:Leans Match|civic_nationalism:Matches Highly|rationalism:Leans Match|pragmatism:Leans Match|utilitarianism:Leans Match|deontology:Leans Match|stoicism:Leans Match|pluralism:Leans Match|noocracy:Leans Match|collectivism:Matches Highly|reformism:Matches Highly",
     "Nationalist Kemalism": "dirigisme:Matches Highly|corporatism:Matches Highly|state_capitalism:Leans Match|conservatism:Matches Highly|reactionary_modernism:Matches Highly|partocracy:Matches Highly|ethical_statism:Matches Highly|cultural_nationalism:Matches Highly|ethnic_nationalism:Matches Highly|Realpolitik:Matches Highly|Isolationism:Matches Highly|industrialism:Matches Highly|disciplinarianism:Matches Highly|regimentalism:Matches Highly|centralism:Matches|state_corporatism:Leans Match|positivism:Leans Match|naturalism:Matches Highly|pragmatism:Matches Highly|stoicism:Matches Highly|monism:Leans Match|empiricism:Leans Match|fichteanism:Matches Highly|revolutionary_vanguardism:Matches Highly",
     "National Collectivism": "state_socialism:Matches|collective_distribution:Matches|ethical_statism:Matches|ethnic_nationalism:Matches|reactionary_modernism:Matches Highly|Isolationism:Matches Highly|instrumentalism:Matches Highly|industrialism:Matches Highly|totalism:Matches|hypercentralism:Matches Highly|centralism:Matches Highly|monism:Matches Highly|materialism:Leans Match|stoicism:Leans Match|fichteanism:Matches Highly|mass_party_building:Matches Highly|populist_mobilization:Matches Highly",
@@ -2904,7 +2922,7 @@ const ideologyScores = {
     "Liberal Toryism": "progressive_conservatism:Matches Highly|Globalism:Matches Highly|keynesianism:Leans Match|conservatism:Matches Highly|social_market:Leans Match|pragmatism:Matches Highly|idealism:Leans Match|stoicism:Leans Match|parliamentary_democracy:Matches Highly|burkeanism:Matches Highly|virtue_ethics:Matches Highly|reciprocal_ethics:Matches Highly|reformism:Matches Highly",
     "Social Gaullism": "yellow_socialism:Matches Highly|civic_paternalism:Matches Highly|armed_neutrality:Matches Highly|progressive_conservatism:Matches Highly|rhine_capitalism:Matches Highly|Progressive_Taxation:Leans Match|pragmatism:Matches Highly|idealism:Leans Match|stoicism:Leans Match|semi_presidential_democracy:Matches|virtue_ethics:Matches Highly|reciprocal_ethics:Matches Highly|populist_mobilization:Matches Highly|reformism:Matches Highly|traditional_progressivism:Matches Highly|assimilationism:Matches Highly",
     "Neo-Gaullism": "civic_nationalism:Matches Highly|centralism:Matches Highly|Realpolitik:Leans Match|liberal_conservatism:Matches Highly|autocracy:Leans Match|pragmatism:Matches Highly|idealism:Leans Match|stoicism:Leans Match|semi_presidential_democracy:Matches|virtue_ethics:Matches Highly|reciprocal_ethics:Matches Highly|reformism:Matches Highly|assimilationism:Matches Highly",
-    "Bonapartist Gaullism": "autocracy:Matches Highly|hypercentralism:Matches Highly|dirigisme:Matches Highly|industrialism:Matches Highly|armed_neutrality:Matches Highly|cultural_nationalism:Matches Highly|pragmatism:Matches Highly|idealism:Leans Match|stoicism:Leans Match|machiavellianism:Matches Highly|virtue_ethics:Matches Highly|reciprocal_ethics:Matches Highly|populist_mobilization:Matches Highly",
+    "Bonapartist Gaullism": "autocracy:Matches Highly|hypercentralism:Matches Highly|dirigisme:Matches Highly|industrialism:Matches Highly|armed_neutrality:Matches Highly|cultural_nationalism:Matches Highly|pragmatism:Matches Highly|idealism:Leans Match|stoicism:Leans Match|machiavellianism:Matches Highly|virtue_ethics:Matches Highly|reciprocal_ethics:Matches Highly|populist_mobilization:Matches Highly|caesarism:Matches Highly",
     "Conservative Atlanticism": "civilizationism:Matches Highly|Realpolitik:Matches Highly|liberal_conservatism:Matches Highly|parliamentary_democracy:Leans Match|semi_presidential_democracy:Leans Match|presidential_democracy:Leans Match|pragmatism:Matches Highly|utilitarianism:Leans Match|deontology:Leans Match|pluralism:Neutral/Ambivalent|containment:Matches Highly",
     "Neoconservative Atlanticism": "Interventionism:Matches|civilizationism:Matches Highly|securitism:Matches Highly|liberal_conservatism:Leans Match|parliamentary_democracy:Leans Match|semi_presidential_democracy:Leans Match|presidential_democracy:Leans Match|civil_liberalism:Leans Match|pragmatism:Matches Highly|utilitarianism:Leans Match|deontology:Leans Match|pluralism:Leans Match|containment:Matches Highly",
     "One-Nation Conservatism": "civic_paternalism:Matches Highly|progressive_conservatism:Matches Highly|cultural_nationalism:Leans Match|Progressive_Taxation:Matches Highly|keynesianism:Leans Match|organic_democracy:Matches Highly|absolute_idealism:Leans Match|pragmatism:Matches Highly|utilitarianism:Leans Match|idealism:Leans Match|stoicism:Leans Match|dualism:Leans Match|skepticism:Matches Highly|humeanism:Matches Highly|burkeanism:Matches Highly|virtue_ethics:Matches Highly|reciprocal_ethics:Matches Highly|moral_sentimentalism:Matches Highly|reformism:Matches Highly",
@@ -3172,7 +3190,7 @@ const ideologyScores = {
     "Chavismo": "state_socialism:Matches|market_socialism:Matches|Progressive_Taxation:Matches|progressivism:Matches|referendum_democracy:Matches|partocracy:Matches|pan_nationalism:Matches|alter_globalism:Matches|civic_paternalism:Matches|pragmatism:Matches|collectivism:Matches|compassionism:Matches|populist_mobilization:Matches",
     "Sandinismo": "state_socialism:Matches|market_socialism:Matches|progressivism:Matches|partocracy:Matches|romantic_nationalism:Matches|alter_globalism:Matches|materialism:Matches|collectivism:Matches|guerrilla_warfare:Matches",
     "Chartism": "progressivism:Matches|referendum_democracy:Matches|civic_nationalism:Matches|civil_libertarianism:Matches|lockeanism:Matches|reciprocal_ethics:Matches|natural_rights:Matches|agitation_propaganda:Matches|general_strike:Matches",
-    "Jacobinism": "secular_humanism:Matches|referendum_democracy:Matches|civic_nationalism:Matches|assimilationism:Matches|Interventionism:Matches|disciplinarianism:Matches|hypercentralism:Matches|rousseauianism:Matches|cartesianism:Matches|virtue_ethics:Matches|collectivism:Matches|revolutionary_vanguardism:Matches",
+    "Jacobinism": "secular_humanism:Matches|referendum_democracy:Matches|civic_nationalism:Matches|assimilationism:Matches|Interventionism:Matches|disciplinarianism:Matches|hypercentralism:Matches|rousseauianism:Matches|cartesianism:Matches|virtue_ethics:Matches|collectivism:Matches|revolutionary_vanguardism:Matches|classical_republicanism:Matches Highly|sovereign_dictatorship:Leans Match",
     "Young Hegelianism": "secular_humanism:Matches|progressivism:Matches|hegelianism:Matches|perfectionism:Matches|popular_education:Matches",
     "Radical Enlightenment": "secular_humanism:Matches|civil_liberalism:Matches|referendum_democracy:Matches|Cosmopolitanism:Matches|civil_libertarianism:Matches|permissivism:Matches|spinozism:Matches|naturalism:Matches|reciprocal_ethics:Matches|moral_sentimentalism:Matches|popular_education:Matches",
     "Ubuntu Communitarianism": "social_solidarity_economy:Matches|progressivism:Matches|communalism:Matches|communitarianism:Matches|convivialism:Matches|civic_paternalism:Matches|municipalism:Matches|ubuntu:Matches|reciprocal_ethics:Matches|collectivism:Matches|compassionism:Matches|care_ethics:Matches|community_organizing:Matches",
@@ -3197,7 +3215,7 @@ const ideologyScores = {
     "Confucian Meritocracy": "paternalistic_capitalism:Matches|progressive_conservatism:Matches|meritocracy:Matches|epistocracy:Matches|civilizationism:Matches|Realpolitik:Matches|civic_paternalism:Matches|confucianism:Matches|virtue_ethics:Matches|perfectionism:Matches|eudaimonism:Matches|reformism:Matches",
     "Rawlsianism": "basic_income_capitalism:Matches|social_market:Matches|Progressive_Taxation:Matches|civil_liberalism:Matches|constitutional:Matches|civic_nationalism:Matches|Cosmopolitanism:Matches|constitutional_patriotism:Matches|Internationalism:Matches|civil_libertarianism:Matches|federalism:Matches|kantianism:Matches|deontology:Matches|reciprocal_ethics:Matches|contractualism:Matches|reformism:Matches",
     "Liberal Internationalism": "third_way:Matches|civil_liberalism:Matches|constitutional:Matches|Cosmopolitanism:Matches|constitutional_patriotism:Matches|Globalism:Matches|Internationalism:Matches|collective_security:Matches|civil_libertarianism:Matches|federalism:Matches|supranational_union:Matches|kantianism:Matches|deontology:Matches|reciprocal_ethics:Matches|contractualism:Matches|reformism:Matches",
-    "Civic Republicanism": "conservative_liberalism:Matches|constitutional:Matches|civic_nationalism:Matches|civic_paternalism:Matches|municipalism:Matches|city_state:Matches|machiavellianism:Matches|aristotelianism:Matches|virtue_ethics:Matches|reciprocal_ethics:Matches|contractualism:Matches|eudaimonism:Matches|reformism:Matches|popular_education:Matches",
+    "Civic Republicanism": "conservative_liberalism:Matches|constitutional:Matches|civic_nationalism:Matches|civic_paternalism:Matches|municipalism:Matches|city_state:Matches|machiavellianism:Matches|aristotelianism:Matches|virtue_ethics:Matches|reciprocal_ethics:Matches|contractualism:Matches|eudaimonism:Matches|reformism:Matches|popular_education:Matches|classical_republicanism:Matches|neo_republicanism:Matches Highly",
     "Progressivism": "keynesianism:Matches|social_market:Matches|Progressive_Taxation:Matches|progressivism:Matches|technocracy:Matches|civic_nationalism:Matches|civic_paternalism:Matches|pragmatism:Matches|utilitarianism:Matches|reformism:Matches",
     "Keynesianism": "keynesianism:Matches|Progressive_Taxation:Matches|civil_liberalism:Matches|pragmatism:Matches|utilitarianism:Matches|reformism:Matches",
     "Austrian Economics": "laissez_faire:Matches|flat_taxation:Matches|fair_tax:Matches|conservative_liberalism:Matches|minarchism:Matches|Cosmopolitanism:Matches|Non_Interventionism:Matches|technocapitalism:Matches|civil_libertarianism:Matches|rationalism:Matches|individualism:Matches|deontology:Matches|natural_rights:Matches|metapolitics:Matches|countereconomics:Matches",
@@ -3228,7 +3246,7 @@ const ideologyScores = {
     "Golden Liberty": "feudalism:Matches|conservatism:Matches|elective_monarchy:Matches|oligarchy:Matches|romantic_nationalism:Matches|civic_paternalism:Matches|confederalism:Matches|aristotelianism:Matches|honor_ethics:Matches|restorationism:Matches",
     "Participatory Democracy": "parecon:Matches|progressivism:Matches|participatory_democracy:Matches|referendum_democracy:Matches|Cosmopolitanism:Matches|civil_libertarianism:Matches|municipalism:Matches|pragmatism:Matches|reciprocal_ethics:Matches|community_organizing:Matches|prefigurative_politics:Matches",
     "Constitutional Patriotism": "civil_liberalism:Matches|constitutional:Matches|constitutional_patriotism:Matches|Internationalism:Matches|civil_libertarianism:Matches|federalism:Matches|kantianism:Matches|deontology:Matches|contractualism:Matches|reformism:Matches",
-    "Republican Universalism": "secular_humanism:Matches|constitutional:Matches|assimilationism:Matches|civic_nationalism:Matches|civic_paternalism:Matches|centralism:Matches|cartesianism:Matches|rousseauianism:Matches|virtue_ethics:Matches|reformism:Matches",
+    "Republican Universalism": "secular_humanism:Matches|constitutional:Matches|assimilationism:Matches|civic_nationalism:Matches|civic_paternalism:Matches|centralism:Matches|cartesianism:Matches|rousseauianism:Matches|virtue_ethics:Matches|reformism:Matches|constitutional_republicanism:Matches Highly",
     "Localism": "social_solidarity_economy:Matches|communalism:Matches|localism:Matches|appropriate_technology:Matches|civic_paternalism:Matches|municipalism:Matches|subsidiarity:Matches|personalism:Matches|care_ethics:Matches|reciprocal_ethics:Matches|community_organizing:Matches|mutual_aid:Matches",
     "Non-Alignment": "dirigisme:Matches|progressivism:Matches|pan_nationalism:Matches|non_alignment:Matches|federalism:Matches|pragmatism:Matches|reciprocal_ethics:Matches|agitation_propaganda:Matches",
     "Wilsonianism": "third_way:Matches|civil_liberalism:Matches|constitutional:Matches|civic_nationalism:Matches|collective_security:Matches|Interventionism:Matches|civil_libertarianism:Matches|federalism:Matches|pragmatism:Matches|deontology:Matches|reformism:Matches",
