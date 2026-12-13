@@ -56,6 +56,7 @@ The following records reproduce the source links supplied in the upstream iconSo
 | Basic Income Capitalism | [basic_income_capitalism.svg](./icons/economics/basic_income_capitalism.svg) | [Source](https://wiki.polcompball.co.uk/Social_Libertarianism) |
 | Laissez-Faire | [laissez_faire.svg](./icons/economics/laissez_faire.svg) | No original source or artist supplied upstream. |
 | Freiwirtschaft | [freiwirtschaft.webp](./icons/economics/freiwirtschaft.webp) | User-supplied artwork; original creator not verified. |
+| Crony Capitalism | [crony_capitalism.png](./icons/economics/crony_capitalism.png) | User-supplied artwork; original creator not verified. |
 | Counter-Economics | [countereconomics.svg](./icons/praxis_ideologies/countereconomics.svg) | [Source](https://commons.wikimedia.org/wiki/File:Agorism-symbol.svg) |
 | State Capitalism | [state_capitalism.svg](./icons/economics/state_capitalism.svg) | No original source or artist supplied upstream. |
 | State Socialism | [state_socialism.svg](./icons/economics/state_socialism.svg) | [Source](https://polcompball.wiki/Socialism) |
