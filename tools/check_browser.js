@@ -87,14 +87,14 @@ async function run(){
   await page.locator('.hv-palette-input').fill('classic multilingual');
   assert.strictEqual(await page.locator('.hv-palette-list').getByText('Classic multilingual version',{exact:true}).count(),0);
   await page.keyboard.press('Escape');
-  await page.getByRole('button',{name:'Contact',exact:true}).click();
-  await page.waitForURL(/\/contact\.html$/);
-  await page.getByRole('link',{name:'HyperValuesForked GitHub Issues',exact:true}).waitFor();
-  await visit(page,'index.html');
-  await page.getByRole('link',{name:'Support Ukraine',exact:true}).click();
-  await page.waitForURL(/\/support\.html$/);
-  await page.getByRole('link',{name:'Ukrainian Red Cross Society',exact:true}).waitFor();
-  await visit(page,'index.html');
+  assert.strictEqual(await page.getByRole('button',{name:'Contact',exact:true}).count(),0);
+  assert.strictEqual(await page.getByRole('link',{name:'Support Ukraine',exact:true}).count(),0);
+  await page.locator('.hv-search').click();
+  for (const name of ['Contact','Support Ukraine']) {
+    await page.locator('.hv-palette-input').fill(name);
+    assert.strictEqual(await page.locator('.hv-palette-list').getByText(name,{exact:true}).count(),0);
+  }
+  await page.keyboard.press('Escape');
   assert.strictEqual(await page.locator('h1').innerText(),'HyperValuesForked');
   await page.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(24, 24, 27)');
   assert.strictEqual(await page.locator('#buttons').evaluate(el=>getComputedStyle(el).maxWidth),'480px');

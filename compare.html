@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="locale-data.js?v=guided-quiz-1"></script>
     <script src="locale.js?v=guided-quiz-1"></script>
-    <script src="theme.js?v=main-edition-1"></script>
+    <script src="theme.js?v=support-only-1"></script>
     <script src="linebreak.js"></script>
 </head>
 <body>
@@ -70,11 +70,11 @@
     </div>
 
     <script src="value-icons.js?v=nbv-content-1"></script>
-    <script src="data.js?v=nbv-content-1"></script>
-    <script src="ideology_matrix.js?v=nbv-content-1"></script>
-    <script src="scoring.js?v=positive-first-1"></script>
+    <script src="data.js?v=support-only-1"></script>
+    <script src="ideology_matrix.js?v=support-only-1"></script>
+    <script src="scoring.js?v=support-only-1"></script>
     <script src="share.js"></script>
-    <script src="insights.js?v=guided-quiz-1"></script>
+    <script src="insights.js?v=support-only-1"></script>
     <script>
         const byId = id => document.getElementById(id);
         const el = HVInsights.el;
@@ -355,7 +355,7 @@
             categories.forEach(cat => (A[cat] || []).forEach(item => {
                 const s = HVInsights.score(label, item.value);
                 const agree = Number(item.agree) || 0;
-                const al = HVInsights.alignment(agree, s.score);
+                const al = HVInsights.profileFit(agree, s);
                 rows.push({ category: cat, value: item.value, agree, stance: s.score, basis: s.basis, score: al.fit, kind: al.kind, strength: al.strength });
             }));
             const align = rows.filter(r => r.kind === 'align').sort((x, y) => y.score - x.score);
@@ -369,7 +369,7 @@
 
             // ---- overall
             const overall = section(`${nameA} and ${label}`);
-            overall.append(el('p', 'ins-intro', `Each value ${nameA} answered is compared with ${label}'s score for it. fit = answer × score, both from −1 to +1: above +${HVInsights.BAND.toFixed(2)} aligns, below −${HVInsights.BAND.toFixed(2)} conflicts, in between is neutral. A score marked "estimated" is guessed from similar ideologies, not stated in the definition.`));
+            overall.append(el('p', 'ins-intro', `Each value ${nameA} answered is compared with ${label}'s score for it. Fit combines the answer (−1 to +1) with the ideology’s support (0 to +1). An Opposite answer conflicts only with stated support. Estimated support can inform positive matches.`));
             const scores = el('div', 'compare-score-row');
             const s1 = el('div', 'compare-score');
             s1.append(el('div', 'compare-score-number', place >= 0 ? HV.percent(ranked[place].probability) : 'n/a'),

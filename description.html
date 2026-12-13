@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="locale-data.js?v=value-rating-1"></script>
     <script src="locale.js?v=5.1.0"></script>
-    <script src="theme.js?v=main-edition-1"></script>
+    <script src="theme.js?v=support-only-1"></script>
     <script src="linebreak.js"></script>
 </head>
 <body>
@@ -33,13 +33,13 @@
     </div>
 
     <script src="value-icons.js?v=nbv-content-1"></script>
-    <script src="data.js?v=nbv-content-1"></script>
+    <script src="data.js?v=support-only-1"></script>
     <script src="pictures/pictures_data.js"></script>
     <script src="pictures.js"></script>
-    <script src="ideology_matrix.js?v=nbv-content-1"></script>
+    <script src="ideology_matrix.js?v=support-only-1"></script>
     <script src="ideology_history.js"></script>
     <script src="ideology_map_3d.js?v=guided-quiz-1"></script>
-    <script src="scoring.js?v=positive-first-1"></script>
+    <script src="scoring.js?v=support-only-1"></script>
     <script src="value-rating.js?v=guided-quiz-1"></script>
     <script>
         const urlParams = new URLSearchParams(window.location.search);
@@ -97,8 +97,7 @@
 
 
         // ---------------------------------------------------------------------------
-        // Ideology page: the values its definition mentions, by category, each with the ideology's stance
-        // from -1 (it opposes the value) to +1 (it matches it), ringed by how they compare with your values
+        // Ideology page: stated and estimated support, with rings showing the fit to your answers.
         // ---------------------------------------------------------------------------
         function buildViewer(label) {
             const viewer = document.getElementById('ideology-viewer');
@@ -149,7 +148,7 @@
                         const stance = document.createElement('p'); stance.className = 'result-agree'; stance.textContent = item.basis === 'N' ? '—' : HV.signed(item.stance);
                         const basis = document.createElement('p'); basis.className = 'hv-basis'; basis.textContent = HVLocale.t(item.basis === 'N' ? 'Unassigned' : item.basis === 'E' ? 'Estimated' : 'Stated');
                         if (hasResults && item.basis !== 'N') {
-                            const score = HV.valueScore(value, answers, item.stance);
+                            const score = HV.valueScore(value, answers, item.stance, item.basis);
                             img.style.boxShadow = '0 0 0 3px var(--bg-color), 0 0 0 6px ' + HV.ringColor(score);
                         }
                         tile.title = HV.nameOf(cat,value) + ': ' + basis.textContent + (item.basis === 'N' ? '' : ' (' + HV.signed(item.stance) + ')');

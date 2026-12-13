@@ -35,11 +35,11 @@ labels.forEach(label => {
         if (at < 1) return;
         const value = part.slice(0, at);
         const stance = Number(part.slice(at + 1));
-        if (!categoryOf[value] || !(stance >= -1 && stance <= 1) || stance === 0) badStances.push(label + ': ' + part);
+        if (!categoryOf[value] || !(stance > 0 && stance <= 1)) badStances.push(label + ': ' + part);
         else stances[label][value] = stance;
     });
 });
-check(badStances.length === 0, 'every stance is a known value with a score from -1 to +1, not 0' + (badStances.length ? ': ' + badStances.slice(0, 5).join(', ') : ''));
+check(badStances.length === 0, 'every stated stance is a known value with a positive support score' + (badStances.length ? ': ' + badStances.slice(0, 5).join(', ') : ''));
 
 // ideology_scores.json repeats the stances of data.js
 let jsonDiffers = [];
@@ -95,24 +95,20 @@ const sample = HV.rankIdeologies(answersFrom(strongest(4)(labels[0])));
 check(Math.abs(sample.reduce((sum, item) => sum + item.probability, 0) - 1) < 1e-9, 'probabilities add up to 1');
 check(HV.percent(0.8432) === '84.3%' && HV.percent(0.00004) === '<0.1%' && HV.percent(1) === '>99.9%', 'probabilities are written with one decimal');
 
-// A sparse positive match to the custom profile should not pay for its long list
-// of opposition positions. Explicitly shared opposition can still refine the match.
-const legionarismSupport = [
-    ['religious_nationalism', 1], ['alternative_modernism', 1], ['ethical_statism', 1]
-];
-const legionarismOpposition = Object.entries(stances.Legionarism).filter(([, score]) => score < 0);
-const positiveRank = HV.rankIdeologies(answersFrom(legionarismSupport));
-const differentiatedRank = HV.rankIdeologies(answersFrom([...legionarismSupport, ...legionarismOpposition]));
-const legionarismScore = items => items.find(item => item.label === 'Legionarism').rankScore;
-const sharedOppositionGain = legionarismScore(differentiatedRank) - legionarismScore(positiveRank);
-check(positiveRank[0].label === 'Legionarism',
-    'shared positive positions can put Legionarism first without answering any anti positions');
-check(sharedOppositionGain > 0 && sharedOppositionGain < Math.LN2,
-    'shared opposition improves the same positive fit within the adjustment bound');
-const agreed = answersFrom([...legionarismSupport, ['reactionaryism', 1]]);
-const against = answersFrom([...legionarismSupport, ['reactionaryism', -1]]);
-check(legionarismScore(HV.rankIdeologies(against)) > legionarismScore(HV.rankIdeologies(agreed)),
-    'opposing what a profile opposes improves its rank score compared with supporting it');
+// A negative rating must leave all unlisted profiles alone, even when the
+// model estimates support. It can only lower the score of stated support.
+const rankedByLabel = entries => new Map(HV.rankIdeologies(answersFrom(entries)).map(item => [item.label, item.rankScore]));
+const support = [['religious_nationalism', 1], ['alternative_modernism', 1], ['ethical_statism', 1]];
+const baseRanks = rankedByLabel(support);
+const againstRanks = rankedByLabel([...support, ['reactionaryism', -1]]);
+const onlyAgainst = rankedByLabel([['reactionaryism', -1]]);
+check(onlyAgainst.get('Legionarism') === 0 && baseRanks.get('Legionarism') === againstRanks.get('Legionarism'),
+    'rejecting a former Legionarism anti position supplies no positive evidence');
+check(labels.every(label => {
+    const expected = Math.LN2 * (stances[label].reactionaryism || 0);
+    return Math.abs(againstRanks.get(label) - baseRanks.get(label) + expected) < 1e-10
+        && Math.abs(onlyAgainst.get(label) + expected) < 1e-10;
+}), 'an Opposite answer penalizes exactly the ideologies that state support');
 
 // 4. An ideology's own definition as answers should find that ideology
 function rate(entriesOf) {

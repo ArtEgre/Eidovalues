@@ -2,7 +2,7 @@
 
 The 5.0 preview incorporates [kiatheprogrammr/Hypervalues at 448d6f86671851178686b3c17c88296f589f447f](https://github.com/kiatheprogrammr/Hypervalues/tree/448d6f86671851178686b3c17c88296f589f447f) under CC BY-NC-SA 4.0. Its [changelog](changelog.html) retains contributor acknowledgments including work from BetterValues and other forks. See [picture attribution](pictures/ATTRIBUTION.md) for per-image sources and licenses. Donor value-icon references remain in data.js. See [NeoBetterValues artwork credits](NEOBETTERVALUES_ARTWORK.md) for the subsequent refresh.
 
-The original 4.1 credits and asset notices below describe that release. Legionarism retains the prior custom Regionalism alignment, and the obsolete Representative Democracy opposition maps to Parliamentary, Semi-Presidential and Presidential Democracy, each −1.00. The custom profile describes quiz data, not a complete historical account.
+The original 4.1 credits and asset notices below describe that release. Legionarism retains the prior custom Regionalism alignment, and its historical 4.1 opposition weights are recorded below. The custom profile describes quiz data, not a complete historical account.
 
 # Credits and attribution
 
@@ -39,7 +39,7 @@ The stylesheet loads these fonts through Google Fonts; font files are not bundle
 
 The language flags in icons/language/, the unused icons/economics/socialism.svg file, and the top-level banner, GitHub, Discord, support and favicon SVG files are inherited from the supplied NeoValues/HyperValues folders. Separate creator and license metadata was not provided for those files. GitHub and Discord names and marks identify their respective services.
 
-The [support page](support.html) carries forward humanitarian and medical aid links from neomediavalist’s NeoValues appeal.
+The standalone support page carries forward humanitarian and medical aid links from neomediavalist’s NeoValues appeal.
 
 ## Individual value icon sources
 
