@@ -1,6 +1,8 @@
 const HV_LOCALE_DATA = {
   "uk": {
     "values": {
+      "leviathan_statism": "Левіафанський етатизм",
+      "moral_statism": "Моральний етатизм",
       "phyletism": "Філетизм",
       "royal_dictatorship": "Королівська диктатура",
       "statolatry": "Статолатрія",
@@ -823,6 +825,8 @@ const HV_LOCALE_DATA = {
       "retributivism": "Правопорушення заслуговує на покарання, пропорційне вині та тяжкості діяння. Виправданням є заслуженість, а не стримування, реабілітація чи суворість сама по собі."
     },
     "questions": {
+      "Give a common sovereign final authority to maintain civil peace and protect people from violence": "Надати спільному суверену остаточну владу для збереження громадянського миру й захисту людей від насильства",
+      "Secure reciprocal rights and the conditions people need to act independently": "Гарантувати взаємні права й умови, необхідні людям для самостійних дій",
       "Allocate power by party control, ownership, or political membership": "Розподіляти владу за партійним контролем, власністю або політичною належністю",
       "Who should hold power or qualify to participate?": "Хто має здійснювати владу або мати право на участь?",
       "Give the ruling party control over state institutions": "Передати контроль над державними установами правлячій партії",
@@ -1823,6 +1827,8 @@ const HV_LOCALE_DATA = {
   },
   "ru": {
     "values": {
+      "leviathan_statism": "Левиафанский этатизм",
+      "moral_statism": "Моральный этатизм",
       "phyletism": "Филетизм",
       "royal_dictatorship": "Королевская диктатура",
       "statolatry": "Статолатрия",
@@ -2645,6 +2651,8 @@ const HV_LOCALE_DATA = {
       "retributivism": "Правонарушение заслуживает наказания, соразмерного вине и тяжести деяния. Основание — заслуженность, а не устрашение, реабилитация или суровость сама по себе."
     },
     "questions": {
+      "Give a common sovereign final authority to maintain civil peace and protect people from violence": "Наделить общего суверена высшей властью для поддержания гражданского мира и защиты людей от насилия",
+      "Secure reciprocal rights and the conditions people need to act independently": "Обеспечить взаимные права и условия, необходимые людям для самостоятельных действий",
       "Allocate power by party control, ownership, or political membership": "Распределять власть по партийному контролю, собственности или политической принадлежности",
       "Who should hold power or qualify to participate?": "Кто должен обладать властью или правом участия?",
       "Give the ruling party control over state institutions": "Отдать контроль над государственными институтами правящей партии",
@@ -3645,6 +3653,8 @@ const HV_LOCALE_DATA = {
   },
   "de": {
     "values": {
+      "leviathan_statism": "Leviathan-Etatismus",
+      "moral_statism": "Moralischer Etatismus",
       "phyletism": "Phyletismus",
       "royal_dictatorship": "Königsdiktatur",
       "statolatry": "Staatsvergötterung",
@@ -4467,6 +4477,8 @@ const HV_LOCALE_DATA = {
       "retributivism": "Unrecht verdient eine Strafe, die Schuld und Schwere der Tat entspricht. Die Begründung liegt im Verdienst, nicht in Abschreckung, Rehabilitation oder Härte um ihrer selbst willen."
     },
     "questions": {
+      "Give a common sovereign final authority to maintain civil peace and protect people from violence": "Einem gemeinsamen Souverän die letzte Entscheidungsgewalt übertragen, um den inneren Frieden zu sichern und Menschen vor Gewalt zu schützen",
+      "Secure reciprocal rights and the conditions people need to act independently": "Gegenseitige Rechte und die Voraussetzungen für selbstständiges Handeln sichern",
       "Allocate power by party control, ownership, or political membership": "Macht nach Parteikontrolle, Eigentum oder politischer Zugehörigkeit verteilen",
       "Who should hold power or qualify to participate?": "Wer soll Macht ausüben oder politisch mitwirken dürfen?",
       "Give the ruling party control over state institutions": "Der Regierungspartei die Kontrolle über staatliche Institutionen geben",
@@ -5467,6 +5479,8 @@ const HV_LOCALE_DATA = {
   },
   "es": {
     "values": {
+      "leviathan_statism": "Estatismo leviatánico",
+      "moral_statism": "Estatismo moral",
       "phyletism": "Filetismo",
       "royal_dictatorship": "Dictadura real",
       "statolatry": "Estatolatría",
@@ -6289,6 +6303,8 @@ const HV_LOCALE_DATA = {
       "retributivism": "La infracción merece un castigo proporcional a la culpabilidad y gravedad del acto. Se justifica por el merecimiento, no por la disuasión, la rehabilitación ni la severidad en sí misma."
     },
     "questions": {
+      "Give a common sovereign final authority to maintain civil peace and protect people from violence": "Dar a un soberano común la autoridad final para mantener la paz civil y proteger a las personas de la violencia",
+      "Secure reciprocal rights and the conditions people need to act independently": "Garantizar los derechos recíprocos y las condiciones necesarias para actuar con independencia",
       "Allocate power by party control, ownership, or political membership": "Distribuir el poder por control partidario, propiedad o pertenencia política",
       "Who should hold power or qualify to participate?": "¿Quién debe ejercer el poder o tener derecho a participar?",
       "Give the ruling party control over state institutions": "Dar al partido gobernante el control de las instituciones estatales",
@@ -7359,6 +7375,8 @@ const HV_LOCALE_DATA = {
       "theories_of_justice": "Oikeudenmukaisuusteoriat"
     },
     "values": {
+      "leviathan_statism": "Leviatan-etatismi",
+      "moral_statism": "Moraalinen etatismi",
       "phyletism": "Fyleetismi",
       "royal_dictatorship": "Kuninkaallinen diktatuuri",
       "statolatry": "Valtionpalvonta",
@@ -7960,6 +7978,8 @@ const HV_LOCALE_DATA = {
       "retributivism": "Väärinteko ansaitsee syyllisyyteen ja teon vakavuuteen suhteutetun rangaistuksen. Perusteena on ansaittu seuraamus, ei pelote, kuntoutus tai ankaruus sinänsä."
     },
     "questions": {
+      "Give a common sovereign final authority to maintain civil peace and protect people from violence": "Antaa yhteiselle suvereenille ylin päätösvalta yhteiskuntarauhan ylläpitämiseksi ja ihmisten suojelemiseksi väkivallalta",
+      "Secure reciprocal rights and the conditions people need to act independently": "Turvata vastavuoroiset oikeudet ja itsenäisen toiminnan edellytykset",
       "Allocate power by party control, ownership, or political membership": "Jaa valta puoluehallinnan, omistuksen tai poliittisen jäsenyyden perusteella",
       "Who should hold power or qualify to participate?": "Kenellä tulisi olla valtaa tai oikeus osallistua?",
       "Give the ruling party control over state institutions": "Anna hallitsevalle puolueelle valtion instituutioiden hallinta",
@@ -8482,6 +8502,8 @@ const HV_LOCALE_DATA = {
       "theories_of_justice": "Teoritë e drejtësisë"
     },
     "values": {
+      "leviathan_statism": "Etatizmi i Leviatanit",
+      "moral_statism": "Etatizmi moral",
       "phyletism": "Filetizmi",
       "royal_dictatorship": "Diktatura mbretërore",
       "statolatry": "Statolatria",
@@ -9083,6 +9105,8 @@ const HV_LOCALE_DATA = {
       "retributivism": "Shkelja meriton dënim proporcional me fajësinë dhe rëndësinë e veprës. Baza është meritimi, jo parandalimi, rehabilitimi apo ashpërsia në vetvete."
     },
     "questions": {
+      "Give a common sovereign final authority to maintain civil peace and protect people from violence": "T’i jepet një sovrani të përbashkët autoriteti përfundimtar për të ruajtur paqen civile dhe për t’i mbrojtur njerëzit nga dhuna",
+      "Secure reciprocal rights and the conditions people need to act independently": "Të garantohen të drejtat e ndërsjella dhe kushtet që u duhen njerëzve për të vepruar në mënyrë të pavarur",
       "Allocate power by party control, ownership, or political membership": "Ndaje pushtetin sipas kontrollit partiak, pronësisë ose anëtarësisë politike",
       "Who should hold power or qualify to participate?": "Kush duhet ta ushtrojë pushtetin ose të ketë të drejtë të marrë pjesë?",
       "Give the ruling party control over state institutions": "Jepja partisë në pushtet kontrollin e institucioneve shtetërore",
