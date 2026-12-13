@@ -103,13 +103,13 @@ async function run(){
     assert.strictEqual(await page.locator('.hv-palette-list').getByText(name,{exact:true}).count(),0);
   }
   await page.keyboard.press('Escape');
-  assert.strictEqual(await page.locator('h1').innerText(),'Eidovalues');
-  await page.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(24, 24, 27)');
-  assert.strictEqual(await page.locator('#buttons').evaluate(el=>getComputedStyle(el).maxWidth),'480px');
+  assert.strictEqual(await page.locator('h1').textContent(),'Eidovalues');
+  await page.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(242, 238, 228)');
+  assert(await page.locator('.home-art img').evaluate(async img=>{await img.decode();return img.naturalWidth>0;}));
   await page.locator('.theme-toggle-corner').click({position:{x:65,y:12}});
-  await page.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(244, 244, 246)');
+  await page.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(32, 32, 30)');
   await page.locator('.theme-toggle-corner').click({position:{x:65,y:12}});
-  await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+  await page.waitForFunction(()=>document.documentElement.dataset.theme==='light');
   await page.locator('.hv-search').click();await page.locator('.hv-palette-input').fill('Legionarism');
   await page.locator('.hv-palette-list').getByText('Legionarism',{exact:true}).waitFor();
   await page.keyboard.press('Escape');
@@ -217,6 +217,19 @@ async function run(){
     const geometry=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,header:[...document.querySelectorAll('.classic-tools .hv-search,.hv-language-control,.theme-toggle-corner')].map(e=>{const r=e.getBoundingClientRect();return [r.left,r.right]})}));
     assert(geometry.scroll<=geometry.width+3,file+' has horizontal overflow '+JSON.stringify(geometry));
     assert(geometry.header.every(([l,r])=>l>=-1&&r<=geometry.width+1),file+' toolbar overflows '+JSON.stringify(geometry));
+    if (file==='index.html') {
+      await page.evaluate(()=>document.fonts.ready);
+      for (const width of [320,375,660,768]) {
+        await page.setViewportSize({width,height:812});
+        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+        const fits = await page.locator('#home-title').evaluate(heading=>{
+          const text=document.createRange();text.selectNodeContents(heading);
+          return text.getBoundingClientRect().right<=heading.parentElement.getBoundingClientRect().right;
+        });
+        assert(fits,'Homepage title overflows at '+width+'px');
+      }
+      await page.setViewportSize({width:375,height:812});
+    }
   }
   assert.deepStrictEqual(errors,[],'Browser errors or broken local assets');
   console.log('Chromium: navigation, custom editor, saved profiles, independent tabs, stance filters, share links, languages and mobile widths passed.');
