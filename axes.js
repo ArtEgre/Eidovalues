@@ -383,7 +383,7 @@ const HVAxes = (function () {
                 const table = el('table', 'axes-table');
                 table.append(el('caption', 'sr-only', `Calculation of ${nameOfAxis(axis, i)}`));
                 const head = el('tr');
-                ['Value', 'Weight', 'Your answer', 'Your part', `${state.selected} score`, 'Its part'].forEach(h => head.append(el('th', '', h)));
+                ['Value', 'Weight', 'Your answer', 'Your part', `${state.selected} stance`, 'Its part'].forEach(h => head.append(el('th', '', h)));
                 table.append(head);
                 Object.keys(axis.weights).forEach(id => {
                     const w = axis.weights[id];
@@ -391,9 +391,9 @@ const HVAxes = (function () {
                     const basis = HVInsights.score(state.selected, id).basis;
                     const row = el('tr');
                     row.append(el('td', '', valueName(id)), el('td', '', signed(w)),
-                        el('td', '', !hasAnswers || y.score === null ? 'not answered' : signed(y.score)),
+                        el('td', '', !hasAnswers || y.score === null ? 'not answered' : HVLocale.t(HV.stanceLabel(y.score))),
                         el('td', '', y.contribution === null ? '–' : signed(y.contribution)),
-                        el('td', '', (basis === 'E' ? '~' : '') + signed(s.score === null ? 0 : s.score)),
+                        el('td', '', basis === 'N' || s.score === null ? HVLocale.t('Unassigned') : (basis === 'E' ? '~' : '') + HVLocale.t(HV.stanceLabel(s.score))),
                         el('td', '', s.contribution === null ? '–' : signed(s.contribution)));
                     table.append(row);
                 });

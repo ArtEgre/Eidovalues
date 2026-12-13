@@ -337,7 +337,7 @@ const HVInsights = (function () {
             const support = info.toward.filter(row => stated(row) && row.agree > 0);
             const conflicts = info.away.filter(stated);
             const estimated = [...info.toward, ...info.away].filter(row => row.basis === 'E');
-            const noteFor = r => `${W.subj} ${HV.signed(r.agree)}, it ${HV.signed(r.stance)}${r.basis === 'E' ? ' (estimated)' : ''}, ${r.strength} ${r.kind === 'align' ? 'alignment' : 'conflict'}`;
+            const noteFor = r => `${W.subj}: ${HVLocale.t(HV.stanceLabel(r.agree))}, ideology: ${HVLocale.t(HV.stanceLabel(r.stance))}${r.basis === 'E' ? ' (estimated)' : ''}, ${r.strength} ${r.kind === 'align' ? 'alignment' : 'conflict'}`;
             const columns = el('div', 'ins-columns');
             columns.append(
                 chipGroup(HVLocale.t('Shared support'), support, noteFor, 'No stated positions with shared support.', 8),
@@ -352,18 +352,18 @@ const HVInsights = (function () {
                 const diff = HVInsights.differences(answers, item.label, best.label);
                 const versus = el('div', 'ins-columns');
                 versus.append(
-                    chipGroup(`Fits you better than ${best.label}`, diff.aBetter.slice(0, 5), r => `fit ${HV.signed(r.fitA)} against ${HV.signed(r.fitB)}`, `No value ${W.of} favors ${item.label} over ${best.label}.`, 5),
-                    chipGroup(`${best.label} fits you better`, diff.bBetter.slice(0, 5), r => `fit ${HV.signed(r.fitB)} against ${HV.signed(r.fitA)}`, `No value ${W.of} favors ${best.label} over ${item.label}.`, 5)
+                    chipGroup(`Fits you better than ${best.label}`, diff.aBetter.slice(0, 5), r => `fit ${HVLocale.t(HV.stanceLabel(r.fitA))} against ${HVLocale.t(HV.stanceLabel(r.fitB))}`, `No value ${W.of} favors ${item.label} over ${best.label}.`, 5),
+                    chipGroup(`${best.label} fits you better`, diff.bBetter.slice(0, 5), r => `fit ${HVLocale.t(HV.stanceLabel(r.fitB))} against ${HVLocale.t(HV.stanceLabel(r.fitA))}`, `No value ${W.of} favors ${best.label} over ${item.label}.`, 5)
                 );
                 panel.append(el('h3', 'ins-subheading', `What separates it from ${best.label}`), versus);
             }
 
             if (info.missing.length) {
                 const rows = info.missing.slice(0, 8).map(r => Object.assign({}, r, { score: undefined }));
-                panel.append(chipGroup(`Values it holds that ${W.subj} have not added`, rows, r => `it ${HV.signed(r.stance)}`, '', 8));
+                panel.append(chipGroup(`Values it holds that ${W.subj} have not added`, rows, r => HVLocale.t(HV.stanceLabel(r.stance)), '', 8));
             }
             if (info.flat.length) {
-                panel.append(el('p', 'ins-note', `${info.flat.length} of ${W.poss} answered values ${info.flat.length === 1 ? 'is' : 'are'} neutral for this ideology (fit within ±${HVInsights.BAND.toFixed(2)}).`));
+                panel.append(el('p', 'ins-note', `${info.flat.length} of ${W.poss} answered values ${info.flat.length === 1 ? 'is' : 'are'} of little or no effect on fit with this ideology.`));
             }
             if (!options || options.compare !== false) {
                 const open = el('a', 'ins-linkbtn', `Compare ${W.obj} with ${item.label} value by value`);
@@ -446,10 +446,10 @@ const HVInsights = (function () {
         categories.forEach(cat => {
             const row = el('tr');
             row.append(el('th', '', (typeof HVLocale !== 'undefined' ? HVLocale.category(cat, categoryTitles[cat]) : categoryTitles[cat] || cat)));
-            fits.forEach(f => row.append(el('td', '', f[cat] === null ? 'no data' : HV.signed(f[cat]))));
+            fits.forEach(f => row.append(el('td', '', f[cat] === null ? 'no data' : HVLocale.t(HV.stanceLabel(f[cat])))));
             table.append(row);
         });
-        svg.setAttribute('aria-label', `Radar chart of how well ${P.poss} closest ideologies fit ${P.obj} in each category. The same numbers are in the table below the chart.`);
+        svg.setAttribute('aria-label', `Radar chart of how well ${P.poss} closest ideologies fit ${P.obj} in each category. The table below gives the fit label for each category.`);
         const wrap = el('div', 'ins-chart');
         wrap.append(svg);
         container.append(wrap);
@@ -571,7 +571,7 @@ const HVInsights = (function () {
                 tile.href = `description.html?id=${encodeURIComponent(item.value)}&cat=${encodeURIComponent(category)}`;
                 tile.style.textDecoration = 'none';
                 tile.style.color = 'inherit';
-                tile.title = `${HV.nameOf(category, item.value)}: ${HV.signed(item.agree)}`;
+                tile.title = `${HV.nameOf(category, item.value)}: ${HVLocale.t(HV.stanceLabel(item.agree))}`;
                 const img = el('img', 'result-icon');
                 img.src = getValueIconPath(category, item.value);
                 img.alt = '';
@@ -580,7 +580,7 @@ const HVInsights = (function () {
                 img.onerror = () => { img.style.display = 'none'; };
                 const name = el('p', 'result-text');
                 putName(name, HV.nameOf(category, item.value));
-                tile.append(img, name, el('p', 'result-agree', HV.signed(item.agree)));
+                tile.append(img, name, el('p', 'result-agree', HVLocale.t(HV.stanceLabel(item.agree))));
                 flex.append(tile);
             });
             section.append(flex);

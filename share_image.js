@@ -128,19 +128,22 @@ const HVImage = (function () {
             }));
     }
 
-    // Width of the widest piece of any value name, per pixel of bold font
+    // Width of the widest name fragment or stance label, per pixel of font size
     function widestPiece(ctx, blocks) {
-        ctx.font = font(BOLD, 100);
         let widest = 1;
-        blocks.forEach(block => block.items.forEach(item => tokensOf(item.name).forEach(token => {
-            widest = Math.max(widest, ctx.measureText(token.text).width / 100);
-        })));
+        blocks.forEach(block => block.items.forEach(item => {
+            ctx.font = font(BOLD, 100);
+            tokensOf(item.name).forEach(token => {
+                widest = Math.max(widest, ctx.measureText(token.text).width / 100);
+            });
+            ctx.font = font(REGULAR, 100);
+            widest = Math.max(widest, ctx.measureText(HVLocale.t(HV.stanceLabel(item.agree))).width / 100);
+        }));
         return widest;
     }
 
     // Biggest scale (up to 1.35) at which all blocks fit the region in `columns` columns. A value is its icon with the
-    // name and the number beside it. Every name gets the same font size, and so does every number: the size is cut
-    // down only so that the widest piece of any name fits.
+    // name and the stance beside it. Use one font size that fits every name fragment and stance label.
     function layout(ctx, blocks, region, columns, gap, ratio) {
         const colW = (region.w - (columns - 1) * gap) / columns;
         const side = (ICON + 14 + GAP_TEXT) ;                       // icon, its ring and the space to the text, at scale 1
@@ -209,7 +212,7 @@ const HVImage = (function () {
         lines.forEach(line => { ctx.fillText(line, tx, ty); ty += plan.fName * 1.15; });
         ctx.fillStyle = th.dim;
         ctx.font = font(REGULAR, plan.fName);
-        ctx.fillText(HV.signed(item.agree), tx, ty + plan.fName * 0.1);
+        ctx.fillText(HVLocale.t(HV.stanceLabel(item.agree)), tx, ty + plan.fName * 0.1);
     }
 
     // Tries each number of columns and keeps the one that lets the text be biggest

@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eidovalues</title>
-    <link rel="stylesheet" href="style.css?v=guided-quiz-1">
-    <link rel="stylesheet" href="guided-quiz.css">
+    <link rel="stylesheet" href="style.css?v=stance-labels-2">
+    <link rel="stylesheet" href="guided-quiz.css?v=stance-labels-2">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
     <script src="locale-data.js?v=guided-quiz-1"></script>
-    <script src="locale.js?v=guided-quiz-1"></script>
+    <script src="locale.js?v=stance-labels-2"></script>
     <script src="theme.js?v=support-only-1"></script>
     <script src="linebreak.js"></script>
 </head>
@@ -83,12 +83,12 @@
     <script src="ideology_matrix.js?v=eidovalues-1"></script>
     <script src="ideology_history.js"></script>
     <script src="ideology_map_3d.js?v=eidovalues-1"></script>
-    <script src="scoring.js?v=category-aware-1"></script>
+    <script src="scoring.js?v=stance-labels-2"></script>
     <script src="share.js"></script>
     <script src="profiles.js"></script>
-    <script src="insights.js?v=category-aware-1"></script>
-    <script src="value-rating.js?v=guided-quiz-1"></script>
-    <script src="share_image.js?v=eidovalues-1"></script>
+    <script src="insights.js?v=stance-labels-2"></script>
+    <script src="value-rating.js?v=stance-labels-2"></script>
+    <script src="share_image.js?v=stance-labels-2"></script>
     <script>
         let answers = HV.loadAnswers();
         const isCustomResult = () => HV.getMode() === 'custom';
@@ -129,7 +129,7 @@
 
                 (list || []).slice().sort((a, b) => b.agree - a.agree).forEach(item => {
                     const tile = makeTile(`description.html?id=${item.value}&cat=${category}&edit=1`,
-                        `${HV.nameOf(category, item.value)}: ${HV.signed(item.agree)}`);
+                        `${HV.nameOf(category, item.value)}: ${HVLocale.t(HV.stanceLabel(item.agree))}`);
 
                     const img = document.createElement('img');
                     img.src = getValueIconPath(category, item.value);
@@ -145,7 +145,7 @@
 
                     const agree = document.createElement('p');
                     agree.className = 'result-agree';
-                    agree.textContent = HV.signed(item.agree);
+                    agree.textContent = HVLocale.t(HV.stanceLabel(item.agree));
 
                     tile.append(img, name, agree);
                     const card = document.createElement('article');
@@ -160,9 +160,9 @@
                         if (!editor.open || editor.children.length > 1) return;
                         editor.append(makeValueRating(item.agree, value => {
                             if (!updateRating(category, item.value, value)) return false;
-                            agree.textContent = HV.signed(value);
+                            agree.textContent = HVLocale.t(HV.stanceLabel(value));
                             img.style.boxShadow = `0 0 0 3px var(--bg-color), 0 0 0 6px ${HV.ringColor(value)}`;
-                            tile.title = `${HV.nameOf(category, item.value)}: ${HV.signed(value)}`;
+                            tile.title = `${HV.nameOf(category, item.value)}: ${HVLocale.t(HV.stanceLabel(value))}`;
                             return true;
                         }));
                         const remove = document.createElement('button');

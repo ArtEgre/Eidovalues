@@ -15,11 +15,7 @@ function makeValueRating(initial, saveRating) {
   group.setAttribute('aria-describedby', previous.id);
 
   let rating = initial;
-  const inputs = [
-    [-1, 'Opposite'],
-    [0, 'Neutral'],
-    [1, 'Match']
-  ].map(([value, name]) => {
+  const inputs = HV.STANCE_CHOICES.map(([value, name]) => {
     const label = document.createElement('label');
     const input = document.createElement('input');
     input.type = 'radio';
@@ -42,7 +38,7 @@ function makeValueRating(initial, saveRating) {
     inputs.forEach(input => { input.checked = Number(input.value) === rating; });
     const exactChoice = inputs.some(input => input.checked);
     previous.hidden = exactChoice;
-    previous.textContent = exactChoice ? '' : HVLocale.t('Saved rating') + ' ' + HV.signed(rating);
+    previous.textContent = exactChoice ? '' : HVLocale.t('Saved rating') + ' ' + HVLocale.t(HV.stanceLabel(rating));
   }
 
   group.append(prompt, choices, previous);

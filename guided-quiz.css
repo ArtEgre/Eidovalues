@@ -24,7 +24,10 @@
 .quiz-card #buttons button { min-width: 0; min-height: 48px; margin: 0; }
 .quiz-options { grid-template-columns: minmax(0, 1fr); }
 .quiz-options button { text-align: left; }
-.quiz-rating { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.quiz-rating { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+@media (max-width: 680px) {
+  .quiz-rating { grid-template-columns: minmax(0, 1fr); }
+}
 .quiz-card .quiz-rating button { padding: 8px; overflow-wrap: anywhere; }
 .quiz-skip-value { grid-column: 1 / -1; }
 #quiz-status:empty { display: none; }
