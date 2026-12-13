@@ -47,7 +47,7 @@ const HVInsights = (function () {
     }
 
     function profileFit(agree, stance) {
-        return alignment(agree, agree < 0 && stance.basis === 'E' ? 0 : stance.score);
+        return alignment(agree, agree < 0 && stance.basis === 'E' ? 0 : Math.max(0, stance.score));
     }
 
     // Your answer against an ideology's score. fit = answer x score, from -1 to +1: above +BAND the value aligns,

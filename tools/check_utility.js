@@ -46,6 +46,7 @@ labels.forEach(label => {
     const withCtx = build(label, stanceText, true);
     const withoutCtx = build(label, stanceText, false);
     const cat = withCtx.HV.categoryOf;
+    const weights = new Map(withCtx.HV.STANCE_CHOICES.map(([weight, stance]) => [stance, weight]));
     let diff = 0;
     for (let trial = 0; trial < 12; trial++) {
         const answers = {};
@@ -55,7 +56,7 @@ labels.forEach(label => {
         drawn.forEach(p => {
             const at = p.lastIndexOf(':');
             const value = p.slice(0, at);
-            const agree = Math.max(-1, Math.min(1, Number(p.slice(at + 1)) + 0.15 * normal(r)));
+            const agree = Math.max(-1, Math.min(1, weights.get(withCtx.HV.profileStance(p.slice(at + 1))) + 0.15 * normal(r)));
             (answers[cat[value]] = answers[cat[value]] || []).push({ value, agree });
         });
         const logp = ctx => Math.log(Math.max(1e-300, ctx.HV.rankIdeologies(answers).find(x => x.label === label).probability));

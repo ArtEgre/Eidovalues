@@ -18,7 +18,7 @@ assert.strictEqual(b.HV.saveAnswers({}),true);assert.strictEqual(Object.keys(b.H
 assert.strictEqual(a.HV.loadAnswers().economics[0].agree,0.7);assert.strictEqual(a.HV.getMode(),'quiz');store.hv5_mode='custom';assert.strictEqual(a.HV.getMode(),'quiz');
 for(const k of Object.keys(classic))assert.strictEqual(store[k],classic[k]);
 const custom=Object.fromEntries(a.ideologyScores.Legionarism.split('|').map(p=>p.split(':')));
-assert.strictEqual(custom.regionalism,'1');assert.strictEqual(custom.centralism,undefined);assert.strictEqual(custom.disciplinarianism,undefined);
+assert.strictEqual(custom.regionalism,'Matches');assert.strictEqual(custom.centralism,undefined);assert.strictEqual(custom.disciplinarianism,undefined);
 const matrix=a.IDEOLOGY_MATRIX;const row=matrix.ideologies.Legionarism;
 assert.strictEqual(row.s[matrix.values.indexOf('regionalism')],1);
 for(const id of ['centralism','disciplinarianism']){const i=matrix.values.indexOf(id);assert.strictEqual(row.b[i],'N');assert.strictEqual(row.s[i],0);}
