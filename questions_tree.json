@@ -1508,10 +1508,6 @@
         {
           "text": "Preservation of distinct ethnocultural groups through separation",
           "next": "ethnopluralism"
-        },
-        {
-          "text": "Collective identities beyond fixed civilizational blocs",
-          "next": "post_civilizationalism"
         }
       ]
     },
@@ -1621,9 +1617,6 @@
     },
     {
       "id": "ethnopluralism"
-    },
-    {
-      "id": "post_civilizationalism"
     }
   ],
   "foreign": [
@@ -1875,6 +1868,10 @@
         {
           "text": "Use human-scale, open-source, repairable tools that empower local communities without alienation",
           "next": "convivialism"
+        },
+        {
+          "text": "Move beyond industrial civilization without returning to a primitive way of life, selectively reusing technology and resources",
+          "next": "post_civilizationalism"
         }
       ]
     },
@@ -2012,6 +2009,9 @@
     },
     {
       "id": "primitivism"
+    },
+    {
+      "id": "post_civilizationalism"
     },
     {
       "id": "neoluddism"

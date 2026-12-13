@@ -214,8 +214,7 @@ const resultsMapping = {
         "constitutional_patriotism": "Constitutional Patriotism",
         "localism": "Localism",
         "assimilationism": "Assimilationism",
-        "ethnopluralism": "Ethnopluralism",
-        "post_civilizationalism": "Post-Civilizationalism"
+        "ethnopluralism": "Ethnopluralism"
     },
     "foreign": {
         "Isolationism": "Isolationism",
@@ -239,6 +238,7 @@ const resultsMapping = {
     },
     "technology": {
         "primitivism": "Primitivism",
+        "post_civilizationalism": "Post-Civilizationism",
         "neoluddism": "Neo-Luddism",
         "agrarianism": "Agrarianism",
         "conservationism": "Conservationism",
@@ -2130,7 +2130,7 @@ const descriptions = {
     "cellular_democracy": "A decentralized model of democracy organized through small local deliberative cells that exercise authority directly and coordinate through higher-level representative or federated bodies. The term has no single standardized institutional definition.",
     "archeofuturism": "Guillaume Faye's radical-right cultural doctrine combining a return to archaic or traditional social values and hierarchies with advanced technology and futuristic development. It rejects egalitarian liberal modernity and is associated with identitarian nationalism.",
     "herrenvolk_democracy": "A system that grants democratic political rights to a dominant ethnic or racial group while excluding or subordinating other groups. It is an analytical term for racially or ethnically restricted democracy, historically associated with systems such as apartheid South Africa.",
-    "post_civilizationalism": "A provisional term for a view that treats established civilizational blocs as neither fixed nor ultimate forms of collective identity, emphasizing new overlapping or trans-civilizational affiliations. The term is not a standardized political doctrine and can have other meanings.",
+    "post_civilizationalism": "An ecological anarchist outlook that regards modern civilization and its centralized, expansionary institutions as unsustainable, while rejecting a return to pre-civilized life. It advocates selectively reusing technologies, knowledge and material resources from the past and present to build sustainable, non-growth-based communities through mutual aid, free association and self-determination. Unlike primitivism, it does not categorically reject technology, science or cultivation. Based on Post-Civ! (Strangers In a Tangled Wilderness, 2008).",
     "negative_secularism": "The state should remain institutionally separate from religion, protect freedom of conscience and generally avoid sponsoring or funding religious activity.",
     "positive_secularism": "The state should have no official faith and may accommodate or cooperate with religious and nonreligious communities on equal terms.",
     "laicism": "Public institutions should maintain formal religious neutrality, with stricter rules for officials acting in their public capacity, while protecting freedom of conscience.",
