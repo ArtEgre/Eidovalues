@@ -980,32 +980,247 @@
       "id": "folk_traditionalism"
     }
   ],
-  "authority": [
+  "societal_values": [
     {
-      "id": "nbv_a1",
-      "text": "How much authority should the state have over individuals?",
+      "id": "soc_root",
+      "text": "What should be the organizing principle of society?",
       "options": [
         {
-          "text": "A sovereign state is necessary to keep order, enforce laws, and govern society",
-          "next": "nbv_a_gov_model"
+          "text": "The relationship between individuals and the collective",
+          "next": "soc_person"
         },
         {
-          "text": "Limit the state strictly to a night-watchman role protecting life, property, and contracts",
-          "next": "minarchism"
+          "text": "Social status, equality and advancement",
+          "next": "soc_rank"
         },
         {
-          "text": "Abolish the state completely in favor of a voluntary, stateless society",
-          "next": "nbv_a_stateless"
-        },
-        {
-          "text": "Knowledge, courts, elected monarchs, or active citizens",
-          "next": "nbv_a_more"
+          "text": "Community, family and mutual obligations",
+          "next": "soc_bonds"
         }
       ]
     },
     {
-      "id": "nbv_a_gov_model",
-      "text": "Who should hold supreme decision-making power in the state?",
+      "id": "soc_person",
+      "text": "How should individuals relate to the whole of society?",
+      "options": [
+        {
+          "text": "Individual rights and autonomy take priority over collective demands",
+          "next": "individualism"
+        },
+        {
+          "text": "Individuals are irreducible persons whose freedom and development are realized through living social relationships; neither isolated atomism nor absorption into a collective adequately describes them.",
+          "next": "organic_individualism"
+        },
+        {
+          "text": "Society should be understood primarily as an aggregation of self-directed individuals; associations derive their legitimacy from individual choices rather than an independent organic whole.",
+          "next": "social_atomism"
+        },
+        {
+          "text": "Shared interests and the welfare of the collective should take priority in organizing society, with individual choices and obligations understood in relation to common purposes.",
+          "next": "collectivism"
+        }
+      ]
+    },
+    {
+      "id": "soc_rank",
+      "text": "What should determine people's social standing and opportunities?",
+      "options": [
+        {
+          "text": "People should enjoy equal moral and social standing; institutions should counter unjust status distinctions and barriers to fair opportunity.",
+          "next": "egalitarianism"
+        },
+        {
+          "text": "Social roles, advancement and responsibilities should depend on demonstrated ability and achievement rather than inherited rank or wealth; this can apply to education, work and civil service under different governments.",
+          "next": "meritocracy"
+        },
+        {
+          "text": "Stable social ranks, differentiated responsibilities and relations of authority are legitimate features of social order; equality of status is not the organizing ideal.",
+          "next": "hierarchism"
+        },
+        {
+          "text": "A distinguished minority with exceptional cultural, intellectual or other qualities should have greater social influence and prestige; this does not by itself prescribe a form of government.",
+          "next": "social_elitism"
+        }
+      ]
+    },
+    {
+      "id": "soc_bonds",
+      "text": "Which social bonds should be given particular priority?",
+      "options": [
+        {
+          "text": "Local communities and shared traditions sustain identity and social life",
+          "next": "communitarianism"
+        },
+        {
+          "text": "Society is held together by mutual dependence and reciprocal obligations across groups and classes; institutions should foster cooperation and shared responsibility rather than unrestricted conflict.",
+          "next": "solidarism"
+        },
+        {
+          "text": "The family and its intergenerational bonds are foundational social institutions; social arrangements should give particular weight to family care, obligations and continuity.",
+          "next": "familism"
+        },
+        {
+          "text": "Social life should be organized around fellowship, mutual aid and a sense of equal membership; people should relate as fellows rather than strangers or mere competitors.",
+          "next": "fraternalism"
+        }
+      ]
+    },
+    {
+      "id": "meritocracy"
+    },
+    {
+      "id": "individualism"
+    },
+    {
+      "id": "communitarianism"
+    },
+    {
+      "id": "collectivism"
+    },
+    {
+      "id": "organic_individualism"
+    },
+    {
+      "id": "egalitarianism"
+    },
+    {
+      "id": "hierarchism"
+    },
+    {
+      "id": "social_elitism"
+    },
+    {
+      "id": "solidarism"
+    },
+    {
+      "id": "social_atomism"
+    },
+    {
+      "id": "familism"
+    },
+    {
+      "id": "fraternalism"
+    }
+  ],
+  "state_theory": [
+    {
+      "id": "st_root",
+      "text": "What is the nature and purpose of the state?",
+      "options": [
+        {
+          "text": "The state as an ethical, organic or virtue-promoting community",
+          "next": "st_moral"
+        },
+        {
+          "text": "The state as a means, agreement or set of enduring institutions",
+          "next": "st_instrument"
+        },
+        {
+          "text": "Limit state power, disperse it among associations, or abolish the state",
+          "next": "st_limits"
+        },
+        {
+          "text": "Understand the state primarily through class relations",
+          "next": "class_theory_of_state"
+        }
+      ]
+    },
+    {
+      "id": "st_moral",
+      "text": "How should the state relate to ethical and social life?",
+      "options": [
+        {
+          "text": "The state itself is the highest ethical and spiritual community",
+          "next": "ethical_statism"
+        },
+        {
+          "text": "The state is a living whole whose institutions and groups function as interdependent organs",
+          "next": "organic_statism"
+        },
+        {
+          "text": "A legitimate state may actively cultivate human flourishing, virtue or worthwhile ways of life through public institutions; neutrality between all conceptions of the good is not its sole aim.",
+          "next": "state_perfectionism"
+        }
+      ]
+    },
+    {
+      "id": "st_instrument",
+      "text": "What grounds or defines the state's authority?",
+      "options": [
+        {
+          "text": "The state is a practical means to protect rights and provide public goods, not an ethical end in itself; its institutions should be judged by the purposes they serve.",
+          "next": "instrumental_statism"
+        },
+        {
+          "text": "Political authority is legitimate insofar as its basic rules could be justified by the actual or hypothetical agreement of the people subject to them, rather than simply by force or inherited status.",
+          "next": "social_contract_theory"
+        },
+        {
+          "text": "The state is a durable system of public offices, laws and institutional procedures distinct from its current rulers; those rules should structure and constrain the exercise of power.",
+          "next": "political_institutionalism"
+        }
+      ]
+    },
+    {
+      "id": "st_limits",
+      "text": "How should public authority be limited or replaced?",
+      "options": [
+        {
+          "text": "Restrict the state to protecting rights, property, contracts and security",
+          "next": "minarchism"
+        },
+        {
+          "text": "The state is one public authority among multiple relatively autonomous associations and communities; no single institution should absorb all legitimate social authority.",
+          "next": "pluralist_state_theory"
+        },
+        {
+          "text": "Abolish the state and coercive hierarchies in favor of voluntary self-government",
+          "next": "anarchism"
+        },
+        {
+          "text": "Replace a territorial monopoly on law with overlapping voluntary jurisdictions",
+          "next": "polycentrism"
+        }
+      ]
+    },
+    {
+      "id": "ethical_statism"
+    },
+    {
+      "id": "organic_statism"
+    },
+    {
+      "id": "minarchism"
+    },
+    {
+      "id": "anarchism"
+    },
+    {
+      "id": "polycentrism"
+    },
+    {
+      "id": "instrumental_statism"
+    },
+    {
+      "id": "social_contract_theory"
+    },
+    {
+      "id": "pluralist_state_theory"
+    },
+    {
+      "id": "state_perfectionism"
+    },
+    {
+      "id": "class_theory_of_state"
+    },
+    {
+      "id": "political_institutionalism"
+    }
+  ],
+  "authority": [
+    {
+      "id": "nbv_a1",
+      "text": "How should political authority be organized?",
       "options": [
         {
           "text": "The citizens and popular democratic institutions",
@@ -1018,6 +1233,14 @@
         {
           "text": "A single supreme leader, ruling party, or corporate executive",
           "next": "nbv_a_concentrated"
+        },
+        {
+          "text": "Other selection and participation mechanisms",
+          "next": "nbv_a_more"
+        },
+        {
+          "text": "A symbolic, non-ruling monarch in a stateless society",
+          "next": "anarcho_monarchism"
         }
       ]
     },
@@ -1122,7 +1345,7 @@
         },
         {
           "text": "Proven talent, personal achievement, and tested intellectual ability",
-          "next": "meritocracy"
+          "next": "political_meritocracy"
         },
         {
           "text": "Inherited noble lineage and long-term stewardship of society",
@@ -1198,37 +1421,9 @@
           "next": "autocracy"
         },
         {
-          "key": "a_state_auth_o3",
-          "text": "An all-encompassing ethical state acting as the supreme moral and spiritual authority",
-          "next": "ethical_statism"
-        },
-        {
-          "key": "fork_value_organic_statism",
-          "text": "A state conceived as a living organism, in which classes, estates, regions and institutions are organs with fixed duties under a guiding central authority",
-          "next": "organic_statism"
-        },
-        {
           "key": "a_hybrid_force_o1",
           "text": "A hybrid regime blending dominant executive authority with formal multiparty elections",
           "next": "anocracy"
-        }
-      ]
-    },
-    {
-      "id": "nbv_a_stateless",
-      "text": "How should order and coordination work in a stateless society?",
-      "options": [
-        {
-          "text": "Through horizontal, decentralized self-management with no rulers or hierarchy",
-          "next": "anarchism"
-        },
-        {
-          "text": "Under a symbolic, non-ruling monarch whose only job is preventing a new state from forming",
-          "next": "anarcho_monarchism"
-        },
-        {
-          "text": "Through overlapping, competing private legal systems and voluntary jurisdictions",
-          "next": "polycentrism"
         }
       ]
     },
@@ -1279,16 +1474,10 @@
       "id": "absolute"
     },
     {
-      "id": "ethical_statism"
-    },
-    {
       "id": "religious_authoritarianism"
     },
     {
       "id": "autocracy"
-    },
-    {
-      "id": "anarchism"
     },
     {
       "id": "partocracy"
@@ -1307,12 +1496,6 @@
     },
     {
       "id": "constitutional"
-    },
-    {
-      "id": "minarchism"
-    },
-    {
-      "id": "meritocracy"
     },
     {
       "id": "technocracy"
@@ -1336,9 +1519,6 @@
       "id": "demarchy"
     },
     {
-      "id": "polycentrism"
-    },
-    {
       "id": "oligarchy"
     },
     {
@@ -1355,9 +1535,6 @@
     },
     {
       "id": "productive_democracy"
-    },
-    {
-      "id": "organic_statism"
     },
     {
       "id": "parliamentary_democracy"
@@ -1391,6 +1568,9 @@
     },
     {
       "id": "participatory_democracy"
+    },
+    {
+      "id": "political_meritocracy"
     }
   ],
   "nation": [
@@ -1399,11 +1579,11 @@
       "text": "What should define a political community and its borders?",
       "options": [
         {
-          "text": "Put individual freedom, a borderless world, or loyalty to a dynasty ahead of national identity",
+          "text": "A borderless world or loyalty to a dynasty ahead of national identity",
           "next": "nbv_n_anti_nation"
         },
         {
-          "text": "Define belonging through shared civic values, local community, or common culture",
+          "text": "Shared civic values or common cultural heritage",
           "next": "nbv_n_civic_cultural"
         },
         {
@@ -1428,11 +1608,6 @@
           "key": "n_non_national_o3",
           "text": "Personal loyalty to a ruling dynasty, crown, or hereditary lord rather than a nation",
           "next": "dynastic_loyalty"
-        },
-        {
-          "key": "fork_value_individualism",
-          "text": "The individual: each person's rights and freedom come before any group, so a community is whatever free individuals choose to join",
-          "next": "individualism"
         }
       ]
     },
@@ -1443,10 +1618,6 @@
         {
           "text": "Equal legal rights and shared citizenship regardless of background",
           "next": "civic_nationalism"
-        },
-        {
-          "text": "Close-knit local neighborhoods, towns, and face-to-face community life",
-          "next": "communitarianism"
         },
         {
           "text": "A shared cultural, religious, or civilizational heritage",
@@ -1555,9 +1726,6 @@
       "id": "Tribalism"
     },
     {
-      "id": "communitarianism"
-    },
-    {
       "id": "romantic_nationalism"
     },
     {
@@ -1565,9 +1733,6 @@
     },
     {
       "id": "multiculturalism"
-    },
-    {
-      "id": "individualism"
     },
     {
       "id": "dynastic_loyalty"
@@ -3199,10 +3364,6 @@
         {
           "text": "The best overall consequences, assessed beyond pleasure alone",
           "next": "consequentialism"
-        },
-        {
-          "text": "The shared interests and solidarity of a community",
-          "next": "collectivism"
         }
       ]
     },
@@ -3297,10 +3458,6 @@
           "next": "reciprocal_ethics"
         },
         {
-          "text": "Prioritize the community's shared interests",
-          "next": "collectivism"
-        },
-        {
           "text": "Attentive care within concrete relationships and responsibilities",
           "next": "care_ethics"
         },
@@ -3357,9 +3514,6 @@
     },
     {
       "id": "altruism"
-    },
-    {
-      "id": "collectivism"
     },
     {
       "id": "reciprocal_ethics"
