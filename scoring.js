@@ -23,8 +23,36 @@ const HV = (function () {
         if (!(label in labelOrder)) labelOrder[label] = Object.keys(labelOrder).length;
     });
 
-    // Stances of every ideology: { label: { value: stance } }, parsed from "value:score|value:score"
-    // An ideology without scores falls back to the first of its old value sets, every value at +1.
+    const STANCE_CHOICES = [
+        [-1, 'Opposite'],
+        [-0.67, 'Highly Opposite'],
+        [-0.33, 'Leans Opposite'],
+        [0, 'Neutral/Ambivalent'],
+        [0.33, 'Leans Match'],
+        [0.67, 'Matches Highly'],
+        [1, 'Matches']
+    ];
+
+    // Map legacy answers and profile weights to the nearest choice, with ties away from neutral.
+    function stanceLabel(score) {
+        const magnitude = Math.abs(score);
+        const steps = Math.round(magnitude * 3);
+        return STANCE_CHOICES[3 + Math.sign(score) * steps][1];
+    }
+
+    const stanceWeights = new Map(STANCE_CHOICES.map(([weight, label]) => [label, weight]));
+
+    // Read a canonical label or convert a legacy profile weight to the same category.
+    function profileStance(text) {
+        if (stanceWeights.has(text)) return text;
+        if (!text.trim()) return undefined;
+        const weight = Number(text);
+        if (!Number.isFinite(weight) || Math.abs(weight) > 1) return undefined;
+        return stanceLabel(weight);
+    }
+
+    // Keep stated positions for display and positive support for ranking.
+    const statedStancesOf = {};
     const stancesOf = {};
     Object.keys(labelOrder).forEach(label => {
         const stances = {};
@@ -33,14 +61,15 @@ const HV = (function () {
             const at = part.lastIndexOf(':');
             if (at < 1) return;
             const value = part.slice(0, at);
-            const stance = Number(part.slice(at + 1));
-            if (categoryOf[value] && stance > 0 && stance <= 1) stances[value] = stance;
+            const stance = profileStance(part.slice(at + 1));
+            if (categoryOf[value] && stance !== undefined) stances[value] = stanceWeights.get(stance);
         });
         if (!Object.keys(stances).length) {
             const firstKey = Object.keys(labelMapping).find(key => labelMapping[key] === label);
             if (firstKey) firstKey.split('|').forEach(value => { if (categoryOf[value]) stances[value] = 1; });
         }
-        stancesOf[label] = stances;
+        statedStancesOf[label] = stances;
+        stancesOf[label] = Object.fromEntries(Object.entries(stances).filter(([, weight]) => weight > 0));
     });
 
     // What the user answered: { category: [{ value, agree }] }. Answers saved by an older version
@@ -105,23 +134,6 @@ const HV = (function () {
         return best ? best.value : null;
     }
 
-    const STANCE_CHOICES = [
-        [-1, 'Opposite'],
-        [-0.67, 'Highly Opposite'],
-        [-0.33, 'Leans Opposite'],
-        [0, 'Neutral/Ambivalent'],
-        [0.33, 'Leans Match'],
-        [0.67, 'Matches Highly'],
-        [1, 'Matches']
-    ];
-
-    // Map legacy answers and profile weights to the nearest choice, with ties away from neutral.
-    function stanceLabel(score) {
-        const magnitude = Math.abs(score);
-        const steps = Math.round(magnitude * 3);
-        return STANCE_CHOICES[3 + Math.sign(score) * steps][1];
-    }
-
     // An agreement or a score as text: +0.60, 0.00, \u22120.40
     function signed(number) {
         const rounded = Math.round(number * 100) / 100;
@@ -140,7 +152,7 @@ const HV = (function () {
         const list = answers[categoryOf[reqVal]];
         const entry = list && list.find(item => item.value === reqVal);
         if (!entry || (basis === 'E' && entry.agree < 0)) return 0;
-        const given = stance === undefined ? 1 : stance;
+        const given = stance === undefined ? 1 : Math.max(0, stance);
         return Math.max(-1, Math.min(1, (Number(entry.agree) || 0) * given));
     }
 
@@ -169,7 +181,7 @@ const HV = (function () {
     // ideology supports most to least, then unlisted values by estimated support, so that no unlisted value
     // stands between two listed ones.
     function valueOrder(label) {
-        const stances = stancesOf[label] || {};
+        const stances = statedStancesOf[label] || {};
         const net = {};
         guessedValues(label, Infinity).forEach(guess => { net[guess.value] = guess.net; });
         const byScore = (a, b) => b.stance - a.stance || (a.value < b.value ? -1 : 1);
@@ -182,9 +194,9 @@ const HV = (function () {
         });
         return order;
     }
-    function stancesByCategory(label) {
+    function stancesByCategory(label, includeAll = false) {
         const byCategory = {};
-        const stances = stancesOf[label] || {};
+        const stances = (includeAll ? statedStancesOf : stancesOf)[label] || {};
         Object.keys(stances).forEach(value => {
             const cat = categoryOf[value];
             if (cat) (byCategory[cat] = byCategory[cat] || []).push({ value, stance: stances[value] });
@@ -374,6 +386,11 @@ const HV = (function () {
         }));
         const typicalSupport = count ? sum / count : 0.6;
         const support = pooledGuesses(labels, V, stance);
+        labels.forEach((label, index) => {
+            Object.entries(statedStancesOf[label]).forEach(([value, weight]) => {
+                if (weight <= 0) support[index][valueIndex[value]] = 0;
+            });
+        });
 
         // These custom-profile positions are intentionally unassigned.
         const custom = labels.indexOf('Legionarism');
@@ -495,6 +512,6 @@ const HV = (function () {
 
     return {
         categoryOf, cleanAnswers, getMode, setMode, loadAnswers, saveAnswers, primaryOf, signed, percent, stancesByCategory, valueOrder, nameOf, CLOSEST_COUNT, rankIdeologies, closestIdeologies,
-        guessedValues, valueScore, ringColor, STANCE_CHOICES, stanceLabel
+        guessedValues, valueScore, ringColor, STANCE_CHOICES, stanceLabel, profileStance
     };
 })();

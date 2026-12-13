@@ -34,6 +34,7 @@ check(HV.STANCE_CHOICES.every(([score, label]) => HV.stanceLabel(score) === labe
 
 // 1. The stances in data.js
 const stances = {};
+const weights = new Map(HV.STANCE_CHOICES.map(([weight, label]) => [label, weight]));
 const badStances = [];
 labels.forEach(label => {
     stances[label] = {};
@@ -43,12 +44,12 @@ labels.forEach(label => {
         const at = part.lastIndexOf(':');
         if (at < 1) return;
         const value = part.slice(0, at);
-        const stance = Number(part.slice(at + 1));
-        if (!categoryOf[value] || !(stance > 0 && stance <= 1)) badStances.push(label + ': ' + part);
-        else stances[label][value] = stance;
+        const stance = weights.get(part.slice(at + 1));
+        if (!categoryOf[value] || stance === undefined) badStances.push(label + ': ' + part);
+        else if (stance > 0) stances[label][value] = stance;
     });
 });
-check(badStances.length === 0, 'every stated stance is a known value with a positive support score' + (badStances.length ? ': ' + badStances.slice(0, 5).join(', ') : ''));
+check(badStances.length === 0, 'every stated stance is a known value with a canonical stance label' + (badStances.length ? ': ' + badStances.slice(0, 5).join(', ') : ''));
 
 // ideology_scores.json repeats the stances of data.js
 let jsonDiffers = [];
@@ -128,7 +129,7 @@ const breadthFixture = {
     },
     labelMapping: { common: 'Sparse', 'common|otherCultural': 'Other category', 'common|otherEconomic': 'Same category' },
     ideologyScores: {
-        Sparse: 'common:1',
+        Sparse: 'common:Matches|otherCultural:-0.27',
         'Other category': 'common:1|otherCultural:1',
         'Same category': 'common:1|otherEconomic:1'
     }
@@ -138,6 +139,9 @@ vm.runInContext(fs.readFileSync(path.join(root, 'scoring.js'), 'utf8').replace(/
 const fixtureRanks = new Map(fixtureContext.HV.rankIdeologies({
     economics: [{ value: 'common', agree: 1 }]
 }).map(item => [item.label, item.rankScore]));
+check(fixtureContext.HV.profileStance('-0.27') === 'Leans Opposite' &&
+    fixtureContext.HV.valueOrder('Sparse').culture[0].stance === -0.33 &&
+    !fixtureContext.HV.stancesByCategory('Sparse').culture, 'legacy opposition converts to the stance category and stays out of positive support');
 check(fixtureRanks.get('Sparse') === fixtureRanks.get('Other category'),
     'extra positions in an unanswered category do not change the stated match');
 check(fixtureRanks.get('Same category') < fixtureRanks.get('Sparse'),
