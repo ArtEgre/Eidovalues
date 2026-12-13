@@ -1,6 +1,6 @@
 # NeoBetterValues artwork
 
-HyperValuesForked uses original HyperValues artwork wherever a value already exists. New values use the artwork and definitions from the supplied [NeoBetterValues distribution](https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197), contributed under CC BY-NC-SA 4.0 with the third-party acknowledgments below. The question trees and imported ideology profiles use the same distribution. Value descriptions link to the donor’s references where available.
+Eidovalues uses original HyperValues artwork wherever a value already exists. New values use the artwork and definitions from the supplied [NeoBetterValues distribution](https://github.com/incelibate/NeoBetterValues/tree/c9977070e8d506a2af8ae3cee4726ee89dc9c197), contributed under CC BY-NC-SA 4.0 with the third-party acknowledgments below. The question trees and imported ideology profiles use the same distribution. Value descriptions link to the donor’s references where available.
 
 ## Original icon credits
 

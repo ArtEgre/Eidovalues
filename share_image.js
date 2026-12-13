@@ -252,8 +252,8 @@ const HVImage = (function () {
         ctx.fillText('H', x + markR, mid + markR * 0.36); ctx.textAlign = 'left';
         const nameX = x + markR * 2 + 18;
         ctx.fillStyle = th.text; ctx.font = font(BOLD, compact ? 46 : 46);
-        ctx.fillText('HyperValuesForked', nameX, mid + (compact ? 18 : 20));
-        const titleW = ctx.measureText('HyperValuesForked').width;
+        ctx.fillText('Eidovalues', nameX, mid + (compact ? 18 : 20));
+        const titleW = ctx.measureText('Eidovalues').width;
         let after = nameX + titleW + 16;
         if (version) {
             ctx.font = font(BOLD, 21);
@@ -408,7 +408,7 @@ const HVImage = (function () {
         return true;
     }
 
-    // The address of the page, with a capital letter at the start of its folder: host.github.io/Hypervalues/
+    // The address of the page, with a capital letter at the start of its folder: host.github.io/Eidovalues/
     function drawFooter(ctx, th, x, y) {
         if (!/^https?:$/.test(location.protocol)) return;
         const folder = location.pathname.replace(/[^/]*$/, '');
@@ -541,7 +541,7 @@ const HVImage = (function () {
         items.forEach((item, i) => {
             const img = document.createElement('img');
             img.src = urls[i];
-            img.alt = 'Your HyperValuesForked result';
+            img.alt = 'Your Eidovalues result';
             img.style.cssText = 'display: block; max-width: 100%; margin: 12px auto; border-radius: 10px; -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto;';
             box.appendChild(img);
         });
@@ -599,7 +599,7 @@ const HVImage = (function () {
                 }
             }
             used[kinds[i]] = k;
-            items.push({ blob, name: `hypervalues-${kinds[i]}-${SIZES[kinds[i]].w * k}x${SIZES[kinds[i]].h * k}.png` });
+            items.push({ blob, name: `eidovalues-${kinds[i]}-${SIZES[kinds[i]].w * k}x${SIZES[kinds[i]].h * k}.png` });
         }
         if (needsViewer()) {
             present(items);

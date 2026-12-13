@@ -1,7 +1,7 @@
 // Real browser checks on a project-subpath server, matching GitHub Pages routing.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert');
-const root=path.join(__dirname,'..'), prefix='/HyperValuesForked/';
+const root=path.join(__dirname,'..'), prefix='/Eidovalues/';
 const mime={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.md':'text/plain; charset=utf-8'};
 const server=http.createServer((req,res)=>{
  let pathname;try{pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);}catch(e){res.writeHead(400).end();return;}
@@ -95,7 +95,7 @@ async function run(){
     assert.strictEqual(await page.locator('.hv-palette-list').getByText(name,{exact:true}).count(),0);
   }
   await page.keyboard.press('Escape');
-  assert.strictEqual(await page.locator('h1').innerText(),'HyperValuesForked');
+  assert.strictEqual(await page.locator('h1').innerText(),'Eidovalues');
   await page.waitForFunction(()=>getComputedStyle(document.body).backgroundColor==='rgb(24, 24, 27)');
   assert.strictEqual(await page.locator('#buttons').evaluate(el=>getComputedStyle(el).maxWidth),'480px');
   await page.locator('.theme-toggle-corner').click({position:{x:65,y:12}});
@@ -140,6 +140,9 @@ async function run(){
   assert.strictEqual(await savedRating(), 1);
   assert(!(await rating.getByText('Saved rating').isVisible()));
   await visit(page,'description.html?id=Legionarism&type=ideology');
+  const legionarismDescription = await page.locator('#ideology-description').innerText();
+  assert.match(legionarismDescription,/fascist and antisemitic/);
+  assert(!legionarismDescription.includes('custom stance profile'));
   assert.strictEqual(await page.locator('#stance-filter').inputValue(),'stated');
   assert(await page.locator('a[data-basis="S"]').count()>0);assert.strictEqual(await page.locator('a[data-basis="E"]').count(),0);
   await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),320);

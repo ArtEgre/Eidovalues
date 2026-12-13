@@ -6,15 +6,15 @@ The original 4.1 credits and asset notices below describe that release. Legionar
 
 # Credits and attribution
 
-HyperValuesForked is a fork maintained by [ArtEgre](https://github.com/ArtEgre). Its lineage is **NeoValues → HyperValues → HyperValuesForked**.
+Eidovalues, formerly HyperValuesForked, is maintained by [ArtEgre](https://github.com/ArtEgre). Its lineage is **NeoValues → HyperValues → Eidovalues**.
 
 ## Projects and contributors
 
 - **[neomediavalist](https://github.com/neomediavalist)** created [NeoValues](https://github.com/neomediavalist/neovalues), the original quiz. NeoValues supplies the upstream question trees, value and ideology catalog, translations, interface and assets incorporated here, including the supplied 4.1 release.
 - **[hyperzen2773](https://github.com/hyperzen2773)** developed [HyperValues](https://github.com/hyperzen2773/Hypervalues), the intermediate fork. Its contributions retained here include Bayesian matching, signed ideology stance profiles, multiple values per category, sliders, comparison rings and downloadable result images. The archived embedding model also comes from HyperValues.
-- **[ArtEgre](https://github.com/ArtEgre)** maintains [HyperValuesForked](https://github.com/ArtEgre/HyperValuesForked), including integration of NeoValues 4.1 with the HyperValues scoring and interface, the custom-results editor, branding, repository links and subsequent profile changes.
+- **[ArtEgre](https://github.com/ArtEgre)** maintains [Eidovalues](https://github.com/ArtEgre/HyperValuesForked), including integration of NeoValues 4.1 with the HyperValues scoring and interface, the custom-results editor, branding, repository links and subsequent profile changes.
 
-Additional contribution history is available in the [NeoValues contributors](https://github.com/neomediavalist/neovalues/graphs/contributors), [HyperValues contributors](https://github.com/hyperzen2773/Hypervalues/graphs/contributors) and [HyperValuesForked contributors](https://github.com/ArtEgre/HyperValuesForked/graphs/contributors) pages. Imported snapshots may not retain every upstream author's commit in this repository; the source project links preserve that provenance.
+Additional contribution history is available in the [NeoValues contributors](https://github.com/neomediavalist/neovalues/graphs/contributors), [HyperValues contributors](https://github.com/hyperzen2773/Hypervalues/graphs/contributors) and [Eidovalues contributors](https://github.com/ArtEgre/HyperValuesForked/graphs/contributors) pages. Imported snapshots may not retain every upstream author's commit in this repository; the source project links preserve that provenance.
 
 Recent integration and maintenance work used OpenAI Codex assistance. This does not replace credit for the upstream authors or third-party assets.
 
