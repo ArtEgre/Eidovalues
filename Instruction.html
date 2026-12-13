@@ -6,15 +6,15 @@
     <title>Eidovalues</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <script src="locale-data.js?v=guided-quiz-1"></script>
+    <script src="locale-data.js?v=church-state-1"></script>
     <script src="locale.js?v=guided-quiz-1"></script>
     <script src="theme.js?v=constructivist-2"></script>
-    <script defer src="data.js?v=categorical-profiles-1"></script>
+    <script defer src="data.js?v=church-state-1"></script>
 </head>
 <body>
     <div class="main-container">
     <div class="question-container">
-        <h2 id="question">Work through 12 categories. Follow the questions to a value, then rate it Match, Neutral, or Opposite. Skip anything you want to leave unanswered. You can view your results at any time.</h2>
+        <h2 id="question">Work through 13 categories. Follow the questions to a value, then rate how closely it matches your views. Skip anything you want to leave unanswered. You can view your results at any time.</h2>
     </div>
     
     <div id="buttons">
@@ -24,7 +24,7 @@
     </div>
     <script>
         const customMode = new URLSearchParams(location.search).get('mode') === 'custom';
-        if (customMode) document.getElementById('question').innerText = 'Pick values directly and rate them as Opposite, Neutral, or Match. Your custom profile is saved separately from your quiz.';
+        if (customMode) document.getElementById('question').innerText = 'Pick values directly and rate how closely they match your views. Your custom profile is saved separately from your quiz.';
         function startQuiz() {
             const mode = customMode ? 'custom' : 'quiz';
             try { sessionStorage.setItem('hv5_mode', mode); } catch (e) { /* URL carries the selected mode */ }

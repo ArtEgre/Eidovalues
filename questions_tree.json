@@ -1180,10 +1180,6 @@
           "next": "absolute"
         },
         {
-          "text": "Clergy or religious leaders govern directly according to sacred law",
-          "next": "theocracy"
-        },
-        {
           "text": "A secular ruler holds power by enforcing and protecting religious orthodoxy",
           "next": "religious_authoritarianism"
         }
@@ -1278,9 +1274,6 @@
           "next": "semi_presidential_democracy"
         }
       ]
-    },
-    {
-      "id": "theocracy"
     },
     {
       "id": "absolute"
@@ -3670,6 +3663,128 @@
     },
     {
       "id": "boycott"
+    }
+  ],
+  "church_state_relations": [
+    {
+      "id": "csr_root",
+      "text": "What formal relationship should the state have with religious institutions?",
+      "options": [
+        {
+          "text": "Keep government secular and protect freedom of conscience",
+          "next": "csr_secular"
+        },
+        {
+          "text": "Recognize religion or give religious institutions a public role",
+          "next": "csr_recognition"
+        },
+        {
+          "text": "Define which authority governs when church and state interact",
+          "next": "csr_jurisdiction"
+        },
+        {
+          "text": "Officially promote atheism and restrict organized religion",
+          "next": "state_atheism"
+        }
+      ]
+    },
+    {
+      "id": "csr_secular",
+      "text": "How should a secular state treat religion in public life?",
+      "options": [
+        {
+          "text": "Generally leave religion independent of state sponsorship or funding",
+          "next": "negative_secularism"
+        },
+        {
+          "text": "Allow equal accommodations and cooperation without establishing a faith",
+          "next": "positive_secularism"
+        },
+        {
+          "text": "Require formal religious neutrality in public institutions and for officials on duty",
+          "next": "laicism"
+        }
+      ]
+    },
+    {
+      "id": "csr_recognition",
+      "text": "What role should religion have in government?",
+      "options": [
+        {
+          "text": "Officially recognize a religion while keeping civil government independent",
+          "next": "religious_establishment"
+        },
+        {
+          "text": "Make a particular confession part of the constitutional identity and a guide to public law",
+          "next": "confessionalism"
+        },
+        {
+          "text": "Give the clergy a privileged role in shaping public policy",
+          "next": "clericalism"
+        },
+        {
+          "text": "Give religious law or religious office final governing authority",
+          "next": "theocracy"
+        }
+      ]
+    },
+    {
+      "id": "csr_jurisdiction",
+      "text": "How should civil and spiritual authorities divide power?",
+      "options": [
+        {
+          "text": "The civil ruler should have final authority over church governance and appointments",
+          "next": "caesaropapism"
+        },
+        {
+          "text": "The pope should have ultimate authority to direct or overrule temporal rulers",
+          "next": "papocaesarism"
+        },
+        {
+          "text": "Church and state should cooperate toward common ends while keeping their own responsibilities",
+          "next": "symphonia"
+        },
+        {
+          "text": "Spiritual and temporal powers should each have their own jurisdiction and defer to the other within it",
+          "next": "gelasian_two_powers"
+        }
+      ]
+    },
+    {
+      "id": "negative_secularism"
+    },
+    {
+      "id": "positive_secularism"
+    },
+    {
+      "id": "laicism"
+    },
+    {
+      "id": "religious_establishment"
+    },
+    {
+      "id": "clericalism"
+    },
+    {
+      "id": "confessionalism"
+    },
+    {
+      "id": "caesaropapism"
+    },
+    {
+      "id": "papocaesarism"
+    },
+    {
+      "id": "symphonia"
+    },
+    {
+      "id": "gelasian_two_powers"
+    },
+    {
+      "id": "state_atheism"
+    },
+    {
+      "id": "theocracy"
     }
   ]
 }

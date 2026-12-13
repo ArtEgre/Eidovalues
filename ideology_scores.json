@@ -69,7 +69,7 @@
  },
  "Clerical Fascism": {
   "d": "Fascism fused with religious authority. The church's doctrine is the moral and legal basis of the state (religious traditionalism and religious authoritarianism), the nation is defined by its religion (religious nationalism), economic life is organized into corporatist bodies of employers and workers under state direction, and power is held by a single leader and party. It scorns parliamentary party politics, liberal freedoms, class-struggle communism and unrestrained markets, and gives clergy and religious institutions a privileged place in education and public life. It is a general form that can arise within any church or nation.",
-  "s": "corporatism:Matches|religious_traditionalism:Matches|religious_authoritarianism:Matches|religious_nationalism:Matches|dirigisme:Leans Match|organic_statism:Matches Highly|state_corporatism:Matches Highly|protectionism:Matches Highly|idealism:Matches|dualism:Matches Highly|collectivism:Matches Highly|populist_mobilization:Matches Highly"
+  "s": "corporatism:Matches|religious_traditionalism:Matches|religious_authoritarianism:Matches|religious_nationalism:Matches|dirigisme:Leans Match|organic_statism:Matches Highly|state_corporatism:Matches Highly|protectionism:Matches Highly|idealism:Matches|dualism:Matches Highly|collectivism:Matches Highly|populist_mobilization:Matches Highly|clericalism:Matches"
  },
  "Rexism": {
   "d": "Belgian Catholic corporatism: corporatism of cooperating professional bodies under the Church's social doctrine, religious traditionalism and religious nationalism, religious authoritarianism in a strong, authoritative government headed by a leader, armed neutrality abroad, and a moral and spiritual renewal of public life under the kingship of Christ. It replaces parliamentary party politics and secular liberal freedoms, and opposes the class struggle of communism.",
@@ -153,7 +153,7 @@
  },
  "Integralism": {
   "d": "Catholic social doctrine: holds that political and economic life should be subordinate to the Church's spiritual authority, with local communities, subsidiarity and a distributist or corporatist economy.",
-  "s": "religious_traditionalism:Matches|religious_authoritarianism:Matches Highly|communitarianism:Matches Highly|regionalism:Matches Highly|distributism:Matches Highly|corporatism:Matches Highly|social_distributism:Matches Highly|subsidiarity:Matches Highly|organic_democracy:Matches Highly|organic_statism:Matches Highly|protectionism:Matches Highly|thomism:Matches|idealism:Matches|dualism:Matches Highly|deontology:Matches Highly|virtue_ethics:Matches Highly|moral_absolutism:Matches Highly|divine_command:Matches Highly|natural_law:Matches Highly|entryism:Matches Highly|metapolitics:Matches Highly"
+  "s": "religious_traditionalism:Matches|religious_authoritarianism:Matches Highly|communitarianism:Matches Highly|regionalism:Matches Highly|distributism:Matches Highly|corporatism:Matches Highly|social_distributism:Matches Highly|subsidiarity:Matches Highly|organic_democracy:Matches Highly|organic_statism:Matches Highly|protectionism:Matches Highly|thomism:Matches|idealism:Matches|dualism:Matches Highly|deontology:Matches Highly|virtue_ethics:Matches Highly|moral_absolutism:Matches Highly|divine_command:Matches Highly|natural_law:Matches Highly|entryism:Matches Highly|metapolitics:Matches Highly|confessionalism:Matches Highly"
  },
  "National Capitalism": {
   "d": "Combines free-market capitalism with nationalism: holds that private enterprise should thrive within a strong nation protected by tariffs and national expansion.",
@@ -257,7 +257,7 @@
  },
  "Clerical Conservatism": {
   "d": "Conservatism grounded in religious teaching: religious traditionalism that draws moral order from faith, legal moralism, religious nationalism with the church influential in public life, the traditional family, and paternalistic capitalism that cares for workers within a market economy, all within representative democracy. It rejects permissivism and progressivism.",
-  "s": "religious_traditionalism:Matches|religious_nationalism:Matches Highly|legal_moralism:Matches Highly|paternalistic_capitalism:Leans Match|organic_democracy:Leans Match|thomism:Matches|idealism:Matches|deontology:Matches Highly|dualism:Matches Highly|parliamentary_democracy:Matches Highly|semi_presidential_democracy:Matches Highly|presidential_democracy:Matches Highly|virtue_ethics:Matches Highly|reciprocal_ethics:Matches Highly|divine_command:Matches Highly|metapolitics:Matches Highly|reformism:Matches Highly|puritanism:Matches Highly"
+  "s": "religious_traditionalism:Matches|religious_nationalism:Matches Highly|legal_moralism:Matches Highly|paternalistic_capitalism:Leans Match|organic_democracy:Leans Match|thomism:Matches|idealism:Matches|deontology:Matches Highly|dualism:Matches Highly|parliamentary_democracy:Matches Highly|semi_presidential_democracy:Matches Highly|presidential_democracy:Matches Highly|virtue_ethics:Matches Highly|reciprocal_ethics:Matches Highly|divine_command:Matches Highly|metapolitics:Matches Highly|reformism:Matches Highly|puritanism:Matches Highly|clericalism:Matches Highly"
  },
  "Gaullism": {
   "d": "Doctrine of Charles de Gaulle: a strong, independent France led by a powerful president above party politics, with state-guided economic planning and national autonomy in defense and foreign policy.",
@@ -337,7 +337,7 @@
  },
  "Radicalism": {
   "d": "Historic liberal-republican current: secular and anti-clerical, rejecting theocracy, religious authoritarianism and absolute monarchy, with civil liberalism, representative democracy, civic nationalism of patriotic citizenship, internationalism and a social solidarity economy.",
-  "s": "civil_liberalism:Matches Highly|civic_nationalism:Matches Highly|Internationalism:Matches Highly|social_solidarity_economy:Leans Match|secular_humanism:Matches Highly|demarchy:Matches Highly|deliberative_democracy:Matches Highly|positivism:Leans Match|individualism:Matches Highly|naturalism:Matches Highly|pluralism:Matches Highly|rationalism:Matches Highly|empiricism:Matches Highly|utilitarianism:Matches Highly|parliamentary_democracy:Matches Highly|semi_presidential_democracy:Matches Highly|presidential_democracy:Matches Highly|spinozism:Matches Highly|rousseauianism:Matches Highly|cartesianism:Matches Highly|reformism:Matches Highly|assimilationism:Matches Highly"
+  "s": "civil_liberalism:Matches Highly|civic_nationalism:Matches Highly|Internationalism:Matches Highly|social_solidarity_economy:Leans Match|secular_humanism:Matches Highly|demarchy:Matches Highly|deliberative_democracy:Matches Highly|positivism:Leans Match|individualism:Matches Highly|naturalism:Matches Highly|pluralism:Matches Highly|rationalism:Matches Highly|empiricism:Matches Highly|utilitarianism:Matches Highly|parliamentary_democracy:Matches Highly|semi_presidential_democracy:Matches Highly|presidential_democracy:Matches Highly|spinozism:Matches Highly|rousseauianism:Matches Highly|cartesianism:Matches Highly|reformism:Matches Highly|assimilationism:Matches Highly|laicism:Matches Highly"
  },
  "Third Way": {
   "d": "Centrist approach combining a market economy with social-democratic goals: the third way of modernization and public-private partnership, a post-industrial economy, civil liberalism and representative democracy, globalism and progressive taxation.",
@@ -373,7 +373,7 @@
  },
  "Classical Kemalism": {
   "d": "Atatürk's doctrine of republicanism, nationalism, populism, statism, secularism and reform: a secular civic nation that rejects theocracy, religious authority and monarchy, dirigisme with state-led industrialization, and progressivism that modernizes law, education and society from above.",
-  "s": "dirigisme:Matches Highly|civic_nationalism:Matches Highly|progressivism:Matches Highly|industrialism:Matches Highly|secular_humanism:Matches Highly|positivism:Matches Highly|individualism:Matches Highly|empiricism:Matches Highly|naturalism:Matches Highly|pluralism:Matches Highly|rationalism:Matches Highly|pragmatism:Matches Highly|materialism:Leans Match|presidential_democracy:Matches|reformism:Matches Highly"
+  "s": "dirigisme:Matches Highly|civic_nationalism:Matches Highly|progressivism:Matches Highly|industrialism:Matches Highly|secular_humanism:Matches Highly|positivism:Matches Highly|individualism:Matches Highly|empiricism:Matches Highly|naturalism:Matches Highly|pluralism:Matches Highly|rationalism:Matches Highly|pragmatism:Matches Highly|materialism:Leans Match|presidential_democracy:Matches|reformism:Matches Highly|laicism:Matches Highly"
  },
  "Centrist Kemalism": {
   "d": "Moderate Kemalism: a secular republic that rejects theocracy and keeps religion out of government. It is built on civic nationalism, equal citizenship in one Turkish nation, centralism of a unitary state and dirigisme, state-supported planning and development, interpreted pragmatically within a democratic, multi-party framework that seeks balance and consensus.",
@@ -701,7 +701,7 @@
  },
  "Hoxhaism": {
   "d": "Albanian anti-revisionist Marxist-Leninist doctrine: state socialism with state-owned, planned industrialism, collective distribution, a ruling communist party (partocracy) exercising the dictatorship of the proletariat, and isolationist self-reliance. It rejects laissez-faire and any reconciliation with revisionism.",
-  "s": "state_socialism:Matches|collective_distribution:Matches Highly|partocracy:Matches Highly|Isolationism:Matches Highly|industrialism:Matches Highly|historical_materialism:Matches|positivism:Leans Match|materialism:Matches|naturalism:Matches Highly|monism:Leans Match|determinism:Matches Highly|dialectical_materialism:Matches Highly|collectivism:Matches Highly|revolutionary_vanguardism:Matches Highly|autarky:Matches Highly"
+  "s": "state_socialism:Matches|collective_distribution:Matches Highly|partocracy:Matches Highly|Isolationism:Matches Highly|industrialism:Matches Highly|historical_materialism:Matches|positivism:Leans Match|materialism:Matches|naturalism:Matches Highly|monism:Leans Match|determinism:Matches Highly|dialectical_materialism:Matches Highly|collectivism:Matches Highly|revolutionary_vanguardism:Matches Highly|autarky:Matches Highly|state_atheism:Matches"
  },
  "Castroism": {
   "d": "Cuban revolutionary socialism: a one-party state, state ownership, anti-imperialism, internationalist support for revolutions abroad and social programs. It rests on a revolutionary leadership with strong personal authority, a state-owned planned economy, universal free education and health care as achievements of the revolution, and a nationalism of sovereignty against foreign domination; it also sends aid, doctors and fighters to allied revolutionary movements. It is outward-looking and interventionist, treating solidarity with revolutions abroad as a duty.",
@@ -1389,7 +1389,7 @@
  },
  "Francoism": {
   "d": "The authoritarian regime of Francisco Franco in Spain (1939-1975): National Catholicism, single-party rule, corporatist economics, centralism, and suppression of regional identities and opposition.",
-  "s": "corporatism:Matches|state_capitalism:Matches|religious_traditionalism:Matches|reactionaryism:Matches|autocracy:Matches|cultural_nationalism:Matches|religious_nationalism:Matches|Isolationism:Matches|industrialism:Matches|disciplinarianism:Matches|regimentalism:Matches|hypercentralism:Matches|thomism:Matches|ethical_statism:Matches|moral_absolutism:Matches|divine_command:Matches|coup_detat:Matches"
+  "s": "corporatism:Matches|state_capitalism:Matches|religious_traditionalism:Matches|reactionaryism:Matches|autocracy:Matches|cultural_nationalism:Matches|religious_nationalism:Matches|Isolationism:Matches|industrialism:Matches|disciplinarianism:Matches|regimentalism:Matches|hypercentralism:Matches|thomism:Matches|ethical_statism:Matches|moral_absolutism:Matches|divine_command:Matches|coup_detat:Matches|confessionalism:Matches"
  },
  "Pinochetism": {
   "d": "The Chilean regime of Augusto Pinochet (1973-1990), which combined military dictatorship and repression of the left with free-market reforms designed by the 'Chicago Boys'.",

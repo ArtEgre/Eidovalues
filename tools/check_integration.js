@@ -19,7 +19,16 @@ assert.strictEqual(a.HV.loadAnswers().economics[0].agree,0.7);assert.strictEqual
 for(const k of Object.keys(classic))assert.strictEqual(store[k],classic[k]);
 const custom=Object.fromEntries(a.ideologyScores.Legionarism.split('|').map(p=>p.split(':')));
 assert.strictEqual(custom.regionalism,'Matches');assert.strictEqual(custom.centralism,undefined);assert.strictEqual(custom.disciplinarianism,undefined);
+const migratedTheocracy=a.HV.cleanAnswers({authority:[{value:'theocracy',agree:0.67}]});
+assert.strictEqual(migratedTheocracy.church_state_relations[0].agree,0.67);
+assert.strictEqual(migratedTheocracy.authority,undefined);
 const matrix=a.IDEOLOGY_MATRIX;const row=matrix.ideologies.Legionarism;
 assert.strictEqual(row.s[matrix.values.indexOf('regionalism')],1);
 for(const id of ['centralism','disciplinarianism']){const i=matrix.values.indexOf(id);assert.strictEqual(row.b[i],'N');assert.strictEqual(row.s[i],0);}
+for(const id of Object.keys(a.resultsMapping.church_state_relations)){
+  const i=matrix.values.indexOf(id);
+  assert(i>=0);
+  assert(Object.values(matrix.ideologies).every(profile=>['S','N'].includes(profile.b[i])));
+}
+assert.strictEqual(matrix.ideologies.Hoxhaism.b[matrix.values.indexOf('state_atheism')],'S');
 console.log('Migration, independent tabs and custom profile passed.');
