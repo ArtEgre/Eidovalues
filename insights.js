@@ -46,6 +46,10 @@ const HVInsights = (function () {
         return { score: row.s[i], basis: row.b[i] };
     }
 
+    function profileFit(agree, stance) {
+        return alignment(agree, agree < 0 && stance.basis === 'E' ? 0 : stance.score);
+    }
+
     // Your answer against an ideology's score. fit = answer x score, from -1 to +1: above +BAND the value aligns,
     // below -BAND it conflicts (answer +1 against score -1 is a fit of -1, a strong conflict), otherwise neutral.
     function alignment(agree, scoreValue) {
@@ -76,7 +80,7 @@ const HVInsights = (function () {
             answered.add(item.value);
             const s = score(label, item.value);
             const agree = Number(item.agree) || 0;
-            const a = alignment(agree, s.score);
+            const a = profileFit(agree, s);
             const row = { category: HV.categoryOf[item.value], value: item.value, agree, stance: s.score, score: a.fit, basis: s.basis, kind: a.kind, strength: a.strength };
             (a.kind === 'align' ? toward : a.kind === 'conflict' ? away : flat).push(row);
         }));
@@ -98,8 +102,8 @@ const HVInsights = (function () {
         Object.keys(answers).forEach(cat => (answers[cat] || []).forEach(item => {
             if (!(item.value in HV.categoryOf)) return;
             const agree = Number(item.agree) || 0;
-            const fa = alignment(agree, score(a, item.value).score).fit;
-            const fb = alignment(agree, score(b, item.value).score).fit;
+            const fa = profileFit(agree, score(a, item.value)).fit;
+            const fb = profileFit(agree, score(b, item.value)).fit;
             const gap = fa - fb;
             const row = { category: cat, value: item.value, agree, gap, fitA: fa, fitB: fb };
             if (gap > BAND) aBetter.push(row); else if (gap < -BAND) bBetter.push(row);
@@ -216,7 +220,7 @@ const HVInsights = (function () {
         };
     }
 
-    return { labels, valueIds, colorOf, entryOf, score, alignment, ideologyAnswers, explain, differences, categoryFit, map, place, overlap, NS, BAND };
+    return { labels, valueIds, colorOf, entryOf, score, alignment, profileFit, ideologyAnswers, explain, differences, categoryFit, map, place, overlap, NS, BAND };
 })();
 
 // -------------------------------------------------------------------------------------------------
@@ -294,7 +298,7 @@ const HVInsights = (function () {
         const intro = el('p', 'ins-intro', `Each value ${W.subj} added is compared with what an ideology stands for. A value pulls ${W.obj} toward an ideology when ${W.subj} and the ideology lean the same way, and away from it when ${W.subj} lean opposite ways.`);
         const formula = el('p', 'ins-intro ins-formula');
         formula.append(el('strong', '', 'How the score works: '),
-            `fit = ${W.poss} answer × the ideology's score for that value, both from −1 to +1. A fit of +1.00 is a strong alignment, −1.00 a strong conflict (for example an answer of +1 against a score of −1), and anything within ±${HVInsights.BAND.toFixed(2)} counts as neutral. A score marked "estimated" is not stated in the ideology's definition but guessed from similar ideologies. The ranking weighs shared support first. Agreement or disagreement on opposition helps separate close matches. The fit shown here describes each value individually.`);
+            `Each profile lists positions it supports. Positive answers supply evidence for a match. An Opposite answer lowers the score of a profile that explicitly supports that value. Unlisted values carry no opposition penalty. The fit shown here describes each value individually.`);
         const tabs = el('div', 'ins-tabs');
         tabs.setAttribute('role', 'tablist');
         tabs.setAttribute('aria-label', 'Ideology to explain');
@@ -319,14 +323,12 @@ const HVInsights = (function () {
 
             const stated = row => row.basis === 'S' || row.basis === 'M';
             const support = info.toward.filter(row => stated(row) && row.agree > 0);
-            const opposition = info.toward.filter(row => stated(row) && row.agree < 0);
             const conflicts = info.away.filter(stated);
             const estimated = [...info.toward, ...info.away].filter(row => row.basis === 'E');
             const noteFor = r => `${W.subj} ${HV.signed(r.agree)}, it ${HV.signed(r.stance)}${r.basis === 'E' ? ' (estimated)' : ''}, ${r.strength} ${r.kind === 'align' ? 'alignment' : 'conflict'}`;
             const columns = el('div', 'ins-columns');
             columns.append(
                 chipGroup(HVLocale.t('Shared support'), support, noteFor, 'No stated positions with shared support.', 8),
-                chipGroup(HVLocale.t('Shared opposition'), opposition, noteFor, 'No stated positions with shared opposition.', 8),
                 chipGroup(HVLocale.t('Conflicts'), conflicts, noteFor, 'No conflicts on stated positions.', 8)
             );
             if (estimated.length) {

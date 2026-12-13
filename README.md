@@ -1,8 +1,8 @@
-# HyperValuesForked 5.4.2
+# HyperValuesForked 5.4.3
 
 This branch imports the full [Kia Hypervalues 4.21.1 snapshot](https://github.com/kiatheprogrammr/Hypervalues/tree/448d6f86671851178686b3c17c88296f589f447f), matching the uploaded archive's Git tree.
 
-The new application includes the philosophy category, expanded political data, Bayesian ranking, ideology matrix, 3D map, custom axes, comparison and tension analysis, share links, image downloads, historical imagery and mobile interface. The original signed Legionarism profile is retained (Regionalism +1.00, no explicit Centralism stance). Its old Representative Democracy opposition is migrated to the three replacement democratic values. The 5.1 integration preserves existing weights and adds new source-defined positions. The complete scoring matrix is regenerated from the current model. Stated stances, bounded estimates and unassigned values remain distinct. The custom profile's excluded Centralism and Disciplinarianism are not inferred back into that profile.
+The new application includes the philosophy category, expanded political data, Bayesian ranking, ideology matrix, 3D map, custom axes, comparison and tension analysis, share links, image downloads, historical imagery and mobile interface. The 5.1 integration added source-defined positions. The custom Legionarism profile includes Regionalism +1.00. The complete scoring matrix is regenerated from the current model. Stated stances, bounded estimates and unassigned values remain distinct. The custom profile's excluded Centralism and Disciplinarianism are not inferred back into that profile.
 
 Quiz and custom answers use independent versioned storage keys and a tab-local mode; valid legacy value IDs migrate by their current category, and obsolete values stay in the untouched classic storage. Named saved sets can be restored or deleted locally; clearing the active result first saves a backup. English, Ukrainian, Russian, German, Spanish, Finnish and Albanian are selectable. The live NeoValues questionnaire and seven dictionaries from 5.1 preserve their value IDs. Fork-specific questions, some definitions and advanced tools still use English fallback. The 5.0.2 release adds tab-local mode, a regenerated matrix, visible score provenance, and additional regression checks.
 
@@ -37,9 +37,9 @@ The main quiz uses NeoBetterValues questions across all 12 categories. The Autho
 
 The update adds 95 profiles and 30 values, keeping existing signed stances and using donor associations for the added values. The donor’s Legionarianism corresponds to the existing custom Legionarism profile. Slavery System is retained as a questionnaire option with no ranking effect because the source assigns it to no profile. Donor translations are used where supplied, with English fallback.
 
-## Positive-first ranking (5.3.1)
+## Support-only ideology profiles (5.4.3)
 
-When you answer with positive ratings, ranking starts with how strongly an ideology shares that support. Its unanswered opposition positions stay out of the positive-fit calculation. Matching explicit opposition, conflicts, and neutral ratings refine close matches. Together these adjustments can scale an ideology's likelihood by at most a factor of two in either direction. If you enter only negative or neutral ratings, the signed probability model uses those ratings as the available evidence.
+Profiles list positions they support. Positive answers supply match evidence. An Opposite answer reduces a profile’s likelihood in proportion to its stated support for that value. A full rejection of full support halves the likelihood, and multiple conflicts combine. For unlisted values, Opposite has no effect even when the model estimates support. Neutral ratings retain their existing bounded effect.
 
 ## Guided quiz (5.4)
 

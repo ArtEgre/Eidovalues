@@ -108,13 +108,17 @@ Object.keys(opposite).forEach(cat => opposite[cat].forEach(item => { item.agree 
 const flipped = HVInsights.explain(opposite, labels[0]);
 check(flipped.toward.length === 0 && flipped.away.length > 0, 'answering the opposite of an ideology: every value pulls away');
 
-// the case the explainer must never miss: an answer of +1 against a score of -1 is a strong conflict, an answer of -1 against -1 an alignment
+// A rejected value conflicts with full stated support, and an unlisted estimate
+// cannot turn a rejection into a fit or a conflict.
 let strong = null;
-labels.some(label => { const hit = valueIds.find(v => HVInsights.score(label, v).score === -1 && HVInsights.score(label, v).basis === 'S'); if (hit) strong = { label, value: hit }; return !!hit; });
-const conflictRows = HVInsights.explain({ [HV.categoryOf[strong.value]]: [{ value: strong.value, agree: 1 }] }, strong.label);
-check(conflictRows.away.length === 1 && conflictRows.away[0].strength === 'strong' && conflictRows.away[0].score === -1 && conflictRows.toward.length === 0, 'an answer of +1 against an ideology score of -1 is a strong conflict, listed under "pulling away"');
-const agreeRows = HVInsights.explain({ [HV.categoryOf[strong.value]]: [{ value: strong.value, agree: -1 }] }, strong.label);
-check(agreeRows.toward.length === 1 && agreeRows.toward[0].score === 1 && agreeRows.away.length === 0, 'an answer of -1 against a score of -1 is a full alignment');
+labels.some(label => { const hit = valueIds.find(v => HVInsights.score(label, v).score === 1 && HVInsights.score(label, v).basis === 'S'); if (hit) strong = { label, value: hit }; return !!hit; });
+const conflictRows = HVInsights.explain({ [HV.categoryOf[strong.value]]: [{ value: strong.value, agree: -1 }] }, strong.label);
+check(conflictRows.away.length === 1 && conflictRows.away[0].strength === 'strong' && conflictRows.away[0].score === -1 && conflictRows.toward.length === 0, 'an Opposite answer to full stated support is a strong conflict');
+const agreeRows = HVInsights.explain({ [HV.categoryOf[strong.value]]: [{ value: strong.value, agree: 1 }] }, strong.label);
+check(agreeRows.toward.length === 1 && agreeRows.toward[0].score === 1 && agreeRows.away.length === 0, 'matching full stated support is a full alignment');
+const estimated = HV.guessedValues(strong.label, 1)[0].value;
+const ignored = HVInsights.explain({ [HV.categoryOf[estimated]]: [{ value: estimated, agree: -1 }] }, strong.label);
+check(ignored.flat.length === 1 && ignored.away.length === 0 && ignored.toward.length === 0, 'rejecting unlisted estimated support has no effect');
 check(HVInsights.explain({}, strong.label).away.length === 0 && HVInsights.explain({}, strong.label).missing.length > 0, 'with no answers nothing counts as a conflict; the ideology\'s stated values are listed as not answered');
 const every = HVInsights.ideologyAnswers(strong.label);
 check(Object.values(every).reduce((n, list) => n + list.length, 0) === valueIds.length, 'ideologyAnswers() gives a score for every one of the ' + valueIds.length + ' values');

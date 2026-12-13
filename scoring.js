@@ -3,18 +3,10 @@
 // Your answers (see loadAnswers) map a category to the values you added in it, each with how much it matches you,
 // from -1 (opposite) through 0 (neutral) to +1 (match). A category you did not touch is missing.
 //
-// Rankings start with the stated support that matches a user's positive answers. The
-// Bayesian model accounts for the strength of the match, uncertainty, and unlisted
-// values. The positive pass counts only stated support and halves the profile-size
-// penalty so longer lists of support do not outweigh agreement too quickly.
-// Original and expanded values have separate choice
-// counts because respondents can skip the expansion.
-// Explicit opposition, rejection of a supported value, and neutral ratings refine
-// this first score with a bounded adjustment. With no positive answers, the signed
-// Bayesian model considers the available negative and neutral ratings on their own.
+// Rankings start with the support an ideology shares with your positive answers.
+// An Opposite answer reduces a profile's likelihood only when the profile explicitly
+// supports that value. Neutral ratings also reduce strong stated matches slightly.
 // The displayed probability is the normalized likelihood across the catalog.
-// Ties go to the ideology with more positive matches, then more listed stances,
-// then to the order in data.js.
 
 const HV = (function () {
     const categoryOf = {};
@@ -42,7 +34,7 @@ const HV = (function () {
             if (at < 1) return;
             const value = part.slice(0, at);
             const stance = Number(part.slice(at + 1));
-            if (categoryOf[value] && stance >= -1 && stance <= 1 && stance !== 0) stances[value] = stance;
+            if (categoryOf[value] && stance > 0 && stance <= 1) stances[value] = stance;
         });
         if (!Object.keys(stances).length) {
             const firstKey = Object.keys(labelMapping).find(key => labelMapping[key] === label);
@@ -119,9 +111,6 @@ const HV = (function () {
         return (rounded > 0 ? '+' : (rounded < 0 ? '\u2212' : '')) + Math.abs(rounded).toFixed(2);
     }
 
-    // Score of one value of an ideology against your answer for it, from -1 to +1 (0 if you did not add it):
-    // your agreement times the ideology's stance, so matching a value it matches or opposing one it opposes is
-    // positive and the other two cases are negative
     // A probability (0 to 1) as text with one decimal, never 0% or 100% unless it is exactly so
     function percent(probability) {
         const value = Math.max(0, Math.min(1, Number(probability) || 0)) * 100;
@@ -129,10 +118,11 @@ const HV = (function () {
         if (value > 99.9) return '>99.9%';
         return value.toFixed(1) + '%';
     }
-    function valueScore(reqVal, answers, stance) {
+    // Fit runs from -1 to +1. Negative answers only conflict with stated support.
+    function valueScore(reqVal, answers, stance, basis) {
         const list = answers[categoryOf[reqVal]];
         const entry = list && list.find(item => item.value === reqVal);
-        if (!entry) return 0;
+        if (!entry || (basis === 'E' && entry.agree < 0)) return 0;
         const given = stance === undefined ? 1 : stance;
         return Math.max(-1, Math.min(1, (Number(entry.agree) || 0) * given));
     }
@@ -159,8 +149,7 @@ const HV = (function () {
     }
 
     // Every value of each category for the ideology page. First the values the definition lists, from the one the
-    // ideology matches most (+1) to the one it opposes most (-1); then the values it does not list, from the one it
-    // most likely matches to the one it most likely opposes (the guesses of the model), so that no unlisted value
+    // ideology supports most to least, then unlisted values by estimated support, so that no unlisted value
     // stands between two listed ones.
     function valueOrder(label) {
         const stances = stancesOf[label] || {};
@@ -222,7 +211,7 @@ const HV = (function () {
 
     // tau: width of the noise around a stance; epsilon: chance of adding a value an ideology never mentions
     // (softened once you answer more than M0 values: epsilon ^ (M0 / max(m, M0)), see rankIdeologies)
-    // (more when the guesses say the ideology would support or oppose it); guessScale: how much of the guessed
+    // (more when the guesses say the ideology would support it); guessScale: how much of the guessed
     // chance is believed; guessWidth: how far an answer may be from the guessed stance. The model averages over all
     // combinations of tau and epsilon. The numbers come from simulated answers, not from real people.
     const BAYES = { taus: [0.15, 0.3, 0.6, 0.9], epsilons: [0.01, 0.05], guessScale: 0.25, guessWidth: 0.6, epsilonBase: 10 };
@@ -233,10 +222,9 @@ const HV = (function () {
     // ---------------------------------------------------------------------------------------------
     // For an ideology j and a value v it does not list, two sources of evidence are pooled into one weighted average:
     //   - the ideologies whose names and definitions are most similar to j's (the POOL.neighbors closest, by the
-    //     cosine of their TF-IDF vectors of words and word pairs): the share of them that support / oppose v;
+    //     cosine of their TF-IDF vectors of words and word pairs): the share of them that support v;
     //   - the values j does list that go together with v in the table (the shrunk cosine of the two columns): a value
-    //     that goes together with a value j supports points to support, one that goes against it points to opposition,
-    //     and the other way round for a value j opposes.
+    //     that goes together with a position the ideology lists suggests support.
     // Both are divided by their total weight plus a prior (kappa, beta) and scaled by POOL.scale, so little evidence
     // gives a small chance. The numbers come from simulated answers, not from real people.
     const POOL = { neighbors: 15, kappa: 3, beta: 3, scale: 4, shrink: 1 };
@@ -287,7 +275,7 @@ const HV = (function () {
         return sim;
     }
 
-    // plus[j][i] / minus[j][i]: the chance that ideology j supports / opposes value i, for the values it does not list
+    // support[j][i]: estimated support for an unlisted value
     function pooledGuesses(labels, V, stance) {
         const N = labels.length;
         const text = labels.map(label => label.replace(/-/g, ' ') + ' . ' + ((typeof descriptions !== 'undefined' && descriptions[label]) || ''));
@@ -301,55 +289,43 @@ const HV = (function () {
             return top.map(pair => [pair[0], pair[1] / total]);
         });
 
-        // How the values go together: the shrunk cosine of their columns, split into together (up) and against (down)
+        // A shrunk cosine measures how often two values are supported together.
         const norm = new Float64Array(V);
         const gram = new Float64Array(V * V);
-        stance.forEach(row => {
+        const supported = stance.map(row => {
             const own = [];
-            for (let i = 0; i < V; i++) if (row[i] !== 0) { own.push(i); norm[i] += row[i] * row[i]; }
+            row.forEach((value, i) => {
+                if (value > 0) { own.push(i); norm[i] += value * value; }
+            });
             own.forEach(u => own.forEach(v => { gram[u * V + v] += row[u] * row[v]; }));
+            return own;
         });
-        const up = new Float64Array(V * V);
-        const down = new Float64Array(V * V);
+        const association = new Float64Array(V * V);
         for (let u = 0; u < V; u++) {
             for (let v = 0; v < V; v++) {
-                if (u === v) continue;
-                const a = gram[u * V + v] / (Math.sqrt(norm[u]) * Math.sqrt(norm[v]) + POOL.shrink);
-                if (a > 0) up[u * V + v] = a; else if (a < 0) down[u * V + v] = -a;
+                if (u !== v) association[u * V + v] =
+                    gram[u * V + v] / (Math.sqrt(norm[u] * norm[v]) + POOL.shrink);
             }
         }
 
-        const plus = [], minus = [];
-        for (let j = 0; j < N; j++) {
-            const row = stance[j];
-            const own = [];
-            for (let i = 0; i < V; i++) if (row[i] !== 0) own.push(i);
-            const p = new Float64Array(V), q = new Float64Array(V);
+        return stance.map((row, j) => {
+            const estimates = new Float64Array(V);
             for (let v = 0; v < V; v++) {
-                if (row[v] !== 0) continue;
-                let numPlus = 0, numMinus = 0;
-                neighbours[j].forEach(pair => {
-                    const s = stance[pair[0]][v];
-                    if (s > 0) numPlus += POOL.kappa * pair[1]; else if (s < 0) numMinus += POOL.kappa * pair[1];
-                });
+                if (row[v] > 0) continue;
+                let evidence = 0;
+                for (const [neighbour, weight] of neighbours[j]) {
+                    if (stance[neighbour][v] > 0) evidence += POOL.kappa * weight;
+                }
                 let mass = 0;
-                own.forEach(u => {
-                    const s = row[u];
-                    const upward = up[u * V + v], downward = down[u * V + v];
-                    if (s > 0) { numPlus += s * upward; numMinus += s * downward; } else { numPlus += -s * downward; numMinus += -s * upward; }
-                    mass += upward + downward;
-                });
-                const den = POOL.kappa + mass + POOL.beta;
-                let a = Math.min(1, Math.max(0, POOL.scale * numPlus / den));
-                let b = Math.min(1, Math.max(0, POOL.scale * numMinus / den));
-                if (a + b > 1) { const total = a + b; a /= total; b /= total; }
-                p[v] = a;
-                q[v] = b;
+                for (const u of supported[j]) {
+                    const weight = association[u * V + v];
+                    evidence += row[u] * weight;
+                    mass += weight;
+                }
+                estimates[v] = Math.min(1, POOL.scale * evidence / (POOL.kappa + mass + POOL.beta));
             }
-            plus.push(p);
-            minus.push(q);
-        }
-        return { plus, minus };
+            return estimates;
+        });
     }
 
     const model = (function () {
@@ -371,36 +347,27 @@ const HV = (function () {
         const hasProfileData = values.map((value, i) => stance.some(row => row[i] !== 0));
         const isExpanded = values.map(value => expandedValueIds.has(value));
         const listedExpanded = stance.map(row => row.reduce((count, s, i) => count + (s !== 0 && isExpanded[i] ? 1 : 0), 0));
-        const supported = stance.map(row => row.reduce((count, s) => count + (s > 0 ? 1 : 0), 0));
-        const supportedExpanded = stance.map(row => row.reduce((count, s, i) => count + (s > 0 && isExpanded[i] ? 1 : 0), 0));
-
-        // Typical size of a stance that supports / opposes
-        let plusSum = 0, plusCount = 0, minusSum = 0, minusCount = 0;
-        stance.forEach(row => row.forEach(s => {
-            if (s > 0) { plusSum += s; plusCount++; } else if (s < 0) { minusSum -= s; minusCount++; }
+        let sum = 0;
+        let count = 0;
+        stance.forEach(row => row.forEach(value => {
+            if (value > 0) { sum += value; count++; }
         }));
-        const typicalPlus = plusCount ? plusSum / plusCount : 0.6;
-        const typicalMinus = minusCount ? minusSum / minusCount : 0.8;
+        const typicalSupport = count ? sum / count : 0.6;
+        const support = pooledGuesses(labels, V, stance);
 
-        // The guesses (see above), for every value an ideology does not list: the chance that it supports / opposes it
-        const { plus, minus } = pooledGuesses(labels, V, stance);
-        // Maintainer exclusions are unassigned, not negative or zero-valued explicit stances.
-        // Do not infer the excluded positions back into the custom profile.
-        const exclusions = { Legionarism: ['centralism', 'disciplinarianism'] };
-        Object.entries(exclusions).forEach(([label, ids]) => {
-            const j = labels.indexOf(label);
-            if (j < 0) return;
-            ids.forEach(id => {
+        // These custom-profile positions are intentionally unassigned.
+        const custom = labels.indexOf('Legionarism');
+        if (custom !== -1) {
+            for (const id of ['centralism', 'disciplinarianism']) {
                 const i = valueIndex[id];
-                if (i !== undefined && stance[j][i] === 0) { plus[j][i] = 0; minus[j][i] = 0; }
-            });
-        });
-        const guessing = true;
+                if (i !== undefined && stance[custom][i] === 0) support[custom][i] = 0;
+            }
+        }
 
         const logFactorial = [0];
         for (let k = 1; k <= V; k++) logFactorial[k] = logFactorial[k - 1] + Math.log(k);
 
-        return { labels, values, valueIndex, N, V, stance, hasProfileData, listed, isExpanded, listedExpanded, supported, supportedExpanded, plus, minus, typicalPlus, typicalMinus, guessing, logFactorial };
+        return { labels, values, valueIndex, N, V, stance, hasProfileData, listed, isExpanded, listedExpanded, support, typicalSupport, logFactorial };
     })();
 
     // Every ideology, best first. rankScore: ln of the average likelihood; probability: its share among all
@@ -413,13 +380,9 @@ const HV = (function () {
             if (i === undefined || !model.hasProfileData[i] || item.agree === null || item.agree === undefined || !Number.isFinite(level)) return;
             given.push([i, Math.max(-1, Math.min(1, level))]);
         }));
-        const { labels, N, stance, listed, isExpanded, listedExpanded, supported, supportedExpanded, plus, minus, typicalPlus, typicalMinus, logFactorial } = model;
-        const positiveAnswers = given.filter(([, answer]) => answer > 0);
-        const positiveFirst = positiveAnswers.length > 0;
-        const primary = positiveFirst ? positiveAnswers : given;
-        const choiceCounts = positiveFirst ? supported : listed;
-        const expandedChoiceCounts = positiveFirst ? supportedExpanded : listedExpanded;
-        const choiceWeight = positiveFirst ? 0.5 : 1;
+        const { labels, N, stance, listed, isExpanded, listedExpanded, support, typicalSupport, logFactorial } = model;
+        const primary = given.filter(([, answer]) => answer > 0);
+        const other = given.filter(([, answer]) => answer <= 0);
         const taus = BAYES.taus;
         // epsilon_eff = epsilon ^ (m0 / max(m, m0)): unchanged for up to m0 answers, softer for more
         const exponent = BAYES.epsilonBase / Math.max(primary.length, BAYES.epsilonBase);
@@ -438,30 +401,25 @@ const HV = (function () {
                 const i = primary[g][0];
                 const x = primary[g][1];
                 const s = stance[j][i];
-                if (positiveFirst ? s > 0 : s !== 0) {
+                if (s > 0) {
                     matched++;
                     if (isExpanded[i]) matchedExpanded++;
                     squares += (x - s) * (x - s);
-                } else if (x !== 0) {
-                    const p = plus[j][i];
-                    const q = positiveFirst ? 0 : minus[j][i];
+                } else {
+                    const estimatedSupport = support[j][i];
                     for (let t = 0; t < taus.length; t++) {
-                        let guess = 0;
-                        if (p > 0 || q > 0) {
-                            guess = BAYES.guessScale * 2 / Math.sqrt(2 * Math.PI * widths[t]) *
-                                (p * Math.exp(-(x - typicalPlus) * (x - typicalPlus) / (2 * widths[t])) +
-                                 q * Math.exp(-(x + typicalMinus) * (x + typicalMinus) / (2 * widths[t])));
-                        }
+                        const guess = BAYES.guessScale * 2 / Math.sqrt(2 * Math.PI * widths[t]) *
+                            estimatedSupport * Math.exp(-(x - typicalSupport) * (x - typicalSupport) / (2 * widths[t]));
                         for (let e = 0; e < epsilons.length; e++) silent[t * epsilons.length + e] += Math.log(Math.min(50, epsilons[e] + guess));
                     }
                 }
             }
             let likelihood = 0;
             if (primary.length) {
-                const originalListed = choiceCounts[j] - expandedChoiceCounts[j];
+                const originalListed = listed[j] - listedExpanded[j];
                 const originalMatched = matched - matchedExpanded;
-                const choice = choiceWeight * (logChoice(originalListed, originalMatched) +
-                    logChoice(expandedChoiceCounts[j], matchedExpanded));
+                const choice = 0.5 * (logChoice(originalListed, originalMatched) +
+                    logChoice(listedExpanded[j], matchedExpanded));
                 const terms = [];
                 taus.forEach((tau, t) => {
                     const perMatch = -Math.log(tau) - 0.5 * Math.log(2 * Math.PI) + Math.log(2);
@@ -472,17 +430,16 @@ const HV = (function () {
                 const top = Math.max.apply(null, terms);
                 likelihood = top + Math.log(terms.reduce((sum, t) => sum + Math.exp(t - top), 0)) - Math.log(terms.length);
             }
-            // The adjustment can at most double or halve the likelihood. Accumulating
-            // more anti positions cannot swamp a stronger positive fit.
-            let opposition = 0;
-            if (positiveFirst) {
-                for (const [i, answer] of given) {
-                    const score = stance[j][i];
-                    if (answer === 0) opposition -= score * score;
-                    else if (answer < 0 || score < 0) opposition += answer * score;
-                }
-                likelihood += Math.LN2 * opposition / (1 + Math.abs(opposition));
+            // One fully opposed, fully supported position halves the likelihood.
+            // Silence and estimates carry no opposition penalty.
+            let conflict = 0;
+            let neutral = 0;
+            for (const [i, answer] of other) {
+                const statedSupport = stance[j][i];
+                if (answer < 0) conflict -= answer * statedSupport;
+                else neutral += statedSupport * statedSupport;
             }
+            likelihood -= Math.LN2 * (conflict + neutral / (1 + neutral));
             rank[j] = { label: labels[j], rankScore: likelihood };
         }
 
@@ -498,15 +455,14 @@ const HV = (function () {
             .sort(compareItems);
     }
 
-    // The values an ideology does not list that it is most likely to hold, from the guesses:
-    // [{ value, probability, direction (+1 supports, -1 opposes) }]
+    // The unlisted values an ideology is most likely to support.
     function guessedValues(label, count) {
         const j = model.labels.indexOf(label);
         if (j < 0) return [];
         const result = [];
         for (let i = 0; i < model.V; i++) {
-            const p = model.plus[j][i] + model.minus[j][i];
-            if (p > 0) result.push({ value: model.values[i], probability: p, net: model.plus[j][i] - model.minus[j][i], direction: model.plus[j][i] >= model.minus[j][i] ? 1 : -1 });
+            const p = model.support[j][i];
+            if (p > 0) result.push({ value: model.values[i], probability: p, net: p, direction: 1 });
         }
         return result.sort((x, y) => y.probability - x.probability).slice(0, count || 10);
     }
