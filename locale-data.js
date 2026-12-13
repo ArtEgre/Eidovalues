@@ -826,7 +826,7 @@ const HV_LOCALE_DATA = {
     },
     "questions": {
       "Give a common sovereign final authority to maintain civil peace and protect people from violence": "Надати спільному суверену остаточну владу для збереження громадянського миру й захисту людей від насильства",
-      "Secure reciprocal rights and the conditions people need to act independently": "Гарантувати взаємні права й умови, необхідні людям для самостійних дій",
+      "Use education to help society eventually live by ethical principles without state coercion": "Завдяки освіті підготувати суспільство до життя за етичними принципами без державного примусу",
       "Allocate power by party control, ownership, or political membership": "Розподіляти владу за партійним контролем, власністю або політичною належністю",
       "Who should hold power or qualify to participate?": "Хто має здійснювати владу або мати право на участь?",
       "Give the ruling party control over state institutions": "Передати контроль над державними установами правлячій партії",
@@ -2652,7 +2652,7 @@ const HV_LOCALE_DATA = {
     },
     "questions": {
       "Give a common sovereign final authority to maintain civil peace and protect people from violence": "Наделить общего суверена высшей властью для поддержания гражданского мира и защиты людей от насилия",
-      "Secure reciprocal rights and the conditions people need to act independently": "Обеспечить взаимные права и условия, необходимые людям для самостоятельных действий",
+      "Use education to help society eventually live by ethical principles without state coercion": "С помощью образования подготовить общество к жизни по этическим принципам без государственного принуждения",
       "Allocate power by party control, ownership, or political membership": "Распределять власть по партийному контролю, собственности или политической принадлежности",
       "Who should hold power or qualify to participate?": "Кто должен обладать властью или правом участия?",
       "Give the ruling party control over state institutions": "Отдать контроль над государственными институтами правящей партии",
@@ -4478,7 +4478,7 @@ const HV_LOCALE_DATA = {
     },
     "questions": {
       "Give a common sovereign final authority to maintain civil peace and protect people from violence": "Einem gemeinsamen Souverän die letzte Entscheidungsgewalt übertragen, um den inneren Frieden zu sichern und Menschen vor Gewalt zu schützen",
-      "Secure reciprocal rights and the conditions people need to act independently": "Gegenseitige Rechte und die Voraussetzungen für selbstständiges Handeln sichern",
+      "Use education to help society eventually live by ethical principles without state coercion": "Durch Bildung eine Gesellschaft vorbereiten, die schließlich ohne staatlichen Zwang nach ethischen Grundsätzen leben kann",
       "Allocate power by party control, ownership, or political membership": "Macht nach Parteikontrolle, Eigentum oder politischer Zugehörigkeit verteilen",
       "Who should hold power or qualify to participate?": "Wer soll Macht ausüben oder politisch mitwirken dürfen?",
       "Give the ruling party control over state institutions": "Der Regierungspartei die Kontrolle über staatliche Institutionen geben",
@@ -6304,7 +6304,7 @@ const HV_LOCALE_DATA = {
     },
     "questions": {
       "Give a common sovereign final authority to maintain civil peace and protect people from violence": "Dar a un soberano común la autoridad final para mantener la paz civil y proteger a las personas de la violencia",
-      "Secure reciprocal rights and the conditions people need to act independently": "Garantizar los derechos recíprocos y las condiciones necesarias para actuar con independencia",
+      "Use education to help society eventually live by ethical principles without state coercion": "Usar la educación para que la sociedad pueda llegar a vivir según principios éticos sin coerción estatal",
       "Allocate power by party control, ownership, or political membership": "Distribuir el poder por control partidario, propiedad o pertenencia política",
       "Who should hold power or qualify to participate?": "¿Quién debe ejercer el poder o tener derecho a participar?",
       "Give the ruling party control over state institutions": "Dar al partido gobernante el control de las instituciones estatales",
@@ -7979,7 +7979,7 @@ const HV_LOCALE_DATA = {
     },
     "questions": {
       "Give a common sovereign final authority to maintain civil peace and protect people from violence": "Antaa yhteiselle suvereenille ylin päätösvalta yhteiskuntarauhan ylläpitämiseksi ja ihmisten suojelemiseksi väkivallalta",
-      "Secure reciprocal rights and the conditions people need to act independently": "Turvata vastavuoroiset oikeudet ja itsenäisen toiminnan edellytykset",
+      "Use education to help society eventually live by ethical principles without state coercion": "Auttaa koulutuksen avulla yhteiskuntaa elämään lopulta eettisten periaatteiden mukaan ilman valtion pakkoa",
       "Allocate power by party control, ownership, or political membership": "Jaa valta puoluehallinnan, omistuksen tai poliittisen jäsenyyden perusteella",
       "Who should hold power or qualify to participate?": "Kenellä tulisi olla valtaa tai oikeus osallistua?",
       "Give the ruling party control over state institutions": "Anna hallitsevalle puolueelle valtion instituutioiden hallinta",
@@ -9106,7 +9106,7 @@ const HV_LOCALE_DATA = {
     },
     "questions": {
       "Give a common sovereign final authority to maintain civil peace and protect people from violence": "T’i jepet një sovrani të përbashkët autoriteti përfundimtar për të ruajtur paqen civile dhe për t’i mbrojtur njerëzit nga dhuna",
-      "Secure reciprocal rights and the conditions people need to act independently": "Të garantohen të drejtat e ndërsjella dhe kushtet që u duhen njerëzve për të vepruar në mënyrë të pavarur",
+      "Use education to help society eventually live by ethical principles without state coercion": "Të përdoret edukimi që shoqëria të mund të jetojë sipas parimeve etike pa detyrimin e shtetit",
       "Allocate power by party control, ownership, or political membership": "Ndaje pushtetin sipas kontrollit partiak, pronësisë ose anëtarësisë politike",
       "Who should hold power or qualify to participate?": "Kush duhet ta ushtrojë pushtetin ose të ketë të drejtë të marrë pjesë?",
       "Give the ruling party control over state institutions": "Jepja partisë në pushtet kontrollin e institucioneve shtetërore",

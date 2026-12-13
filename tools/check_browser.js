@@ -68,7 +68,7 @@ async function run(){
   await page.locator('#quiz-repeat-constitutional').check();
   await page.getByRole('button',{name:'Matches',exact:true}).click();
   await page.getByRole('button',{name:'Yes, the state should exist',exact:true}).click();
-  await page.getByRole('button',{name:/Secure reciprocal rights/}).click();
+  await page.getByRole('button',{name:"Use education to help society eventually live by ethical principles without state coercion",exact:true}).click();
   await page.getByRole('heading',{name:'Moral Statism',exact:true}).waitFor();
   await page.getByRole('button',{name:'Leans Match',exact:true}).click();
   await page.waitForURL(/results\.html/);
