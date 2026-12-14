@@ -26,28 +26,29 @@ const HVNationView = (() => {
         const stance = stanceNames[context?.stance];
         if (stance) region.append(element('p', stance, 'nation-stance'));
 
-        function tile(item, prominent = false) {
+        function tile(item, prominent = false, feature = false) {
             const name = HV.nameOf('nation', item.value);
             const card = element('article', null, prominent ? 'nation-value nation-primary-value' : 'nation-value');
             card.dataset.nationValue = item.value;
             const face = element(options.descriptionLinks === false ? 'div' : 'a', null, 'nation-value-face');
+            if (feature) face.classList.add('result-item');
             if (face.tagName === 'A') face.href = 'description.html?id=' + encodeURIComponent(item.value) +
                 '&cat=nation' + (editable ? '&edit=1&mode=' + HV.getMode() : '');
             const icon = makeValueIcon('nation', item.value);
             icon.alt = '';
-            icon.className = 'nation-value-icon';
+            icon.className = feature ? 'result-icon' : 'nation-value-icon';
             icon.style.boxShadow = '0 0 0 2px var(--bg-color), 0 0 0 4px ' + HV.ringColor(item.agree);
             icon.onerror = () => { icon.hidden = true; };
             const text = element('span', null, 'nation-value-text');
-            const title = element('strong');
+            const title = element('strong', null, feature ? 'result-text' : null);
             title.textContent = name;
-            text.append(title, element('span', HVLocale.t(HV.stanceLabel(item.agree))));
+            text.append(title, element('span', HVLocale.t(HV.stanceLabel(item.agree)), feature ? 'result-agree' : null));
             face.append(icon, text);
             card.append(face);
             return card;
         }
 
-        const hierarchy = element('div', null, primary && secondary.length ? 'nation-hierarchy nation-two-columns' : 'nation-hierarchy');
+        const hierarchy = element('div', null, primary && (secondary.length || editable) ? 'nation-hierarchy nation-two-columns' : 'nation-hierarchy');
         if (primary) {
             const main = element('div', null, 'nation-primary');
             main.append(element('h3', explicit ? 'Primary Characteristic Value' : 'Suggested primary from a legacy result'), tile(primary, true));
@@ -55,9 +56,20 @@ const HVNationView = (() => {
         } else if (list.length) {
             hierarchy.append(element('p', 'No primary characteristic selected.'));
         }
-        if (secondary.length) {
+        if (secondary.length || editable) {
             const features = element('div', null, 'nation-features');
-            features.append(element('h3', 'Secondary Feature Values'), ...secondary.map(item => tile(item)));
+            const tiles = element('div', null, 'values-flex-container nation-feature-tiles');
+            tiles.append(...secondary.map(item => tile(item, false, true)));
+            if (editable) {
+                const add = element('a', null, 'result-item nation-add-value');
+                add.href = 'pick.html?cat=nation&mode=' + HV.getMode();
+                const icon = element('div', null, 'result-icon result-none add-icon');
+                icon.setAttribute('aria-hidden', 'true');
+                add.append(icon, element('p', 'Add New Value', 'result-text'));
+                tiles.append(add);
+            }
+            if (secondary.length || primary) features.append(element('h3', 'Secondary Feature Values'));
+            features.append(tiles);
             hierarchy.append(features);
         }
         region.append(hierarchy);
@@ -68,14 +80,12 @@ const HVNationView = (() => {
             region.append(details);
         }
         if (!list.length && options.explicit) region.append(element('p', 'No Nation values assessed.'));
-        if (editable) {
+        if (editable && HV.getMode() !== 'custom') {
             const links = element('div', null, 'nation-actions');
             for (const [label, href] of [
-                ['Add New Value', 'pick.html?cat=nation'],
                 ['Guided assessment of additional values', 'quiz.html?cat=nation&add=1&guidedAdd=1'],
                 ['Retake Nation questionnaire', 'quiz.html?cat=nation']
             ]) {
-                if (HV.getMode() === 'custom' && href !== 'pick.html?cat=nation') continue;
                 const link = element('a', label);
                 link.href = href + '&mode=' + HV.getMode();
                 links.append(link);
