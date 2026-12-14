@@ -31,18 +31,19 @@ const HVNationView = (() => {
             const card = element('article', null, prominent ? 'nation-value nation-primary-value' : 'nation-value');
             card.dataset.nationValue = item.value;
             const face = element(options.descriptionLinks === false ? 'div' : 'a', null, 'nation-value-face');
-            if (feature) face.classList.add('result-item');
+            const standardTile = prominent || feature;
+            if (standardTile) face.classList.add('result-item');
             if (face.tagName === 'A') face.href = 'description.html?id=' + encodeURIComponent(item.value) +
                 '&cat=nation' + (editable ? '&edit=1&mode=' + HV.getMode() : '');
             const icon = makeValueIcon('nation', item.value);
             icon.alt = '';
-            icon.className = feature ? 'result-icon' : 'nation-value-icon';
-            icon.style.boxShadow = '0 0 0 2px var(--bg-color), 0 0 0 4px ' + HV.ringColor(item.agree);
+            icon.className = standardTile ? 'result-icon' : 'nation-value-icon';
+            icon.style.boxShadow = (prominent ? '0 0 0 3px var(--bg-color), 0 0 0 6px ' : '0 0 0 2px var(--bg-color), 0 0 0 4px ') + HV.ringColor(item.agree);
             icon.onerror = () => { icon.hidden = true; };
             const text = element('span', null, 'nation-value-text');
-            const title = element('strong', null, feature ? 'result-text' : null);
+            const title = element('strong', null, standardTile ? 'result-text' : null);
             title.textContent = name;
-            text.append(title, element('span', HVLocale.t(HV.stanceLabel(item.agree)), feature ? 'result-agree' : null));
+            text.append(title, element('span', HVLocale.t(HV.stanceLabel(item.agree)), standardTile ? 'result-agree' : null));
             face.append(icon, text);
             card.append(face);
             return card;
