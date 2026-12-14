@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compare - Eidovalues</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=philosophy-1">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <script src="locale-data.js?v=catalog-376"></script>
-    <script src="locale.js?v=stance-labels-3"></script>
+    <script src="locale-data.js?v=philosophy-1"></script>
+    <script src="locale.js?v=philosophy-1"></script>
     <script src="theme.js?v=constructivist-2"></script>
     <script src="linebreak.js"></script>
 </head>
@@ -70,11 +70,11 @@
     </div>
 
     <script src="value-icons.js?v=catalog-376"></script>
-    <script src="data.js?v=catalog-376"></script>
-    <script src="ideology_matrix.js?v=catalog-376"></script>
-    <script src="scoring.js?v=justice-1"></script>
+    <script src="data.js?v=philosophy-1"></script>
+    <script src="ideology_matrix.js?v=philosophy-1"></script>
+    <script src="scoring.js?v=philosophy-1"></script>
     <script src="share.js"></script>
-    <script src="insights.js?v=categorical-profiles-1"></script>
+    <script src="insights.js?v=philosophy-1"></script>
     <script>
         const byId = id => document.getElementById(id);
         const el = HVInsights.el;
@@ -167,6 +167,22 @@
             const box = el('div');
             box.append(el('h3', 'ins-group-title', title), content);
             return box;
+        }
+
+        function appendValueChips(body, cat, title, rows, note) {
+            if (!rows.length) return;
+            if (cat !== 'philosophy') {
+                body.append(HVInsights.chipGroup(title, rows, note, '', 6));
+                return;
+            }
+            const statusTitle = el('h3', 'philosophy-subcategory-title', title);
+            body.append(statusTitle);
+            for (const group of valueDisplayGroups(cat, rows)) {
+                const section = el('section', 'philosophy-subcategory');
+                section.dataset.philosophySubcategory = group.id;
+                section.append(HVInsights.chipGroup(HVLocale.t(group.title), group.items, note, '', 6));
+                body.append(section);
+            }
         }
 
         function renderComparison(A, B, nameA, nameB) {
@@ -262,10 +278,10 @@
 
                 const body = el('div', 'compare-cat-body');
                 const both = r => `${nameA} ${HVLocale.t(HV.stanceLabel(r.a))}, ${nameB} ${HVLocale.t(HV.stanceLabel(r.b))}`;
-                if (agree.length) body.append(HVInsights.chipGroup('Agree', agree, both, '', 6));
-                if (differ.length) body.append(HVInsights.chipGroup('Differ', differ, both, '', 6));
-                if (onlyA.length) body.append(HVInsights.chipGroup(`Only ${nameA}`, onlyA, r => `${nameA} ${HVLocale.t(HV.stanceLabel(r.a))}`, '', 6));
-                if (onlyB.length) body.append(HVInsights.chipGroup(`Only ${nameB}`, onlyB, r => `${nameB} ${HVLocale.t(HV.stanceLabel(r.b))}`, '', 6));
+                appendValueChips(body, cat, 'Agree', agree, both);
+                appendValueChips(body, cat, 'Differ', differ, both);
+                appendValueChips(body, cat, `Only ${nameA}`, onlyA, r => `${nameA} ${HVLocale.t(HV.stanceLabel(r.a))}`);
+                appendValueChips(body, cat, `Only ${nameB}`, onlyB, r => `${nameB} ${HVLocale.t(HV.stanceLabel(r.b))}`);
                 details.append(body);
                 byCategory.append(details);
             });
@@ -415,10 +431,10 @@
                     summary.append(bar, el('span', 'compare-cat-counts', `${a.length} align, ${c.length} conflict, ${n.length} neutral, ${notAnswered.length} not answered`));
                     details.append(summary);
                     const body = el('div', 'compare-cat-body');
-                    if (a.length) body.append(HVInsights.chipGroup('Align', a, noteFor, '', 6));
-                    if (c.length) body.append(HVInsights.chipGroup('Conflict', c, noteFor, '', 6));
-                    if (n.length) body.append(HVInsights.chipGroup('Neutral', n, noteFor, '', 6));
-                    if (notAnswered.length) body.append(HVInsights.chipGroup(`Stated by ${label}, not answered`, notAnswered, r => `${label} ${HVLocale.t(HV.stanceLabel(r.stance))}`, '', 6));
+                    appendValueChips(body, cat, 'Align', a, noteFor);
+                    appendValueChips(body, cat, 'Conflict', c, noteFor);
+                    appendValueChips(body, cat, 'Neutral', n, noteFor);
+                    appendValueChips(body, cat, `Stated by ${label}, not answered`, notAnswered, r => `${label} ${HVLocale.t(HV.stanceLabel(r.stance))}`);
                     details.append(body);
                     byCategory.append(details);
                 });

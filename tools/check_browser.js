@@ -47,6 +47,18 @@ async function run(){
   for (const heading of ['Philosophical Values', 'Ethical Values', 'Praxis Ideologies', 'State Theory', 'Justice System', 'Theories of Justice', 'Constitutional Values', 'Governance Principles', 'Church–State Relations']) {
     await page.getByRole('heading', { name: heading, exact: true }).waitFor();
   }
+  const philosophySections = page.locator('#values-container [data-philosophy-subcategory]');
+  assert.strictEqual(await philosophySections.count(),8);
+  assert.strictEqual(await philosophySections.locator('a.result-item').count(),57);
+  await visit(page,'pick.html?cat=philosophy&mode=custom');
+  assert.strictEqual(await page.locator('#pick-list [data-philosophy-subcategory]').count(),8);
+  assert.strictEqual(await page.locator('#pick-list a.result-item').count(),57);
+  await visit(page,'description.html?id=stirnerism&cat=philosophy');
+  await page.getByRole('heading',{name:/^Egoism$/i}).waitFor();
+  await visit(page,'description.html?id=hegelianism&cat=philosophy');
+  await page.getByRole('heading',{name:/^Absolute Idealism$/i}).waitFor();
+  await visit(page,'description.html?id=german_idealism&cat=philosophy');
+  await page.getByRole('heading',{name:/^Idealism$/i}).waitFor();
   for (const category of ['philosophy', 'ethical_values', 'praxis_ideologies', 'state_theory', 'justice_system', 'theories_of_justice', 'constitutional_values', 'governance_principles', 'church_state_relations']) {
     await visit(page,'quiz.html?cat='+category+'&mode=quiz');
     for (let step=0; step<8 && page.url().includes('quiz.html'); step++) {
@@ -238,7 +250,7 @@ async function run(){
   assert(!legionarismDescription.includes('custom stance profile'));
   assert.strictEqual(await page.locator('#stance-filter').inputValue(),'stated');
   assert(await page.locator('a[data-basis="S"]').count()>0);assert.strictEqual(await page.locator('a[data-basis="E"]').count(),0);
-  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),382);
+  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),379);
   const central=page.locator('a[data-basis="N"]').filter({has:page.locator('img[src="icons/territorial_organization/centralism.svg?v=nbv-content-1"]')});
   assert.strictEqual(await central.count(),1);
   assert.strictEqual(await central.locator('.hv-basis').innerText(),'Unassigned');

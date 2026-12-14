@@ -570,8 +570,7 @@ const HVInsights = (function () {
                 container.append(section);
                 return;
             }
-            const flex = el('div', 'values-flex-container');
-            list.slice().sort((a, b) => b.agree - a.agree).forEach(item => {
+            groupedValueContainer(section, category, list.slice().sort((a, b) => b.agree - a.agree), (item, flex) => {
                 const tile = el('a', 'result-item');
                 tile.href = `description.html?id=${encodeURIComponent(item.value)}&cat=${encodeURIComponent(category)}`;
                 tile.style.textDecoration = 'none';
@@ -588,7 +587,6 @@ const HVInsights = (function () {
                 tile.append(img, name, el('p', 'result-agree', HVLocale.t(HV.stanceLabel(item.agree))));
                 flex.append(tile);
             });
-            section.append(flex);
             container.append(section);
         });
     }

@@ -77,3 +77,27 @@ assert.strictEqual(justiceMigration.justice_system.length,3);
 assert.strictEqual(justiceMigration.justice_system.find(x=>x.value==='rehabilitationism').agree,-0.33);
 assert.strictEqual(a.HV.categoryOf.sufficientarianism,'theories_of_justice');
 assert.strictEqual(a.HV.categoryOf.restorative_justice,'justice_system');
+
+const philosophyAliases = {stirnerism:'egoism',hegelianism:'absolute_idealism',german_idealism:'idealism'};
+const allPhilosophy = Object.keys(a.resultsMapping.philosophy);
+assert.strictEqual(allPhilosophy.length,57);
+assert.strictEqual(Object.keys(a.philosophySubcategories).length,8);
+const partition = Object.values(a.philosophySubcategories).flatMap(g=>g.values);
+assert.strictEqual(new Set(partition).size,57);
+assert.deepStrictEqual(Array.from(partition).sort(),allPhilosophy.sort());
+for (const [old,current] of Object.entries(philosophyAliases)) {
+  assert.strictEqual(a.HV.canonicalValueId(old),current);
+  assert(!Object.hasOwn(a.HV.categoryOf,old));
+  assert.strictEqual(a.HV.cleanAnswers({philosophy:[{value:old,agree:-0.67}]}).philosophy[0].agree,-0.67);
+  const merged=a.HV.cleanAnswers({philosophy:[{value:old,agree:1},{value:current,agree:0}]});
+  assert.strictEqual(merged.philosophy.length,1);
+  assert.strictEqual(merged.philosophy[0].value,current);
+  assert.strictEqual(merged.philosophy[0].agree,0);
+}
+assert.strictEqual(a.HV.cleanAnswers({philosophy:[{value:'historical_materialism',agree:1},{value:'dialectical_materialism',agree:-1}]}).philosophy.length,2);
+for(const [label,profile] of Object.entries(a.ideologyScores)) {
+  const ids=profile.split('|').map(p=>p.split(':')[0]);
+  assert.strictEqual(new Set(ids).size,ids.length,label+' repeated stance');
+  assert(!ids.some(id=>Object.hasOwn(philosophyAliases,id)),label+' retired philosophy');
+}
+console.log('Philosophy: 57 unique values, 8 subcategories, all retired IDs migrate without duplicate scoring.');

@@ -3765,440 +3765,70 @@
       "text": "Which question matters most to you?",
       "options": [
         {
-          "text": "How should I live well and endure hardship?",
-          "next": "nbv_p_live"
+          "text": "Epistemology & Philosophical Method",
+          "next": "philosophy_epistemology"
         },
         {
-          "text": "Where does meaning in life come from?",
-          "next": "nbv_p_meaning"
+          "text": "Metaphysics & Ontology",
+          "next": "philosophy_metaphysics"
         },
         {
-          "text": "What is ultimately real?",
-          "next": "nbv_p_real"
+          "text": "Existence, Freedom & Meaning",
+          "next": "philosophy_existence"
         },
         {
-          "text": "How can we know what is true?",
-          "next": "nbv_p_know"
+          "text": "Practical Philosophy",
+          "next": "philosophy_practical"
         },
         {
-          "text": "How should power, society, and human nature be understood?",
-          "next": "nbv_p_polis"
+          "text": "Philosophical Anthropology",
+          "next": "philosophy_anthropology"
         },
         {
-          "text": "How free am I, and what governs my fate?",
-          "next": "nbv_p_fate"
+          "text": "Philosophy of History & Society",
+          "next": "philosophy_history_society"
         },
         {
-          "text": "Understanding how people should act and what makes actions morally right or wrong",
-          "next": "hv_p_act"
+          "text": "Political Philosophy",
+          "next": "philosophy_political"
+        },
+        {
+          "text": "Philosophy of Religion & Spirituality",
+          "next": "philosophy_religion"
         }
       ]
     },
     {
-      "id": "nbv_p_live",
-      "text": "What most reliably makes a life go well?",
+      "id": "philosophy_epistemology",
+      "text": "How do we acquire and justify knowledge?",
       "options": [
         {
-          "text": "Virtue and mastery over my own judgments",
-          "next": "nbv_p_live_a"
-        },
-        {
-          "text": "Modest pleasures, friendship, and calm",
-          "next": "nbv_p_live_b"
-        },
-        {
-          "text": "Respect for human dignity and shared flourishing",
-          "next": "nbv_p_live_c"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_live_a",
-      "text": "When misfortune strikes that you cannot prevent, what should you do?",
-      "options": [
-        {
-          "text": "Accept it calmly and focus only on what is within my control",
-          "next": "stoicism"
-        },
-        {
-          "text": "Reduce my desires so misfortune has less hold on me",
-          "next": "epicureanism"
-        },
-        {
-          "text": "Work with others to reduce human suffering",
-          "next": "humanism"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_live_b",
-      "text": "Why pursue pleasure and calm?",
-      "options": [
-        {
-          "text": "Freedom from pain and anxiety is the natural human good",
-          "next": "epicureanism"
-        },
-        {
-          "text": "Virtue alone brings tranquility, whatever pleasure I feel",
-          "next": "stoicism"
-        },
-        {
-          "text": "Human well-being matters and should be promoted for everyone",
-          "next": "humanism"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_live_c",
-      "text": "What grounds human dignity?",
-      "options": [
-        {
-          "text": "Human reason, compassion, and experience; no supernatural basis is needed",
-          "next": "humanism"
-        },
-        {
-          "text": "A rational order of nature that I should live in accordance with",
-          "next": "stoicism"
-        },
-        {
-          "text": "The freedom of each individual to define themselves",
-          "next": "existentialism"
-        },
-        {
-          "text": "A person is a person through other persons; dignity is communal",
-          "next": "ubuntu"
-        },
-        {
-          "text": "Dignity comes from the unique, relational nature of each person",
-          "next": "personalism"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_meaning",
-      "text": "Where does meaning come from?",
-      "options": [
-        {
-          "text": "It is built into reality: an objective order of reason, nature, or ideas",
-          "next": "nbv_p_ideal"
-        },
-        {
-          "text": "Individuals create it through free, responsible choices",
-          "next": "nbv_p_exist"
-        },
-        {
-          "text": "It is absent, yet we crave it from a silent universe",
-          "next": "nbv_p_absurd"
-        },
-        {
-          "text": "It is absent, and nothing needs to replace it",
-          "next": "nbv_p_nihil"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_ideal",
-      "text": "What is the source of truth and order?",
-      "options": [
-        {
-          "text": "Mind or a rational, ideal order that structures reality",
-          "next": "idealism"
-        },
-        {
-          "text": "Physical laws and matter alone",
-          "next": "materialism"
-        },
-        {
-          "text": "Reasoning from first principles reveals deep structure",
+          "text": "Reason and deduction provide knowledge beyond experience",
           "next": "rationalism"
         },
         {
-          "text": "Reason and the self shape reality, and mind unfolds through history",
-          "next": "nbv_p_german"
-        },
-        {
-          "text": "An eternal or higher order of forms, natures, or the divine underlies reality",
-          "next": "nbv_p_forms"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_german",
-      "text": "How do mind and reality relate in your view?",
-      "options": [
-        {
-          "text": "Reason structures experience: we know appearances, and moral duty comes from reason itself",
-          "next": "kantianism"
-        },
-        {
-          "text": "Reality and rational mind form one whole, overcoming the split between subject and object",
-          "next": "german_idealism"
-        },
-        {
-          "text": "The free, self-asserting ego is the foundation of all knowledge and morality",
-          "next": "fichteanism"
-        },
-        {
-          "text": "Reason unfolds through history by contradiction and synthesis toward freedom",
-          "next": "hegelianism"
-        },
-        {
-          "text": "Reality is the pure act of thinking in the present moment; nothing exists outside it",
-          "next": "actual_idealism"
-        },
-        {
-          "text": "All existence forms an interconnected rational whole in which thought, being and reality are ultimately unified",
-          "next": "absolute_idealism"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_forms",
-      "text": "What kind of higher order underlies reality?",
-      "options": [
-        {
-          "text": "Eternal Forms or an ultimate One beyond the changing physical world",
-          "next": "platonism"
-        },
-        {
-          "text": "Natures and purposes found in things themselves, known through observation and logic",
-          "next": "aristotelianism"
-        },
-        {
-          "text": "A divine order where faith and reason together reveal natural law",
-          "next": "thomism"
-        },
-        {
-          "text": "One infinite substance, God or Nature, of which everything is a part",
-          "next": "spinozism"
-        },
-        {
-          "text": "A spiritual unity in nature and conscience that each person can intuit directly",
-          "next": "transcendentalism"
-        },
-        {
-          "text": "The divine is identical with the universe itself",
-          "next": "pantheism"
-        },
-        {
-          "text": "A hidden divine spark is freed by secret knowledge from a flawed world",
-          "next": "gnosticism"
-        },
-        {
-          "text": "One timeless wisdom underlies all the great spiritual traditions",
-          "next": "perennialism"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_exist",
-      "text": "What gives a choice its worth?",
-      "options": [
-        {
-          "text": "That I authentically own it and take responsibility without guarantees",
-          "next": "existentialism"
-        },
-        {
-          "text": "Nothing guarantees it; I keep living and rebelling in spite of that",
-          "next": "absurdism"
-        },
-        {
-          "text": "Nothing does; worth is an illusion and indifference is the honest stance",
-          "next": "nihilism"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_absurd",
-      "text": "How should we respond to the gap between our need for meaning and a silent universe?",
-      "options": [
-        {
-          "text": "Commit to self-chosen projects and make life meaningful through action",
-          "next": "existentialism"
-        },
-        {
-          "text": "Neither hope nor despair: embrace the tension and live fully",
-          "next": "absurdism"
-        },
-        {
-          "text": "Abandon the search; no values bind us",
-          "next": "nihilism"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_nihil",
-      "text": "If no objective values exist, how should one live?",
-      "options": [
-        {
-          "text": "Invent my own values and commit to them",
-          "next": "existentialism"
-        },
-        {
-          "text": "Embrace the absurdity with defiance and even joy",
-          "next": "absurdism"
-        },
-        {
-          "text": "Values are fictions; there is nothing to commit to or rebel against",
-          "next": "nihilism"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_real",
-      "text": "What is fundamentally real?",
-      "options": [
-        {
-          "text": "Matter and physical processes; mind arises from them",
-          "next": "nbv_p_mat"
-        },
-        {
-          "text": "Mind, ideas, or consciousness; matter depends on them",
-          "next": "nbv_p_ideal"
-        },
-        {
-          "text": "Whatever we can observe and test; ultimate substance is speculation",
-          "next": "nbv_p_know"
-        },
-        {
-          "text": "Only my own mind can be known to exist",
-          "next": "solipsism"
-        },
-        {
-          "text": "Whether reality has one, two, or many fundamental kinds of things",
-          "next": "hv_p_real"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_mat",
-      "text": "How do you explain consciousness, values, and history?",
-      "options": [
-        {
-          "text": "As products of physical brains and material conditions",
-          "next": "materialism"
-        },
-        {
-          "text": "As real features that cannot be reduced to matter",
-          "next": "idealism"
-        },
-        {
-          "text": "By observing and testing; I stay agnostic about ultimate substance",
+          "text": "Observation and experience are the primary sources of knowledge",
           "next": "empiricism"
         },
         {
-          "text": "Through contradictions in material conditions that drive history forward",
-          "next": "dialectical_materialism"
-        },
-        {
-          "text": "Everything is part of nature and explained by natural, scientific causes",
-          "next": "naturalism"
-        },
-        {
-          "text": "Material conditions and economic relations are the foundation of society, and ideas and institutions arise from them as history develops",
-          "next": "historical_materialism"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_know",
-      "text": "How do we acquire reliable knowledge?",
-      "options": [
-        {
-          "text": "Through pure reason and logical deduction",
-          "next": "nbv_p_rat"
-        },
-        {
-          "text": "Through sensory observation and experiment",
-          "next": "nbv_p_emp"
-        },
-        {
-          "text": "Through whatever works in practice and solves real problems",
-          "next": "nbv_p_prag"
-        },
-        {
-          "text": "By examining the conditions and limits of knowing itself",
-          "next": "nbv_p_critique"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_rat",
-      "text": "If a valid argument conflicts with observation, what wins?",
-      "options": [
-        {
-          "text": "The argument; the senses can deceive",
-          "next": "rationalism"
-        },
-        {
-          "text": "The observation; theories must bend to evidence",
-          "next": "empiricism"
-        },
-        {
-          "text": "Whichever idea works better when applied",
+          "text": "Ideas are judged by their practical consequences and how well they work",
           "next": "pragmatism"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_emp",
-      "text": "Can any knowledge precede experience?",
-      "options": [
-        {
-          "text": "No; all knowledge ultimately derives from experience",
-          "next": "empiricism"
-        },
-        {
-          "text": "Yes; reason supplies some truths independent of experience",
-          "next": "rationalism"
-        },
-        {
-          "text": "The question matters less than whether ideas succeed in practice",
-          "next": "pragmatism"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_prag",
-      "text": "What makes a belief true?",
-      "options": [
-        {
-          "text": "That it works and helps us act and solve problems over time",
-          "next": "pragmatism"
-        },
-        {
-          "text": "That it corresponds to observable facts",
-          "next": "empiricism"
-        },
-        {
-          "text": "That it follows necessarily from rational principles",
-          "next": "rationalism"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_critique",
-      "text": "What should we conclude about the limits of knowledge?",
-      "options": [
-        {
-          "text": "Our minds shape what we can know, so we should map reason's powers and limits",
-          "next": "kantianism"
-        },
-        {
-          "text": "Describe lived experience as it appears, before building theories on it",
-          "next": "phenomenology"
-        },
-        {
-          "text": "Certainty is rarely justified; suspend judgment and keep questioning",
-          "next": "skepticism"
         },
         {
           "text": "Only claims verifiable by science and logic count as real knowledge",
           "next": "positivism"
         },
         {
+          "text": "Certainty is rarely justified; suspend judgment and keep questioning",
+          "next": "skepticism"
+        },
+        {
           "text": "Truth and standards depend on perspective, culture, or framework",
           "next": "relativism"
+        },
+        {
+          "text": "Describe lived experience as it appears, before building theories on it",
+          "next": "phenomenology"
         },
         {
           "text": "Begin with methodical doubt; certainty starts from the thinking self",
@@ -4209,18 +3839,184 @@
           "next": "humeanism"
         },
         {
+          "text": "Reason structures experience: we know appearances, and moral duty comes from reason itself",
+          "next": "kantianism"
+        },
+        {
           "text": "Reality is objective and reason alone grasps it; A is A",
           "next": "objectivism"
         }
       ]
     },
     {
-      "id": "nbv_p_polis",
-      "text": "What best explains human nature and political order?",
+      "id": "philosophy_metaphysics",
+      "text": "What fundamentally exists, and what constitutes reality?",
+      "options": [
+        {
+          "text": "Physical reality is fundamental; mind depends on matter",
+          "next": "materialism"
+        },
+        {
+          "text": "Mind, ideas or spirit are fundamental to reality or its intelligibility",
+          "next": "idealism"
+        },
+        {
+          "text": "Reality is a rational whole; reason develops through history toward freedom",
+          "next": "absolute_idealism"
+        },
+        {
+          "text": "Reality is the pure act of thinking in the present moment; nothing exists outside it",
+          "next": "actual_idealism"
+        },
+        {
+          "text": "Reality consists of two fundamentally distinct kinds of existence, such as mind and matter",
+          "next": "dualism"
+        },
+        {
+          "text": "Despite the apparent diversity of the world, everything ultimately derives from a single underlying substance or principle",
+          "next": "monism"
+        },
+        {
+          "text": "Reality consists of multiple fundamental substances, principles or irreducible forms of existence",
+          "next": "pluralism"
+        },
+        {
+          "text": "Everything is part of nature and explained by natural, scientific causes",
+          "next": "naturalism"
+        },
+        {
+          "text": "Only my own mind can be known to exist",
+          "next": "solipsism"
+        },
+        {
+          "text": "The free, self-asserting ego is the foundation of all knowledge and morality",
+          "next": "fichteanism"
+        },
+        {
+          "text": "Eternal Forms or an ultimate One beyond the changing physical world",
+          "next": "platonism"
+        },
+        {
+          "text": "Natures and purposes found in things themselves, known through observation and logic",
+          "next": "aristotelianism"
+        }
+      ]
+    },
+    {
+      "id": "philosophy_existence",
+      "text": "What makes life meaningful, and how free are we?",
+      "options": [
+        {
+          "text": "Commit to self-chosen projects and make life meaningful through action",
+          "next": "existentialism"
+        },
+        {
+          "text": "There is no inherent meaning or objective foundation for value",
+          "next": "nihilism"
+        },
+        {
+          "text": "Neither hope nor despair: embrace the tension and live fully",
+          "next": "absurdism"
+        },
+        {
+          "text": "Affirm life, create new values, and overcome oneself through the will to power",
+          "next": "nietzscheanism"
+        },
+        {
+          "text": "Life is mostly striving and suffering; relief comes from compassion and renunciation",
+          "next": "pessimism"
+        },
+        {
+          "text": "Every event, including my choices, follows from prior causes and natural laws",
+          "next": "determinism"
+        },
+        {
+          "text": "What will happen will happen, no matter what anyone does",
+          "next": "fatalism"
+        }
+      ]
+    },
+    {
+      "id": "philosophy_practical",
+      "text": "What approach to living and action do you endorse?",
+      "options": [
+        {
+          "text": "The concrete individual and self-direction come before abstract obligations",
+          "next": "egoism"
+        },
+        {
+          "text": "There are no objectively binding moral principles or universal moral obligations",
+          "next": "amoralism"
+        },
+        {
+          "text": "Virtue and self-command matter; focus on what is within my control",
+          "next": "stoicism"
+        },
+        {
+          "text": "Seek modest pleasures, friendship and freedom from pain and fear",
+          "next": "epicureanism"
+        },
+        {
+          "text": "Live simply according to nature and reject wealth, status, and convention",
+          "next": "cynicism"
+        }
+      ]
+    },
+    {
+      "id": "philosophy_anthropology",
+      "text": "What grounds human identity and dignity?",
+      "options": [
+        {
+          "text": "Human dignity, agency, reason and flourishing are central",
+          "next": "humanism"
+        },
+        {
+          "text": "Dignity comes from the unique, relational nature of each person",
+          "next": "personalism"
+        },
+        {
+          "text": "A person is a person through other persons; dignity is communal",
+          "next": "ubuntu"
+        }
+      ]
+    },
+    {
+      "id": "philosophy_history_society",
+      "text": "What explains historical change and social structures?",
+      "options": [
+        {
+          "text": "Production, class relations and material conditions explain historical development",
+          "next": "historical_materialism"
+        },
+        {
+          "text": "Material reality develops through interdependence, contradiction and transformation",
+          "next": "dialectical_materialism"
+        },
+        {
+          "text": "Things are defined by their relations: underlying structures of language, society and culture, not isolated individuals, shape what exists and what it means",
+          "next": "structuralism"
+        }
+      ]
+    },
+    {
+      "id": "philosophy_political",
+      "text": "What grounds legitimate political and social order?",
       "options": [
         {
           "text": "Politics is a struggle for power; rulers must be cunning and judge by results",
           "next": "machiavellianism"
+        },
+        {
+          "text": "Humans are naturally good; legitimacy comes from the general will of equal citizens",
+          "next": "rousseauianism"
+        },
+        {
+          "text": "Harmony comes from virtue, family duty, ritual, and the example of moral leaders",
+          "next": "confucianism"
+        },
+        {
+          "text": "Strict laws and firm punishments, not moral preaching, keep order",
+          "next": "legalism"
         },
         {
           "text": "Without a strong sovereign, life becomes a war of all against all",
@@ -4231,130 +4027,50 @@
           "next": "lockeanism"
         },
         {
-          "text": "Humans are naturally good; legitimacy comes from the general will of equal citizens",
-          "next": "rousseauianism"
-        },
-        {
-          "text": "Strict laws and firm punishments, not moral preaching, keep order",
-          "next": "legalism"
-        },
-        {
-          "text": "Harmony comes from virtue, family duty, ritual, and the example of moral leaders",
-          "next": "confucianism"
-        },
-        {
-          "text": "Society is an inherited partnership; reform should be gradual and respect tradition",
-          "next": "burkeanism"
-        },
-        {
           "text": "Impartial care and rule by the worthy benefit everyone",
           "next": "mohism"
         },
         {
-          "text": "Things are defined by their relations: underlying structures of language, society and culture, not isolated individuals, shape what exists and what it means",
-          "next": "structuralism"
+          "text": "Society is an inherited partnership; reform should be gradual and respect tradition",
+          "next": "burkeanism"
         }
       ]
     },
     {
-      "id": "nbv_p_fate",
-      "text": "How do freedom and necessity relate in your life?",
+      "id": "philosophy_religion",
+      "text": "How do divinity, transcendence and spiritual life relate to reality?",
       "options": [
         {
-          "text": "Events are fixed by causes or fate; freedom is limited or an illusion",
-          "next": "nbv_p_necessity"
+          "text": "A divine order where faith and reason together reveal natural law",
+          "next": "thomism"
         },
         {
-          "text": "I should live freely and authentically, by my own strength or by nature",
-          "next": "nbv_p_living"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_necessity",
-      "text": "How should we understand a world governed by necessity?",
-      "options": [
-        {
-          "text": "Every event, including my choices, follows from prior causes and natural laws",
-          "next": "determinism"
-        },
-        {
-          "text": "What will happen will happen, no matter what anyone does",
-          "next": "fatalism"
-        },
-        {
-          "text": "Freedom is understanding that all things follow from the necessity of God or Nature",
+          "text": "One infinite substance, God or Nature, of which everything is a part",
           "next": "spinozism"
         },
         {
-          "text": "Accept what is fated and focus on governing my own judgments and character",
-          "next": "stoicism"
-        }
-      ]
-    },
-    {
-      "id": "nbv_p_living",
-      "text": "How should one live freely?",
-      "options": [
-        {
-          "text": "Affirm life, create new values, and overcome oneself through the will to power",
-          "next": "nietzscheanism"
+          "text": "The divine is identical with the universe itself",
+          "next": "pantheism"
         },
         {
-          "text": "Choose and own my actions authentically, without guarantees",
-          "next": "existentialism"
+          "text": "A spiritual unity in nature and conscience that each person can intuit directly",
+          "next": "transcendentalism"
         },
         {
-          "text": "Live simply according to nature and reject wealth, status, and convention",
-          "next": "cynicism"
+          "text": "One timeless wisdom underlies all the great spiritual traditions",
+          "next": "perennialism"
         },
         {
-          "text": "Follow the natural way through simplicity, spontaneity, and effortless action",
-          "next": "daoism"
-        },
-        {
-          "text": "Life is mostly striving and suffering; relief comes from compassion and renunciation",
-          "next": "pessimism"
+          "text": "A hidden divine spark is freed by secret knowledge from a flawed world",
+          "next": "gnosticism"
         },
         {
           "text": "Release from suffering through detachment, mindfulness, and compassion",
           "next": "buddhism"
         },
         {
-          "text": "Nothing stands above the individual ego; reject every sacred cause",
-          "next": "stirnerism"
-        }
-      ]
-    },
-    {
-      "id": "hv_p_real",
-      "text": "How do you understand the fundamental structure of reality?",
-      "options": [
-        {
-          "text": "Reality consists of two fundamentally distinct kinds of existence, such as mind and matter",
-          "next": "dualism"
-        },
-        {
-          "text": "Reality consists of multiple fundamental substances, principles or irreducible forms of existence",
-          "next": "pluralism"
-        },
-        {
-          "text": "Despite the apparent diversity of the world, everything ultimately derives from a single underlying substance or principle",
-          "next": "monism"
-        }
-      ]
-    },
-    {
-      "id": "hv_p_act",
-      "text": "What should fundamentally determine whether an action is morally right?",
-      "options": [
-        {
-          "text": "The individual's own interests and personal welfare should be the primary basis for moral decisions",
-          "next": "egoism"
-        },
-        {
-          "text": "There are no objectively binding moral principles or universal moral obligations",
-          "next": "amoralism"
+          "text": "Follow the natural way through simplicity, spontaneity, and effortless action",
+          "next": "daoism"
         }
       ]
     },
@@ -4365,22 +4081,43 @@
       "id": "empiricism"
     },
     {
+      "id": "pragmatism"
+    },
+    {
+      "id": "positivism"
+    },
+    {
+      "id": "skepticism"
+    },
+    {
+      "id": "relativism"
+    },
+    {
+      "id": "phenomenology"
+    },
+    {
+      "id": "cartesianism"
+    },
+    {
+      "id": "humeanism"
+    },
+    {
+      "id": "kantianism"
+    },
+    {
+      "id": "objectivism"
+    },
+    {
       "id": "materialism"
     },
     {
       "id": "idealism"
     },
     {
-      "id": "pragmatism"
+      "id": "absolute_idealism"
     },
     {
-      "id": "existentialism"
-    },
-    {
-      "id": "nihilism"
-    },
-    {
-      "id": "stoicism"
+      "id": "actual_idealism"
     },
     {
       "id": "dualism"
@@ -4395,58 +4132,10 @@
       "id": "naturalism"
     },
     {
-      "id": "egoism"
+      "id": "solipsism"
     },
     {
-      "id": "amoralism"
-    },
-    {
-      "id": "historical_materialism"
-    },
-    {
-      "id": "absolute_idealism"
-    },
-    {
-      "id": "actual_idealism"
-    },
-    {
-      "id": "positivism"
-    },
-    {
-      "id": "thomism"
-    },
-    {
-      "id": "structuralism"
-    },
-    {
-      "id": "epicureanism"
-    },
-    {
-      "id": "absurdism"
-    },
-    {
-      "id": "humanism"
-    },
-    {
-      "id": "kantianism"
-    },
-    {
-      "id": "nietzscheanism"
-    },
-    {
-      "id": "german_idealism"
-    },
-    {
-      "id": "spinozism"
-    },
-    {
-      "id": "machiavellianism"
-    },
-    {
-      "id": "hegelianism"
-    },
-    {
-      "id": "rousseauianism"
+      "id": "fichteanism"
     },
     {
       "id": "platonism"
@@ -4455,31 +4144,67 @@
       "id": "aristotelianism"
     },
     {
-      "id": "fichteanism"
+      "id": "existentialism"
     },
     {
-      "id": "cynicism"
+      "id": "nihilism"
     },
     {
-      "id": "relativism"
+      "id": "absurdism"
     },
     {
-      "id": "solipsism"
+      "id": "nietzscheanism"
     },
     {
-      "id": "fatalism"
+      "id": "pessimism"
     },
     {
       "id": "determinism"
     },
     {
-      "id": "skepticism"
+      "id": "fatalism"
+    },
+    {
+      "id": "egoism"
+    },
+    {
+      "id": "amoralism"
+    },
+    {
+      "id": "stoicism"
+    },
+    {
+      "id": "epicureanism"
+    },
+    {
+      "id": "cynicism"
+    },
+    {
+      "id": "humanism"
+    },
+    {
+      "id": "personalism"
+    },
+    {
+      "id": "ubuntu"
+    },
+    {
+      "id": "historical_materialism"
+    },
+    {
+      "id": "dialectical_materialism"
+    },
+    {
+      "id": "structuralism"
+    },
+    {
+      "id": "machiavellianism"
+    },
+    {
+      "id": "rousseauianism"
     },
     {
       "id": "confucianism"
-    },
-    {
-      "id": "daoism"
     },
     {
       "id": "legalism"
@@ -4491,52 +4216,34 @@
       "id": "lockeanism"
     },
     {
-      "id": "phenomenology"
+      "id": "mohism"
     },
     {
-      "id": "dialectical_materialism"
+      "id": "burkeanism"
     },
     {
-      "id": "transcendentalism"
+      "id": "thomism"
     },
     {
-      "id": "objectivism"
-    },
-    {
-      "id": "stirnerism"
+      "id": "spinozism"
     },
     {
       "id": "pantheism"
     },
     {
-      "id": "buddhism"
-    },
-    {
-      "id": "mohism"
-    },
-    {
-      "id": "ubuntu"
-    },
-    {
-      "id": "pessimism"
+      "id": "transcendentalism"
     },
     {
       "id": "perennialism"
     },
     {
-      "id": "personalism"
-    },
-    {
       "id": "gnosticism"
     },
     {
-      "id": "cartesianism"
+      "id": "buddhism"
     },
     {
-      "id": "humeanism"
-    },
-    {
-      "id": "burkeanism"
+      "id": "daoism"
     }
   ],
   "ethical_values": [

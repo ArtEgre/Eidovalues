@@ -14,3 +14,18 @@ for(const code of ['uk','ru','de','es','fi','sq']){
  for(const id of ["constitutional_republicanism","classical_republicanism","neo_republicanism","crowned_republicanism","constitutional_dictatorship","sovereign_dictatorship","caesarism"]) assert(lang.values[id]&&lang.descriptions[id],code+' '+id);
 }
 console.log('Display language coverage, stable IDs and JSON export parity passed.');
+
+const philosophyTree=JSON.parse(fs.readFileSync(path.join(root,'questions_tree.json'),'utf8')).philosophy;
+for(const code of ['uk','ru','de','es','fi','sq']){
+ const lang=ctx.HV_LOCALE_DATA[code];
+ for(const group of Object.values(ctx.philosophySubcategories)) {
+  assert(lang.ui[group.title],code+' '+group.title);
+  assert(lang.questions[group.question],code+' '+group.question);
+  for(const id of group.values)assert(lang.values[id],code+' '+id);
+ }
+ for(const node of philosophyTree)if(node.options){
+  assert(lang.questions[node.text],code+' '+node.id);
+  for(const o of node.options)assert(lang.questions[o.text],code+' '+o.next);
+ }
+}
+console.log('Philosophy subgroup labels, all 57 values and questionnaire options have translations in all six non-English languages.');

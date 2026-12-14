@@ -47,6 +47,11 @@ function ownAnswers(label) {
 const legacyEthnocracyHash = HVShare.hashOf('herrenvolk_democracy');
 const legacyEthnocracyCode = Buffer.from([1, legacyEthnocracyHash >> 16, legacyEthnocracyHash >> 8, legacyEthnocracyHash, 167]).toString('base64url');
 check(flat(HVShare.decode(legacyEthnocracyCode)) === 'ethnocracy=0.67', 'legacy Herrenvolk Democracy links decode to Ethnocracy');
+for (const [old,current] of Object.entries({stirnerism:'egoism',hegelianism:'absolute_idealism',german_idealism:'idealism'})) {
+    const h=HVShare.hashOf(old);
+    const code=Buffer.from([1,h>>16,h>>8,h,33]).toString('base64url');
+    check(flat(HVShare.decode(code)) === current+'=-0.67', 'legacy '+old+' share link migrates to '+current);
+}
 const hashes = {};
 const collisions = [];
 [...valueIds, ...Object.keys(HV.valueAliases)].forEach(id => {

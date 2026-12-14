@@ -29,9 +29,16 @@ const HVAxes = (function () {
         out.label = String(axis.label || '').slice(0, LIMITS.label);
         out.low = String(axis.low || '').slice(0, LIMITS.end);
         out.high = String(axis.high || '').slice(0, LIMITS.end);
+        const legacy = new Map();
         Object.keys(axis.weights || {}).forEach(id => {
-            const w = Number(axis.weights[id]);
-            if (id in HV.categoryOf && Number.isFinite(w)) out.weights[id] = round1(clamp(w, -1, 1));
+            const canonical = HV.canonicalValueId(id), w = Number(axis.weights[id]);
+            if (!Object.hasOwn(HV.categoryOf, canonical) || !Number.isFinite(w)) return;
+            const weight = round1(clamp(w, -1, 1));
+            if (id === canonical) out.weights[canonical] = weight;
+            else if (!legacy.has(canonical)) legacy.set(canonical, weight);
+        });
+        legacy.forEach((weight, id) => {
+            if (!Object.hasOwn(out.weights, id)) out.weights[id] = weight;
         });
         return out;
     }
@@ -171,11 +178,14 @@ const HVAxes = (function () {
                 const q = filter.value.trim().toLowerCase();
                 select.innerHTML = '';
                 categories.forEach(cat => {
-                    const group = el('optgroup'); group.label = typeof HVLocale !== 'undefined' ? HVLocale.category(cat, categoryTitles[cat]) : categoryTitles[cat] || cat;
-                    Object.keys(resultsMapping[cat] || {}).filter(id => !(id in axis.weights) && valueName(id).toLowerCase().includes(q)).forEach(id => {
-                        const o = el('option', '', valueName(id)); o.value = id; group.append(o);
-                    });
-                    if (group.children.length) select.append(group);
+                    const available = Object.keys(resultsMapping[cat] || {}).filter(id => !(id in axis.weights) && valueName(id).toLowerCase().includes(q));
+                    for (const part of valueDisplayGroups(cat, available)) {
+                        const group = el('optgroup');
+                        const title = typeof HVLocale !== 'undefined' ? HVLocale.category(cat, categoryTitles[cat]) : categoryTitles[cat] || cat;
+                        group.label = part.title ? title + ' / ' + HVLocale.t(part.title) : title;
+                        part.items.forEach(id => { const o = el('option', '', valueName(id)); o.value = id; group.append(o); });
+                        if (group.children.length) select.append(group);
+                    }
                 });
             };
             fill();

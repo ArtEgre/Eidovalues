@@ -72,6 +72,9 @@ check(HVAxes.load().length === 1 && Object.keys(HVAxes.load()[0].weights).length
 store.hv_custom_axes = JSON.stringify([{ label: 'x'.repeat(500), low: 5, high: null, weights: { nonsense: 1, [ids[0]]: 7, [ids[1]]: 'a' } }, {}, {}]);
 const junk = HVAxes.load();
 check(junk.length === 2 && junk[0].label.length === 80 && Object.keys(junk[0].weights).join() === ids[0] && junk[0].weights[ids[0]] === 1, 'loading junk keeps at most two axes, cuts long text and keeps only known values with weights inside -1..+1');
+store.hv_custom_axes = JSON.stringify([{weights:{stirnerism:1,egoism:-0.5,hegelianism:0.6,german_idealism:-0.3,historical_materialism:0.2,dialectical_materialism:-0.2}}]);
+const migratedPhilosophyAxis=HVAxes.load()[0].weights;
+check(Object.keys(migratedPhilosophyAxis).length===5 && migratedPhilosophyAxis.egoism===-0.5 && migratedPhilosophyAxis.absolute_idealism===0.6 && migratedPhilosophyAxis.idealism===-0.3 && migratedPhilosophyAxis.historical_materialism===0.2 && migratedPhilosophyAxis.dialectical_materialism===-0.2, 'retired philosophy axis weights migrate, canonical weight wins, materialisms stay separate');
 store.hv_custom_axes = '{not json';
 check(HVAxes.load().length === 1 && !HVAxes.isActive(HVAxes.load()[0]), 'unreadable saved data gives one empty axis');
 

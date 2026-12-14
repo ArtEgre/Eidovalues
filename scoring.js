@@ -16,7 +16,7 @@ const HV = (function () {
         });
     });
 
-    const valueAliases = Object.freeze({ herrenvolk_democracy: 'ethnocracy' });
+    const valueAliases = Object.freeze({ herrenvolk_democracy: 'ethnocracy', stirnerism: 'egoism', hegelianism: 'absolute_idealism', german_idealism: 'idealism' });
     function canonicalValueId(id) {
         return Object.hasOwn(valueAliases, id) ? valueAliases[id] : id;
     }

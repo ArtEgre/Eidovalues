@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eidovalues - All Values</title>
-    <link rel="stylesheet" href="style.css?v=justice-1">
+    <link rel="stylesheet" href="style.css?v=philosophy-1">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <script src="locale-data.js?v=catalog-376"></script>
-    <script src="locale.js?v=5.1.0"></script>
+    <script src="locale-data.js?v=philosophy-1"></script>
+    <script src="locale.js?v=philosophy-1"></script>
     <script src="theme.js?v=constructivist-2"></script>
     <script src="linebreak.js"></script>
 </head>
@@ -22,7 +22,7 @@
     </div>
 
     <script src="value-icons.js?v=catalog-376"></script>
-    <script src="data.js?v=catalog-376"></script>
+    <script src="data.js?v=philosophy-1"></script>
 
     <script>
         const container = document.getElementById('values-container');
@@ -37,10 +37,7 @@
             
             section.appendChild(title);
 
-            const flexContainer = document.createElement('div');
-            flexContainer.className = 'values-flex-container';
-
-            for (const id in resultsMapping[category]) {
+            groupedValueContainer(section, category, Object.keys(resultsMapping[category]), (id, flexContainer) => {
                 const wrapper = document.createElement('a');
                 wrapper.className = 'result-item'; 
                 wrapper.href = `description.html?id=${id}&cat=${category}`;
@@ -58,9 +55,7 @@
                 wrapper.appendChild(img);
                 wrapper.appendChild(name);
                 flexContainer.appendChild(wrapper);
-            }
-
-            section.appendChild(flexContainer);
+            });
             container.appendChild(section);
         }
     </script>

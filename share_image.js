@@ -138,8 +138,14 @@ const HVImage = (function () {
                         if (other.length) groups.push({ kind: 'grid', items: other });
                     }
                 }
-                return { category, title: categoryTitles[category] || category, groups };
-            });
+                if (category === 'philosophy') {
+                    return valueDisplayGroups(category, items).map(group => ({
+                        category, title: HVLocale.category(category, categoryTitles[category]) + ' / ' + HVLocale.t(group.title),
+                        groups: [{ kind: 'grid', items: group.items }]
+                    }));
+                }
+                return [{ category, title: categoryTitles[category] || category, groups }];
+            }).flat();
     }
 
     // Width of the widest name fragment or stance label, per pixel of font size
@@ -263,7 +269,7 @@ const HVImage = (function () {
             ctx.textAlign = 'left';
             ctx.textBaseline = 'alphabetic';
             ctx.font = font(BOLD, plan.fTitle);
-            ctx.fillText(p.block.title, x0, y0 + plan.fTitle);
+            ctx.fillText(p.block.title, x0, y0 + plan.fTitle, plan.colW);
             ctx.fillStyle = th.border;
             ctx.fillRect(x0, y0 + plan.fTitle + 8 * plan.s, plan.colW, Math.max(1, 2 * plan.s));
             p.groups.forEach(group => {
