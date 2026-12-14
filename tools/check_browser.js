@@ -335,17 +335,23 @@ async function run(){
   await nationPage.getByRole('radio',{name:'Opposite',exact:true}).press('Space');
   await select('Done');
   await nationPage.waitForURL(/results\.html/);
-  assert.equal(await nationPage.locator('.nation-primary').count(),0);
+  assert.equal(await nationPage.locator('.nation-primary-value').count(),0);
   assert.equal((await currentNation()).find(row=>row.value==='religious_nationalism').role,'assessed');
-  await visit(nationPage,'pick.html?cat=nation&mode=custom');
+  await visit(nationPage,'results.html?mode=custom#cat-nation');
+  await nationPage.getByRole('link',{name:'Add Primary Value',exact:true}).press('Enter');
   await nationPage.getByTitle('Localism',{exact:true}).press('Enter');
-  await nationPage.waitForURL(/description\.html/);
-  assert.equal(await currentNation(), undefined);
-  await nationPage.getByRole('radio',{name:'Leans Match',exact:true}).press('Space');
-  await select('Make Primary');
-  await select('Done');
   await nationPage.waitForURL(/results\.html.*mode=custom/);
-  assert.deepEqual(await currentNation(),[{value:'localism',agree:0.33,role:'primary'}]);
+  assert.deepEqual(await currentNation(),[{value:'localism',agree:1,role:'primary'}]);
+  await nationPage.getByRole('link',{name:'Add Secondary Value',exact:true}).press('Enter');
+  assert.equal(await nationPage.getByTitle('Localism',{exact:true}).count(),0);
+  await nationPage.getByTitle('Communitarianism',{exact:true}).press('Enter');
+  await nationPage.waitForURL(/results\.html.*mode=custom/);
+  assert.deepEqual(await currentNation(),[
+    {value:'localism',agree:1,role:'primary'},
+    {value:'communitarianism',agree:1,role:'secondary'}
+  ]);
+  assert(await nationPage.locator('#cat-nation img').evaluateAll(imgs =>
+    imgs.every(img => getComputedStyle(img).borderRadius === '50%')));
   await nationContext.close();
 
   await page.setViewportSize({width:375,height:812});

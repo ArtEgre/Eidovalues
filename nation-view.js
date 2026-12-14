@@ -37,6 +37,7 @@ const HVNationView = (() => {
                 '&cat=nation' + (editable ? '&edit=1&mode=' + HV.getMode() : '');
             const icon = makeValueIcon('nation', item.value);
             icon.alt = '';
+            icon.style.borderRadius = '50%';
             icon.className = standardTile ? 'result-icon' : 'nation-value-icon';
             icon.style.boxShadow = (prominent ? '0 0 0 3px var(--bg-color), 0 0 0 6px ' : '0 0 0 2px var(--bg-color), 0 0 0 4px ') + HV.ringColor(item.agree);
             icon.onerror = () => { icon.hidden = true; };
@@ -49,10 +50,21 @@ const HVNationView = (() => {
             return card;
         }
 
-        const hierarchy = element('div', null, primary && (secondary.length || editable) ? 'nation-hierarchy nation-two-columns' : 'nation-hierarchy');
-        if (primary) {
+        function addTile(role) {
+            const add = element('a', null, 'result-item nation-add-value');
+            add.href = 'pick.html?cat=nation&role=' + role + '&mode=' + HV.getMode();
+            const icon = element('div', null, 'result-icon result-none add-icon');
+            icon.setAttribute('aria-hidden', 'true');
+            add.append(icon, element('p', role === 'primary' ? 'Add Primary Value' : 'Add Secondary Value', 'result-text'));
+            return add;
+        }
+
+        const hierarchy = element('div', null, editable || primary && secondary.length ? 'nation-hierarchy nation-two-columns' : 'nation-hierarchy');
+        if (primary || editable) {
             const main = element('div', null, 'nation-primary');
-            main.append(element('h3', explicit ? 'Primary Characteristic Value' : 'Suggested primary from a legacy result'), tile(primary, true));
+            main.append(element('h3', primary && !explicit ? 'Suggested primary from a legacy result' : 'Primary Characteristic Value'));
+            if (primary) main.append(tile(primary, true));
+            if (editable) main.append(addTile('primary'));
             hierarchy.append(main);
         } else if (list.length) {
             hierarchy.append(element('p', 'No primary characteristic selected.'));
@@ -61,16 +73,8 @@ const HVNationView = (() => {
             const features = element('div', null, 'nation-features');
             const tiles = element('div', null, 'values-flex-container nation-feature-tiles');
             tiles.append(...secondary.map(item => tile(item, false, true)));
-            if (editable) {
-                const add = element('a', null, 'result-item nation-add-value');
-                add.href = 'pick.html?cat=nation&mode=' + HV.getMode();
-                const icon = element('div', null, 'result-icon result-none add-icon');
-                icon.setAttribute('aria-hidden', 'true');
-                add.append(icon, element('p', 'Add New Value', 'result-text'));
-                tiles.append(add);
-            }
-            if (secondary.length || primary) features.append(element('h3', 'Secondary Feature Values'));
-            features.append(tiles);
+            if (editable) tiles.append(addTile('secondary'));
+            features.append(element('h3', 'Secondary Feature Values'), tiles);
             hierarchy.append(features);
         }
         region.append(hierarchy);
