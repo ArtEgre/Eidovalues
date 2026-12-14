@@ -25,12 +25,15 @@
     <script src="value-icons.js?v=catalog-376"></script>
     <script src="data.js?v=catalog-376"></script>
     <script src="scoring.js?v=justice-1"></script>
+    <script src="nation.js"></script>
     <script>
         // Custom Results: the same step as quiz.html (one category, one value added), but the value is picked
         // from a visual list instead of being reached by answering questions.
         const params = new URLSearchParams(window.location.search);
         const category = params.get('cat');
         const answers = HV.loadAnswers();
+        const role = params.get('role');
+        const nationRole = category === 'nation' && ['primary', 'secondary'].includes(role) ? role : null;
 
         function backToList() {
             window.location.href = category === 'nation'
@@ -44,10 +47,15 @@
         } else {
             document.getElementById('question').innerText = `${HVLocale.t('Pick a value')}: ${HVLocale.category(category, categoryTitles[category])}`;
 
+            if (nationRole) document.getElementById('question').innerText =
+                HVLocale.t(nationRole === 'primary' ? 'Add Primary Value' : 'Add Secondary Value');
+
             const list = document.getElementById('pick-list');
             Object.keys(resultsMapping[category]).forEach(id => {
                 const name = HV.nameOf(category, id);
                 const added = (answers[category] || []).find(item => item.value === id);
+
+                if (nationRole === 'secondary' && added?.role === 'primary') return;
 
                 const tile = document.createElement('a');
                 tile.className = 'result-item';
@@ -57,7 +65,8 @@
                 tile.style.color = 'inherit';
                 tile.onclick = event => {
                     event.preventDefault();
-                    if (category === 'nation') {
+                    if (nationRole) addNationValue(id);
+                    else if (category === 'nation') {
                         location.href = 'description.html?cat=nation&edit=1&add=1&id=' + encodeURIComponent(id) + '&mode=' + HV.getMode();
                     } else addValue(id);
                 };
@@ -91,6 +100,26 @@
             back.innerText = 'Back';
             back.onclick = backToList;
             document.getElementById('buttons').appendChild(back);
+        }
+
+        function addNationValue(id) {
+            const fresh = HV.loadAnswers();
+            const draft = HVNation.start(fresh, true);
+            const existing = draft.rows.find(item => item.value === id);
+            if (nationRole === 'secondary' && existing?.role === 'primary') {
+                backToList();
+                return;
+            }
+            if (nationRole === 'primary' && HVNation.exceptional.has(id) &&
+                !confirm(HVLocale.t('Make this your primary value because cultural relations best express your position?'))) return;
+            HVNation.revise(draft, id, existing?.agree > 0 ? existing.agree : 1, nationRole);
+            fresh.nation = draft.rows;
+            fresh.nationContext = draft.context;
+            if (!HV.saveAnswers(fresh)) {
+                alert(HVLocale.t('Could not save your changes. Browser storage may be unavailable.'));
+                return;
+            }
+            backToList();
         }
 
         // same rule as quiz.js: a new value matches you (+1); one picked again after being neutral or opposite matches again
