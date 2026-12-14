@@ -1521,205 +1521,1509 @@
   ],
   "nation": [
     {
-      "id": "nbv_n1",
-      "text": "What should define a political community and its borders?",
+      "id": "q1",
+      "text": "What place should the nation occupy in collective identity and political life?",
       "options": [
         {
-          "text": "Put individual freedom, a borderless world, or loyalty to a dynasty ahead of national identity",
-          "next": "nbv_n_anti_nation"
+          "id": "q1_a",
+          "text": "The nation is a legitimate and fundamental community of collective identity and political belonging.",
+          "next": "q2",
+          "record": true,
+          "stance": "affirmation"
         },
         {
-          "text": "Define belonging through shared civic values, local community, or common culture",
-          "next": "nbv_n_civic_cultural"
+          "id": "q1_b",
+          "text": "Nations are meaningful historical or cultural communities, but another identity, community, or principle should possess greater importance.",
+          "next": "q3",
+          "record": true,
+          "stance": "subordination"
         },
         {
-          "text": "Root belonging in shared ancestry, bloodlines, and ethnic heritage",
-          "next": "nbv_n_ancestral"
+          "id": "q1_c",
+          "text": "Nationality should not constitute a privileged foundation of political organization or collective belonging.",
+          "next": "q4",
+          "record": true,
+          "stance": "reject_primacy"
         },
         {
-          "text": "A constitution, one's locality, or assimilation",
-          "next": "nbv_n_more"
+          "id": "q1_d",
+          "text": "Nations and national identities should ultimately be overcome as organizing principles of human society.",
+          "next": "q4",
+          "record": true,
+          "stance": "reject_nationality"
+        },
+        {
+          "id": "q1_e",
+          "text": "My position cannot be adequately expressed through these distinctions, or I remain undecided.",
+          "next": "q5",
+          "record": true,
+          "stance": "undetermined"
         }
       ]
     },
     {
-      "id": "nbv_n_anti_nation",
-      "text": "What should take priority over national identity?",
+      "id": "q2",
+      "text": "What principally constitutes or characterizes the nation?",
       "options": [
         {
-          "text": "All human beings belong to one global community with equal rights everywhere",
-          "next": "Cosmopolitanism"
+          "id": "q2_a",
+          "text": "Shared citizenship, political values, and commitment to a common civic and political community.",
+          "next": "q9",
+          "value": "civic_nationalism",
+          "role": "primary"
         },
         {
-          "text": "Replace nations and national identities with a single human community and a shared international language",
-          "next": "anationalism"
+          "id": "q2_b",
+          "text": "Shared language, cultural traditions, historical customs, and inherited national heritage.",
+          "next": "q9",
+          "value": "cultural_nationalism",
+          "role": "primary"
         },
         {
-          "key": "n_non_national_o3",
-          "text": "Personal loyalty to a ruling dynasty, crown, or hereditary lord rather than a nation",
-          "next": "dynastic_loyalty"
+          "id": "q2_c",
+          "text": "A shared religious faith or tradition forming the principal basis of national identity and cohesion.",
+          "next": "q9",
+          "value": "religious_nationalism",
+          "role": "primary"
         },
         {
-          "key": "fork_value_individualism",
-          "text": "The individual: each person's rights and freedom come before any group, so a community is whatever free individuals choose to join",
-          "next": "individualism"
+          "id": "q2_d",
+          "text": "Membership in a historically constituted ethnic community associated with common ancestry, inherited identity, and a homeland.",
+          "next": "q9",
+          "value": "ethnic_nationalism",
+          "role": "primary"
+        },
+        {
+          "id": "q2_e",
+          "text": "Membership in a designated racial group is the principal criterion of national identity.",
+          "next": "q9",
+          "value": "racial_nationalism",
+          "role": "primary"
+        },
+        {
+          "id": "q2_f",
+          "text": "The nation is principally understood as an organic historical and spiritual community expressed through folklore, mythology, language, and collective historical consciousness.",
+          "next": "q9",
+          "value": "romantic_nationalism",
+          "role": "primary"
+        },
+        {
+          "id": "q2_g",
+          "text": "My principal national aspiration is the unification of related peoples across existing political borders into a broader national community.",
+          "next": "q9",
+          "value": "pan_nationalism",
+          "role": "primary"
+        },
+        {
+          "id": "q2_h",
+          "text": "Several of these foundations are important, but I cannot yet identify which possesses priority.",
+          "next": "q9",
+          "record": true
+        },
+        {
+          "id": "q2_i",
+          "text": "My principal position concerns another form of collective belonging or the relationship between cultural communities.",
+          "next": "q5"
         }
       ]
     },
     {
-      "id": "nbv_n_civic_cultural",
-      "text": "What should unite members of the community?",
+      "id": "q3",
+      "text": "What should principally take precedence over national identity?",
       "options": [
         {
-          "text": "Equal legal rights and shared citizenship regardless of background",
-          "next": "civic_nationalism"
+          "id": "q3_a",
+          "text": "Humanity as a whole, universal human solidarity, or the overcoming of national divisions.",
+          "next": "q6"
         },
         {
-          "text": "Close-knit local neighborhoods, towns, and face-to-face community life",
-          "next": "communitarianism"
+          "id": "q3_b",
+          "text": "The individual, personal freedom, or the communities through which individuals develop their identity.",
+          "next": "q7"
         },
         {
-          "text": "A shared cultural, religious, or civilizational heritage",
-          "next": "nbv_n_heritage_basis"
+          "id": "q3_c",
+          "text": "Historically rooted communities, civilizational identities, constitutional principles, or dynastic allegiance.",
+          "next": "q8"
         },
         {
-          "text": "Equal constitutional recognition and autonomy for multiple coexisting cultures and languages",
-          "next": "multiculturalism"
+          "id": "q3_d",
+          "text": "The relationship between distinct cultural communities is more important to my position than any single foundation of collective belonging.",
+          "next": "q5"
+        },
+        {
+          "id": "q3_e",
+          "text": "No specific alternative possesses unconditional priority.",
+          "next": "q9",
+          "record": true
         }
       ]
     },
     {
-      "id": "nbv_n_heritage_basis",
-      "text": "Which shared heritage matters most for identity?",
+      "id": "q4",
+      "text": "What precisely do you reject concerning nations or nationalism?",
       "options": [
         {
-          "text": "A common language, historical customs, and national culture",
-          "next": "cultural_nationalism"
+          "id": "q4_a",
+          "text": "National identities themselves should ultimately disappear or be superseded.",
+          "next": "q3",
+          "record": true
         },
         {
-          "text": "A shared religious faith, sacred traditions, and moral code",
-          "next": "religious_nationalism"
+          "id": "q4_b",
+          "text": "National identities may continue culturally, but they should not determine political organization or political allegiance.",
+          "next": "q3",
+          "record": true
         },
         {
-          "text": "Living folklore, heroic national myths, and the spiritual awakening of a people",
-          "next": "romantic_nationalism"
+          "id": "q4_c",
+          "text": "I reject the modern nation-state as the privileged political form, while affirming historical peoples, cultures, regional identities, or civilizations.",
+          "next": "q3",
+          "record": true
         },
         {
-          "text": "A broad civilizational sphere or continental realm uniting related peoples",
-          "next": "civilizationism"
+          "id": "q4_d",
+          "text": "I reject the imposition of collective national identities upon individuals.",
+          "next": "q3",
+          "record": true
         },
         {
-          "text": "Preservation of distinct ethnocultural groups through separation",
-          "next": "ethnopluralism"
+          "id": "q4_e",
+          "text": "I reject the primacy of the nation for other reasons or without endorsing a definite alternative.",
+          "next": "q3",
+          "record": true
         }
       ]
     },
     {
-      "id": "nbv_n_ancestral",
-      "text": "At what scale should shared ancestry organize society?",
+      "id": "q5",
+      "text": "Which aspect most accurately expresses your principal position?",
       "options": [
         {
-          "text": "Small, decentralized clans and local tribal kinship groups",
-          "next": "Tribalism"
+          "id": "q5_a",
+          "text": "The principal constitution or conception of the nation.",
+          "next": "q2"
         },
         {
-          "text": "A sovereign nation-state belonging to a distinct ethnic group in its homeland",
-          "next": "ethnic_nationalism"
+          "id": "q5_b",
+          "text": "An alternative foundation of collective identity or political allegiance.",
+          "next": "q3"
         },
         {
-          "text": "A wider union spanning multiple related nations or an entire race",
-          "next": "nbv_n_macro_lineage"
+          "id": "q5_c",
+          "text": "The integration of newcomers and minorities into a common national culture.",
+          "next": "q9",
+          "value": "assimilationism",
+          "role": "primary"
+        },
+        {
+          "id": "q5_d",
+          "text": "The coexistence and recognition of multiple cultural communities within a shared society.",
+          "next": "q9",
+          "value": "multiculturalism",
+          "role": "primary"
+        },
+        {
+          "id": "q5_e",
+          "text": "The preservation of distinct ethnocultural communities through cultural or territorial separation.",
+          "next": "q9",
+          "value": "ethnopluralism",
+          "role": "primary"
+        },
+        {
+          "id": "q5_f",
+          "text": "None of these should constitute a single primary value.",
+          "next": "q9",
+          "record": true
         }
       ]
     },
     {
-      "id": "nbv_n_macro_lineage",
-      "text": "How broad should this ancestral union be?",
+      "id": "q6",
+      "text": "What should characterize a human community beyond national primacy?",
       "options": [
         {
-          "text": "A pan-national federation uniting closely related ethnic groups across borders",
-          "next": "pan_nationalism"
+          "id": "q6_a",
+          "text": "Humanity possesses a universal moral community, with common human rights and obligations transcending national boundaries.",
+          "next": "q9",
+          "value": "Cosmopolitanism",
+          "role": "primary"
         },
         {
-          "text": "The entire race united as one biological group focused on racial preservation",
-          "next": "racial_nationalism"
+          "id": "q6_b",
+          "text": "National identities and distinctions should ultimately give way to a unified human community beyond separate national cultures and loyalties.",
+          "next": "q9",
+          "value": "anationalism",
+          "role": "primary"
+        },
+        {
+          "id": "q6_c",
+          "text": "Universal human solidarity and the overcoming of nationality are both important.",
+          "next": "q6a"
+        },
+        {
+          "id": "q6_d",
+          "text": "Neither adequately expresses my position.",
+          "next": "q3"
         }
       ]
     },
     {
-      "id": "nbv_n_more",
-      "text": "What should national belonging rest on?",
+      "id": "q6a",
+      "text": "Which of these commitments possesses greater fundamental importance?",
       "options": [
         {
-          "text": "Loyalty to shared constitutional principles rather than ethnicity or culture",
-          "next": "constitutional_patriotism"
+          "id": "q6a_a",
+          "text": "Universal human belonging and moral solidarity across national boundaries.",
+          "next": "q9",
+          "value": "Cosmopolitanism",
+          "role": "primary"
         },
         {
-          "text": "Identity and loyalty rooted first in one's local community and region",
-          "next": "localism"
+          "id": "q6a_b",
+          "text": "The overcoming of nationality itself as an organizing principle.",
+          "next": "q9",
+          "value": "anationalism",
+          "role": "primary"
         },
         {
-          "text": "Newcomers should adopt the national culture and language to belong",
-          "next": "assimilationism"
+          "id": "q6a_c",
+          "text": "Neither possesses absolute priority.",
+          "next": "q9",
+          "record": true
         }
       ]
     },
     {
-      "id": "Cosmopolitanism"
+      "id": "q7",
+      "text": "What should principally constitute collective belonging?",
+      "options": [
+        {
+          "id": "q7_a",
+          "text": "The individual, whose rights, autonomy, and freedom take precedence over imposed collective identities and obligations.",
+          "next": "q9",
+          "value": "individualism",
+          "role": "primary"
+        },
+        {
+          "id": "q7_b",
+          "text": "Communities and their shared institutions, traditions, social obligations, and communal relationships.",
+          "next": "q9",
+          "value": "communitarianism",
+          "role": "primary"
+        },
+        {
+          "id": "q7_c",
+          "text": "The locality or region in which people live, rather than a broader national identity.",
+          "next": "q9",
+          "value": "localism",
+          "role": "primary"
+        },
+        {
+          "id": "q7_d",
+          "text": "Neither of these should possess unconditional priority.",
+          "next": "q3"
+        }
+      ]
     },
     {
-      "id": "anationalism"
+      "id": "q8",
+      "text": "What should principally ground historical or political belonging beyond national primacy?",
+      "options": [
+        {
+          "id": "q8_a",
+          "text": "A broader civilization encompassing several peoples, cultures, and political communities.",
+          "next": "q9",
+          "value": "civilizationism",
+          "role": "primary"
+        },
+        {
+          "id": "q8_b",
+          "text": "Kinship, lineage, and tribal or clan identities rather than national organization.",
+          "next": "q9",
+          "value": "Tribalism",
+          "role": "primary"
+        },
+        {
+          "id": "q8_c",
+          "text": "Personal or institutional loyalty to a hereditary monarch, royal house, or dynasty.",
+          "next": "q9",
+          "value": "dynastic_loyalty",
+          "role": "primary"
+        },
+        {
+          "id": "q8_d",
+          "text": "Shared constitutional and democratic principles rather than an ethnic or cultural conception of nationality.",
+          "next": "q9",
+          "value": "constitutional_patriotism",
+          "role": "primary"
+        },
+        {
+          "id": "q8_e",
+          "text": "A historically rooted locality or regional community.",
+          "next": "q9",
+          "value": "localism",
+          "role": "primary"
+        },
+        {
+          "id": "q8_f",
+          "text": "None of these should possess unconditional priority.",
+          "next": "q3"
+        }
+      ]
     },
     {
-      "id": "civic_nationalism"
+      "id": "q9",
+      "text": "Does your position include additional foundations or conceptions of national identity?",
+      "options": [
+        {
+          "id": "q9_a",
+          "text": "Yes. More than one characteristic contributes to my understanding of the nation.",
+          "next": "q10",
+          "record": true
+        },
+        {
+          "id": "q9_b",
+          "text": "My principal national characteristic is sufficient; I do not wish to assess additional foundations.",
+          "next": "q18",
+          "ifRetains": "q15"
+        },
+        {
+          "id": "q9_c",
+          "text": "National identities remain meaningful historically or culturally, even though another form of belonging takes precedence.",
+          "next": "q10",
+          "record": true
+        },
+        {
+          "id": "q9_d",
+          "text": "I reject nationality itself and do not affirm any national foundation.",
+          "next": "q18",
+          "record": true
+        },
+        {
+          "id": "q9_e",
+          "text": "I remain uncertain or prefer not to assess additional national foundations.",
+          "next": "q18"
+        }
+      ]
     },
     {
-      "id": "cultural_nationalism"
+      "id": "q10",
+      "text": "Does shared citizenship and political commitment also constitute national belonging?",
+      "options": [
+        {
+          "id": "q10_a",
+          "text": "Yes. Shared civic identity is an additional basis of membership in the nation.",
+          "next": "q11",
+          "value": "civic_nationalism",
+          "role": "secondary"
+        },
+        {
+          "id": "q10_b",
+          "text": "Citizenship is important for legal membership, but civic identity does not itself constitute the nation.",
+          "next": "q11",
+          "record": true
+        },
+        {
+          "id": "q10_c",
+          "text": "I oppose defining the nation through civic membership.",
+          "next": "q11",
+          "value": "civic_nationalism",
+          "role": "assessed"
+        },
+        {
+          "id": "q10_d",
+          "text": "I prefer not to assess this position.",
+          "next": "q11"
+        }
+      ],
+      "subject": "civic_nationalism",
+      "whenAssessed": "q11",
+      "otherwise": "q11"
     },
     {
-      "id": "religious_nationalism"
+      "id": "q11",
+      "text": "Does shared culture also constitute national belonging?",
+      "options": [
+        {
+          "id": "q11_a",
+          "text": "Yes. Shared language, traditions, customs, and historical culture are additional foundations of national identity.",
+          "next": "q12",
+          "value": "cultural_nationalism",
+          "role": "secondary"
+        },
+        {
+          "id": "q11_b",
+          "text": "National culture should be preserved, but adherence to it does not itself determine membership in the nation.",
+          "next": "q12",
+          "record": true
+        },
+        {
+          "id": "q11_c",
+          "text": "I oppose defining the nation through shared culture.",
+          "next": "q12",
+          "value": "cultural_nationalism",
+          "role": "assessed"
+        },
+        {
+          "id": "q11_d",
+          "text": "I prefer not to assess this position.",
+          "next": "q12"
+        }
+      ],
+      "subject": "cultural_nationalism",
+      "whenAssessed": "q12",
+      "otherwise": "q12"
     },
     {
-      "id": "ethnic_nationalism"
+      "id": "q12",
+      "text": "Does shared religion also constitute national belonging?",
+      "options": [
+        {
+          "id": "q12_a",
+          "text": "Yes. A shared religious faith or tradition constitutes an additional foundation of national identity.",
+          "next": "q13",
+          "value": "religious_nationalism",
+          "role": "secondary"
+        },
+        {
+          "id": "q12_b",
+          "text": "Religious inheritance possesses historical or cultural importance, but religious adherence should not determine membership in the nation.",
+          "next": "q13",
+          "record": true
+        },
+        {
+          "id": "q12_c",
+          "text": "I oppose defining national identity through shared religion.",
+          "next": "q13",
+          "value": "religious_nationalism",
+          "role": "assessed"
+        },
+        {
+          "id": "q12_d",
+          "text": "I prefer not to assess this position.",
+          "next": "q13"
+        }
+      ],
+      "subject": "religious_nationalism",
+      "whenAssessed": "q13",
+      "otherwise": "q13"
     },
     {
-      "id": "pan_nationalism"
+      "id": "q13",
+      "text": "Does shared ethnicity or ancestry also constitute national belonging?",
+      "options": [
+        {
+          "id": "q13_a",
+          "text": "Yes. Membership in a historically constituted ethnic community is an additional foundation of national identity.",
+          "next": "q14",
+          "value": "ethnic_nationalism",
+          "role": "secondary"
+        },
+        {
+          "id": "q13_b",
+          "text": "Historical ethnic origins may explain the formation of a nation, but ancestry should not determine present national membership.",
+          "next": "q14",
+          "record": true
+        },
+        {
+          "id": "q13_c",
+          "text": "I oppose defining national belonging through ethnicity or ancestry.",
+          "next": "q14",
+          "value": "ethnic_nationalism",
+          "role": "assessed"
+        },
+        {
+          "id": "q13_d",
+          "text": "I prefer not to assess this position.",
+          "next": "q14"
+        }
+      ],
+      "subject": "ethnic_nationalism",
+      "whenAssessed": "q14",
+      "otherwise": "q14"
     },
     {
-      "id": "racial_nationalism"
+      "id": "q14",
+      "text": "Do racial classifications also constitute a basis of national belonging?",
+      "options": [
+        {
+          "id": "q14_a",
+          "text": "Yes. Membership in a designated racial group is an additional criterion of national identity.",
+          "next": "q15",
+          "value": "racial_nationalism",
+          "role": "secondary"
+        },
+        {
+          "id": "q14_b",
+          "text": "Racial classifications should not determine national membership.",
+          "next": "q15",
+          "value": "racial_nationalism",
+          "role": "assessed"
+        },
+        {
+          "id": "q14_c",
+          "text": "I prefer not to assess this position.",
+          "next": "q15"
+        }
+      ],
+      "subject": "racial_nationalism",
+      "whenAssessed": "q15",
+      "otherwise": "q15"
     },
     {
-      "id": "Tribalism"
+      "id": "q15",
+      "text": "Do you understand the nation as an organic historical and spiritual community?",
+      "options": [
+        {
+          "id": "q15_a",
+          "text": "Yes. Folklore, historical memory, national mythology, language, and collective historical consciousness express the deeper identity of the nation.",
+          "next": "q16",
+          "value": "romantic_nationalism",
+          "role": "secondary"
+        },
+        {
+          "id": "q15_b",
+          "text": "I understand the nation principally through other foundations and do not endorse this Romantic conception.",
+          "next": "q16",
+          "value": "romantic_nationalism",
+          "role": "assessed"
+        },
+        {
+          "id": "q15_c",
+          "text": "I prefer not to assess this position.",
+          "next": "q16"
+        }
+      ],
+      "subject": "romantic_nationalism",
+      "whenAssessed": "q16",
+      "otherwise": "q16"
     },
     {
-      "id": "communitarianism"
+      "id": "q16",
+      "text": "Should related peoples pursue unification across existing political borders into a broader national community?",
+      "options": [
+        {
+          "id": "q16_a",
+          "text": "Yes. Related peoples should pursue broader national unity on the basis of shared cultural, linguistic, ethnic, or overlapping historical ties.",
+          "next": "q18",
+          "value": "pan_nationalism",
+          "role": "secondary",
+          "ifPositive": "q17"
+        },
+        {
+          "id": "q16_b",
+          "text": "Related peoples should cultivate cultural, religious, or historical solidarity while retaining distinct national identities and political institutions.",
+          "next": "q18",
+          "record": true
+        },
+        {
+          "id": "q16_c",
+          "text": "I oppose the broader national unification of related peoples.",
+          "next": "q18",
+          "value": "pan_nationalism",
+          "role": "assessed"
+        },
+        {
+          "id": "q16_d",
+          "text": "I prefer not to assess this position.",
+          "next": "q18"
+        }
+      ],
+      "subject": "pan_nationalism",
+      "whenAssessed": "q17",
+      "otherwise": "q18"
     },
     {
-      "id": "romantic_nationalism"
+      "id": "q17",
+      "text": "On what grounds should this broader national unity be established?",
+      "options": [
+        {
+          "id": "q17_a",
+          "text": "Shared cultural traditions, customs, and historical experiences.",
+          "next": "q18",
+          "record": true
+        },
+        {
+          "id": "q17_b",
+          "text": "Common or closely related languages.",
+          "next": "q18",
+          "record": true
+        },
+        {
+          "id": "q17_c",
+          "text": "A common religious inheritance or religious tradition.",
+          "next": "q18",
+          "record": true
+        },
+        {
+          "id": "q17_d",
+          "text": "Shared ethnicity, ancestry, or historically related ethnic origins.",
+          "next": "q18",
+          "record": true
+        },
+        {
+          "id": "q17_e",
+          "text": "A shared civic and political identity among peoples possessing related national identities.",
+          "next": "q18",
+          "record": true
+        },
+        {
+          "id": "q17_f",
+          "text": "A shared perceived racial identity among peoples pursuing broader national unification.",
+          "next": "q18",
+          "record": true
+        },
+        {
+          "id": "q17_g",
+          "text": "A shared civilizational heritage among historically related peoples.",
+          "next": "q18",
+          "record": true
+        },
+        {
+          "id": "q17_h",
+          "text": "Several of these characteristics are inseparable.",
+          "next": "q18",
+          "record": true
+        },
+        {
+          "id": "q17_i",
+          "text": "I do not wish to specify the grounds.",
+          "next": "q18"
+        }
+      ],
+      "multiple": true
     },
     {
-      "id": "civilizationism"
+      "id": "q18",
+      "text": "Do additional communities, identities, or principles complement your principal position?",
+      "options": [
+        {
+          "id": "q18_a",
+          "text": "Yes. I wish to assess other possible foundations of belonging and political allegiance.",
+          "next": "q19"
+        },
+        {
+          "id": "q18_b",
+          "text": "My existing characteristic values sufficiently express my position.",
+          "next": "q28"
+        },
+        {
+          "id": "q18_c",
+          "text": "I prefer not to assess these additional positions.",
+          "next": "q28"
+        }
+      ]
     },
     {
-      "id": "multiculturalism"
+      "id": "q19",
+      "text": "Does universal human belonging complement your position?",
+      "options": [
+        {
+          "id": "q19_a",
+          "text": "Yes. All human beings form a universal moral community whose rights and obligations transcend national boundaries.",
+          "next": "q20",
+          "value": "Cosmopolitanism",
+          "role": "secondary"
+        },
+        {
+          "id": "q19_b",
+          "text": "I do not endorse Cosmopolitanism as a characteristic of my position.",
+          "next": "q20",
+          "value": "Cosmopolitanism",
+          "role": "assessed"
+        },
+        {
+          "id": "q19_c",
+          "text": "I prefer not to assess this position.",
+          "next": "q20"
+        }
+      ],
+      "subject": "Cosmopolitanism",
+      "whenAssessed": "q20",
+      "otherwise": "q20"
     },
     {
-      "id": "individualism"
+      "id": "q20",
+      "text": "Should national identities themselves ultimately be overcome?",
+      "options": [
+        {
+          "id": "q20_a",
+          "text": "Yes. National identities and national distinctions should ultimately give way to a unified human community.",
+          "next": "q21",
+          "value": "anationalism",
+          "role": "secondary"
+        },
+        {
+          "id": "q20_b",
+          "text": "National identities may remain meaningful, even if they should not possess political primacy.",
+          "next": "q21",
+          "record": true
+        },
+        {
+          "id": "q20_c",
+          "text": "I oppose the overcoming of nationality itself.",
+          "next": "q21",
+          "value": "anationalism",
+          "role": "assessed"
+        },
+        {
+          "id": "q20_d",
+          "text": "I prefer not to assess this position.",
+          "next": "q21"
+        }
+      ],
+      "subject": "anationalism",
+      "whenAssessed": "q21",
+      "otherwise": "q21"
     },
     {
-      "id": "dynastic_loyalty"
+      "id": "q21",
+      "text": "Does the primacy of the individual complement your position?",
+      "options": [
+        {
+          "id": "q21_a",
+          "text": "Yes. Individual rights, autonomy, freedom, and voluntary association take precedence over imposed collective identities and obligations.",
+          "next": "q22",
+          "value": "individualism",
+          "role": "secondary"
+        },
+        {
+          "id": "q21_b",
+          "text": "Individual autonomy is important, but I do not endorse the priority of the individual expressed by Individualism.",
+          "next": "q22",
+          "record": true
+        },
+        {
+          "id": "q21_c",
+          "text": "I oppose the individualist position.",
+          "next": "q22",
+          "value": "individualism",
+          "role": "assessed"
+        },
+        {
+          "id": "q21_d",
+          "text": "I prefer not to assess this position.",
+          "next": "q22"
+        }
+      ],
+      "subject": "individualism",
+      "whenAssessed": "q22",
+      "otherwise": "q22"
     },
     {
-      "id": "constitutional_patriotism"
+      "id": "q22",
+      "text": "Does the importance of community complement your position?",
+      "options": [
+        {
+          "id": "q22_a",
+          "text": "Yes. Communal institutions, social relationships, shared obligations, and close community life are fundamental to identity and social well-being.",
+          "next": "q23",
+          "value": "communitarianism",
+          "role": "secondary"
+        },
+        {
+          "id": "q22_b",
+          "text": "Communities may be valuable, but I do not consider them a fundamental basis of identity or social organization.",
+          "next": "q23",
+          "value": "communitarianism",
+          "role": "assessed"
+        },
+        {
+          "id": "q22_c",
+          "text": "I prefer not to assess this position.",
+          "next": "q23"
+        }
+      ],
+      "subject": "communitarianism",
+      "whenAssessed": "q23",
+      "otherwise": "q23"
     },
     {
-      "id": "localism"
+      "id": "q23",
+      "text": "Does dynastic allegiance complement your position?",
+      "options": [
+        {
+          "id": "q23_a",
+          "text": "Yes. Personal or institutional loyalty to a hereditary monarch, royal house, or dynasty constitutes an important basis of political belonging.",
+          "next": "q24",
+          "value": "dynastic_loyalty",
+          "role": "secondary"
+        },
+        {
+          "id": "q23_b",
+          "text": "A monarch may exist within a political system, but political belonging should not principally rest on personal or dynastic loyalty.",
+          "next": "q24",
+          "record": true
+        },
+        {
+          "id": "q23_c",
+          "text": "I oppose dynastic loyalty as a foundation of political belonging.",
+          "next": "q24",
+          "value": "dynastic_loyalty",
+          "role": "assessed"
+        },
+        {
+          "id": "q23_d",
+          "text": "I prefer not to assess this position.",
+          "next": "q24"
+        }
+      ],
+      "subject": "dynastic_loyalty",
+      "whenAssessed": "q24",
+      "otherwise": "q24"
     },
     {
-      "id": "assimilationism"
+      "id": "q24",
+      "text": "Does constitutional allegiance complement your position?",
+      "options": [
+        {
+          "id": "q24_a",
+          "text": "Yes. Shared constitutional and democratic principles constitute an important basis of political allegiance independently of inherited collective identity.",
+          "next": "q25",
+          "value": "constitutional_patriotism",
+          "role": "secondary"
+        },
+        {
+          "id": "q24_b",
+          "text": "Constitutional institutions may be valuable, but they do not themselves constitute the object of my political allegiance.",
+          "next": "q25",
+          "record": true
+        },
+        {
+          "id": "q24_c",
+          "text": "I oppose Constitutional Patriotism as a foundation of belonging.",
+          "next": "q25",
+          "value": "constitutional_patriotism",
+          "role": "assessed"
+        },
+        {
+          "id": "q24_d",
+          "text": "I prefer not to assess this position.",
+          "next": "q25"
+        }
+      ],
+      "subject": "constitutional_patriotism",
+      "whenAssessed": "q25",
+      "otherwise": "q25"
     },
     {
-      "id": "ethnopluralism"
+      "id": "q25",
+      "text": "Does local or regional belonging complement your position?",
+      "options": [
+        {
+          "id": "q25_a",
+          "text": "Yes. Local communities, regional identities, and local ways of life possess particular importance or priority relative to broader collective identities.",
+          "next": "q26",
+          "value": "localism",
+          "role": "secondary"
+        },
+        {
+          "id": "q25_b",
+          "text": "Local identity may be meaningful, but I do not give it particular priority.",
+          "next": "q26",
+          "record": true
+        },
+        {
+          "id": "q25_c",
+          "text": "I oppose giving priority to local identity.",
+          "next": "q26",
+          "value": "localism",
+          "role": "assessed"
+        },
+        {
+          "id": "q25_d",
+          "text": "I prefer not to assess this position.",
+          "next": "q26"
+        }
+      ],
+      "subject": "localism",
+      "whenAssessed": "q26",
+      "otherwise": "q26"
+    },
+    {
+      "id": "q26",
+      "text": "Do kinship-based tribal or clan identities complement your position?",
+      "options": [
+        {
+          "id": "q26_a",
+          "text": "Yes. Kinship, lineage, and tribal or clan communities constitute a fundamental form of collective belonging distinct from national organization.",
+          "next": "q27",
+          "value": "Tribalism",
+          "role": "secondary"
+        },
+        {
+          "id": "q26_b",
+          "text": "Family relationships and ancestry are important, but society should not principally be organized through tribal or clan identities.",
+          "next": "q27",
+          "record": true
+        },
+        {
+          "id": "q26_c",
+          "text": "I oppose the organization of society through tribal identities.",
+          "next": "q27",
+          "value": "Tribalism",
+          "role": "assessed"
+        },
+        {
+          "id": "q26_d",
+          "text": "I prefer not to assess this position.",
+          "next": "q27"
+        }
+      ],
+      "subject": "Tribalism",
+      "whenAssessed": "q27",
+      "otherwise": "q27"
+    },
+    {
+      "id": "q27",
+      "text": "Does a broader civilizational identity complement your position?",
+      "options": [
+        {
+          "id": "q27_a",
+          "text": "Yes. A broader civilization encompassing multiple peoples and states constitutes a significant basis of collective identity and political allegiance.",
+          "next": "q28",
+          "value": "civilizationism",
+          "role": "secondary"
+        },
+        {
+          "id": "q27_b",
+          "text": "Civilizations may exist historically or culturally, but they should not constitute a fundamental object of political allegiance.",
+          "next": "q28",
+          "record": true
+        },
+        {
+          "id": "q27_c",
+          "text": "I oppose Civilizationism as a foundation of collective identity.",
+          "next": "q28",
+          "value": "civilizationism",
+          "role": "assessed"
+        },
+        {
+          "id": "q27_d",
+          "text": "I prefer not to assess this position.",
+          "next": "q28"
+        }
+      ],
+      "subject": "civilizationism",
+      "whenAssessed": "q28",
+      "otherwise": "q28"
+    },
+    {
+      "id": "q28",
+      "text": "Should your position additionally be characterized through relations between cultural communities?",
+      "options": [
+        {
+          "id": "q28_a",
+          "text": "Yes. My position includes a definite understanding of cultural integration, coexistence, or separation.",
+          "next": "q29"
+        },
+        {
+          "id": "q28_b",
+          "text": "I do not consider cultural integration policy a defining feature of my position.",
+          "next": "q33"
+        },
+        {
+          "id": "q28_c",
+          "text": "I prefer not to assess these positions.",
+          "next": "q33"
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "text": "Should newcomers and cultural minorities adopt the dominant national culture?",
+      "options": [
+        {
+          "id": "q29_a",
+          "text": "Yes. Newcomers and minorities should adopt the dominant national culture, language, and common cultural practices.",
+          "next": "q29a",
+          "value": "assimilationism",
+          "role": "secondary"
+        },
+        {
+          "id": "q29_b",
+          "text": "Newcomers should participate in shared public institutions and learn the common public language, but should remain free to preserve distinct cultural identities.",
+          "next": "q30",
+          "record": true
+        },
+        {
+          "id": "q29_c",
+          "text": "Cultural adaptation should principally remain a voluntary individual or communal decision.",
+          "next": "q30",
+          "record": true
+        },
+        {
+          "id": "q29_d",
+          "text": "I oppose the expectation that cultural minorities adopt the dominant national culture.",
+          "next": "q30",
+          "value": "assimilationism",
+          "role": "assessed"
+        },
+        {
+          "id": "q29_e",
+          "text": "I prefer not to assess this position.",
+          "next": "q30"
+        }
+      ],
+      "subject": "assimilationism",
+      "whenAssessed": "q29a",
+      "otherwise": "q30"
+    },
+    {
+      "id": "q29a",
+      "text": "What significance should cultural assimilation possess for national belonging?",
+      "options": [
+        {
+          "id": "q29a_a",
+          "text": "Adoption of the national culture may establish genuine national membership.",
+          "next": "q30",
+          "record": true
+        },
+        {
+          "id": "q29a_b",
+          "text": "Adoption of the national culture contributes to national membership, but additional civic, religious, ethnic, or other conditions may apply.",
+          "next": "q30",
+          "record": true
+        },
+        {
+          "id": "q29a_c",
+          "text": "Cultural assimilation facilitates social integration without necessarily establishing membership in an inherited national or ethnic community.",
+          "next": "q30",
+          "record": true
+        },
+        {
+          "id": "q29a_d",
+          "text": "Assimilation concerns cultural participation rather than an explicit theory of national membership.",
+          "next": "q30",
+          "record": true
+        },
+        {
+          "id": "q29a_e",
+          "text": "I prefer not to specify.",
+          "next": "q30"
+        }
+      ]
+    },
+    {
+      "id": "q30",
+      "text": "Should several distinct cultural communities coexist within a shared political society?",
+      "options": [
+        {
+          "id": "q30_a",
+          "text": "Yes. Distinct cultural communities should receive recognition and protection for their languages, customs, and cultural institutions.",
+          "next": "q30a",
+          "value": "multiculturalism",
+          "role": "secondary"
+        },
+        {
+          "id": "q30_b",
+          "text": "Cultural differences may exist privately, but society should maintain a common public and institutional culture.",
+          "next": "q31",
+          "record": true
+        },
+        {
+          "id": "q30_c",
+          "text": "Cultural diversity should remain a matter of individual and voluntary communal freedom without a specific collective recognition policy.",
+          "next": "q31",
+          "record": true
+        },
+        {
+          "id": "q30_d",
+          "text": "I oppose Multiculturalism as a framework for cultural coexistence.",
+          "next": "q31",
+          "value": "multiculturalism",
+          "role": "assessed"
+        },
+        {
+          "id": "q30_e",
+          "text": "I prefer not to assess this position.",
+          "next": "q31"
+        }
+      ],
+      "subject": "multiculturalism",
+      "whenAssessed": "q30a",
+      "otherwise": "q31"
+    },
+    {
+      "id": "q30a",
+      "text": "What relationship should exist between shared political identity and distinct cultural identities?",
+      "options": [
+        {
+          "id": "q30a_a",
+          "text": "Different cultural communities may possess distinct identities while participating in a common civic or national political community.",
+          "next": "q31",
+          "record": true
+        },
+        {
+          "id": "q30a_b",
+          "text": "Distinct cultural communities should retain their own cultural institutions and meaningful forms of communal autonomy.",
+          "next": "q31",
+          "record": true
+        },
+        {
+          "id": "q30a_c",
+          "text": "A common public culture may coexist with the preservation and recognition of distinct communal traditions.",
+          "next": "q31",
+          "record": true
+        },
+        {
+          "id": "q30a_d",
+          "text": "I prefer not to specify.",
+          "next": "q31"
+        }
+      ]
+    },
+    {
+      "id": "q31",
+      "text": "Should distinct ethnocultural communities preserve their identities through cultural or territorial separation?",
+      "options": [
+        {
+          "id": "q31_a",
+          "text": "Yes. Cultural or territorial separation should constitute an explicit principle for preserving distinct ethnocultural communities.",
+          "next": "q32",
+          "value": "ethnopluralism",
+          "role": "secondary"
+        },
+        {
+          "id": "q31_b",
+          "text": "Distinct cultures should be preserved through voluntary institutions and traditions without requiring ethnocultural separation.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q31_c",
+          "text": "Historically rooted communities may possess regional or cultural autonomy without restricting interaction or residence on ethnocultural grounds.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q31_d",
+          "text": "Cultural interaction, mixed identities, and coexistence should not be subordinated to an objective of ethnocultural separation.",
+          "next": "q33",
+          "value": "ethnopluralism",
+          "role": "assessed"
+        },
+        {
+          "id": "q31_e",
+          "text": "I prefer not to assess this position.",
+          "next": "q33"
+        }
+      ],
+      "subject": "ethnopluralism",
+      "whenAssessed": "q32",
+      "otherwise": "q33"
+    },
+    {
+      "id": "q32",
+      "text": "What does the preservation of separate ethnocultural communities mean within your position?",
+      "options": [
+        {
+          "id": "q32_a",
+          "text": "Voluntary cultural association and preservation of historically distinct communal identities, without compulsory separation.",
+          "next": "q33",
+          "record": true,
+          "review": [
+            "ethnopluralism"
+          ]
+        },
+        {
+          "id": "q32_b",
+          "text": "The maintenance of distinct cultural or territorial communities should be a collective objective, while individual movement and affiliation remain voluntary.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q32_c",
+          "text": "Cultural or territorial separation should be prescribed through political institutions.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q32_d",
+          "text": "I endorse the preservation of cultural diversity but do not actually endorse cultural or territorial separation.",
+          "next": "q33",
+          "record": true,
+          "review": [
+            "ethnopluralism"
+          ]
+        },
+        {
+          "id": "q32_e",
+          "text": "I prefer not to specify.",
+          "next": "q33"
+        }
+      ]
+    },
+    {
+      "id": "q33",
+      "text": "Does your accumulated position require clarification?",
+      "options": [],
+      "kind": "clarifications"
+    },
+    {
+      "id": "q33a",
+      "text": "How should shared citizenship relate to the other foundations of national belonging?",
+      "options": [
+        {
+          "id": "q33a_a",
+          "text": "Shared civic membership is sufficient for national belonging, while the other characteristics express the nation’s historical or cultural identity.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33a_b",
+          "text": "Shared civic membership is necessary but does not independently establish complete national belonging.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33a_c",
+          "text": "Citizenship and national belonging are distinct; civic principles govern the political community while other criteria govern national identity.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33a_d",
+          "text": "My position requires reconsideration of one or more previously assessed values.",
+          "next": "q33",
+          "review": "affected"
+        },
+        {
+          "id": "q33a_e",
+          "text": "I affirm these values in a qualified sense without endorsing a definitive membership formula.",
+          "next": "q33",
+          "record": true
+        }
+      ]
+    },
+    {
+      "id": "q33b",
+      "text": "What relationship exists between your affirmation of national identity and your endorsement of overcoming nationality?",
+      "options": [
+        {
+          "id": "q33b_a",
+          "text": "Nations may possess present historical or cultural significance, but national distinctions should ultimately be overcome.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33b_b",
+          "text": "National identities should remain culturally meaningful, while nationality loses its political primacy.",
+          "next": "q33",
+          "review": [
+            "anationalism"
+          ]
+        },
+        {
+          "id": "q33b_c",
+          "text": "National identity should remain a fundamental and enduring basis of collective belonging.",
+          "next": "q33",
+          "review": [
+            "anationalism"
+          ]
+        },
+        {
+          "id": "q33b_d",
+          "text": "My position is unresolved or contains competing commitments.",
+          "next": "q33",
+          "record": true
+        }
+      ]
+    },
+    {
+      "id": "q33c",
+      "text": "Can adoption of the national culture establish national membership?",
+      "options": [
+        {
+          "id": "q33c_a",
+          "text": "Yes, provided the relevant conditions of civic, cultural, or religious membership are fulfilled.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33c_b",
+          "text": "Cultural assimilation may establish social or civic integration without changing inherited ethnic or ancestral identity.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33c_c",
+          "text": "National membership is primarily inherited and cannot ordinarily be acquired through cultural assimilation alone.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33c_d",
+          "text": "My position requires reconsideration.",
+          "next": "q33",
+          "review": "affected"
+        }
+      ]
+    },
+    {
+      "id": "q33d",
+      "text": "How should a shared national culture coexist with distinct cultural communities?",
+      "options": [
+        {
+          "id": "q33d_a",
+          "text": "Shared public language and civic practices should coexist with recognized private or communal cultural traditions.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33d_b",
+          "text": "Different integration expectations may apply to different communities or institutional circumstances.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33d_c",
+          "text": "All cultural communities should converge toward a single common culture.",
+          "next": "q33",
+          "review": [
+            "multiculturalism"
+          ]
+        },
+        {
+          "id": "q33d_d",
+          "text": "Cultural communities should retain distinct identities without an expectation of cultural convergence.",
+          "next": "q33",
+          "review": [
+            "assimilationism"
+          ]
+        },
+        {
+          "id": "q33d_e",
+          "text": "I regard both positions as meaningful but have not resolved the tension between them.",
+          "next": "q33",
+          "record": true
+        }
+      ]
+    },
+    {
+      "id": "q33e",
+      "text": "How should distinct cultures coexist while preserving their identities?",
+      "options": [
+        {
+          "id": "q33e_a",
+          "text": "Cultural communities may coexist within one political society while maintaining voluntary communal institutions.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33e_b",
+          "text": "Distinct communities should possess territorial or cultural autonomy alongside voluntary interaction and affiliation.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33e_c",
+          "text": "Cultural or territorial separation should take precedence over common cultural coexistence.",
+          "next": "q33",
+          "review": [
+            "multiculturalism"
+          ]
+        },
+        {
+          "id": "q33e_d",
+          "text": "Cultural coexistence should not require ethnocultural separation.",
+          "next": "q33",
+          "review": [
+            "ethnopluralism"
+          ]
+        },
+        {
+          "id": "q33e_e",
+          "text": "The relationship remains unresolved.",
+          "next": "q33",
+          "record": true
+        }
+      ]
+    },
+    {
+      "id": "q33f",
+      "text": "What should take precedence when individual autonomy and communal obligations conflict?",
+      "options": [
+        {
+          "id": "q33f_a",
+          "text": "Individual rights and autonomy should ultimately possess priority.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33f_b",
+          "text": "Communal obligations and the common good should possess priority in fundamental matters.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33f_c",
+          "text": "Individual autonomy and communal obligations must be reconciled without unconditional priority for either.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33f_d",
+          "text": "The appropriate priority depends on circumstances.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33f_e",
+          "text": "My position remains unresolved.",
+          "next": "q33",
+          "record": true
+        }
+      ]
+    },
+    {
+      "id": "q33g",
+      "text": "How should the nation relate to these alternative communities or allegiances?",
+      "options": [
+        {
+          "id": "q33g_a",
+          "text": "The nation remains primary, while the alternative identity or allegiance complements it.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33g_b",
+          "text": "The alternative identity or allegiance possesses priority, while national identity retains a subordinate role.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33g_c",
+          "text": "These identities operate at different levels and need not possess unconditional priority over one another.",
+          "next": "q33",
+          "record": true
+        },
+        {
+          "id": "q33g_d",
+          "text": "My previously selected primary value should be reconsidered.",
+          "next": "q33",
+          "review": "primary"
+        },
+        {
+          "id": "q33g_e",
+          "text": "I do not wish to establish a definitive relationship.",
+          "next": "q33",
+          "record": true
+        }
+      ]
+    },
+    {
+      "id": "q34",
+      "text": "Which of your affirmed values principally characterizes your position within the Nation category?",
+      "options": [],
+      "kind": "priority"
+    },
+    {
+      "id": "q35",
+      "text": "Complete the Nation category.",
+      "options": [],
+      "kind": "complete"
     }
   ],
   "foreign": [

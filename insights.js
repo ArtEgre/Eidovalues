@@ -75,7 +75,7 @@ const HVInsights = (function () {
     function explain(answers, label) {
         const toward = [], away = [], flat = [], missing = [];
         const answered = new Set();
-        Object.keys(answers).forEach(cat => (answers[cat] || []).forEach(item => {
+        Object.keys(answers).filter(cat => Array.isArray(answers[cat])).forEach(cat => answers[cat].forEach(item => {
             if (!(item.value in HV.categoryOf)) return;
             answered.add(item.value);
             const s = score(label, item.value);
@@ -107,7 +107,7 @@ const HVInsights = (function () {
     // For your answers, what separates two ideologies: values where `a` fits better than `b`, and the other way round
     function differences(answers, a, b) {
         const aBetter = [], bBetter = [];
-        Object.keys(answers).forEach(cat => (answers[cat] || []).forEach(item => {
+        Object.keys(answers).filter(cat => Array.isArray(answers[cat])).forEach(cat => answers[cat].forEach(item => {
             if (!(item.value in HV.categoryOf)) return;
             const agree = Number(item.agree) || 0;
             const fa = profileFit(agree, score(a, item.value)).fit;
@@ -216,7 +216,7 @@ const HVInsights = (function () {
         let ideology = 0;
         ra.forEach(item => { ideology += Math.sqrt(item.probability * (pb[item.label] || 0)); });
         const closeness = [];
-        Object.keys(a).forEach(cat => (a[cat] || []).forEach(item => {
+        Object.values(a).filter(Array.isArray).forEach(list => list.forEach(item => {
             const other = entryOf(b, item.value);
             if (other) closeness.push(1 - Math.abs((Number(item.agree) || 0) - (Number(other.agree) || 0)) / 2);
         }));
@@ -562,9 +562,14 @@ const HVInsights = (function () {
         container.innerHTML = '';
         categories.forEach(category => {
             const list = answers[category];
-            if (!list || !list.length) return;
+            if (!list?.length && !(category === 'nation' && answers.nationContext)) return;
             const section = el('div', 'category-section');
             section.append(el('h2', 'category-title', (typeof HVLocale !== 'undefined' ? HVLocale.category(category, categoryTitles[category]) : categoryTitles[category] || category)));
+            if (category === 'nation' && typeof HVNationView !== 'undefined') {
+                HVNationView.render(section, list, answers.nationContext);
+                container.append(section);
+                return;
+            }
             const flex = el('div', 'values-flex-container');
             list.slice().sort((a, b) => b.agree - a.agree).forEach(item => {
                 const tile = el('a', 'result-item');

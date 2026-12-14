@@ -41,6 +41,7 @@
     <script src="ideology_history.js"></script>
     <script src="ideology_map_3d.js?v=eidovalues-1"></script>
     <script src="scoring.js?v=justice-1"></script>
+    <script src="nation.js"></script>
     <script src="value-rating.js?v=stance-labels-3"></script>
     <script>
         const urlParams = new URLSearchParams(window.location.search);
@@ -184,7 +185,12 @@
                         alert(HVLocale.t('This value was removed in another tab. Reopen your results to edit it.'));
                         return false;
                     }
-                    entry.agree = value;
+                    if (category === 'nation' && fresh.nationContext) {
+                        const draft = HVNation.start(fresh, true);
+                        HVNation.revise(draft, itemId, value);
+                        fresh.nation = draft.rows;
+                        fresh.nationContext = draft.context;
+                    } else entry.agree = value;
                     if (HV.saveAnswers(fresh)) return true;
                     alert(HVLocale.t('Could not save your changes. Browser storage may be unavailable.'));
                     return false;
@@ -194,10 +200,17 @@
                 remove.style.display = '';
                 remove.onclick = () => {
                     const fresh = HV.loadAnswers();
-                    if (fresh[category]) fresh[category] = fresh[category].filter(x => x.value !== itemId);
+                    if (category === 'nation' && fresh.nationContext) {
+                        const draft = HVNation.start(fresh, true);
+                        HVNation.revise(draft, itemId, null);
+                        fresh.nation = draft.rows;
+                        fresh.nationContext = draft.context;
+                    } else if (fresh[category]) fresh[category] = fresh[category].filter(x => x.value !== itemId);
                     if (!fresh[category]?.length) delete fresh[category];
                     if (!HV.saveAnswers(fresh)) { alert('Could not save your changes. Browser storage may be unavailable.'); return; }
-                    window.location.href = `results.html#cat-${category}`;
+                    window.location.href = category === 'nation'
+                        ? 'results.html?mode=' + HV.getMode() + '#cat-nation'
+                        : `results.html#cat-${category}`;
                 };
                 document.getElementById('back-btn').innerText = 'Done';
             }

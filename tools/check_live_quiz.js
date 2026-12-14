@@ -10,7 +10,11 @@ for(const [cat,values] of Object.entries(ctx.resultsMapping)){
  const nodes=tree[cat], map=new Map(nodes.map(n=>[n.id,n])),seen=new Set(),active=new Set(),terminal=new Set();
  assert.strictEqual(map.size,nodes.length,cat+' duplicate node');
  function visit(id){assert(!active.has(id),'cycle '+id);if(seen.has(id))return;const n=map.get(id);assert(n,cat+' '+id);seen.add(id);active.add(id);if(n.options){assert(n.text?.trim());for(const o of n.options){assert(o.text?.trim());assert(o.text !== 'Explore other HyperValues positions in this category', 'retired catch-all option');assert(!o.key?.startsWith('fork_more_'),'generic shortcut');visit(o.next)}}else{assert(Object.hasOwn(values,id),cat+' invalid terminal '+id);terminal.add(id)}active.delete(id)}
- visit(nodes[0].id);assert.strictEqual(seen.size,nodes.length,cat+' unreachable nodes');assert.deepStrictEqual([...terminal].sort(),Object.keys(values).sort(),cat+' terminal coverage');
+ if (cat === 'nation') {
+  require('./check_nation.js');
+ } else {
+  visit(nodes[0].id);assert.strictEqual(seen.size,nodes.length,cat+' unreachable nodes');assert.deepStrictEqual([...terminal].sort(),Object.keys(values).sort(),cat+' terminal coverage');
+ }
  for(const id of Object.keys(values)){
  const exists=fs.existsSync(path.join(root,ctx.getValueIconPath(cat,id).split('?')[0]));
  assert(ctx.isValueArtworkPending(id)?!exists:exists,cat+' unexpected artwork state '+id);

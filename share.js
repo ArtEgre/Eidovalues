@@ -41,33 +41,53 @@ const HVShare = (function () {
         return Uint8Array.from(binary, ch => ch.charCodeAt(0));
     }
 
+    // Version 2 prefixes the record count, adds a role byte, and appends ASCII context JSON.
+    // Ordinary results and legacy flat Nation results still use version 1.
     function encode(answers) {
-        const bytes = [VERSION];
-        Object.values(HV.cleanAnswers(answers)).forEach(group => {
-            group.forEach(item => {
+        const clean = HV.cleanAnswers(answers);
+        const groups = Object.values(clean).filter(Array.isArray);
+        const context = clean.nationContext;
+        const count = groups.reduce((sum, group) => sum + group.length, 0);
+        const bytes = context ? [2, count >> 8, count & 255] : [VERSION];
+        for (const group of groups) {
+            for (const item of group) {
                 const h = hashOf(item.value);
                 bytes.push((h >> 16) & 255, (h >> 8) & 255, h & 255, Math.round(item.agree * 100) + 100);
-            });
-        });
+                if (context) bytes.push(HV.nationRoles.indexOf(item.role) + 1);
+            }
+        }
+        if (context) for (const char of JSON.stringify(context)) bytes.push(char.charCodeAt(0));
         return toBase64Url(bytes);
     }
 
     function decode(code) {
         let bytes;
         try { bytes = fromBase64Url(String(code || '').trim()); } catch (e) { return null; }
-        if (bytes.length < 5 || bytes[0] !== VERSION || (bytes.length - 1) % 4 !== 0) return null;
+        const extended = bytes[0] === 2;
+        const start = extended ? 3 : 1;
+        const stride = extended ? 5 : 4;
+        const end = extended ? start + ((bytes[1] << 8) | bytes[2]) * stride : bytes.length;
+        if (!extended && (bytes[0] !== VERSION || end < 5 || (end - 1) % 4 !== 0)) return null;
+        if (end > bytes.length || extended && bytes.length - end > 4096) return null;
         const answers = {};
-        const seen = {};
-        for (let i = 1; i < bytes.length; i += 4) {
+        const seen = new Set();
+        for (let i = start; i < end; i += stride) {
             const h = (bytes[i] << 16) | (bytes[i + 1] << 8) | bytes[i + 2];
             const raw = bytes[i + 3];
             const id = byHash[h];
-            if (!id || raw > 200 || seen[id]) continue;          // unknown value (newer or older data) or repeated: skipped
-            seen[id] = true;
+            if (!id || raw > 200 || seen.has(id)) continue;
+            seen.add(id);
             const category = HV.categoryOf[HV.canonicalValueId(id)];
-            (answers[category] = answers[category] || []).push({ value: id, agree: (raw - 100) / 100 });
+            const item = { value: id, agree: (raw - 100) / 100 };
+            if (extended && category === 'nation') item.role = HV.nationRoles[bytes[i + 4] - 1];
+            (answers[category] = answers[category] || []).push(item);
         }
-        return Object.keys(answers).length ? HV.cleanAnswers(answers) : null;
+        if (extended) {
+            try { answers.nationContext = HV.cleanNationContext(JSON.parse(String.fromCharCode(...bytes.slice(end)))); }
+            catch { return null; }
+        }
+        if (!Object.values(answers).some(Array.isArray) && !answers.nationContext) return null;
+        return HV.cleanAnswers(answers);
     }
 
     function link(page, answers) {

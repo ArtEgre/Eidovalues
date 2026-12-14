@@ -77,15 +77,33 @@ const HV = (function () {
         stancesOf[label] = Object.fromEntries(Object.entries(stances).filter(([, weight]) => weight > 0));
     });
 
+    const nationRoles = Object.freeze(['assessed', 'primary', 'secondary']);
+
+    function cleanNationContext(context) {
+        if (context?.version !== 1) return null;
+        const records = {};
+        for (const [id, selection] of Object.entries(context.records || {})) {
+            if (!/^q(?:[1-9]|[12][0-9]|3[0-5])[a-g]?$/.test(id)) continue;
+            const valid = value => typeof value === 'string' && value.startsWith(id + '_') && /^[a-i]$/.test(value.slice(id.length + 1));
+            if (id === 'q17' && Array.isArray(selection)) records[id] = [...new Set(selection.filter(valid))];
+            else if (valid(selection)) records[id] = selection;
+        }
+        const stances = ['affirmation', 'subordination', 'reject_primacy', 'reject_nationality', 'undetermined'];
+        return { version: 1, stance: stances.includes(context.stance) ? context.stance : null, records };
+    }
+
     // What the user answered: { category: [{ value, agree }] }. Answers saved by an older version
     // (one value per category) count as agreement 1.
     function cleanAnswers(raw) {
         const result = {};
         if (!raw || typeof raw !== 'object') return result;
-        function addAnswer(value, agree) {
+        function addAnswer(value, agree, role) {
             const cat = categoryOf[value];
             const group = result[cat] || (result[cat] = []);
-            if (!group.some(item => item.value === value)) group.push({ value, agree });
+            if (group.some(item => item.value === value)) return;
+            const item = { value, agree };
+            if (cat === 'nation' && nationRoles.includes(role)) item.role = agree > 0 ? role : 'assessed';
+            group.push(item);
         }
         // A rating for the current value takes precedence over a retired value's rating.
         const legacyAnswers = new Map();
@@ -96,12 +114,22 @@ const HV = (function () {
                 if (!item || typeof item.value !== 'string') return;
                 const value = canonicalValueId(item.value), agree = Number(item.agree);
                 if (!Object.hasOwn(categoryOf, value) || !Number.isFinite(agree)) return;
+                if (categoryOf[value] === 'nation' && (item.agree == null || item.agree === '')) return;
                 const rating = Math.max(-1, Math.min(1, agree));
-                if (value === item.value) addAnswer(value, rating);
+                if (value === item.value) addAnswer(value, rating, item.role);
                 else if (!legacyAnswers.has(value)) legacyAnswers.set(value, rating);
             });
         });
         legacyAnswers.forEach((agree, value) => addAnswer(value, agree));
+        const context = cleanNationContext(raw.nationContext);
+        const nation = result.nation || [];
+        if (context || nation.some(item => item.role)) {
+            const multiplePrimaries = nation.filter(item => item.role === 'primary').length > 1;
+            for (const item of nation) {
+                if (!item.role || multiplePrimaries && item.role === 'primary') item.role = 'assessed';
+            }
+            result.nationContext = context || { version: 1, stance: null, records: {} };
+        }
         return result;
     }
 
@@ -141,6 +169,10 @@ const HV = (function () {
 
     // The value you agreed with most in a category (the first one if tied), or null if you agreed with none
     function primaryOf(list) {
+        if (list?.some(item => categoryOf[item.value] === 'nation' && nationRoles.includes(item.role))) {
+            const primary = list.filter(item => item.role === 'primary' && item.agree > 0);
+            return primary.length === 1 ? primary[0].value : null;
+        }
         let best = null;
         (list || []).forEach(item => {
             if (item.agree > 0 && (!best || item.agree > best.agree)) best = item;
@@ -433,7 +465,7 @@ const HV = (function () {
     // ideologies (equal chances to start with), 0 to 1
     function rankIdeologies(answers) {
         const given = [];
-        Object.keys(answers).forEach(cat => (answers[cat] || []).forEach(item => {
+        Object.keys(answers).filter(cat => Array.isArray(answers[cat])).forEach(cat => answers[cat].forEach(item => {
             const i = model.valueIndex[item.value];
             const level = Number(item.agree);
             if (i === undefined || !model.hasProfileData[i] || item.agree === null || item.agree === undefined || !Number.isFinite(level)) return;
@@ -533,7 +565,7 @@ const HV = (function () {
     }
 
     return {
-        categoryOf, valueAliases, canonicalValueId, cleanAnswers, getMode, setMode, loadAnswers, saveAnswers, primaryOf, signed, percent, stancesByCategory, valueOrder, nameOf, CLOSEST_COUNT, rankIdeologies, closestIdeologies,
+        categoryOf, valueAliases, canonicalValueId, cleanAnswers, cleanNationContext, nationRoles, getMode, setMode, loadAnswers, saveAnswers, primaryOf, signed, percent, stancesByCategory, valueOrder, nameOf, CLOSEST_COUNT, rankIdeologies, closestIdeologies,
         guessedValues, valueScore, ringColor, STANCE_CHOICES, stanceLabel, profileStance
     };
 })();

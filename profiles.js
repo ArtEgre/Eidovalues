@@ -12,7 +12,7 @@ const HVProfiles = (function () {
     }
     function save(name, answers, mode = typeof HV !== 'undefined' ? HV.getMode() : 'quiz') {
         name = String(name || '').trim().slice(0,80);
-        if (!name || !answers || !Object.values(answers).some(list => Array.isArray(list) && list.length)) return false;
+        if (!name || !answers || !(answers.nationContext?.version === 1 || Object.values(answers).some(list => Array.isArray(list) && list.length))) return false;
         const rows = load();
         if (rows.length >= 100) return false;
         const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);

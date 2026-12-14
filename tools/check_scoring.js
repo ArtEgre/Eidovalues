@@ -64,7 +64,12 @@ const used = {};
 labels.forEach(label => Object.keys(stances[label]).forEach(value => { used[value] = true; }));
 const tree = JSON.parse(fs.readFileSync(path.join(root, 'questions_tree.json'), 'utf8'));
 const inQuiz = {};
-Object.keys(tree).forEach(cat => tree[cat].forEach(node => { if (!node.options) inQuiz[node.id] = true; }));
+for (const nodes of Object.values(tree)) {
+    for (const node of nodes) {
+        if (!node.options) inQuiz[node.id] = true;
+        for (const option of node.options || []) if (option.value) inQuiz[option.value] = true;
+    }
+}
 const quizDead = Object.keys(inQuiz).filter(value => !used[value]);
 // These values are reachable even where the catalog has no documented profile stance.
 const unprofiledValues = new Set([

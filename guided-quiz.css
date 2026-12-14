@@ -58,3 +58,29 @@
   .quiz-location select { min-width: 0; max-width: 68%; }
   .result-rating-card summary { font-size: 0.76rem; }
 }
+
+.nation-result { text-align: start; max-width: 100%; }
+.nation-result h3 { margin: 0 0 .65rem; }
+.nation-hierarchy { display: grid; gap: 1.25rem; align-items: start; }
+.nation-two-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+.nation-primary { text-align: center; }
+.nation-value { min-width: 0; padding: .5rem; }
+.nation-value-face { display: flex; align-items: center; gap: .9rem; color: inherit; text-decoration: none; }
+.nation-value-icon { width: 44px; height: 44px; flex: none; object-fit: contain; border-radius: 50%; }
+.nation-value-text { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.nation-primary-value .nation-value-face { flex-direction: column; }
+.nation-primary-value .nation-value-icon { width: min(135px, 100%); height: auto; aspect-ratio: 1; }
+.nation-value details { margin-top: .35rem; }
+.nation-value summary, .nation-other > summary, .nation-review-entry > summary { cursor: pointer; min-height: 44px; align-content: center; }
+.nation-value details button { min-height: 44px; white-space: normal; max-width: 100%; }
+.nation-value .value-rating-choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); }
+.nation-other { margin-block: 1rem; }
+.nation-actions { display: flex; flex-wrap: wrap; gap: .65rem 1rem; margin-top: .85rem; }
+.nation-actions a { display: inline-flex; min-height: 44px; align-items: center; }
+.nation-review-entry { text-align: start; }
+.nation-review-entry button { display: block; width: 100%; white-space: normal; }
+.nation-context-options { min-width: 0; text-align: start; }
+.nation-context-options label { display: flex; align-items: center; gap: .6rem; min-height: 44px; }
+@media (max-width: 640px) {
+  .nation-two-columns { grid-template-columns: minmax(0, 1fr); }
+}
