@@ -335,7 +335,7 @@ async function run(){
   await nationPage.getByRole('radio',{name:'Opposite',exact:true}).press('Space');
   await select('Done');
   await nationPage.waitForURL(/results\.html/);
-  assert.equal(await nationPage.locator('.nation-primary').count(),0);
+  assert.equal(await nationPage.locator('.nation-primary-value').count(),0);
   assert.equal((await currentNation()).find(row=>row.value==='religious_nationalism').role,'assessed');
   await visit(nationPage,'results.html?mode=custom#cat-nation');
   await nationPage.getByRole('link',{name:'Add Primary Value',exact:true}).press('Enter');
