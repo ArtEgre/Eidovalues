@@ -283,6 +283,65 @@ async function run(){
   assert.match(await page.locator('#ideology-title').innerText(),/NETWORK STATE/);
   assert(await page.locator('a[data-basis="S"]').count());
   await second.close();
+  const nationContext = await browser.newContext({viewport:{width:1280,height:800},reducedMotion:'reduce'});
+  await nationContext.route('**/*', route => route.request().url().startsWith(origin) ? route.continue() : route.abort());
+  const nationPage = await nationContext.newPage();
+  watch(nationPage);
+  const select = name => nationPage.getByRole('button', { name, exact: typeof name === 'string' }).press('Enter');
+  const currentNation = () => nationPage.evaluate(() => HV.loadAnswers().nation);
+  await visit(nationPage,'quiz.html?cat=nation&mode=quiz');
+  await select(/^The nation is a legitimate/);
+  await select(/^Shared citizenship, political values/);
+  await select('Matches Highly');
+  assert.equal(await currentNation(), undefined, 'Nation drafts must not commit before confirmation');
+  await nationPage.reload();
+  await nationPage.getByRole('heading', { name: /additional foundations/ }).waitFor();
+  await select('Previous Question');
+  await nationPage.getByRole('heading', {name:'Civic Nationalism',exact:true}).waitFor();
+  await select('Leans Match');
+  await select(/^Yes. More than one characteristic/);
+  await select('I prefer not to assess this position.');
+  await select(/^Yes. A shared religious faith/);
+  await select('Matches');
+  await select('I prefer not to assess this position.');
+  await select('I prefer not to assess this position.');
+  await select(/^I do not possess|^I prefer not to assess this position/);
+  await select(/^I do not have a definite position|^I prefer not to assess this position/);
+  await select('My existing characteristic values sufficiently express my position.');
+  await select('I do not consider cultural integration policy a defining feature of my position.');
+  await select(/^Shared civic membership is sufficient/);
+  await select('Retain current primary · Civic Nationalism');
+  await select('Save Nation result');
+  await nationPage.waitForURL(/results\.html/);
+  assert.deepEqual(await currentNation(), [
+    {value:'civic_nationalism',agree:0.33,role:'primary'},
+    {value:'religious_nationalism',agree:1,role:'secondary'}
+  ]);
+  assert.equal(await nationPage.locator('.nation-primary strong').textContent(),'Civic Nationalism');
+  const nationIconWidths = await nationPage.locator('.nation-hierarchy img').evaluateAll(imgs => imgs.map(img => img.offsetWidth));
+  assert(nationIconWidths[0] > nationIconWidths[1] * 2);
+  const share = await nationPage.evaluate(() => HVShare.encode(HV.loadAnswers()));
+  await visit(nationPage,'shared.html#r='+share);
+  assert.equal(await nationPage.locator('.nation-primary strong').textContent(),'Civic Nationalism');
+  await nationPage.setViewportSize({width:375,height:812});
+  await visit(nationPage,'results.html?mode=quiz#cat-nation');
+  assert(await nationPage.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+3));
+  await nationPage.getByLabel('Edit rating for Religious Nationalism').press('Enter');
+  await nationPage.getByRole('button',{name:'Make Primary',exact:true}).press('Enter');
+  assert.equal(await nationPage.locator('.nation-primary strong').textContent(),'Religious Nationalism');
+  const primaryCard = nationPage.locator('[data-nation-value="religious_nationalism"]');
+  await primaryCard.getByRole('radio',{name:'Opposite',exact:true}).press('Space');
+  assert.equal(await nationPage.locator('.nation-primary').count(),0);
+  assert.equal((await currentNation()).find(row=>row.value==='religious_nationalism').role,'assessed');
+  await visit(nationPage,'pick.html?cat=nation&mode=quiz');
+  await nationPage.getByTitle('Localism',{exact:true}).press('Enter');
+  await nationPage.getByRole('heading',{name:'Localism',exact:true}).waitFor();
+  assert(!(await currentNation()).some(row=>row.value==='localism'));
+  await select('Cancel Nation edit');
+  await nationPage.waitForURL(/results\.html/);
+  assert(!(await currentNation()).some(row=>row.value==='localism'));
+  await nationContext.close();
+
   await page.setViewportSize({width:375,height:812});
   await visit(page,'quiz.html?mode=quiz');
   for (let category=1; category<=18; category++) {

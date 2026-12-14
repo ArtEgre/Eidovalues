@@ -123,7 +123,8 @@ const HVImage = (function () {
                 items: answers[category].slice().sort((a, b) => b.agree - a.agree).map(item => ({
                     value: item.value,
                     agree: item.agree,
-                    name: HV.nameOf(category, item.value)
+                    name: HV.nameOf(category, item.value) + (category === 'nation' && item.role === 'primary'
+                        ? ' · ' + HVLocale.t('Primary Characteristic Value') : '')
                 }))
             }));
     }
@@ -563,7 +564,7 @@ const HVImage = (function () {
     async function loadIcons(answers) {
         const icons = {};
         const jobs = [];
-        Object.keys(answers).forEach(category => (answers[category] || []).forEach(item => {
+        Object.keys(answers).filter(category => Array.isArray(answers[category])).forEach(category => answers[category].forEach(item => {
             jobs.push(loadIcon(category, item.value).then(img => { if (img) icons[`${category}/${item.value}`] = img; }));
         }));
         await Promise.all(jobs);

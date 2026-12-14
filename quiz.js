@@ -17,18 +17,23 @@ let trees;
 let category;
 let nodes;
 let path = [];
+let nationQuiz;
 
 if (guided) HV.setMode('quiz');
 const resultsUrl = 'results.html?mode=' + HV.getMode();
-document.getElementById('quiz-results').href = resultsUrl;
+const viewResults = document.getElementById('quiz-results');
+viewResults.href = resultsUrl;
+viewResults.onclick = event => {
+  if (nationQuiz && !confirm(HVLocale.t('View the saved results? Your Nation draft is kept in this tab until you return or cancel it.'))) event.preventDefault();
+};
 back.onclick = goBack;
-skipCategory.onclick = advance;
+skipCategory.onclick = () => { nationQuiz?.discard(); advance(); };
 categoryPicker.onchange = () => openCategory(categoryPicker.value, [], false);
 valueIcon.onerror = () => { valueIcon.hidden = true; };
 
 async function start() {
   try {
-    const response = await fetch('questions_tree.json?v=anarcho-monarchy-1');
+    const response = await fetch('questions_tree.json?v=nation-1');
     if (!response.ok) throw new Error('Questionnaire unavailable');
     trees = await response.json();
 
@@ -73,6 +78,16 @@ function openCategory(id, savedPath = [], focusQuestion = true) {
   const tree = trees[id];
   nodes = new Map(tree.map(node => [node.id, node]));
   path = [tree[0].id];
+  nationQuiz = null;
+  if (id === 'nation') {
+    showCategory();
+    writeProgress({ category, path });
+    nationQuiz = mountNationQuiz(nodes, {
+      guided, params, question, buttons, back, skipCategory, status, definition,
+      valueIcon, wip, savedRating, makeButton, advance, previousCategory
+    });
+    return;
+  }
   for (const next of savedPath.slice(1)) {
     const previous = nodes.get(path.at(-1));
     if (!nodes.has(next) || path.includes(next) || !previous.options?.some(option => option.next === next)) break;
@@ -90,8 +105,8 @@ function makeButton(label, action, className = '') {
   return button;
 }
 
-function render(focusQuestion = true) {
-  const node = nodes.get(path.at(-1));
+function showCategory() {
+  viewResults.href = resultsUrl + (category === 'nation' ? '#cat-nation' : '');
   const index = categories.indexOf(category);
   const title = HVLocale.category(category, categoryTitles[category]);
   const step = document.getElementById('quiz-step');
@@ -103,6 +118,11 @@ function render(focusQuestion = true) {
     .replace('{current}', index + 1).replace('{total}', categories.length);
   progress.max = categories.length;
   progress.value = index + 1;
+}
+
+function render(focusQuestion = true) {
+  const node = nodes.get(path.at(-1));
+  showCategory();
   status.textContent = '';
   buttons.replaceChildren();
   buttons.className = '';
@@ -183,13 +203,18 @@ function advance() {
 }
 
 function goBack() {
-  if (path.length > 1) {
+  if (nationQuiz) nationQuiz.previous();
+  else if (path.length > 1) {
     path.pop();
     render();
-  } else if (guided && categories.indexOf(category) > 0) {
+  } else previousCategory();
+}
+
+function previousCategory() {
+  if (guided && categories.indexOf(category) > 0) {
     openCategory(categories[categories.indexOf(category) - 1]);
   } else {
-    location.href = guided ? 'Instruction.html' : resultsUrl;
+    location.href = guided ? 'Instruction.html' : resultsUrl + (category === 'nation' ? '#cat-nation' : '');
   }
 }
 

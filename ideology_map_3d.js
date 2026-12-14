@@ -71,7 +71,7 @@ const HV3DMap = (() => {
     tip.textContent = defaultTip();
 
     const userVals = new Map();
-    if (options.answers) Object.values(options.answers).forEach(list => (list || []).forEach(item => userVals.set(item.value, Number(item.agree) || 0)));
+    if (options.answers) Object.values(options.answers).filter(Array.isArray).forEach(list => list.forEach(item => userVals.set(item.value, Number(item.agree) || 0)));
     let you = null;
     if (userVals.size) you = { name: 'You', color: '#27c4e8', href: 'results.html', xyz: axes.map(axis => {
       const avg = ids => { const a = ids.filter(id => userVals.has(id)).map(id => userVals.get(id)); return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; };

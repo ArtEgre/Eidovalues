@@ -33,7 +33,9 @@
         const answers = HV.loadAnswers();
 
         function backToList() {
-            window.location.href = `results.html#cat-${category}`;
+            window.location.href = category === 'nation'
+                ? 'results.html?mode=' + HV.getMode() + '#cat-nation'
+                : `results.html#cat-${category}`;
         }
 
         // hasOwnProperty: keys such as "constructor" or "__proto__" must not count as categories
@@ -55,7 +57,9 @@
                 tile.style.color = 'inherit';
                 tile.onclick = event => {
                     event.preventDefault();
-                    addValue(id);
+                    if (category === 'nation') {
+                        location.href = 'quiz.html?cat=nation&add=1&value=' + encodeURIComponent(id) + '&mode=' + HV.getMode();
+                    } else addValue(id);
                 };
 
                 const img = makeValueIcon(category, id);

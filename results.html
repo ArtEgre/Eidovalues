@@ -85,6 +85,8 @@
     <script src="ideology_history.js"></script>
     <script src="ideology_map_3d.js?v=eidovalues-1"></script>
     <script src="scoring.js?v=justice-1"></script>
+    <script src="nation.js"></script>
+    <script src="nation-view.js"></script>
     <script src="share.js"></script>
     <script src="profiles.js"></script>
     <script src="insights.js?v=categorical-profiles-1"></script>
@@ -124,6 +126,11 @@
                 title.innerText = HVLocale.category(category, categoryTitles[category]);
                 section.appendChild(title);
 
+                if (category === 'nation') {
+                    HVNationView.render(section, answers.nation, answers.nationContext, { change: changeNationValue });
+                    container.appendChild(section);
+                    return;
+                }
                 const flex = document.createElement('div');
                 flex.className = 'values-flex-container';
                 const list = answers[category];
@@ -195,6 +202,38 @@
             });
         }
 
+        function changeNationValue(id, rating, role) {
+            const fresh = HV.loadAnswers();
+            const draft = HVNation.start(fresh, true);
+            const item = draft.rows.find(row => row.value === id);
+            if (!item) {
+                alert(HVLocale.t('This value was removed in another tab. Reopen your results to edit it.'));
+                return false;
+            }
+            if (role === 'primary' && HVNation.exceptional.has(id) &&
+                !confirm(HVLocale.t('Make this your primary value because cultural relations best express your position?'))) return false;
+            HVNation.revise(draft, id, rating === undefined ? item.agree : rating, role);
+            if (draft.rows.length) fresh.nation = draft.rows;
+            else delete fresh.nation;
+            // Pure rerating keeps legacy results flat until the respondent explicitly designates a role.
+            if (role || fresh.nationContext) fresh.nationContext = draft.context;
+            if (!role && !fresh.nationContext && !item.role) delete item.role;
+            if (!HV.saveAnswers(fresh)) {
+                alert(HVLocale.t('Could not save your changes. Browser storage may be unavailable.'));
+                return false;
+            }
+            answers = HV.loadAnswers();
+            render();
+            const card = byId('cat-nation').querySelector('[data-nation-value="' + id + '"]');
+            const details = card?.querySelector('details');
+            if (details) {
+                if (details.closest('.nation-other')) details.closest('.nation-other').open = true;
+                details.open = rating !== null;
+            }
+            (details?.querySelector('summary') || byId('cat-nation').querySelector('.nation-actions a'))?.focus();
+            return true;
+        }
+
         function updateRating(category, id, rating) {
             const fresh = HV.loadAnswers();
             const entry = fresh[category]?.find(item => item.value === id);
@@ -229,7 +268,7 @@
             closestSection.style.display = 'none';
             ['explain-panel', 'radar-panel', 'map-panel', 'ideology-map'].forEach(id => { byId(id).style.display = 'none'; });
 
-            const touched = categories.some(category => answers[category]);
+            const touched = Boolean(answers.nationContext) || categories.some(category => answers[category]);
             panel.style.display = touched ? '' : 'none';
             byId('empty-results').hidden = touched;
             byId('clear-button').style.display = touched ? '' : 'none';
@@ -344,7 +383,7 @@
         byId('clear-button').onclick = () => {
             answers = HV.loadAnswers();
             if (!confirm('Clear all your values?')) return;
-            if (Object.values(answers).some(list => list.length) && !HVProfiles.save('Before clearing ' + new Date().toLocaleString(), answers)) {
+            if ((answers.nationContext || Object.values(answers).some(list => Array.isArray(list) && list.length)) && !HVProfiles.save('Before clearing ' + new Date().toLocaleString(), answers)) {
                 if (!confirm('Could not back up your values. Clear anyway?')) return;
             }
             if (!HV.saveAnswers({})) { alert('Could not save your changes. Browser storage may be unavailable.'); return; }
