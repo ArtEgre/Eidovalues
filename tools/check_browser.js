@@ -71,7 +71,7 @@ async function run(){
   await page.getByRole('button',{name:'Yes, the state should exist',exact:true}).press('Enter');
   await page.getByRole('button',{name:'No — Non-Instrumental Statism',exact:true}).press('Enter');
   await page.getByRole('button',{name:"Use education to help society eventually live by ethical principles without state coercion",exact:true}).press('Enter');
-  await page.getByRole('heading',{name:'Moral Statism',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'Pedagogical Statism',exact:true}).waitFor();
   await page.getByRole('button',{name:'Leans Match',exact:true}).press('Enter');
   await page.waitForURL(/results\.html/);
   const stateRatings = await page.evaluate(() => HV.loadAnswers().state_theory);
@@ -82,10 +82,10 @@ async function run(){
   await page.getByRole('button',{name:/Abolish the state/}).press('Enter');
   await page.getByRole('heading',{name:'Anarchism',exact:true}).waitFor();
   for (const [choice, title, id] of [
-    [/Make reciprocal rights enforceable/, 'Fichtean Juridical Statism', 'fichtean_instrumental_state'],
-    [/Use working-class political power/, 'Marxist Statism', 'marxist_transitional_state'],
-    [/Protect individual rights through government by consent/, 'Liberal Statism', 'liberal_constitutional_state'],
-    [/Define citizenship and state policy by the racial hierarchy/, 'Nazi Statism', 'nazi_racial_state']
+    [/Make reciprocal rights enforceable/, 'Juridical Statism', 'fichtean_instrumental_state'],
+    [/Use working-class political power/, 'Transitional Statism', 'marxist_transitional_state'],
+    [/Protect individual rights through government by consent/, 'Constitutional Statism', 'liberal_constitutional_state'],
+    [/Define citizenship and state policy by the racial hierarchy/, 'Racial Statism', 'nazi_racial_state']
   ]) {
     await visit(page,'quiz.html?cat=state_theory&mode=quiz');
     await page.getByRole('button',{name:'Yes, the state should exist',exact:true}).press('Enter');
