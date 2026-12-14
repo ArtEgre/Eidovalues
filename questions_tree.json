@@ -1272,10 +1272,6 @@
         {
           "text": "Replace a territorial monopoly on law with overlapping voluntary jurisdictions",
           "next": "polycentrism"
-        },
-        {
-          "text": "A symbolic, non-ruling monarch in a stateless society",
-          "next": "anarcho_monarchism"
         }
       ]
     },
@@ -1314,9 +1310,6 @@
     },
     {
       "id": "polycentrism"
-    },
-    {
-      "id": "anarcho_monarchism"
     }
   ],
   "authority": [
@@ -3998,6 +3991,10 @@
         {
           "text": "The monarch is chosen by election rather than automatic hereditary succession",
           "next": "elective_monarchy"
+        },
+        {
+          "text": "A symbolic, non-ruling monarch in a stateless society",
+          "next": "anarcho_monarchism"
         }
       ]
     },
@@ -4030,6 +4027,9 @@
     },
     {
       "id": "elective_monarchy"
+    },
+    {
+      "id": "anarcho_monarchism"
     },
     {
       "id": "constitutional_republicanism"
