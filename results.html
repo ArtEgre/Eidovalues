@@ -127,7 +127,7 @@
                 section.appendChild(title);
 
                 if (category === 'nation') {
-                    HVNationView.render(section, answers.nation, answers.nationContext, { change: changeNationValue });
+                    HVNationView.render(section, answers.nation, answers.nationContext, { editable: true });
                     container.appendChild(section);
                     return;
                 }
@@ -200,38 +200,6 @@
                 section.appendChild(flex);
                 container.appendChild(section);
             });
-        }
-
-        function changeNationValue(id, rating, role) {
-            const fresh = HV.loadAnswers();
-            const draft = HVNation.start(fresh, true);
-            const item = draft.rows.find(row => row.value === id);
-            if (!item) {
-                alert(HVLocale.t('This value was removed in another tab. Reopen your results to edit it.'));
-                return false;
-            }
-            if (role === 'primary' && HVNation.exceptional.has(id) &&
-                !confirm(HVLocale.t('Make this your primary value because cultural relations best express your position?'))) return false;
-            HVNation.revise(draft, id, rating === undefined ? item.agree : rating, role);
-            if (draft.rows.length) fresh.nation = draft.rows;
-            else delete fresh.nation;
-            // Pure rerating keeps legacy results flat until the respondent explicitly designates a role.
-            if (role || fresh.nationContext) fresh.nationContext = draft.context;
-            if (!role && !fresh.nationContext && !item.role) delete item.role;
-            if (!HV.saveAnswers(fresh)) {
-                alert(HVLocale.t('Could not save your changes. Browser storage may be unavailable.'));
-                return false;
-            }
-            answers = HV.loadAnswers();
-            render();
-            const card = byId('cat-nation').querySelector('[data-nation-value="' + id + '"]');
-            const details = card?.querySelector('details');
-            if (details) {
-                if (details.closest('.nation-other')) details.closest('.nation-other').open = true;
-                details.open = rating !== null;
-            }
-            (details?.querySelector('summary') || byId('cat-nation').querySelector('.nation-actions a'))?.focus();
-            return true;
         }
 
         function updateRating(category, id, rating) {

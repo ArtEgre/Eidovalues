@@ -58,7 +58,7 @@
                 tile.onclick = event => {
                     event.preventDefault();
                     if (category === 'nation') {
-                        location.href = 'quiz.html?cat=nation&add=1&value=' + encodeURIComponent(id) + '&mode=' + HV.getMode();
+                        location.href = 'description.html?cat=nation&edit=1&add=1&id=' + encodeURIComponent(id) + '&mode=' + HV.getMode();
                     } else addValue(id);
                 };
 
