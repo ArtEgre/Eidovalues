@@ -81,6 +81,21 @@ async function run(){
   await page.getByRole('button',{name:'No, society should organize without a sovereign state',exact:true}).press('Enter');
   await page.getByRole('button',{name:/Abolish the state/}).press('Enter');
   await page.getByRole('heading',{name:'Anarchism',exact:true}).waitFor();
+  for (const [choice, title, id] of [
+    [/Make reciprocal rights enforceable/, 'Fichtean Instrumental State', 'fichtean_instrumental_state'],
+    [/Use working-class political power/, 'Marxist Transitional State', 'marxist_transitional_state'],
+    [/Protect individual rights through government by consent/, 'Liberal Constitutional State', 'liberal_constitutional_state'],
+    [/Define citizenship and state policy by the racial hierarchy/, 'Nazi Racial State', 'nazi_racial_state']
+  ]) {
+    await visit(page,'quiz.html?cat=state_theory&mode=quiz');
+    await page.getByRole('button',{name:'Yes, the state should exist',exact:true}).press('Enter');
+    await page.getByRole('button',{name:'Yes — Instrumental Statism',exact:true}).press('Enter');
+    await page.getByRole('button',{name:choice}).press('Enter');
+    await page.getByRole('heading',{name:title,exact:true}).waitFor();
+    const icon = page.locator('#quiz-value-icon');
+    assert((await icon.getAttribute('src')).startsWith('icons/state_theory/' + id + '.png?'));
+    assert.strictEqual(await icon.evaluate(async img => { await img.decode(); return img.naturalWidth; }), 320);
+  }
   await visit(page,'quiz.html?cat=theories_of_justice&mode=quiz');
   await page.locator('#buttons .answer-card').first().click();
   await page.locator('#buttons .answer-card').first().click();
@@ -211,7 +226,7 @@ async function run(){
   assert(!legionarismDescription.includes('custom stance profile'));
   assert.strictEqual(await page.locator('#stance-filter').inputValue(),'stated');
   assert(await page.locator('a[data-basis="S"]').count()>0);assert.strictEqual(await page.locator('a[data-basis="E"]').count(),0);
-  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),376);
+  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),380);
   const central=page.locator('a[data-basis="N"]').filter({has:page.locator('img[src="icons/territorial_organization/centralism.svg?v=nbv-content-1"]')});
   assert.strictEqual(await central.count(),1);
   assert.strictEqual(await central.locator('.hv-basis').innerText(),'Unassigned');

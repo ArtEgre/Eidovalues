@@ -31,6 +31,18 @@ for(const id of Object.keys(a.resultsMapping.church_state_relations)){
   assert(Object.values(matrix.ideologies).every(profile=>['S','N'].includes(profile.b[i])));
 }
 assert.strictEqual(matrix.ideologies.Hoxhaism.b[matrix.values.indexOf('state_atheism')],'S');
+for (const [id, label] of Object.entries({
+  fichtean_instrumental_state: null,
+  marxist_transitional_state: 'Marxism-Leninism',
+  liberal_constitutional_state: 'Classical Liberalism',
+  nazi_racial_state: 'National-Socialism'
+})) {
+  const index = matrix.values.indexOf(id);
+  assert(index >= 0);
+  assert(Object.values(matrix.ideologies).every(profile => ['S', 'N'].includes(profile.b[index])));
+  if (label) assert.strictEqual(matrix.ideologies[label].b[index], 'S');
+  else assert(Object.values(matrix.ideologies).every(profile => profile.b[index] === 'N'));
+}
 const revised=a.HV.cleanAnswers({authority:[{value:'ethical_statism',agree:0.67},{value:'organic_statism',agree:1},{value:'minarchism',agree:-0.33},{value:'anarchism',agree:-1},{value:'polycentrism',agree:0},{value:'meritocracy',agree:0.33},{value:'constitutional',agree:1}],nation:[{value:'individualism',agree:0},{value:'communitarianism',agree:0.67}],ethical_values:[{value:'collectivism',agree:-0.67}]});
 assert.strictEqual(revised.state_theory.length,5);
 assert.strictEqual(revised.governance_principles.length,1);

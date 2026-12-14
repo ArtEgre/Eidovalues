@@ -1,6 +1,10 @@
 const valueIconExtensions = {
     "leviathan_statism": "png",
     "moral_statism": "png",
+    "fichtean_instrumental_state": "png",
+    "marxist_transitional_state": "png",
+    "liberal_constitutional_state": "png",
+    "nazi_racial_state": "png",
     "phyletism": "png",
     "royal_dictatorship": "png",
 

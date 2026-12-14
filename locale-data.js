@@ -1,6 +1,10 @@
 const HV_LOCALE_DATA = {
   "uk": {
     "values": {
+      "fichtean_instrumental_state": "Інструментальна держава Фіхте",
+      "marxist_transitional_state": "Марксистська перехідна держава",
+      "liberal_constitutional_state": "Ліберальна конституційна держава",
+      "nazi_racial_state": "Нацистська расова держава",
       "leviathan_statism": "Левіафанський етатизм",
       "moral_statism": "Моральний етатизм",
       "phyletism": "Філетизм",
@@ -825,6 +829,10 @@ const HV_LOCALE_DATA = {
       "retributivism": "Правопорушення заслуговує на покарання, пропорційне вині та тяжкості діяння. Виправданням є заслуженість, а не стримування, реабілітація чи суворість сама по собі."
     },
     "questions": {
+      "Make reciprocal rights enforceable and ensure people can support themselves through their work": "Забезпечити дотримання взаємних прав і можливість утримувати себе власною працею",
+      "Use working-class political power to transition from capitalism toward communism": "Використовувати політичну владу робітничого класу для переходу від капіталізму до комунізму",
+      "Protect individual rights through government by consent under constitutional limits": "Захищати права особи через уряд, що спирається на згоду громадян і діє в конституційних межах",
+      "Define citizenship and state policy by the racial hierarchy of historical Nazism": "Визначати громадянство й державну політику за расовою ієрархією історичного нацизму",
       "Should the state be understood primarily as an instrument for practical ends?": "Чи слід розуміти державу передусім як засіб досягнення практичних цілей?",
       "Yes — Instrumental Statism": "Так — інструментальний етатизм",
       "No — Non-Instrumental Statism": "Ні — неінструментальний етатизм",
@@ -1829,6 +1837,10 @@ const HV_LOCALE_DATA = {
   },
   "ru": {
     "values": {
+      "fichtean_instrumental_state": "Инструментальное государство Фихте",
+      "marxist_transitional_state": "Марксистское переходное государство",
+      "liberal_constitutional_state": "Либеральное конституционное государство",
+      "nazi_racial_state": "Нацистское расовое государство",
       "leviathan_statism": "Левиафанский этатизм",
       "moral_statism": "Моральный этатизм",
       "phyletism": "Филетизм",
@@ -2653,6 +2665,10 @@ const HV_LOCALE_DATA = {
       "retributivism": "Правонарушение заслуживает наказания, соразмерного вине и тяжести деяния. Основание — заслуженность, а не устрашение, реабилитация или суровость сама по себе."
     },
     "questions": {
+      "Make reciprocal rights enforceable and ensure people can support themselves through their work": "Обеспечить соблюдение взаимных прав и возможность жить за счёт собственного труда",
+      "Use working-class political power to transition from capitalism toward communism": "Использовать политическую власть рабочего класса для перехода от капитализма к коммунизму",
+      "Protect individual rights through government by consent under constitutional limits": "Защищать права личности через правительство, основанное на согласии граждан и ограниченное конституцией",
+      "Define citizenship and state policy by the racial hierarchy of historical Nazism": "Определять гражданство и государственную политику по расовой иерархии исторического нацизма",
       "Should the state be understood primarily as an instrument for practical ends?": "Следует ли понимать государство прежде всего как средство достижения практических целей?",
       "Yes — Instrumental Statism": "Да — инструментальный этатизм",
       "No — Non-Instrumental Statism": "Нет — неинструментальный этатизм",
@@ -3657,6 +3673,10 @@ const HV_LOCALE_DATA = {
   },
   "de": {
     "values": {
+      "fichtean_instrumental_state": "Fichtes instrumenteller Staat",
+      "marxist_transitional_state": "Marxistischer Übergangsstaat",
+      "liberal_constitutional_state": "Liberaler Verfassungsstaat",
+      "nazi_racial_state": "Nationalsozialistischer Rassenstaat",
       "leviathan_statism": "Leviathan-Etatismus",
       "moral_statism": "Moralischer Etatismus",
       "phyletism": "Phyletismus",
@@ -4481,6 +4501,10 @@ const HV_LOCALE_DATA = {
       "retributivism": "Unrecht verdient eine Strafe, die Schuld und Schwere der Tat entspricht. Die Begründung liegt im Verdienst, nicht in Abschreckung, Rehabilitation oder Härte um ihrer selbst willen."
     },
     "questions": {
+      "Make reciprocal rights enforceable and ensure people can support themselves through their work": "Gegenseitige Rechte durchsetzbar machen und den Lebensunterhalt durch eigene Arbeit sichern",
+      "Use working-class political power to transition from capitalism toward communism": "Die politische Macht der Arbeiterklasse für den Übergang vom Kapitalismus zum Kommunismus nutzen",
+      "Protect individual rights through government by consent under constitutional limits": "Individuelle Rechte durch eine verfassungsgebundene Regierung mit Zustimmung der Regierten schützen",
+      "Define citizenship and state policy by the racial hierarchy of historical Nazism": "Staatsbürgerschaft und Politik nach der Rassenhierarchie des historischen Nationalsozialismus bestimmen",
       "Should the state be understood primarily as an instrument for practical ends?": "Soll der Staat in erster Linie als Mittel für praktische Zwecke verstanden werden?",
       "Yes — Instrumental Statism": "Ja – instrumenteller Etatismus",
       "No — Non-Instrumental Statism": "Nein – nichtinstrumenteller Etatismus",
@@ -5485,6 +5509,10 @@ const HV_LOCALE_DATA = {
   },
   "es": {
     "values": {
+      "fichtean_instrumental_state": "Estado instrumental de Fichte",
+      "marxist_transitional_state": "Estado marxista de transición",
+      "liberal_constitutional_state": "Estado constitucional liberal",
+      "nazi_racial_state": "Estado racial nazi",
       "leviathan_statism": "Estatismo leviatánico",
       "moral_statism": "Estatismo moral",
       "phyletism": "Filetismo",
@@ -6309,6 +6337,10 @@ const HV_LOCALE_DATA = {
       "retributivism": "La infracción merece un castigo proporcional a la culpabilidad y gravedad del acto. Se justifica por el merecimiento, no por la disuasión, la rehabilitación ni la severidad en sí misma."
     },
     "questions": {
+      "Make reciprocal rights enforceable and ensure people can support themselves through their work": "Hacer efectivos los derechos recíprocos y garantizar que las personas puedan mantenerse con su trabajo",
+      "Use working-class political power to transition from capitalism toward communism": "Usar el poder político de la clase trabajadora para pasar del capitalismo al comunismo",
+      "Protect individual rights through government by consent under constitutional limits": "Proteger los derechos individuales mediante un gobierno basado en el consentimiento y limitado por la constitución",
+      "Define citizenship and state policy by the racial hierarchy of historical Nazism": "Definir la ciudadanía y la política estatal según la jerarquía racial del nazismo histórico",
       "Should the state be understood primarily as an instrument for practical ends?": "¿Debe entenderse el Estado principalmente como un instrumento para fines prácticos?",
       "Yes — Instrumental Statism": "Sí — estatismo instrumental",
       "No — Non-Instrumental Statism": "No — estatismo no instrumental",
@@ -7383,6 +7415,10 @@ const HV_LOCALE_DATA = {
       "theories_of_justice": "Oikeudenmukaisuusteoriat"
     },
     "values": {
+      "fichtean_instrumental_state": "Fichten välineellinen valtio",
+      "marxist_transitional_state": "Marxilainen siirtymävaltio",
+      "liberal_constitutional_state": "Liberaali perustuslaillinen valtio",
+      "nazi_racial_state": "Natsistinen rotuvaltio",
       "leviathan_statism": "Leviatan-etatismi",
       "moral_statism": "Moraalinen etatismi",
       "phyletism": "Fyleetismi",
@@ -7986,6 +8022,10 @@ const HV_LOCALE_DATA = {
       "retributivism": "Väärinteko ansaitsee syyllisyyteen ja teon vakavuuteen suhteutetun rangaistuksen. Perusteena on ansaittu seuraamus, ei pelote, kuntoutus tai ankaruus sinänsä."
     },
     "questions": {
+      "Make reciprocal rights enforceable and ensure people can support themselves through their work": "Tehdä vastavuoroisista oikeuksista täytäntöönpanokelpoisia ja turvata toimeentulo omalla työllä",
+      "Use working-class political power to transition from capitalism toward communism": "Käyttää työväenluokan poliittista valtaa siirtymiseen kapitalismista kommunismiin",
+      "Protect individual rights through government by consent under constitutional limits": "Suojella yksilön oikeuksia suostumukseen perustuvalla ja perustuslain rajoittamalla hallinnolla",
+      "Define citizenship and state policy by the racial hierarchy of historical Nazism": "Määritellä kansalaisuus ja valtion politiikka historiallisen natsismin rotuhierarkian perusteella",
       "Should the state be understood primarily as an instrument for practical ends?": "Tulisiko valtio ymmärtää ensisijaisesti käytännöllisten päämäärien välineenä?",
       "Yes — Instrumental Statism": "Kyllä – instrumentaalinen etatismi",
       "No — Non-Instrumental Statism": "Ei – ei-instrumentaalinen etatismi",
@@ -8512,6 +8552,10 @@ const HV_LOCALE_DATA = {
       "theories_of_justice": "Teoritë e drejtësisë"
     },
     "values": {
+      "fichtean_instrumental_state": "Shteti instrumental i Fihtes",
+      "marxist_transitional_state": "Shteti kalimtar marksist",
+      "liberal_constitutional_state": "Shteti kushtetues liberal",
+      "nazi_racial_state": "Shteti racor nazist",
       "leviathan_statism": "Etatizmi i Leviatanit",
       "moral_statism": "Etatizmi moral",
       "phyletism": "Filetizmi",
@@ -9115,6 +9159,10 @@ const HV_LOCALE_DATA = {
       "retributivism": "Shkelja meriton dënim proporcional me fajësinë dhe rëndësinë e veprës. Baza është meritimi, jo parandalimi, rehabilitimi apo ashpërsia në vetvete."
     },
     "questions": {
+      "Make reciprocal rights enforceable and ensure people can support themselves through their work": "Të zbatohen të drejtat e ndërsjella dhe të sigurohet jetesa me punën vetjake",
+      "Use working-class political power to transition from capitalism toward communism": "Të përdoret pushteti politik i klasës punëtore për kalimin nga kapitalizmi në komunizëm",
+      "Protect individual rights through government by consent under constitutional limits": "Të mbrohen të drejtat individuale përmes një qeverie që mbështetet në pëlqimin e qytetarëve dhe kufizohet nga kushtetuta",
+      "Define citizenship and state policy by the racial hierarchy of historical Nazism": "Të përcaktohen shtetësia dhe politika shtetërore sipas hierarkisë racore të nazizmit historik",
       "Should the state be understood primarily as an instrument for practical ends?": "A duhet kuptuar shteti kryesisht si mjet për qëllime praktike?",
       "Yes — Instrumental Statism": "Po — etatizëm instrumental",
       "No — Non-Instrumental Statism": "Jo — etatizëm joinstrumental",
