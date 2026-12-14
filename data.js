@@ -169,14 +169,14 @@ const resultsMapping = {
         "moral_statism": "Pedagogical Statism",
         "minarchism": "Minarchism",
         "anarchism": "Anarchism",
-        "polycentrism": "Polycentrism",
-        "anarcho_monarchism": "Anarcho-Monarchism"
+        "polycentrism": "Polycentrism"
     },
     "constitutional_values": {
         "absolute": "Absolute Monarchy",
         "constitutional": "Constitutional Monarchy",
         "semi_constitutional": "Semi-Constitutional Monarchy",
         "elective_monarchy": "Elective Monarchy",
+        "anarcho_monarchism": "Anarcho-Monarchism",
         "constitutional_republicanism": "Constitutional Republicanism",
         "classical_republicanism": "Classical Republicanism",
         "neo_republicanism": "Neo-Republicanism",
