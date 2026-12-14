@@ -63,11 +63,13 @@ async function run(){
   assert.match(await page.locator('#ideology-icon').getAttribute('src'),/icons\/justice_system\/retributivism\.svg/);
   await visit(page,'quiz.html?cat=state_theory&mode=quiz');
   await page.getByRole('button',{name:'Yes, the state should exist',exact:true}).click();
+  await page.getByRole('button',{name:'Yes — Instrumental Statism',exact:true}).click();
   await page.getByRole('button',{name:/Give a common sovereign final authority/}).click();
   await page.getByRole('heading',{name:'Leviathan Statism',exact:true}).waitFor();
   await page.locator('#quiz-repeat-constitutional').check();
   await page.getByRole('button',{name:'Matches',exact:true}).click();
   await page.getByRole('button',{name:'Yes, the state should exist',exact:true}).click();
+  await page.getByRole('button',{name:'No — Non-Instrumental Statism',exact:true}).click();
   await page.getByRole('button',{name:"Use education to help society eventually live by ethical principles without state coercion",exact:true}).click();
   await page.getByRole('heading',{name:'Moral Statism',exact:true}).waitFor();
   await page.getByRole('button',{name:'Leans Match',exact:true}).click();
@@ -75,6 +77,10 @@ async function run(){
   const stateRatings = await page.evaluate(() => HV.loadAnswers().state_theory);
   assert(stateRatings.some(item => item.value === 'leviathan_statism' && item.agree === 1));
   assert(stateRatings.some(item => item.value === 'moral_statism' && item.agree === 0.33));
+  await visit(page,'quiz.html?cat=state_theory&mode=quiz');
+  await page.getByRole('button',{name:'No, society should organize without a sovereign state',exact:true}).click();
+  await page.getByRole('button',{name:/Abolish the state/}).click();
+  await page.getByRole('heading',{name:'Anarchism',exact:true}).waitFor();
   await visit(page,'quiz.html?cat=theories_of_justice&mode=quiz');
   await page.locator('#buttons .answer-card').first().click();
   await page.locator('#buttons .answer-card').first().click();
