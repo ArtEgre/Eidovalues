@@ -1,10 +1,10 @@
 const HV_LOCALE_DATA = {
   "uk": {
     "values": {
-      "fichtean_instrumental_state": "Інструментальна держава Фіхте",
-      "marxist_transitional_state": "Марксистська перехідна держава",
-      "liberal_constitutional_state": "Ліберальна конституційна держава",
-      "nazi_racial_state": "Нацистська расова держава",
+      "fichtean_instrumental_state": "Правовий етатизм Фіхте",
+      "marxist_transitional_state": "Марксистський етатизм",
+      "liberal_constitutional_state": "Ліберальний етатизм",
+      "nazi_racial_state": "Нацистський етатизм",
       "leviathan_statism": "Левіафанський етатизм",
       "moral_statism": "Моральний етатизм",
       "phyletism": "Філетизм",
@@ -1837,10 +1837,10 @@ const HV_LOCALE_DATA = {
   },
   "ru": {
     "values": {
-      "fichtean_instrumental_state": "Инструментальное государство Фихте",
-      "marxist_transitional_state": "Марксистское переходное государство",
-      "liberal_constitutional_state": "Либеральное конституционное государство",
-      "nazi_racial_state": "Нацистское расовое государство",
+      "fichtean_instrumental_state": "Правовой этатизм Фихте",
+      "marxist_transitional_state": "Марксистский этатизм",
+      "liberal_constitutional_state": "Либеральный этатизм",
+      "nazi_racial_state": "Нацистский этатизм",
       "leviathan_statism": "Левиафанский этатизм",
       "moral_statism": "Моральный этатизм",
       "phyletism": "Филетизм",
@@ -3673,10 +3673,10 @@ const HV_LOCALE_DATA = {
   },
   "de": {
     "values": {
-      "fichtean_instrumental_state": "Fichtes instrumenteller Staat",
-      "marxist_transitional_state": "Marxistischer Übergangsstaat",
-      "liberal_constitutional_state": "Liberaler Verfassungsstaat",
-      "nazi_racial_state": "Nationalsozialistischer Rassenstaat",
+      "fichtean_instrumental_state": "Fichtes juridischer Etatismus",
+      "marxist_transitional_state": "Marxistischer Etatismus",
+      "liberal_constitutional_state": "Liberaler Etatismus",
+      "nazi_racial_state": "Nationalsozialistischer Etatismus",
       "leviathan_statism": "Leviathan-Etatismus",
       "moral_statism": "Moralischer Etatismus",
       "phyletism": "Phyletismus",
@@ -5509,10 +5509,10 @@ const HV_LOCALE_DATA = {
   },
   "es": {
     "values": {
-      "fichtean_instrumental_state": "Estado instrumental de Fichte",
-      "marxist_transitional_state": "Estado marxista de transición",
-      "liberal_constitutional_state": "Estado constitucional liberal",
-      "nazi_racial_state": "Estado racial nazi",
+      "fichtean_instrumental_state": "Estatismo jurídico fichteano",
+      "marxist_transitional_state": "Estatismo marxista",
+      "liberal_constitutional_state": "Estatismo liberal",
+      "nazi_racial_state": "Estatismo nazi",
       "leviathan_statism": "Estatismo leviatánico",
       "moral_statism": "Estatismo moral",
       "phyletism": "Filetismo",
@@ -7415,10 +7415,10 @@ const HV_LOCALE_DATA = {
       "theories_of_justice": "Oikeudenmukaisuusteoriat"
     },
     "values": {
-      "fichtean_instrumental_state": "Fichten välineellinen valtio",
-      "marxist_transitional_state": "Marxilainen siirtymävaltio",
-      "liberal_constitutional_state": "Liberaali perustuslaillinen valtio",
-      "nazi_racial_state": "Natsistinen rotuvaltio",
+      "fichtean_instrumental_state": "Fichten oikeudellinen etatismi",
+      "marxist_transitional_state": "Marxilainen etatismi",
+      "liberal_constitutional_state": "Liberaali etatismi",
+      "nazi_racial_state": "Natsistinen etatismi",
       "leviathan_statism": "Leviatan-etatismi",
       "moral_statism": "Moraalinen etatismi",
       "phyletism": "Fyleetismi",
@@ -8552,10 +8552,10 @@ const HV_LOCALE_DATA = {
       "theories_of_justice": "Teoritë e drejtësisë"
     },
     "values": {
-      "fichtean_instrumental_state": "Shteti instrumental i Fihtes",
-      "marxist_transitional_state": "Shteti kalimtar marksist",
-      "liberal_constitutional_state": "Shteti kushtetues liberal",
-      "nazi_racial_state": "Shteti racor nazist",
+      "fichtean_instrumental_state": "Etatizmi juridik i Fihtes",
+      "marxist_transitional_state": "Etatizmi marksist",
+      "liberal_constitutional_state": "Etatizmi liberal",
+      "nazi_racial_state": "Etatizmi nazist",
       "leviathan_statism": "Etatizmi i Leviatanit",
       "moral_statism": "Etatizmi moral",
       "phyletism": "Filetizmi",
