@@ -82,10 +82,10 @@ async function run(){
   await page.getByRole('button',{name:/Abolish the state/}).press('Enter');
   await page.getByRole('heading',{name:'Anarchism',exact:true}).waitFor();
   for (const [choice, title, id] of [
-    [/Make reciprocal rights enforceable/, 'Fichtean Instrumental State', 'fichtean_instrumental_state'],
-    [/Use working-class political power/, 'Marxist Transitional State', 'marxist_transitional_state'],
-    [/Protect individual rights through government by consent/, 'Liberal Constitutional State', 'liberal_constitutional_state'],
-    [/Define citizenship and state policy by the racial hierarchy/, 'Nazi Racial State', 'nazi_racial_state']
+    [/Make reciprocal rights enforceable/, 'Fichtean Juridical Statism', 'fichtean_instrumental_state'],
+    [/Use working-class political power/, 'Marxist Statism', 'marxist_transitional_state'],
+    [/Protect individual rights through government by consent/, 'Liberal Statism', 'liberal_constitutional_state'],
+    [/Define citizenship and state policy by the racial hierarchy/, 'Nazi Statism', 'nazi_racial_state']
   ]) {
     await visit(page,'quiz.html?cat=state_theory&mode=quiz');
     await page.getByRole('button',{name:'Yes, the state should exist',exact:true}).press('Enter');
