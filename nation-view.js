@@ -63,8 +63,10 @@ const HVNationView = (() => {
         if (primary || editable) {
             const main = element('div', null, 'nation-primary');
             main.append(element('h3', primary && !explicit ? 'Suggested primary from a legacy result' : 'Primary Characteristic Value'));
-            if (primary) main.append(tile(primary, true));
-            if (editable) main.append(addTile('primary'));
+            const tiles = element('div', null, 'nation-primary-tiles');
+            if (primary) tiles.append(tile(primary, true));
+            if (editable) tiles.append(addTile('primary'));
+            main.append(tiles);
             hierarchy.append(main);
         } else if (list.length) {
             hierarchy.append(element('p', 'No primary characteristic selected.'));
