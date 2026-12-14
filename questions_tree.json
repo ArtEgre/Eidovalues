@@ -3765,36 +3765,118 @@
       "text": "Which question matters most to you?",
       "options": [
         {
-          "text": "Epistemology & Philosophical Method",
+          "text": "School",
+          "next": "philosophy_school"
+        },
+        {
+          "text": "Epistemology",
           "next": "philosophy_epistemology"
         },
         {
-          "text": "Metaphysics & Ontology",
+          "text": "Metaphysics",
           "next": "philosophy_metaphysics"
         },
         {
-          "text": "Existence, Freedom & Meaning",
-          "next": "philosophy_existence"
+          "text": "Social & Political Philosophy",
+          "next": "philosophy_social_political"
+        }
+      ]
+    },
+    {
+      "id": "philosophy_school",
+      "text": "Which philosophical or theological school best expresses your outlook?",
+      "options": [
+        {
+          "text": "Commit to self-chosen projects and make life meaningful through action",
+          "next": "existentialism"
         },
         {
-          "text": "Practical Philosophy",
-          "next": "philosophy_practical"
+          "text": "Virtue and self-command matter; focus on what is within my control",
+          "next": "stoicism"
         },
         {
-          "text": "Philosophical Anthropology",
-          "next": "philosophy_anthropology"
+          "text": "Seek modest pleasures, friendship and freedom from pain and fear",
+          "next": "epicureanism"
         },
         {
-          "text": "Philosophy of History & Society",
-          "next": "philosophy_history_society"
+          "text": "Neither hope nor despair: embrace the tension and live fully",
+          "next": "absurdism"
         },
         {
-          "text": "Political Philosophy",
-          "next": "philosophy_political"
+          "text": "Reason structures experience: we know appearances, and moral duty comes from reason itself",
+          "next": "kantianism"
         },
         {
-          "text": "Philosophy of Religion & Spirituality",
-          "next": "philosophy_religion"
+          "text": "Affirm life, create new values, and overcome oneself through the will to power",
+          "next": "nietzscheanism"
+        },
+        {
+          "text": "One infinite substance, God or Nature, of which everything is a part",
+          "next": "spinozism"
+        },
+        {
+          "text": "Eternal Forms or an ultimate One beyond the changing physical world",
+          "next": "platonism"
+        },
+        {
+          "text": "Natures and purposes found in things themselves, known through observation and logic",
+          "next": "aristotelianism"
+        },
+        {
+          "text": "The free, self-asserting ego is the foundation of all knowledge and morality",
+          "next": "fichteanism"
+        },
+        {
+          "text": "Live simply according to nature and reject wealth, status, and convention",
+          "next": "cynicism"
+        },
+        {
+          "text": "Follow the natural way through simplicity, spontaneity, and effortless action",
+          "next": "daoism"
+        },
+        {
+          "text": "A divine order where faith and reason together reveal natural law",
+          "next": "thomism"
+        },
+        {
+          "text": "Release from suffering through detachment, mindfulness, and compassion",
+          "next": "buddhism"
+        },
+        {
+          "text": "A spiritual unity in nature and conscience that each person can intuit directly",
+          "next": "transcendentalism"
+        },
+        {
+          "text": "A hidden divine spark is freed by secret knowledge from a flawed world",
+          "next": "gnosticism"
+        },
+        {
+          "text": "Begin with methodical doubt; certainty starts from the thinking self",
+          "next": "cartesianism"
+        },
+        {
+          "text": "Belief rests on habit and experience, not on proof by reason alone",
+          "next": "humeanism"
+        },
+        {
+          "text": "Reality is objective and reason alone grasps it; A is A",
+          "next": "objectivism"
+        },
+        {
+          "text": "Life is mostly striving and suffering; relief comes from compassion and renunciation",
+          "next": "pessimism"
+        },
+        {
+          "text": "One timeless wisdom underlies all the great spiritual traditions",
+          "next": "perennialism"
+        },
+        {
+          "text": "God's unknowable essence is distinct from His uncreated energies, through which we participate in divine life by grace",
+          "next": "palamism"
+        },
+        {
+          "text": "Divine Wisdom illuminates the relationship between God, creation and humanity's creative vocation",
+          "next": "sophiology"
         }
       ]
     },
@@ -3831,20 +3913,8 @@
           "next": "phenomenology"
         },
         {
-          "text": "Begin with methodical doubt; certainty starts from the thinking self",
-          "next": "cartesianism"
-        },
-        {
-          "text": "Belief rests on habit and experience, not on proof by reason alone",
-          "next": "humeanism"
-        },
-        {
-          "text": "Reason structures experience: we know appearances, and moral duty comes from reason itself",
-          "next": "kantianism"
-        },
-        {
-          "text": "Reality is objective and reason alone grasps it; A is A",
-          "next": "objectivism"
+          "text": "Only my own mind can be known to exist",
+          "next": "solipsism"
         }
       ]
     },
@@ -3885,46 +3955,8 @@
           "next": "naturalism"
         },
         {
-          "text": "Only my own mind can be known to exist",
-          "next": "solipsism"
-        },
-        {
-          "text": "The free, self-asserting ego is the foundation of all knowledge and morality",
-          "next": "fichteanism"
-        },
-        {
-          "text": "Eternal Forms or an ultimate One beyond the changing physical world",
-          "next": "platonism"
-        },
-        {
-          "text": "Natures and purposes found in things themselves, known through observation and logic",
-          "next": "aristotelianism"
-        }
-      ]
-    },
-    {
-      "id": "philosophy_existence",
-      "text": "What makes life meaningful, and how free are we?",
-      "options": [
-        {
-          "text": "Commit to self-chosen projects and make life meaningful through action",
-          "next": "existentialism"
-        },
-        {
           "text": "There is no inherent meaning or objective foundation for value",
           "next": "nihilism"
-        },
-        {
-          "text": "Neither hope nor despair: embrace the tension and live fully",
-          "next": "absurdism"
-        },
-        {
-          "text": "Affirm life, create new values, and overcome oneself through the will to power",
-          "next": "nietzscheanism"
-        },
-        {
-          "text": "Life is mostly striving and suffering; relief comes from compassion and renunciation",
-          "next": "pessimism"
         },
         {
           "text": "Every event, including my choices, follows from prior causes and natural laws",
@@ -3933,12 +3965,24 @@
         {
           "text": "What will happen will happen, no matter what anyone does",
           "next": "fatalism"
+        },
+        {
+          "text": "The divine is identical with the universe itself",
+          "next": "pantheism"
+        },
+        {
+          "text": "Material reality develops through interdependence, contradiction and transformation",
+          "next": "dialectical_materialism"
+        },
+        {
+          "text": "Material and social structures emerge from contingent encounters, not a predetermined historical destiny",
+          "next": "aleatory_materialism"
         }
       ]
     },
     {
-      "id": "philosophy_practical",
-      "text": "What approach to living and action do you endorse?",
+      "id": "philosophy_social_political",
+      "text": "What grounds legitimate political and social order?",
       "options": [
         {
           "text": "The concrete individual and self-direction come before abstract obligations",
@@ -3948,24 +3992,6 @@
           "text": "There are no objectively binding moral principles or universal moral obligations",
           "next": "amoralism"
         },
-        {
-          "text": "Virtue and self-command matter; focus on what is within my control",
-          "next": "stoicism"
-        },
-        {
-          "text": "Seek modest pleasures, friendship and freedom from pain and fear",
-          "next": "epicureanism"
-        },
-        {
-          "text": "Live simply according to nature and reject wealth, status, and convention",
-          "next": "cynicism"
-        }
-      ]
-    },
-    {
-      "id": "philosophy_anthropology",
-      "text": "What grounds human identity and dignity?",
-      "options": [
         {
           "text": "Human dignity, agency, reason and flourishing are central",
           "next": "humanism"
@@ -3977,31 +4003,19 @@
         {
           "text": "A person is a person through other persons; dignity is communal",
           "next": "ubuntu"
-        }
-      ]
-    },
-    {
-      "id": "philosophy_history_society",
-      "text": "What explains historical change and social structures?",
-      "options": [
+        },
         {
           "text": "Production, class relations and material conditions explain historical development",
           "next": "historical_materialism"
         },
         {
-          "text": "Material reality develops through interdependence, contradiction and transformation",
-          "next": "dialectical_materialism"
-        },
-        {
           "text": "Things are defined by their relations: underlying structures of language, society and culture, not isolated individuals, shape what exists and what it means",
           "next": "structuralism"
-        }
-      ]
-    },
-    {
-      "id": "philosophy_political",
-      "text": "What grounds legitimate political and social order?",
-      "options": [
+        },
+        {
+          "text": "Social identities and institutions are shaped by historically contingent discourses and power relations, rather than fixed structures",
+          "next": "post_structuralism"
+        },
         {
           "text": "Politics is a struggle for power; rulers must be cunning and judge by results",
           "next": "machiavellianism"
@@ -4037,42 +4051,73 @@
       ]
     },
     {
-      "id": "philosophy_religion",
-      "text": "How do divinity, transcendence and spiritual life relate to reality?",
-      "options": [
-        {
-          "text": "A divine order where faith and reason together reveal natural law",
-          "next": "thomism"
-        },
-        {
-          "text": "One infinite substance, God or Nature, of which everything is a part",
-          "next": "spinozism"
-        },
-        {
-          "text": "The divine is identical with the universe itself",
-          "next": "pantheism"
-        },
-        {
-          "text": "A spiritual unity in nature and conscience that each person can intuit directly",
-          "next": "transcendentalism"
-        },
-        {
-          "text": "One timeless wisdom underlies all the great spiritual traditions",
-          "next": "perennialism"
-        },
-        {
-          "text": "A hidden divine spark is freed by secret knowledge from a flawed world",
-          "next": "gnosticism"
-        },
-        {
-          "text": "Release from suffering through detachment, mindfulness, and compassion",
-          "next": "buddhism"
-        },
-        {
-          "text": "Follow the natural way through simplicity, spontaneity, and effortless action",
-          "next": "daoism"
-        }
-      ]
+      "id": "existentialism"
+    },
+    {
+      "id": "stoicism"
+    },
+    {
+      "id": "epicureanism"
+    },
+    {
+      "id": "absurdism"
+    },
+    {
+      "id": "kantianism"
+    },
+    {
+      "id": "nietzscheanism"
+    },
+    {
+      "id": "spinozism"
+    },
+    {
+      "id": "platonism"
+    },
+    {
+      "id": "aristotelianism"
+    },
+    {
+      "id": "fichteanism"
+    },
+    {
+      "id": "cynicism"
+    },
+    {
+      "id": "daoism"
+    },
+    {
+      "id": "thomism"
+    },
+    {
+      "id": "buddhism"
+    },
+    {
+      "id": "transcendentalism"
+    },
+    {
+      "id": "gnosticism"
+    },
+    {
+      "id": "cartesianism"
+    },
+    {
+      "id": "humeanism"
+    },
+    {
+      "id": "objectivism"
+    },
+    {
+      "id": "pessimism"
+    },
+    {
+      "id": "perennialism"
+    },
+    {
+      "id": "palamism"
+    },
+    {
+      "id": "sophiology"
     },
     {
       "id": "rationalism"
@@ -4096,16 +4141,7 @@
       "id": "phenomenology"
     },
     {
-      "id": "cartesianism"
-    },
-    {
-      "id": "humeanism"
-    },
-    {
-      "id": "kantianism"
-    },
-    {
-      "id": "objectivism"
+      "id": "solipsism"
     },
     {
       "id": "materialism"
@@ -4132,31 +4168,7 @@
       "id": "naturalism"
     },
     {
-      "id": "solipsism"
-    },
-    {
-      "id": "fichteanism"
-    },
-    {
-      "id": "platonism"
-    },
-    {
-      "id": "aristotelianism"
-    },
-    {
-      "id": "existentialism"
-    },
-    {
       "id": "nihilism"
-    },
-    {
-      "id": "absurdism"
-    },
-    {
-      "id": "nietzscheanism"
-    },
-    {
-      "id": "pessimism"
     },
     {
       "id": "determinism"
@@ -4165,19 +4177,19 @@
       "id": "fatalism"
     },
     {
+      "id": "pantheism"
+    },
+    {
+      "id": "dialectical_materialism"
+    },
+    {
+      "id": "aleatory_materialism"
+    },
+    {
       "id": "egoism"
     },
     {
       "id": "amoralism"
-    },
-    {
-      "id": "stoicism"
-    },
-    {
-      "id": "epicureanism"
-    },
-    {
-      "id": "cynicism"
     },
     {
       "id": "humanism"
@@ -4192,10 +4204,10 @@
       "id": "historical_materialism"
     },
     {
-      "id": "dialectical_materialism"
+      "id": "structuralism"
     },
     {
-      "id": "structuralism"
+      "id": "post_structuralism"
     },
     {
       "id": "machiavellianism"
@@ -4220,30 +4232,6 @@
     },
     {
       "id": "burkeanism"
-    },
-    {
-      "id": "thomism"
-    },
-    {
-      "id": "spinozism"
-    },
-    {
-      "id": "pantheism"
-    },
-    {
-      "id": "transcendentalism"
-    },
-    {
-      "id": "perennialism"
-    },
-    {
-      "id": "gnosticism"
-    },
-    {
-      "id": "buddhism"
-    },
-    {
-      "id": "daoism"
     }
   ],
   "ethical_values": [

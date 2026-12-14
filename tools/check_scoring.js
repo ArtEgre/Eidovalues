@@ -73,6 +73,7 @@ for (const nodes of Object.values(tree)) {
 const quizDead = Object.keys(inQuiz).filter(value => !used[value]);
 // These values are reachable even where the catalog has no documented profile stance.
 const unprofiledValues = new Set([
+    'aleatory_materialism', 'palamism', 'sophiology', // available to rate; no supported ideology stance yet
     "metamodernism", "crony_capitalism", "ethnocracy", "ethnopluralism", "cellular_democracy", "archeofuturism", "post_civilizationalism",
     'anationalism', 'freiwirtschaft', 'phyletism', 'royal_dictatorship', 'leviathan_statism', 'moral_statism', 'fichtean_instrumental_state',
     'slavery_system', 'negative_secularism', 'positive_secularism', 'religious_establishment',

@@ -80,10 +80,10 @@ assert.strictEqual(a.HV.categoryOf.restorative_justice,'justice_system');
 
 const philosophyAliases = {stirnerism:'egoism',hegelianism:'absolute_idealism',german_idealism:'idealism'};
 const allPhilosophy = Object.keys(a.resultsMapping.philosophy);
-assert.strictEqual(allPhilosophy.length,57);
-assert.strictEqual(Object.keys(a.philosophySubcategories).length,8);
+assert.strictEqual(allPhilosophy.length,61);
+assert.strictEqual(Object.keys(a.philosophySubcategories).length,4);
 const partition = Object.values(a.philosophySubcategories).flatMap(g=>g.values);
-assert.strictEqual(new Set(partition).size,57);
+assert.strictEqual(new Set(partition).size,61);
 assert.deepStrictEqual(Array.from(partition).sort(),allPhilosophy.sort());
 for (const [old,current] of Object.entries(philosophyAliases)) {
   assert.strictEqual(a.HV.canonicalValueId(old),current);
@@ -100,4 +100,19 @@ for(const [label,profile] of Object.entries(a.ideologyScores)) {
   assert.strictEqual(new Set(ids).size,ids.length,label+' repeated stance');
   assert(!ids.some(id=>Object.hasOwn(philosophyAliases,id)),label+' retired philosophy');
 }
-console.log('Philosophy: 57 unique values, 8 subcategories, all retired IDs migrate without duplicate scoring.');
+console.log('Philosophy: 61 unique values, 4 subcategories, all retired IDs migrate without duplicate scoring.');
+
+assert.deepStrictEqual(Array.from(Object.keys(a.philosophySubcategories)),['school','epistemology','metaphysics','social_political']);
+for(const [id,group] of Object.entries({aleatory_materialism:'metaphysics',palamism:'school',post_structuralism:'social_political',sophiology:'school'})){
+ assert(a.philosophySubcategories[group].values.includes(id),id+' wrong subgroup');
+ assert.strictEqual(a.HV.categoryOf[id],'philosophy');
+ const answer=a.HV.cleanAnswers({philosophy:[{value:id,agree:0.67}]});
+ assert.strictEqual(answer.philosophy[0].value,id);
+ assert.strictEqual(answer.philosophy[0].agree,0.67);
+}
+assert(a.ideologyScores['Post-Anarchism'].includes('post_structuralism:Matches'));
+for(const id of ['aleatory_materialism','palamism','sophiology']){
+ assert(!Object.values(a.ideologyScores).some(s=>s.split('|').some(p=>p.startsWith(id+':'))),id+' unexpectedly assigned');
+ const ranked=a.HV.rankIdeologies({philosophy:[{value:id,agree:1}]});
+ assert(ranked.every(row=>Math.abs(row.probability-1/412)<1e-10),id+' should be unprofiled');
+}

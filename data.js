@@ -383,7 +383,11 @@ const resultsMapping = {
         "gnosticism": "Gnosticism",
         "cartesianism": "Cartesianism",
         "humeanism": "Humeanism",
-        "burkeanism": "Burkeanism"
+        "burkeanism": "Burkeanism",
+        "aleatory_materialism": "Aleatory Materialism",
+        "palamism": "Palamism",
+        "post_structuralism": "Post-Structuralism",
+        "sophiology": "Sophiology"
     },
     "ethical_values": {
         "hedonism": "Hedonism",
@@ -461,8 +465,37 @@ const resultsMapping = {
 // Value IDs added by the NeoBetterValues questionnaire expansion.
 // Navigation metadata only: Philosophy remains one category for storage and scoring.
 const philosophySubcategories = {
+    "school": {
+        "title": "School",
+        "question": "Which philosophical or theological school best expresses your outlook?",
+        "values": [
+            "existentialism",
+            "stoicism",
+            "epicureanism",
+            "absurdism",
+            "kantianism",
+            "nietzscheanism",
+            "spinozism",
+            "platonism",
+            "aristotelianism",
+            "fichteanism",
+            "cynicism",
+            "daoism",
+            "thomism",
+            "buddhism",
+            "transcendentalism",
+            "gnosticism",
+            "cartesianism",
+            "humeanism",
+            "objectivism",
+            "pessimism",
+            "perennialism",
+            "palamism",
+            "sophiology"
+        ]
+    },
     "epistemology": {
-        "title": "Epistemology & Philosophical Method",
+        "title": "Epistemology",
         "question": "How do we acquire and justify knowledge?",
         "values": [
             "rationalism",
@@ -472,14 +505,11 @@ const philosophySubcategories = {
             "skepticism",
             "relativism",
             "phenomenology",
-            "cartesianism",
-            "humeanism",
-            "kantianism",
-            "objectivism"
+            "solipsism"
         ]
     },
     "metaphysics": {
-        "title": "Metaphysics & Ontology",
+        "title": "Metaphysics",
         "question": "What fundamentally exists, and what constitutes reality?",
         "values": [
             "materialism",
@@ -490,58 +520,26 @@ const philosophySubcategories = {
             "monism",
             "pluralism",
             "naturalism",
-            "solipsism",
-            "fichteanism",
-            "platonism",
-            "aristotelianism"
-        ]
-    },
-    "existence": {
-        "title": "Existence, Freedom & Meaning",
-        "question": "What makes life meaningful, and how free are we?",
-        "values": [
-            "existentialism",
             "nihilism",
-            "absurdism",
-            "nietzscheanism",
-            "pessimism",
             "determinism",
-            "fatalism"
+            "fatalism",
+            "pantheism",
+            "dialectical_materialism",
+            "aleatory_materialism"
         ]
     },
-    "practical": {
-        "title": "Practical Philosophy",
-        "question": "What approach to living and action do you endorse?",
+    "social_political": {
+        "title": "Social & Political Philosophy",
+        "question": "What grounds legitimate political and social order?",
         "values": [
             "egoism",
             "amoralism",
-            "stoicism",
-            "epicureanism",
-            "cynicism"
-        ]
-    },
-    "anthropology": {
-        "title": "Philosophical Anthropology",
-        "question": "What grounds human identity and dignity?",
-        "values": [
             "humanism",
             "personalism",
-            "ubuntu"
-        ]
-    },
-    "history_society": {
-        "title": "Philosophy of History & Society",
-        "question": "What explains historical change and social structures?",
-        "values": [
+            "ubuntu",
             "historical_materialism",
-            "dialectical_materialism",
-            "structuralism"
-        ]
-    },
-    "political": {
-        "title": "Political Philosophy",
-        "question": "What grounds legitimate political and social order?",
-        "values": [
+            "structuralism",
+            "post_structuralism",
             "machiavellianism",
             "rousseauianism",
             "confucianism",
@@ -550,20 +548,6 @@ const philosophySubcategories = {
             "lockeanism",
             "mohism",
             "burkeanism"
-        ]
-    },
-    "religion": {
-        "title": "Philosophy of Religion & Spirituality",
-        "question": "How do divinity, transcendence and spiritual life relate to reality?",
-        "values": [
-            "thomism",
-            "spinozism",
-            "pantheism",
-            "transcendentalism",
-            "perennialism",
-            "gnosticism",
-            "buddhism",
-            "daoism"
         ]
     }
 };
@@ -597,6 +581,10 @@ function groupedValueContainer(parent, category, items, renderItem, plainContain
 }
 
 const expandedValueIds = new Set([
+    "aleatory_materialism",
+    "palamism",
+    "post_structuralism",
+    "sophiology",
     "metamodernism",
     "crony_capitalism",
     "ethnocracy",
@@ -2266,6 +2254,10 @@ const labelColors = {
 };
 
 const descriptions = {
+    "aleatory_materialism": "Louis Althusser's late philosophy of the encounter: durable material and social structures arise when contingent encounters take hold, rather than unfolding from a predetermined historical purpose. Once established, structures impose real constraints, but their origins and persistence are not guaranteed. This differs from historical materialism's analysis of production and class relations and from dialectical materialism's account of contradiction and change.",
+    "palamism": "The theological tradition associated with St Gregory Palamas, distinguishing God's unknowable and imparticipable essence from His uncreated energies, through which creatures truly participate in divine life by grace. It emphasizes hesychast prayer, the experience of uncreated light and theosis in Christ, without identifying created beings with the divine essence. It is not a political system or a necessary endorsement of any particular church-state arrangement.",
+    "post_structuralism": "A family of approaches associated with thinkers such as Michel Foucault and Jacques Derrida that questions stable structures, fixed meanings and unified subjects. It examines how discourse, institutions, historical practices and power relations produce categories of knowledge and identity, and how those arrangements can be contested. In social and political philosophy it challenges supposedly natural or universal hierarchies without implying a single political program.",
+    "sophiology": "A family of Russian religious-philosophical and theological reflections associated especially with Vladimir Solovyov and Sergei Bulgakov, exploring divine Wisdom (Sophia) and the relationship between God and creation. Bulgakov distinguishes divine and creaturely Sophia and interprets creation and human creative activity in relation to divine Wisdom. The formulations differ among authors and have been disputed in Orthodox theology; the category does not equate Sophia with a fourth divine person, nor imply a uniform political program.",
     "phyletism": "Organize church jurisdiction by ethnic or national identity, allowing separate churches for different groups in the same territory. The Orthodox synod held at Constantinople in 1872 condemned this principle, also called ethnophyletism.",
     "royal_dictatorship": "A reigning monarch concentrates executive and legislative authority in the Crown within a formally constitutional monarchy, curtailing representative oversight and restricting political competition. Carol II’s Romanian regime under the 1938 constitution is the reference case.",
     "statolatry": "The state should be treated as an object of quasi-religious devotion, with loyalty to it taking precedence over loyalty to independent religious institutions.",
@@ -3321,7 +3313,7 @@ const ideologyScores = {
     "Geoanarchism": "lvt:Matches Highly|anarchism:Matches|laissez_faire:Matches Highly|civil_liberalism:Matches Highly|civil_libertarianism:Matches Highly|Cosmopolitanism:Leans Match|Non_Interventionism:Leans Match|individualism:Matches Highly|deontology:Matches Highly|existentialism:Leans Match|pluralism:Leans Match|reciprocal_ethics:Matches Highly|secession_exit:Matches Highly",
     "Green Anarchism": "anarchism:Matches|environmentalism:Matches|conservationism:Matches Highly|communitarianism:Matches Highly|free_socialism:Matches Highly|alter_globalism:Matches Highly|civil_libertarianism:Matches Highly|confederalism:Leans Match|individualism:Leans Match|monism:Matches Highly|naturalism:Matches Highly|deontology:Leans Match|existentialism:Leans Match|pluralism:Leans Match|empiricism:Neutral/Ambivalent|spinozism:Matches Highly|phenomenology:Matches Highly|transcendentalism:Matches Highly|daoism:Matches Highly|pantheism:Matches Highly|reciprocal_ethics:Matches Highly|ecocentrism:Matches Highly|prefigurative_politics:Matches Highly|strategic_withdrawal:Matches Highly|appropriate_technology:Matches Highly|degrowth:Matches Highly|bioregionalism:Matches Highly",
     "Anarcho-Primitivism": "primitivism:Matches|anarchism:Matches|Tribalism:Matches Highly|neoluddism:Matches Highly|anti_organizationalism:Matches|individualism:Leans Match|naturalism:Matches Highly|existentialism:Leans Match|monism:Leans Match|deontology:Leans Match|stoicism:Leans Match|barter_trade:Matches|rousseauianism:Matches Highly|cynicism:Matches Highly|phenomenology:Matches Highly|daoism:Matches Highly|reciprocal_ethics:Matches Highly|ecocentrism:Matches Highly|strategic_withdrawal:Matches Highly|degrowth:Matches Highly",
-    "Post-Anarchism": "postmodernism:Matches Highly|anarchism:Matches|free_socialism:Leans Match|Cosmopolitanism:Leans Match|alter_globalism:Leans Match|permissivism:Matches Highly|civil_libertarianism:Matches Highly|confederalism:Leans Match|individualism:Matches Highly|pluralism:Matches Highly|existentialism:Matches Highly|deontology:Matches Highly|nietzscheanism:Matches Highly|cynicism:Matches Highly|relativism:Matches Highly|skepticism:Matches Highly|absurdism:Matches Highly|reciprocal_ethics:Matches Highly|authenticity:Matches Highly|prefigurative_politics:Matches Highly",
+    "Post-Anarchism": "postmodernism:Matches Highly|anarchism:Matches|free_socialism:Leans Match|Cosmopolitanism:Leans Match|alter_globalism:Leans Match|permissivism:Matches Highly|civil_libertarianism:Matches Highly|confederalism:Leans Match|individualism:Matches Highly|pluralism:Matches Highly|existentialism:Matches Highly|deontology:Matches Highly|nietzscheanism:Matches Highly|cynicism:Matches Highly|relativism:Matches Highly|skepticism:Matches Highly|absurdism:Matches Highly|reciprocal_ethics:Matches Highly|authenticity:Matches Highly|prefigurative_politics:Matches Highly|post_structuralism:Matches",
     "Post-left": "anarchism:Matches|egoism:Matches Highly|postmodernism:Matches Highly|neoluddism:Leans Match|permissivism:Matches Highly|civil_libertarianism:Matches Highly|amoralism:Matches Highly|anti_organizationalism:Matches|individualism:Matches Highly|existentialism:Matches Highly|nihilism:Matches Highly|pluralism:Matches Highly|nietzscheanism:Matches Highly|cynicism:Matches Highly|relativism:Matches Highly|absurdism:Matches Highly|reciprocal_ethics:Matches Highly|authenticity:Matches Highly|prefigurative_politics:Matches Highly|libertinism:Matches Highly",
     "Anarcho-Transhumanism": "anarchism:Matches|transhumanism:Matches Highly|technogaianism:Leans Match|permissivism:Matches Highly|free_socialism:Leans Match|civil_libertarianism:Matches Highly|Cosmopolitanism:Leans Match|confederalism:Leans Match|futurism:Leans Match|positivism:Leans Match|individualism:Matches Highly|existentialism:Matches Highly|deontology:Matches Highly|pluralism:Leans Match|rationalism:Leans Match|naturalism:Leans Match|materialism:Leans Match|cyberunionism:Matches Highly|reciprocal_ethics:Matches Highly|dual_power:Matches Highly|open_source_commons:Matches Highly",
     "Ego-Communism": "egoism:Matches Highly|communization:Matches Highly|collective_distribution:Matches Highly|anarchism:Matches|permissivism:Matches Highly|Internationalism:Matches Highly|amoralism:Matches Highly|individualism:Matches Highly|existentialism:Matches|nihilism:Matches Highly|nietzscheanism:Matches Highly|solipsism:Matches Highly|reciprocal_ethics:Matches Highly|authenticity:Matches Highly|dual_power:Matches Highly|libertinism:Matches Highly",
@@ -3505,6 +3497,10 @@ const secretIdeologies = [
 ];
 
 const iconSources = {
+    "aleatory_materialism": "ai",
+    "palamism": "ai",
+    "post_structuralism": "ai",
+    "sophiology": "ai",
     "phyletism": "ai",
     "royal_dictatorship": "ai",
     "sociocracy": "ai",

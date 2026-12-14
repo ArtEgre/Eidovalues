@@ -28,4 +28,4 @@ for(const code of ['uk','ru','de','es','fi','sq']){
   for(const o of node.options)assert(lang.questions[o.text],code+' '+o.next);
  }
 }
-console.log('Philosophy subgroup labels, all 57 values and questionnaire options have translations in all six non-English languages.');
+console.log('Philosophy subgroup labels, all 61 values and questionnaire options have translations in all six non-English languages.');

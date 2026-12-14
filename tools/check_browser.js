@@ -48,11 +48,11 @@ async function run(){
     await page.getByRole('heading', { name: heading, exact: true }).waitFor();
   }
   const philosophySections = page.locator('#values-container [data-philosophy-subcategory]');
-  assert.strictEqual(await philosophySections.count(),8);
-  assert.strictEqual(await philosophySections.locator('a.result-item').count(),57);
+  assert.strictEqual(await philosophySections.count(),4);
+  assert.strictEqual(await philosophySections.locator('a.result-item').count(),61);
   await visit(page,'pick.html?cat=philosophy&mode=custom');
-  assert.strictEqual(await page.locator('#pick-list [data-philosophy-subcategory]').count(),8);
-  assert.strictEqual(await page.locator('#pick-list a.result-item').count(),57);
+  assert.strictEqual(await page.locator('#pick-list [data-philosophy-subcategory]').count(),4);
+  assert.strictEqual(await page.locator('#pick-list a.result-item').count(),61);
   await visit(page,'description.html?id=stirnerism&cat=philosophy');
   await page.getByRole('heading',{name:/^Egoism$/i}).waitFor();
   await visit(page,'description.html?id=hegelianism&cat=philosophy');
@@ -250,7 +250,7 @@ async function run(){
   assert(!legionarismDescription.includes('custom stance profile'));
   assert.strictEqual(await page.locator('#stance-filter').inputValue(),'stated');
   assert(await page.locator('a[data-basis="S"]').count()>0);assert.strictEqual(await page.locator('a[data-basis="E"]').count(),0);
-  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),379);
+  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),383);
   const central=page.locator('a[data-basis="N"]').filter({has:page.locator('img[src="icons/territorial_organization/centralism.svg?v=nbv-content-1"]')});
   assert.strictEqual(await central.count(),1);
   assert.strictEqual(await central.locator('.hv-basis').innerText(),'Unassigned');

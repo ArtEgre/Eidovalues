@@ -379,7 +379,11 @@ const HV_LOCALE_DATA = {
       "ethnopluralism": "Етноплюралізм",
       "cellular_democracy": "Осередкова демократія",
       "archeofuturism": "Археофутуризм",
-      "post_civilizationalism": "Постцивілізаціоналізм"
+      "post_civilizationalism": "Постцивілізаціоналізм",
+      "aleatory_materialism": "Алеаторний матеріалізм",
+      "palamism": "Паламізм",
+      "post_structuralism": "Постструктуралізм",
+      "sophiology": "Софіологія"
     },
     "ideologies": {
       "National Syndicalism": "Націонал-синдикалізм",
@@ -1742,7 +1746,16 @@ const HV_LOCALE_DATA = {
       "Production, class relations and material conditions explain historical development": "Виробництво, класові відносини й матеріальні умови пояснюють історичний розвиток",
       "Material reality develops through interdependence, contradiction and transformation": "Матеріальна реальність розвивається через взаємозалежність, суперечності й перетворення",
       "Things are defined by their relations: underlying structures of language, society and culture, not isolated individuals, shape what exists and what it means": "Речі визначаються відносинами: структури мови, суспільства й культури, а не окремі індивіди, формують буття і значення",
-      "Which question matters most to you?": "Яке питання для вас найважливіше?"
+      "Which question matters most to you?": "Яке питання для вас найважливіше?",
+      "School": "Школа",
+      "Epistemology": "Епістемологія",
+      "Metaphysics": "Метафізика",
+      "Social & Political Philosophy": "Соціальна та політична філософія",
+      "Which philosophical or theological school best expresses your outlook?": "Яка філософська або богословська школа найкраще виражає ваш світогляд?",
+      "Material and social structures emerge from contingent encounters, not a predetermined historical destiny": "Матеріальні й суспільні структури виникають із випадкових зустрічей, а не з наперед визначеної історичної долі",
+      "God's unknowable essence is distinct from His uncreated energies, through which we participate in divine life by grace": "Непізнавана сутність Бога відрізняється від Його нетварних енергій, через які ми за благодаттю долучаємося до божественного життя",
+      "Social identities and institutions are shaped by historically contingent discourses and power relations, rather than fixed structures": "Соціальні ідентичності та інституції формуються історично зумовленими дискурсами й відносинами влади, а не незмінними структурами",
+      "Divine Wisdom illuminates the relationship between God, creation and humanity's creative vocation": "Божественна Премудрість висвітлює зв’язок Бога, творіння й творчого покликання людства"
     },
     "ui": {
       "Contact & Feedback": "Контакти та зворотний зв’язок",
@@ -1896,7 +1909,11 @@ const HV_LOCALE_DATA = {
       "What grounds human identity and dignity?": "На чому ґрунтуються людська ідентичність і гідність?",
       "What explains historical change and social structures?": "Що пояснює історичні зміни та соціальні структури?",
       "What grounds legitimate political and social order?": "На чому ґрунтується легітимний політичний і суспільний лад?",
-      "How do divinity, transcendence and spiritual life relate to reality?": "Як божественне, трансцендентне і духовне життя пов’язані з реальністю?"
+      "How do divinity, transcendence and spiritual life relate to reality?": "Як божественне, трансцендентне і духовне життя пов’язані з реальністю?",
+      "School": "Школа",
+      "Epistemology": "Епістемологія",
+      "Metaphysics": "Метафізика",
+      "Social & Political Philosophy": "Соціальна та політична філософія"
     }
   },
   "ru": {
@@ -2279,7 +2296,11 @@ const HV_LOCALE_DATA = {
       "ethnopluralism": "Этноплюрализм",
       "cellular_democracy": "Ячеистая демократия",
       "archeofuturism": "Археофутуризм",
-      "post_civilizationalism": "Постцивилизационализм"
+      "post_civilizationalism": "Постцивилизационализм",
+      "aleatory_materialism": "Алеаторный материализм",
+      "palamism": "Паламизм",
+      "post_structuralism": "Постструктурализм",
+      "sophiology": "Софиология"
     },
     "ideologies": {
       "National Syndicalism": "Национал-синдикализм",
@@ -3642,7 +3663,16 @@ const HV_LOCALE_DATA = {
       "Production, class relations and material conditions explain historical development": "Производство, классовые отношения и материальные условия объясняют историческое развитие",
       "Material reality develops through interdependence, contradiction and transformation": "Материальная реальность развивается через взаимосвязь, противоречия и преобразования",
       "Things are defined by their relations: underlying structures of language, society and culture, not isolated individuals, shape what exists and what it means": "Вещи определяются отношениями: структуры языка, общества и культуры, а не отдельные индивиды, формируют бытие и смысл",
-      "Which question matters most to you?": "Какой вопрос для вас важнее всего?"
+      "Which question matters most to you?": "Какой вопрос для вас важнее всего?",
+      "School": "Школа",
+      "Epistemology": "Эпистемология",
+      "Metaphysics": "Метафизика",
+      "Social & Political Philosophy": "Социальная и политическая философия",
+      "Which philosophical or theological school best expresses your outlook?": "Какая философская или богословская школа лучше всего выражает ваше мировоззрение?",
+      "Material and social structures emerge from contingent encounters, not a predetermined historical destiny": "Материальные и общественные структуры возникают из случайных встреч, а не из предопределённой исторической судьбы",
+      "God's unknowable essence is distinct from His uncreated energies, through which we participate in divine life by grace": "Непознаваемая сущность Бога отличается от Его нетварных энергий, через которые мы по благодати приобщаемся к божественной жизни",
+      "Social identities and institutions are shaped by historically contingent discourses and power relations, rather than fixed structures": "Социальные идентичности и институты формируются исторически обусловленными дискурсами и отношениями власти, а не неизменными структурами",
+      "Divine Wisdom illuminates the relationship between God, creation and humanity's creative vocation": "Божественная Премудрость раскрывает связь Бога, творения и творческого призвания человечества"
     },
     "ui": {
       "Contact & Feedback": "Контакты и обратная связь",
@@ -3796,7 +3826,11 @@ const HV_LOCALE_DATA = {
       "What grounds human identity and dignity?": "На чём основаны человеческая идентичность и достоинство?",
       "What explains historical change and social structures?": "Что объясняет исторические изменения и социальные структуры?",
       "What grounds legitimate political and social order?": "На чём основан легитимный политический и общественный порядок?",
-      "How do divinity, transcendence and spiritual life relate to reality?": "Как божественное, трансцендентное и духовная жизнь связаны с реальностью?"
+      "How do divinity, transcendence and spiritual life relate to reality?": "Как божественное, трансцендентное и духовная жизнь связаны с реальностью?",
+      "School": "Школа",
+      "Epistemology": "Эпистемология",
+      "Metaphysics": "Метафизика",
+      "Social & Political Philosophy": "Социальная и политическая философия"
     }
   },
   "de": {
@@ -4179,7 +4213,11 @@ const HV_LOCALE_DATA = {
       "ethnopluralism": "Ethnopluralismus",
       "cellular_democracy": "Zellendemokratie",
       "archeofuturism": "Archäofuturismus",
-      "post_civilizationalism": "Postzivilisationismus"
+      "post_civilizationalism": "Postzivilisationismus",
+      "aleatory_materialism": "Aleatorischer Materialismus",
+      "palamism": "Palamismus",
+      "post_structuralism": "Poststrukturalismus",
+      "sophiology": "Sophiologie"
     },
     "ideologies": {
       "National Syndicalism": "Nationalsyndikalismus",
@@ -5542,7 +5580,16 @@ const HV_LOCALE_DATA = {
       "Production, class relations and material conditions explain historical development": "Produktion, Klassenverhältnisse und materielle Bedingungen erklären die historische Entwicklung",
       "Material reality develops through interdependence, contradiction and transformation": "Die materielle Wirklichkeit entwickelt sich durch Wechselbeziehungen, Widersprüche und Transformation",
       "Things are defined by their relations: underlying structures of language, society and culture, not isolated individuals, shape what exists and what it means": "Dinge werden durch Beziehungen bestimmt: Strukturen von Sprache, Gesellschaft und Kultur, nicht isolierte Individuen, prägen Sein und Bedeutung",
-      "Which question matters most to you?": "Welche Frage ist Ihnen am wichtigsten?"
+      "Which question matters most to you?": "Welche Frage ist Ihnen am wichtigsten?",
+      "School": "Schule",
+      "Epistemology": "Erkenntnistheorie",
+      "Metaphysics": "Metaphysik",
+      "Social & Political Philosophy": "Sozial- und politische Philosophie",
+      "Which philosophical or theological school best expresses your outlook?": "Welche philosophische oder theologische Schule bringt Ihre Weltanschauung am besten zum Ausdruck?",
+      "Material and social structures emerge from contingent encounters, not a predetermined historical destiny": "Materielle und gesellschaftliche Strukturen entstehen aus kontingenten Begegnungen, nicht aus einem vorbestimmten geschichtlichen Schicksal",
+      "God's unknowable essence is distinct from His uncreated energies, through which we participate in divine life by grace": "Gottes unerkennbares Wesen unterscheidet sich von seinen ungeschaffenen Energien, durch die wir aus Gnade am göttlichen Leben teilhaben",
+      "Social identities and institutions are shaped by historically contingent discourses and power relations, rather than fixed structures": "Soziale Identitäten und Institutionen werden durch historisch kontingente Diskurse und Machtverhältnisse geprägt, nicht durch feste Strukturen",
+      "Divine Wisdom illuminates the relationship between God, creation and humanity's creative vocation": "Göttliche Weisheit erhellt die Beziehung zwischen Gott, Schöpfung und der schöpferischen Berufung des Menschen"
     },
     "ui": {
       "Contact & Feedback": "Kontakt & Feedback",
@@ -5696,7 +5743,11 @@ const HV_LOCALE_DATA = {
       "What grounds human identity and dignity?": "Worauf gründen menschliche Identität und Würde?",
       "What explains historical change and social structures?": "Was erklärt historischen Wandel und soziale Strukturen?",
       "What grounds legitimate political and social order?": "Worauf gründet eine legitime politische und gesellschaftliche Ordnung?",
-      "How do divinity, transcendence and spiritual life relate to reality?": "Wie hängen das Göttliche, Transzendenz und spirituelles Leben mit der Wirklichkeit zusammen?"
+      "How do divinity, transcendence and spiritual life relate to reality?": "Wie hängen das Göttliche, Transzendenz und spirituelles Leben mit der Wirklichkeit zusammen?",
+      "School": "Schule",
+      "Epistemology": "Erkenntnistheorie",
+      "Metaphysics": "Metaphysik",
+      "Social & Political Philosophy": "Sozial- und politische Philosophie"
     }
   },
   "es": {
@@ -6079,7 +6130,11 @@ const HV_LOCALE_DATA = {
       "ethnopluralism": "Etnopluralismo",
       "cellular_democracy": "Democracia celular",
       "archeofuturism": "Arqueofuturismo",
-      "post_civilizationalism": "Postcivilizacionismo"
+      "post_civilizationalism": "Postcivilizacionismo",
+      "aleatory_materialism": "Materialismo aleatorio",
+      "palamism": "Palamismo",
+      "post_structuralism": "Postestructuralismo",
+      "sophiology": "Sofiología"
     },
     "ideologies": {
       "National Syndicalism": "Nacionalsindicalismo",
@@ -7442,7 +7497,16 @@ const HV_LOCALE_DATA = {
       "Production, class relations and material conditions explain historical development": "La producción, las relaciones de clase y las condiciones materiales explican el desarrollo histórico",
       "Material reality develops through interdependence, contradiction and transformation": "La realidad material se desarrolla mediante interdependencia, contradicción y transformación",
       "Things are defined by their relations: underlying structures of language, society and culture, not isolated individuals, shape what exists and what it means": "Las cosas se definen por sus relaciones: las estructuras del lenguaje, la sociedad y la cultura, no los individuos aislados, configuran lo que existe y su significado",
-      "Which question matters most to you?": "¿Qué pregunta le importa más?"
+      "Which question matters most to you?": "¿Qué pregunta le importa más?",
+      "School": "Escuela",
+      "Epistemology": "Epistemología",
+      "Metaphysics": "Metafísica",
+      "Social & Political Philosophy": "Filosofía social y política",
+      "Which philosophical or theological school best expresses your outlook?": "¿Qué escuela filosófica o teológica expresa mejor su visión del mundo?",
+      "Material and social structures emerge from contingent encounters, not a predetermined historical destiny": "Las estructuras materiales y sociales surgen de encuentros contingentes, no de un destino histórico predeterminado",
+      "God's unknowable essence is distinct from His uncreated energies, through which we participate in divine life by grace": "La esencia incognoscible de Dios se distingue de sus energías increadas, por las que participamos por gracia en la vida divina",
+      "Social identities and institutions are shaped by historically contingent discourses and power relations, rather than fixed structures": "Las identidades e instituciones sociales se configuran mediante discursos y relaciones de poder históricamente contingentes, no estructuras fijas",
+      "Divine Wisdom illuminates the relationship between God, creation and humanity's creative vocation": "La Sabiduría divina ilumina la relación entre Dios, la creación y la vocación creadora de la humanidad"
     },
     "ui": {
       "Contact & Feedback": "Contacto y comentarios",
@@ -7596,7 +7660,11 @@ const HV_LOCALE_DATA = {
       "What grounds human identity and dignity?": "¿En qué se fundamentan la identidad y la dignidad humanas?",
       "What explains historical change and social structures?": "¿Qué explica el cambio histórico y las estructuras sociales?",
       "What grounds legitimate political and social order?": "¿En qué se fundamenta un orden político y social legítimo?",
-      "How do divinity, transcendence and spiritual life relate to reality?": "¿Cómo se relacionan lo divino, la trascendencia y la vida espiritual con la realidad?"
+      "How do divinity, transcendence and spiritual life relate to reality?": "¿Cómo se relacionan lo divino, la trascendencia y la vida espiritual con la realidad?",
+      "School": "Escuela",
+      "Epistemology": "Epistemología",
+      "Metaphysics": "Metafísica",
+      "Social & Political Philosophy": "Filosofía social y política"
     }
   },
   "fi": {
@@ -7664,7 +7732,11 @@ const HV_LOCALE_DATA = {
       "What grounds human identity and dignity?": "Mihin ihmisidentiteetti ja ihmisarvo perustuvat?",
       "What explains historical change and social structures?": "Mikä selittää historiallista muutosta ja yhteiskunnallisia rakenteita?",
       "What grounds legitimate political and social order?": "Mihin oikeutettu poliittinen ja yhteiskunnallinen järjestys perustuu?",
-      "How do divinity, transcendence and spiritual life relate to reality?": "Miten jumaluus, transsendenssi ja hengellinen elämä liittyvät todellisuuteen?"
+      "How do divinity, transcendence and spiritual life relate to reality?": "Miten jumaluus, transsendenssi ja hengellinen elämä liittyvät todellisuuteen?",
+      "School": "Koulukunta",
+      "Epistemology": "Tietoteoria",
+      "Metaphysics": "Metafysiikka",
+      "Social & Political Philosophy": "Yhteiskunta- ja poliittinen filosofia"
     },
     "categories": {
       "church_state_relations": "Kirkon ja valtion suhteet",
@@ -7994,7 +8066,11 @@ const HV_LOCALE_DATA = {
       "perennialism": "Perennialismi",
       "gnosticism": "Gnostilaisuus",
       "buddhism": "Buddhalaisuus",
-      "daoism": "Taolaisuus"
+      "daoism": "Taolaisuus",
+      "aleatory_materialism": "Aleatorinen materialismi",
+      "palamism": "Palamismi",
+      "post_structuralism": "Jälkistrukturalismi",
+      "sophiology": "Sofiologia"
     },
     "ideologies": {
       "National Syndicalism": "Kansallissindikalismi",
@@ -8875,7 +8951,16 @@ const HV_LOCALE_DATA = {
       "A hidden divine spark is freed by secret knowledge from a flawed world": "Salainen tieto vapauttaa kätketyn jumalallisen kipinän viallisesta maailmasta",
       "Release from suffering through detachment, mindfulness, and compassion": "Vapaus kärsimyksestä irrottautumisen, tietoisen läsnäolon ja myötätunnon avulla",
       "Follow the natural way through simplicity, spontaneity, and effortless action": "Seuraa luonnollista tietä yksinkertaisuuden, spontaaniuden ja pakottoman toiminnan avulla",
-      "Which question matters most to you?": "Mikä kysymys on sinulle tärkein?"
+      "Which question matters most to you?": "Mikä kysymys on sinulle tärkein?",
+      "School": "Koulukunta",
+      "Epistemology": "Tietoteoria",
+      "Metaphysics": "Metafysiikka",
+      "Social & Political Philosophy": "Yhteiskunta- ja poliittinen filosofia",
+      "Which philosophical or theological school best expresses your outlook?": "Mikä filosofinen tai teologinen koulukunta kuvaa parhaiten maailmankatsomustasi?",
+      "Material and social structures emerge from contingent encounters, not a predetermined historical destiny": "Aineelliset ja yhteiskunnalliset rakenteet syntyvät kontingenteista kohtaamisista, eivät ennalta määrätystä historiallisesta kohtalosta",
+      "God's unknowable essence is distinct from His uncreated energies, through which we participate in divine life by grace": "Jumalan tuntematon olemus eroaa hänen luomattomista energioistaan, joiden kautta osallistumme armosta jumalalliseen elämään",
+      "Social identities and institutions are shaped by historically contingent discourses and power relations, rather than fixed structures": "Yhteiskunnallisia identiteettejä ja instituutioita muovaavat historiallisesti kontingentit diskurssit ja valtasuhteet, eivät kiinteät rakenteet",
+      "Divine Wisdom illuminates the relationship between God, creation and humanity's creative vocation": "Jumalallinen viisaus valaisee Jumalan, luomakunnan ja ihmiskunnan luovan kutsumuksen suhdetta"
     }
   },
   "sq": {
@@ -8943,7 +9028,11 @@ const HV_LOCALE_DATA = {
       "What grounds human identity and dignity?": "Ku bazohen identiteti dhe dinjiteti njerëzor?",
       "What explains historical change and social structures?": "Çfarë shpjegon ndryshimin historik dhe strukturat shoqërore?",
       "What grounds legitimate political and social order?": "Ku bazohet një rend legjitim politik dhe shoqëror?",
-      "How do divinity, transcendence and spiritual life relate to reality?": "Si lidhen hyjnia, transcendenca dhe jeta shpirtërore me realitetin?"
+      "How do divinity, transcendence and spiritual life relate to reality?": "Si lidhen hyjnia, transcendenca dhe jeta shpirtërore me realitetin?",
+      "School": "Shkolla",
+      "Epistemology": "Epistemologjia",
+      "Metaphysics": "Metafizika",
+      "Social & Political Philosophy": "Filozofia shoqërore dhe politike"
     },
     "categories": {
       "church_state_relations": "Marrëdhëniet Kishë–Shtet",
@@ -9273,7 +9362,11 @@ const HV_LOCALE_DATA = {
       "perennialism": "Perenializmi",
       "gnosticism": "Gnosticizmi",
       "buddhism": "Budizmi",
-      "daoism": "Daoizmi"
+      "daoism": "Daoizmi",
+      "aleatory_materialism": "Materializmi aleator",
+      "palamism": "Palamizmi",
+      "post_structuralism": "Poststrukturalizmi",
+      "sophiology": "Sofiologjia"
     },
     "ideologies": {
       "National Syndicalism": "Sindikalizmi kombëtar",
@@ -10154,7 +10247,16 @@ const HV_LOCALE_DATA = {
       "A hidden divine spark is freed by secret knowledge from a flawed world": "Dija e fshehtë çliron shkëndijën e fshehur hyjnore nga një botë e mangët",
       "Release from suffering through detachment, mindfulness, and compassion": "Çlirimi nga vuajtja përmes shkëputjes, vëmendjes së ndërgjegjshme dhe dhembshurisë",
       "Follow the natural way through simplicity, spontaneity, and effortless action": "Ndiq rrugën natyrore përmes thjeshtësisë, spontanitetit dhe veprimit pa sforcim",
-      "Which question matters most to you?": "Cila pyetje ka më shumë rëndësi për ju?"
+      "Which question matters most to you?": "Cila pyetje ka më shumë rëndësi për ju?",
+      "School": "Shkolla",
+      "Epistemology": "Epistemologjia",
+      "Metaphysics": "Metafizika",
+      "Social & Political Philosophy": "Filozofia shoqërore dhe politike",
+      "Which philosophical or theological school best expresses your outlook?": "Cila shkollë filozofike ose teologjike shpreh më mirë botëkuptimin tuaj?",
+      "Material and social structures emerge from contingent encounters, not a predetermined historical destiny": "Strukturat materiale dhe shoqërore lindin nga takime kontingjente, jo nga një fat historik i paracaktuar",
+      "God's unknowable essence is distinct from His uncreated energies, through which we participate in divine life by grace": "Thelbi i panjohshëm i Zotit dallohet nga energjitë e Tij të pakrijuara, përmes të cilave marrim pjesë me hir në jetën hyjnore",
+      "Social identities and institutions are shaped by historically contingent discourses and power relations, rather than fixed structures": "Identitetet dhe institucionet shoqërore formësohen nga diskurse dhe marrëdhënie pushteti historikisht kontingjente, jo nga struktura të pandryshueshme",
+      "Divine Wisdom illuminates the relationship between God, creation and humanity's creative vocation": "Urtësia hyjnore ndriçon marrëdhënien mes Zotit, krijimit dhe thirrjes krijuese të njerëzimit"
     }
   }
 };
