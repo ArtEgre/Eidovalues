@@ -322,9 +322,44 @@ async function run(){
   const standardIconWidth = await nationPage.locator('#cat-resource_management .add-icon').evaluate(icon => icon.offsetWidth);
   assert.equal(nationIconWidths[0], standardIconWidth);
   assert(nationIconWidths[0] > nationIconWidths[1]);
+  assert.equal(await nationPage.locator('.nation-feature-branch > li').count(), 1);
+  assert.equal(await nationPage.locator('.nation-feature-branch .nation-add-value').count(), 0);
+  const exports = await nationPage.evaluate(() => {
+    const answers = HV.loadAnswers();
+    const ranked = HV.closestIdeologies(answers, null, 1 + HV.CLOSEST_COUNT);
+    const branchColor = getComputedStyle(document.body).getPropertyValue('--poster-red').trim();
+    return Object.entries(HVImage.SIZES).map(([kind, {w,h}]) => {
+      const tiles = [];
+      const rules = [];
+      function makeCanvas(width, height) {
+        const canvas = Object.assign(document.createElement('canvas'), {width, height});
+        const ctx = canvas.getContext('2d');
+        const fillText = ctx.fillText.bind(ctx), fillRect = ctx.fillRect.bind(ctx);
+        ctx.fillText = (label, x, y, ...rest) => {
+          if (/Civic Nationalism|Religious Nationalism/.test(label)) tiles.push({label, x, y});
+          fillText(label, x, y, ...rest);
+        };
+        ctx.fillRect = (x, y, rw, rh) => {
+          if (ctx.fillStyle === branchColor && rh > rw) rules.push({x,y,h:rh});
+          fillRect(x, y, rw, rh);
+        };
+        return canvas;
+      }
+      const canvas = HVImage.draw(kind, answers, ranked, {}, makeCanvas);
+      return {width: canvas.width, height: canvas.height, w, h, tiles, rules};
+    });
+  });
+  for (const {width,height,w,h,tiles,rules} of exports) {
+    assert.deepEqual([width,height], [w,h]);
+    const primary = tiles.find(tile => tile.label.includes('Civic Nationalism'));
+    const secondary = tiles.find(tile => tile.label.includes('Religious Nationalism'));
+    assert(primary && secondary && primary.y < secondary.y && primary.x < secondary.x);
+    assert(rules.some(rule => rule.x < secondary.x && rule.y <= secondary.y && secondary.y < rule.y + rule.h));
+  }
   const share = await nationPage.evaluate(() => HVShare.encode(HV.loadAnswers()));
   await visit(nationPage,'shared.html#r='+share);
   assert.equal(await nationPage.locator('.nation-primary strong').textContent(),'Civic Nationalism');
+  assert.equal(await nationPage.locator('.nation-feature-branch > li').count(), 1);
   await nationPage.setViewportSize({width:375,height:812});
   await visit(nationPage,'results.html?mode=quiz#cat-nation');
   assert(await nationPage.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+3));
@@ -336,6 +371,7 @@ async function run(){
   await select('Done');
   await nationPage.waitForURL(/results\.html/);
   assert.equal(await nationPage.locator('.nation-primary-value').count(),0);
+  assert.equal(await nationPage.locator('.nation-feature-branch').count(),0);
   assert.equal((await currentNation()).find(row=>row.value==='religious_nationalism').role,'assessed');
   await visit(nationPage,'results.html?mode=custom#cat-nation');
   await nationPage.getByRole('link',{name:'Add Primary Value',exact:true}).press('Enter');

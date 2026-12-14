@@ -73,10 +73,20 @@ const HVNationView = (() => {
         }
         if (secondary.length || editable) {
             const features = element('div', null, 'nation-features');
-            const tiles = element('div', null, 'values-flex-container nation-feature-tiles');
-            tiles.append(...secondary.map(item => tile(item, false, true)));
-            if (editable) tiles.append(addTile('secondary'));
-            features.append(element('h3', 'Secondary Feature Values'), tiles);
+            features.append(element('h3', 'Secondary Feature Values'));
+            const content = element('div', null, 'nation-feature-content');
+            if (secondary.length) {
+                const tiles = element('ul', null, 'nation-feature-tiles' + (primary ? ' nation-feature-branch' : ''));
+                tiles.setAttribute('role', 'list');
+                for (const item of secondary) {
+                    const row = element('li');
+                    row.append(tile(item, false, true));
+                    tiles.append(row);
+                }
+                content.append(tiles);
+            }
+            if (editable) content.append(addTile('secondary'));
+            features.append(content);
             hierarchy.append(features);
         }
         region.append(hierarchy);
