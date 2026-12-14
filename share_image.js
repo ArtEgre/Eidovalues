@@ -13,6 +13,7 @@ const HVImage = (function () {
     // sizes at scale 1: icon, space between icon and text, font of the names
     const ICON = 72, GAP_TEXT = 14, NAME_SIZE = 24;
     const BLOCK_GAP = 26;
+    const FEATURE_ICON = 52, FEATURE_INDENT = 30;
 
     let family = FALLBACK_FAMILY;
 
@@ -28,6 +29,7 @@ const HVImage = (function () {
             border: read('--card-border', '#3a3e47'),
             green: read('--hv-green', '#a9d1b8'),
             red: read('--hv-red', '#f07b86'),
+            branch: read('--poster-red', '#b92525'),
             onBrand: read('--on-brand', '#101b17'),
             soft: read('--accent-soft', '#263c32')
         };
@@ -113,33 +115,44 @@ const HVImage = (function () {
         });
     }
 
-    // The values to draw, by category, strongest agreement first
+    // Keep Nation roles on separate rows. Flat legacy answers use the usual grid.
     function valueBlocks(answers) {
         return categories
             .filter(category => (answers[category] || []).length > 0)
-            .map(category => ({
-                category,
-                title: categoryTitles[category] || category,
-                items: answers[category].slice().sort((a, b) => b.agree - a.agree).map(item => ({
-                    value: item.value,
-                    agree: item.agree,
-                    name: HV.nameOf(category, item.value) + (category === 'nation' && item.role === 'primary'
-                        ? ' · ' + HVLocale.t('Primary Characteristic Value') : '')
-                }))
-            }));
+            .map(category => {
+                const items = answers[category].slice().sort((a, b) => b.agree - a.agree).map(item => ({
+                    ...item,
+                    name: HV.nameOf(category, item.value)
+                }));
+                const groups = [{ kind: 'grid', items }];
+                if (category === 'nation') {
+                    const primary = items.find(item => item.role === 'primary' && item.agree > 0);
+                    const features = items.filter(item => item.role === 'secondary' && item.agree > 0);
+                    if (primary || features.length) {
+                        const other = items.filter(item => item !== primary && !features.includes(item));
+                        groups.length = 0;
+                        if (primary) groups.push({ kind: 'primary', items: [{
+                            ...primary, name: primary.name + ' · ' + HVLocale.t('Primary Characteristic Value')
+                        }] });
+                        if (features.length) groups.push({ kind: primary ? 'branch' : 'features', items: features });
+                        if (other.length) groups.push({ kind: 'grid', items: other });
+                    }
+                }
+                return { category, title: categoryTitles[category] || category, groups };
+            });
     }
 
     // Width of the widest name fragment or stance label, per pixel of font size
     function widestPiece(ctx, blocks) {
         let widest = 1;
-        blocks.forEach(block => block.items.forEach(item => {
+        blocks.flatMap(block => block.groups).flatMap(group => group.items).forEach(item => {
             ctx.font = font(BOLD, 100);
             tokensOf(item.name).forEach(token => {
                 widest = Math.max(widest, ctx.measureText(token.text).width / 100);
             });
             ctx.font = font(REGULAR, 100);
             widest = Math.max(widest, ctx.measureText(HVLocale.t(HV.stanceLabel(item.agree))).width / 100);
-        }));
+        });
         return widest;
     }
 
@@ -147,43 +160,60 @@ const HVImage = (function () {
     // name and the stance beside it. Use one font size that fits every name fragment and stance label.
     function layout(ctx, blocks, region, columns, gap, ratio) {
         const colW = (region.w - (columns - 1) * gap) / columns;
-        const side = (ICON + 14 + GAP_TEXT) ;                       // icon, its ring and the space to the text, at scale 1
+        const side = ICON + 14 + GAP_TEXT;
+        const groups = blocks.flatMap(block => block.groups);
+        const gridItems = groups.filter(group => group.kind === 'grid').flatMap(group => group.items);
+        const hasBranch = groups.some(group => group.kind === 'branch');
         let result = null;
         for (let s = 1.35; s >= 0.3; s -= 0.025) {
             const needed = s * (side + NAME_SIZE * ratio + 6);
             const perRow = Math.max(1, Math.floor(colW / needed));
             const cell = colW / perRow;
             const textW = cell - side * s - 4 * s;
-            const fName = Math.max(6, Math.min(NAME_SIZE * s, textW / ratio));
-            let maxLines = 1;
-            blocks.forEach(block => block.items.forEach(item => {
-                maxLines = Math.max(maxLines, wrapFixed(ctx, item.name, textW, fName, BOLD).length);
-            }));
+            const branchTextW = colW - (FEATURE_INDENT + FEATURE_ICON + 14 + GAP_TEXT + 4) * s;
+            const fName = Math.max(6, Math.min(NAME_SIZE * s, (hasBranch ? Math.min(textW, branchTextW) : textW) / ratio));
             const fTitle = fName * 1.3;
             const titleH = fTitle + 22 * s;
-            const textH = maxLines * fName * 1.15 + fName * 1.25;
-            const rowH = Math.max((ICON + 14) * s, textH) + 12 * s;
+            const maxLines = gridItems.reduce((max, item) =>
+                Math.max(max, wrapFixed(ctx, item.name, textW, fName, BOLD).length), 1);
+            const rowHeight = (icon, lines) => Math.max((icon + 14) * s, (lines * 1.15 + 1.25) * fName) + 12 * s;
+            const rowH = rowHeight(ICON, maxLines);
             const heights = new Array(columns).fill(0);
             const placed = blocks.map(block => {
                 let col = 0;
                 heights.forEach((h, i) => { if (h < heights[col]) col = i; });
-                const rows = Math.ceil(block.items.length / perRow);
                 const y = heights[col];
-                heights[col] += titleH + rows * rowH + BLOCK_GAP * s;
-                return { block, col, y };
+                let offset = titleH;
+                const groups = block.groups.map(group => {
+                    const isGrid = group.kind === 'grid';
+                    const icon = isGrid || group.kind === 'primary' ? ICON : FEATURE_ICON;
+                    const indent = group.kind === 'branch' ? FEATURE_INDENT * s : 0;
+                    const tileSide = icon + 14 + GAP_TEXT;
+                    const width = isGrid ? textW : colW - indent - (tileSide + 4) * s;
+                    const tilesPerRow = isGrid ? perRow : 1;
+                    const lines = isGrid ? maxLines : Math.max(...group.items.map(item =>
+                        wrapFixed(ctx, item.name, width, fName, BOLD).length));
+                    const height = isGrid ? rowH : rowHeight(icon, lines);
+                    const groupHeight = Math.ceil(group.items.length / tilesPerRow) * height;
+                    const positioned = { ...group, offset, indent, icon, width, tileSide, tilesPerRow, height, groupHeight };
+                    offset += groupHeight;
+                    return positioned;
+                });
+                heights[col] += offset + BLOCK_GAP * s;
+                return { block, col, y, groups };
             });
-            result = { s, columns, perRow, colW, cell, side, textW, fName, fTitle, titleH, maxLines, rowH, placed,
+            result = { s, colW, cell, fName, fTitle, placed,
                 height: Math.max.apply(null, heights) - BLOCK_GAP * s };
             if (result.height <= region.h) break;
         }
         return result;
     }
 
-    function drawTile(ctx, th, icons, category, item, x, y, plan) {
+    function drawTile(ctx, th, icons, category, item, x, y, plan, group) {
         const s = plan.s;
-        const r = ICON * s / 2;
+        const r = group.icon * s / 2;
         const cx = x + 7 * s + r;
-        const cy = y + (plan.rowH - 12 * s) / 2;
+        const cy = y + (group.height - 12 * s) / 2;
         const icon = icons[`${category}/${item.value}`];
         ctx.save();
         ctx.beginPath();
@@ -202,10 +232,10 @@ const HVImage = (function () {
         ctx.strokeStyle = HV.ringColor(item.agree);
         ctx.stroke();
 
-        const lines = wrapFixed(ctx, item.name, plan.textW, plan.fName, BOLD);
+        const lines = wrapFixed(ctx, item.name, group.width, plan.fName, BOLD);
         const blockH = lines.length * plan.fName * 1.15 + plan.fName * 1.25;
         let ty = cy - blockH / 2 + plan.fName * 0.95;
-        const tx = x + plan.side * s;
+        const tx = x + group.tileSide * s;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
         ctx.fillStyle = th.text;
@@ -236,10 +266,24 @@ const HVImage = (function () {
             ctx.fillText(p.block.title, x0, y0 + plan.fTitle);
             ctx.fillStyle = th.border;
             ctx.fillRect(x0, y0 + plan.fTitle + 8 * plan.s, plan.colW, Math.max(1, 2 * plan.s));
-            p.block.items.forEach((item, i) => {
-                const col = i % plan.perRow;
-                const row = Math.floor(i / plan.perRow);
-                drawTile(ctx, th, icons, p.block.category, item, x0 + col * plan.cell, y0 + plan.titleH + row * plan.rowH, plan);
+            p.groups.forEach(group => {
+                const top = y0 + group.offset;
+                if (group.kind === 'branch') {
+                    const ruleX = x0 + 8 * plan.s;
+                    const thickness = Math.max(2, 4 * plan.s);
+                    ctx.fillStyle = th.branch;
+                    ctx.fillRect(ruleX, top, thickness, group.groupHeight - 12 * plan.s);
+                    group.items.forEach((_, i) => {
+                        const middle = top + i * group.height + (group.height - 12 * plan.s) / 2;
+                        ctx.fillRect(ruleX, middle - thickness / 4, group.indent - 11 * plan.s, thickness / 2);
+                    });
+                }
+                group.items.forEach((item, i) => {
+                    const col = i % group.tilesPerRow;
+                    const row = Math.floor(i / group.tilesPerRow);
+                    drawTile(ctx, th, icons, p.block.category, item, x0 + group.indent + col * plan.cell,
+                        top + row * group.height, plan, group);
+                });
             });
         });
     }
