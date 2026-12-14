@@ -170,8 +170,70 @@
             renderStances();
         }
 
+        function editNationValue() {
+            const holder = document.getElementById('value-edit');
+            const remove = document.getElementById('remove-value-btn');
+            const done = document.getElementById('back-btn');
+            const adding = urlParams.get('add') === '1';
+            const returnToResults = () => { location.href = 'results.html?mode=' + HV.getMode() + '#cat-nation'; };
+            let current = HV.loadAnswers().nation?.find(item => item.value === itemId);
+            if (!current && !adding) return;
+            holder.style.display = 'flex';
+            done.textContent = HVLocale.t('Done');
+            done.onclick = returnToResults;
+            remove.onclick = () => { if (save(null)) returnToResults(); };
+            const roles = document.createElement('div');
+            roles.className = 'nation-editor-actions';
+
+            function save(rating, role) {
+                const fresh = HV.loadAnswers();
+                const entry = fresh.nation?.find(item => item.value === itemId);
+                if (!entry && (current || !adding || rating == null)) {
+                    alert(HVLocale.t('This value was removed in another tab. Reopen your results to edit it.'));
+                    return false;
+                }
+                if (role === 'primary' && HVNation.exceptional.has(itemId) &&
+                    !confirm(HVLocale.t('Make this your primary value because cultural relations best express your position?'))) return false;
+                const draft = HVNation.start(fresh, true);
+                // Keep a flat legacy result until a role is chosen explicitly.
+                if (entry && !fresh.nationContext && !role && rating !== null) entry.agree = rating;
+                else {
+                    HVNation.revise(draft, itemId, rating === undefined ? entry.agree : rating, role);
+                    fresh.nation = draft.rows;
+                    if (role || fresh.nationContext) fresh.nationContext = draft.context;
+                }
+                if (!fresh.nation?.length) delete fresh.nation;
+                if (!HV.saveAnswers(fresh)) {
+                    alert(HVLocale.t('Could not save your changes. Browser storage may be unavailable.'));
+                    return false;
+                }
+                current = HV.loadAnswers().nation?.find(item => item.value === itemId);
+                renderRoles();
+                return true;
+            }
+
+            function renderRoles() {
+                remove.style.display = current ? '' : 'none';
+                roles.replaceChildren();
+                if (current?.agree > 0) {
+                    for (const [role, label] of [['primary','Make Primary'], ['secondary','Make Secondary'], ['assessed','Keep assessed without a role']]) {
+                        if (current.role === role) continue;
+                        const control = document.createElement('button');
+                        control.type = 'button';
+                        control.textContent = HVLocale.t(label);
+                        control.onclick = () => { if (save(undefined, role)) done.focus(); };
+                        roles.append(control);
+                    }
+                }
+            }
+
+            holder.append(makeValueRating(current?.agree, rating => save(rating)), roles);
+            renderRoles();
+        }
+
         // Edit a saved value from the results list.
-        if (itemId && category && type !== 'ideology' && urlParams.get('edit') === '1') {
+        if (category === 'nation' && type !== 'ideology' && urlParams.get('edit') === '1') editNationValue();
+        else if (itemId && category && type !== 'ideology' && urlParams.get('edit') === '1') {
             const answers = HV.loadAnswers();
             const list = answers[category] || [];
             const item = list.find(entry => entry.value === itemId);
@@ -185,12 +247,7 @@
                         alert(HVLocale.t('This value was removed in another tab. Reopen your results to edit it.'));
                         return false;
                     }
-                    if (category === 'nation' && fresh.nationContext) {
-                        const draft = HVNation.start(fresh, true);
-                        HVNation.revise(draft, itemId, value);
-                        fresh.nation = draft.rows;
-                        fresh.nationContext = draft.context;
-                    } else entry.agree = value;
+                    entry.agree = value;
                     if (HV.saveAnswers(fresh)) return true;
                     alert(HVLocale.t('Could not save your changes. Browser storage may be unavailable.'));
                     return false;
@@ -200,12 +257,7 @@
                 remove.style.display = '';
                 remove.onclick = () => {
                     const fresh = HV.loadAnswers();
-                    if (category === 'nation' && fresh.nationContext) {
-                        const draft = HVNation.start(fresh, true);
-                        HVNation.revise(draft, itemId, null);
-                        fresh.nation = draft.rows;
-                        fresh.nationContext = draft.context;
-                    } else if (fresh[category]) fresh[category] = fresh[category].filter(x => x.value !== itemId);
+                    if (fresh[category]) fresh[category] = fresh[category].filter(x => x.value !== itemId);
                     if (!fresh[category]?.length) delete fresh[category];
                     if (!HV.saveAnswers(fresh)) { alert('Could not save your changes. Browser storage may be unavailable.'); return; }
                     window.location.href = category === 'nation'

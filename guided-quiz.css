@@ -84,3 +84,15 @@
 @media (max-width: 640px) {
   .nation-two-columns { grid-template-columns: minmax(0, 1fr); }
 }
+.nation-actions a {
+  padding: .5rem .85rem;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+.nation-actions a:hover, .nation-actions a:focus-visible {
+  background: var(--text-primary);
+  color: var(--bg-color);
+}

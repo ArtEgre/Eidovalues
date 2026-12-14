@@ -37,8 +37,8 @@ function makeValueRating(initial, saveRating) {
   function render() {
     inputs.forEach(input => { input.checked = Number(input.value) === rating; });
     const exactChoice = inputs.some(input => input.checked);
-    previous.hidden = exactChoice;
-    previous.textContent = exactChoice ? '' : HVLocale.t('Saved rating') + ' ' + HVLocale.t(HV.stanceLabel(rating));
+    previous.hidden = exactChoice || rating == null;
+    previous.textContent = previous.hidden ? '' : HVLocale.t('Saved rating') + ' ' + HVLocale.t(HV.stanceLabel(rating));
   }
 
   group.append(prompt, choices, previous);

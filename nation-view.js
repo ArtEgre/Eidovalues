@@ -7,12 +7,6 @@ const HVNationView = (() => {
         if (text) node.textContent = t(text);
         return node;
     }
-    function button(text, action) {
-        const control = element('button', text);
-        control.type = 'button';
-        control.onclick = action;
-        return control;
-    }
     const stanceNames = {
         affirmation: 'Affirmation of the Nation',
         subordination: 'Subordination of the Nation',
@@ -22,7 +16,7 @@ const HVNationView = (() => {
     };
 
     function render(container, list = [], context, options = {}) {
-        const editable = typeof options.change === 'function';
+        const editable = options.editable === true;
         const explicit = Boolean(options.explicit || context || list.some(item => item.role));
         const primaryId = explicit ? list.find(item => item.role === 'primary' && item.agree > 0)?.value : HV.primaryOf(list);
         const primary = list.find(item => item.value === primaryId);
@@ -50,27 +44,6 @@ const HVNationView = (() => {
             text.append(title, element('span', HVLocale.t(HV.stanceLabel(item.agree))));
             face.append(icon, text);
             card.append(face);
-            if (!editable) return card;
-            const details = element('details');
-            const summary = element('summary', 'Edit rating');
-            summary.setAttribute('aria-label', t('Edit rating for {value}').replace('{value}', name));
-            details.append(summary);
-            details.ontoggle = () => {
-                if (!details.open || details.children.length > 1) return;
-                const change = (agree, role) => options.change(item.value, agree, role);
-                const rating = makeValueRating(item.agree, agree => change(agree));
-                rating.setAttribute('aria-label', name);
-                details.append(rating);
-                if (item.agree > 0) {
-                    if (item.role !== 'primary') details.append(button('Make Primary', () => change(undefined, 'primary')));
-                    if (item.role !== 'secondary') details.append(button('Make Secondary', () => change(undefined, 'secondary')));
-                    if (item.role === 'primary' || item.role === 'secondary') {
-                        details.append(button('Keep assessed without a role', () => change(undefined, 'assessed')));
-                    }
-                }
-                details.append(button('Leave unanswered', () => change(null)));
-            };
-            card.append(details);
             return card;
         }
 
@@ -102,6 +75,7 @@ const HVNationView = (() => {
                 ['Guided assessment of additional values', 'quiz.html?cat=nation&add=1&guidedAdd=1'],
                 ['Retake Nation questionnaire', 'quiz.html?cat=nation']
             ]) {
+                if (HV.getMode() === 'custom' && href !== 'pick.html?cat=nation') continue;
                 const link = element('a', label);
                 link.href = href + '&mode=' + HV.getMode();
                 links.append(link);
