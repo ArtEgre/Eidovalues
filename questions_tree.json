@@ -1210,6 +1210,22 @@
         {
           "text": "Restrict the state to protecting rights, property, contracts and security",
           "next": "minarchism"
+        },
+        {
+          "text": "Make reciprocal rights enforceable and ensure people can support themselves through their work",
+          "next": "fichtean_instrumental_state"
+        },
+        {
+          "text": "Use working-class political power to transition from capitalism toward communism",
+          "next": "marxist_transitional_state"
+        },
+        {
+          "text": "Protect individual rights through government by consent under constitutional limits",
+          "next": "liberal_constitutional_state"
+        },
+        {
+          "text": "Define citizenship and state policy by the racial hierarchy of historical Nazism",
+          "next": "nazi_racial_state"
         }
       ]
     },
@@ -1257,6 +1273,18 @@
     },
     {
       "id": "leviathan_statism"
+    },
+    {
+      "id": "fichtean_instrumental_state"
+    },
+    {
+      "id": "marxist_transitional_state"
+    },
+    {
+      "id": "liberal_constitutional_state"
+    },
+    {
+      "id": "nazi_racial_state"
     },
     {
       "id": "moral_statism"
