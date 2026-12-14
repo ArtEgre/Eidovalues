@@ -24,7 +24,7 @@ const HVShare = (function () {
     }
 
     const byHash = {};
-    Object.keys(HV.categoryOf).forEach(id => {
+    [...Object.keys(HV.categoryOf), ...Object.keys(HV.valueAliases)].forEach(id => {
         const h = hashOf(id);
         if (byHash[h] === undefined) byHash[h] = id;
     });
@@ -43,12 +43,10 @@ const HVShare = (function () {
 
     function encode(answers) {
         const bytes = [VERSION];
-        Object.keys(answers || {}).forEach(category => {
-            (answers[category] || []).forEach(item => {
-                if (!(item.value in HV.categoryOf)) return;
-                const level = Math.max(-1, Math.min(1, Number(item.agree) || 0));
+        Object.values(HV.cleanAnswers(answers)).forEach(group => {
+            group.forEach(item => {
                 const h = hashOf(item.value);
-                bytes.push((h >> 16) & 255, (h >> 8) & 255, h & 255, Math.round(level * 100) + 100);
+                bytes.push((h >> 16) & 255, (h >> 8) & 255, h & 255, Math.round(item.agree * 100) + 100);
             });
         });
         return toBase64Url(bytes);
@@ -66,10 +64,10 @@ const HVShare = (function () {
             const id = byHash[h];
             if (!id || raw > 200 || seen[id]) continue;          // unknown value (newer or older data) or repeated: skipped
             seen[id] = true;
-            const category = HV.categoryOf[id];
+            const category = HV.categoryOf[HV.canonicalValueId(id)];
             (answers[category] = answers[category] || []).push({ value: id, agree: (raw - 100) / 100 });
         }
-        return Object.keys(answers).length ? answers : null;
+        return Object.keys(answers).length ? HV.cleanAnswers(answers) : null;
     }
 
     function link(page, answers) {

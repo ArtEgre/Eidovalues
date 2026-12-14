@@ -2,7 +2,7 @@ const params = new URLSearchParams(location.search);
 const requestedCategory = params.get('cat');
 const guided = !params.has('cat');
 const progressKey = 'hv5_guidedQuiz';
-const repeatRatingCategories = ['state_theory', 'constitutional_values', 'justice_system', 'theories_of_justice'];
+const repeatRatingCategories = ['state_theory', 'authority', 'constitutional_values', 'justice_system', 'theories_of_justice'];
 const question = document.getElementById('question');
 const buttons = document.getElementById('buttons');
 const categoryPicker = document.getElementById('quiz-category');
@@ -28,7 +28,7 @@ valueIcon.onerror = () => { valueIcon.hidden = true; };
 
 async function start() {
   try {
-    const response = await fetch('questions_tree.json?v=instrumental-state-theory-1');
+    const response = await fetch('questions_tree.json?v=state-authority-taxonomy-1');
     if (!response.ok) throw new Error('Questionnaire unavailable');
     trees = await response.json();
 

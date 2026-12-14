@@ -44,9 +44,12 @@ function ownAnswers(label) {
 }
 
 // 1. Share codes
+const legacyEthnocracyHash = HVShare.hashOf('herrenvolk_democracy');
+const legacyEthnocracyCode = Buffer.from([1, legacyEthnocracyHash >> 16, legacyEthnocracyHash >> 8, legacyEthnocracyHash, 167]).toString('base64url');
+check(flat(HVShare.decode(legacyEthnocracyCode)) === 'ethnocracy=0.67', 'legacy Herrenvolk Democracy links decode to Ethnocracy');
 const hashes = {};
 const collisions = [];
-valueIds.forEach(id => {
+[...valueIds, ...Object.keys(HV.valueAliases)].forEach(id => {
     const h = HVShare.hashOf(id);
     if (hashes[h]) collisions.push(id + ' and ' + hashes[h]);
     hashes[h] = id;
