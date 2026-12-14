@@ -1007,7 +1007,7 @@
           "next": "gov_status"
         },
         {
-          "text": "Occupational representation, courts or random selection",
+          "text": "Occupational representation, courts, civic lottery or consent-based circles",
           "next": "gov_selection"
         },
         {
@@ -1068,10 +1068,6 @@
         {
           "text": "Political power exercised predominantly by large corporations",
           "next": "corporatocracy"
-        },
-        {
-          "text": "Crainic's ethnocratic state combining Romanian ethnic primacy, Orthodoxy, monarchy and corporatism",
-          "next": "ethnocracy"
         }
       ]
     },
@@ -1090,6 +1086,10 @@
         {
           "text": "Lawmakers and councils are chosen by random civic lottery (sortition) from ordinary citizens",
           "next": "demarchy"
+        },
+        {
+          "text": "Use linked self-governing circles that decide by consent",
+          "next": "sociocracy"
         }
       ]
     },
@@ -1110,8 +1110,8 @@
           "next": "ochlocracy"
         },
         {
-          "text": "Restrict democratic rights to a dominant ethnic or racial group",
-          "next": "herrenvolk_democracy"
+          "text": "Organize political power around the primacy of a dominant ethnic group",
+          "next": "ethnocracy"
         }
       ]
     },
@@ -1167,7 +1167,7 @@
       "id": "ochlocracy"
     },
     {
-      "id": "herrenvolk_democracy"
+      "id": "sociocracy"
     }
   ],
   "state_theory": [
@@ -1212,7 +1212,7 @@
           "next": "minarchism"
         },
         {
-          "text": "Make reciprocal rights enforceable and ensure people can support themselves through their work",
+          "text": "Make equal freedom legally possible through reciprocal rights and a guaranteed livelihood",
           "next": "fichtean_instrumental_state"
         },
         {
@@ -1220,11 +1220,11 @@
           "next": "marxist_transitional_state"
         },
         {
-          "text": "Protect individual rights through government by consent under constitutional limits",
+          "text": "Bind government to constitutional limits, public consent and accountability",
           "next": "liberal_constitutional_state"
         },
         {
-          "text": "Define citizenship and state policy by the racial hierarchy of historical Nazism",
+          "text": "Use state institutions to impose a racial hierarchy through citizenship and law",
           "next": "nazi_racial_state"
         }
       ]
@@ -1238,12 +1238,26 @@
           "next": "ethical_statism"
         },
         {
-          "text": "The state is a living whole whose institutions and groups function as interdependent organs",
-          "next": "organic_statism"
+          "text": "Organize the state as a living community with interdependent institutions",
+          "next": "st_organic"
         },
         {
           "text": "Use education to help society eventually live by ethical principles without state coercion",
           "next": "moral_statism"
+        }
+      ]
+    },
+    {
+      "id": "st_organic",
+      "text": "What should hold the organic community together?",
+      "options": [
+        {
+          "text": "Shared civic institutions, culture and participation in public life",
+          "next": "organic_statism"
+        },
+        {
+          "text": "A common descent or racialized ancestry that defines political membership",
+          "next": "ethnoracial_organic_statism"
         }
       ]
     },
@@ -1270,6 +1284,9 @@
     },
     {
       "id": "organic_statism"
+    },
+    {
+      "id": "ethnoracial_organic_statism"
     },
     {
       "id": "leviathan_statism"
@@ -1316,8 +1333,30 @@
           "next": "nbv_a_concentrated"
         },
         {
+          "text": "Emergency or dictatorial rule",
+          "next": "authority_dictatorship"
+        },
+        {
           "text": "Broad citizen participation",
           "next": "participatory_democracy"
+        }
+      ]
+    },
+    {
+      "id": "authority_dictatorship",
+      "text": "How should extraordinary authority be organized?",
+      "options": [
+        {
+          "text": "Temporary extraordinary powers under the existing constitution to restore ordinary government",
+          "next": "constitutional_dictatorship"
+        },
+        {
+          "text": "Give the Crown dictatorial power while curtailing representative oversight and party competition",
+          "next": "royal_dictatorship"
+        },
+        {
+          "text": "Exceptional power to found a new constitutional order",
+          "next": "sovereign_dictatorship"
         }
       ]
     },
@@ -1476,6 +1515,15 @@
     },
     {
       "id": "cellular_democracy"
+    },
+    {
+      "id": "constitutional_dictatorship"
+    },
+    {
+      "id": "royal_dictatorship"
+    },
+    {
+      "id": "sovereign_dictatorship"
     }
   ],
   "nation": [
@@ -3922,8 +3970,12 @@
           "next": "cv_republic"
         },
         {
-          "text": "Crowned republicanism or exceptional constitutional powers",
-          "next": "cv_exception"
+          "text": "Republican civic principles alongside a monarchical head of state",
+          "next": "crowned_republicanism"
+        },
+        {
+          "text": "Authority flows from a supreme leader through a hierarchy of appointed subordinates",
+          "next": "fuhrerprinzip"
         }
       ]
     },
@@ -3946,10 +3998,6 @@
         {
           "text": "The monarch is chosen by election rather than automatic hereditary succession",
           "next": "elective_monarchy"
-        },
-        {
-          "text": "Give the Crown dictatorial power while curtailing representative oversight and party competition",
-          "next": "royal_dictatorship"
         }
       ]
     },
@@ -3968,24 +4016,6 @@
         {
           "text": "Freedom from arbitrary domination through law and public control",
           "next": "neo_republicanism"
-        }
-      ]
-    },
-    {
-      "id": "cv_exception",
-      "text": "Which hybrid or exceptional constitutional principle do you favor?",
-      "options": [
-        {
-          "text": "Republican civic principles alongside a monarchical head of state",
-          "next": "crowned_republicanism"
-        },
-        {
-          "text": "Temporary extraordinary powers under the existing constitution to restore ordinary government",
-          "next": "constitutional_dictatorship"
-        },
-        {
-          "text": "Exceptional power to found a new constitutional order",
-          "next": "sovereign_dictatorship"
         }
       ]
     },
@@ -4014,13 +4044,7 @@
       "id": "crowned_republicanism"
     },
     {
-      "id": "constitutional_dictatorship"
-    },
-    {
-      "id": "sovereign_dictatorship"
-    },
-    {
-      "id": "royal_dictatorship"
+      "id": "fuhrerprinzip"
     }
   ],
   "justice_system": [

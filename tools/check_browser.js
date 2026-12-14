@@ -82,10 +82,10 @@ async function run(){
   await page.getByRole('button',{name:/Abolish the state/}).press('Enter');
   await page.getByRole('heading',{name:'Anarchism',exact:true}).waitFor();
   for (const [choice, title, id] of [
-    [/Make reciprocal rights enforceable/, 'Juridical Statism', 'fichtean_instrumental_state'],
+    [/Make equal freedom legally possible/, 'Juridical Statism', 'fichtean_instrumental_state'],
     [/Use working-class political power/, 'Transitional Statism', 'marxist_transitional_state'],
-    [/Protect individual rights through government by consent/, 'Constitutional Statism', 'liberal_constitutional_state'],
-    [/Define citizenship and state policy by the racial hierarchy/, 'Racial Statism', 'nazi_racial_state']
+    [/Bind government to constitutional limits/, 'Constitutional Statism', 'liberal_constitutional_state'],
+    [/Use state institutions to impose a racial hierarchy/, 'Instrumental Racial Statism', 'nazi_racial_state']
   ]) {
     await visit(page,'quiz.html?cat=state_theory&mode=quiz');
     await page.getByRole('button',{name:'Yes, the state should exist',exact:true}).press('Enter');
@@ -106,17 +106,29 @@ async function run(){
   await page.locator('#buttons .answer-card').first().waitFor();
   assert(await page.evaluate(()=>HV.loadAnswers().theories_of_justice.some(x=>x.value==='sufficientarianism')));
   await visit(page,'description.html?id=constitutional_dictatorship&cat=constitutional_values');
-  assert.match(await page.locator('#ideology-icon').getAttribute('src'),/icons\/constitutional_values\/constitutional_dictatorship\.png/);
+  assert.match(await page.locator('#ideology-icon').getAttribute('src'),/icons\/authority\/constitutional_dictatorship\.png/);
   assert.strictEqual(await page.locator('#ideology-icon').evaluate(async img=>{await img.decode();return img.naturalWidth;}),320);
-  await visit(page,'quiz.html?cat=constitutional_values&mode=quiz');
-  await page.locator('#buttons .answer-card').last().press('Enter');
-  await page.locator('#buttons .answer-card').nth(1).press('Enter');
+  await visit(page,'quiz.html?cat=authority&mode=quiz');
+  await page.getByRole('button',{name:'Emergency or dictatorial rule',exact:true}).press('Enter');
+  await page.getByRole('button',{name:/Temporary extraordinary powers/}).press('Enter');
   await page.locator('#quiz-value-icon').waitFor({state:'visible'});
   assert.strictEqual(await page.locator('#quiz-value-icon').evaluate(async img=>{await img.decode();return img.naturalWidth;}),320);
   await page.locator('#quiz-repeat-constitutional').check();
   await page.locator('#buttons .quiz-rate').first().click();
   await page.locator('#buttons .answer-card').first().waitFor();
-  assert(await page.evaluate(()=>HV.loadAnswers().constitutional_values.some(x=>x.value==='constitutional_dictatorship')));
+  assert(await page.evaluate(()=>HV.loadAnswers().authority.some(x=>x.value==='constitutional_dictatorship')));
+  await visit(page,'description.html?id=herrenvolk_democracy&cat=governance_principles');
+  assert.match(await page.locator('#ideology-title').innerText(),/ETHNOCRACY/i);
+  await visit(page,'quiz.html?cat=constitutional_values&mode=quiz');
+  await page.getByRole('button',{name:/Authority flows from a supreme leader/}).press('Enter');
+  await page.getByRole('heading',{name:'Führerprinzip',exact:true}).waitFor();
+  await visit(page,'quiz.html?cat=state_theory&mode=quiz');
+  await page.getByRole('button',{name:'Yes, the state should exist',exact:true}).press('Enter');
+  await page.getByRole('button',{name:'No — Non-Instrumental Statism',exact:true}).press('Enter');
+  await page.getByRole('button',{name:/Organize the state as a living community/}).press('Enter');
+  await page.getByRole('button',{name:/A common descent or racialized ancestry/}).press('Enter');
+  await page.getByRole('heading',{name:'Ethnoracial Organic Statism',exact:true}).waitFor();
+
   await visit(page,'description.html?id=meritocracy&cat=authority');
   assert.match(await page.locator('#ideology-icon').getAttribute('src'),/icons\/governance_principles\/meritocracy\.svg/);
   await visit(page,'description.html?id=organic_statism&cat=authority');
@@ -226,7 +238,7 @@ async function run(){
   assert(!legionarismDescription.includes('custom stance profile'));
   assert.strictEqual(await page.locator('#stance-filter').inputValue(),'stated');
   assert(await page.locator('a[data-basis="S"]').count()>0);assert.strictEqual(await page.locator('a[data-basis="E"]').count(),0);
-  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),380);
+  await page.locator('#stance-filter').selectOption('all');assert.strictEqual(await page.locator('a[data-basis]').count(),382);
   const central=page.locator('a[data-basis="N"]').filter({has:page.locator('img[src="icons/territorial_organization/centralism.svg?v=nbv-content-1"]')});
   assert.strictEqual(await central.count(),1);
   assert.strictEqual(await central.locator('.hv-basis').innerText(),'Unassigned');

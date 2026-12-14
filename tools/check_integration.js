@@ -63,6 +63,13 @@ assert.strictEqual(a.HV.categoryOf.organic_individualism,undefined);
 const migratedPrinciples=a.HV.cleanAnswers({authority:['partocracy','neocameralism','ochlocracy','herrenvolk_democracy'].map(value=>({value,agree:0.33}))});
 assert.strictEqual(migratedPrinciples.governance_principles.length,4);
 assert.strictEqual(migratedPrinciples.authority,undefined);
+assert(migratedPrinciples.governance_principles.some(({ value, agree }) => value === 'ethnocracy' && agree === 0.33));
+const duplicateEthnocracy = a.HV.cleanAnswers({ authority: [{ value: 'herrenvolk_democracy', agree: 1 }], governance_principles: [{ value: 'ethnocracy', agree: -1 }] });
+assert.deepStrictEqual(JSON.parse(JSON.stringify(duplicateEthnocracy)), { governance_principles: [{ value: 'ethnocracy', agree: -1 }] });
+const dictatorships = ['constitutional_dictatorship', 'royal_dictatorship', 'sovereign_dictatorship'];
+const migratedDictatorships = a.HV.cleanAnswers({ constitutional_values: dictatorships.map(value => ({ value, agree: 0.33 })) });
+assert.deepStrictEqual(Array.from(migratedDictatorships.authority, ({ value }) => value), dictatorships);
+assert.strictEqual(migratedDictatorships.constitutional_values, undefined);
 console.log('Migration, independent tabs and custom profile passed.');
 
 const justiceMigration=a.HV.cleanAnswers({social_control:[{value:'retributivism',agree:0.67},{value:'rehabilitationism',agree:-0.33},{value:'zero_tolerance',agree:0}]});

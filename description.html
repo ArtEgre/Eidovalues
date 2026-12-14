@@ -44,7 +44,8 @@
     <script src="value-rating.js?v=stance-labels-3"></script>
     <script>
         const urlParams = new URLSearchParams(window.location.search);
-        const itemId = urlParams.get('id') === 'Legionarianism' ? 'Legionarism' : urlParams.get('id');
+        const requestedId = urlParams.get('id');
+        const itemId = requestedId === 'Legionarianism' ? 'Legionarism' : HV.canonicalValueId(requestedId);
         const category = Object.hasOwn(HV.categoryOf, itemId || '') ? HV.categoryOf[itemId] : null;
         const type = urlParams.get('type');
 

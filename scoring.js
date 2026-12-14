@@ -16,6 +16,11 @@ const HV = (function () {
         });
     });
 
+    const valueAliases = Object.freeze({ herrenvolk_democracy: 'ethnocracy' });
+    function canonicalValueId(id) {
+        return Object.hasOwn(valueAliases, id) ? valueAliases[id] : id;
+    }
+
     // Order of the ideologies in data.js
     const labelOrder = {};
     Object.keys(labelMapping).forEach(key => {
@@ -77,17 +82,26 @@ const HV = (function () {
     function cleanAnswers(raw) {
         const result = {};
         if (!raw || typeof raw !== 'object') return result;
+        function addAnswer(value, agree) {
+            const cat = categoryOf[value];
+            const group = result[cat] || (result[cat] = []);
+            if (!group.some(item => item.value === value)) group.push({ value, agree });
+        }
+        // A rating for the current value takes precedence over a retired value's rating.
+        const legacyAnswers = new Map();
         Object.values(raw).forEach(list => {
             if (typeof list === 'string') list = [{ value: list, agree: 1 }];
             if (!Array.isArray(list)) return;
             list.forEach(item => {
-                if (!item || typeof item.value !== 'string' || !Object.prototype.hasOwnProperty.call(categoryOf, item.value)) return;
-                const cat = categoryOf[item.value], agree = Number(item.agree);
-                if (!Number.isFinite(agree)) return;
-                const group = result[cat] || (result[cat] = []);
-                if (!group.some(x => x.value === item.value)) group.push({ value: item.value, agree: Math.max(-1, Math.min(1, agree)) });
+                if (!item || typeof item.value !== 'string') return;
+                const value = canonicalValueId(item.value), agree = Number(item.agree);
+                if (!Object.hasOwn(categoryOf, value) || !Number.isFinite(agree)) return;
+                const rating = Math.max(-1, Math.min(1, agree));
+                if (value === item.value) addAnswer(value, rating);
+                else if (!legacyAnswers.has(value)) legacyAnswers.set(value, rating);
             });
         });
+        legacyAnswers.forEach((agree, value) => addAnswer(value, agree));
         return result;
     }
 
@@ -390,7 +404,8 @@ const HV = (function () {
         const explicitOnlyIndices = [
             ...Object.keys(resultsMapping.church_state_relations || {}),
             'fichtean_instrumental_state', 'marxist_transitional_state',
-            'liberal_constitutional_state', 'nazi_racial_state'
+            'liberal_constitutional_state', 'nazi_racial_state',
+            'ethnoracial_organic_statism', 'fuhrerprinzip', 'sociocracy'
         ].map(value => valueIndex[value]);
         support.forEach(row => explicitOnlyIndices.forEach(index => { row[index] = 0; }));
         labels.forEach((label, index) => {
@@ -518,7 +533,7 @@ const HV = (function () {
     }
 
     return {
-        categoryOf, cleanAnswers, getMode, setMode, loadAnswers, saveAnswers, primaryOf, signed, percent, stancesByCategory, valueOrder, nameOf, CLOSEST_COUNT, rankIdeologies, closestIdeologies,
+        categoryOf, valueAliases, canonicalValueId, cleanAnswers, getMode, setMode, loadAnswers, saveAnswers, primaryOf, signed, percent, stancesByCategory, valueOrder, nameOf, CLOSEST_COUNT, rankIdeologies, closestIdeologies,
         guessedValues, valueScore, ringColor, STANCE_CHOICES, stanceLabel, profileStance
     };
 })();
