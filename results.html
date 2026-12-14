@@ -88,7 +88,7 @@
     <script src="nation.js"></script>
     <script src="nation-view.js?v=nation-branch"></script>
     <script src="share.js"></script>
-    <script src="profiles.js"></script>
+    <script src="profiles.js?v=prune-backups-1"></script>
     <script src="insights.js?v=categorical-profiles-1"></script>
     <script src="value-rating.js?v=stance-labels-3"></script>
     <script src="share_image.js?v=nation-branch"></script>
@@ -351,7 +351,7 @@
         byId('clear-button').onclick = () => {
             answers = HV.loadAnswers();
             if (!confirm('Clear all your values?')) return;
-            if ((answers.nationContext || Object.values(answers).some(list => Array.isArray(list) && list.length)) && !HVProfiles.save('Before clearing ' + new Date().toLocaleString(), answers)) {
+            if ((answers.nationContext || Object.values(answers).some(list => Array.isArray(list) && list.length)) && !HVProfiles.backup(answers)) {
                 if (!confirm('Could not back up your values. Clear anyway?')) return;
             }
             if (!HV.saveAnswers({})) { alert('Could not save your changes. Browser storage may be unavailable.'); return; }
