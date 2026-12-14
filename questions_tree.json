@@ -1180,26 +1180,32 @@
           "next": "st_yes"
         },
         {
-          "text": "No, or no single sovereign state should monopolize authority",
+          "text": "No, society should organize without a sovereign state",
           "next": "st_limits"
         }
       ]
     },
     {
       "id": "st_yes",
-      "text": "What should be the nature and purpose of the state?",
+      "text": "Should the state be understood primarily as an instrument for practical ends?",
       "options": [
         {
-          "text": "The state as an ethical or organic community",
-          "next": "st_moral"
+          "text": "Yes — Instrumental Statism",
+          "next": "st_instrumental"
         },
+        {
+          "text": "No — Non-Instrumental Statism",
+          "next": "st_moral"
+        }
+      ]
+    },
+    {
+      "id": "st_instrumental",
+      "text": "What practical role should the state serve?",
+      "options": [
         {
           "text": "Give a common sovereign final authority to maintain civil peace and protect people from violence",
           "next": "leviathan_statism"
-        },
-        {
-          "text": "Use education to help society eventually live by ethical principles without state coercion",
-          "next": "moral_statism"
         },
         {
           "text": "Restrict the state to protecting rights, property, contracts and security",
@@ -1218,6 +1224,10 @@
         {
           "text": "The state is a living whole whose institutions and groups function as interdependent organs",
           "next": "organic_statism"
+        },
+        {
+          "text": "Use education to help society eventually live by ethical principles without state coercion",
+          "next": "moral_statism"
         }
       ]
     },
