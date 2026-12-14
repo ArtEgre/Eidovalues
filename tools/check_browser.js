@@ -319,7 +319,9 @@ async function run(){
   ]);
   assert.equal(await nationPage.locator('.nation-primary strong').textContent(),'Civic Nationalism');
   const nationIconWidths = await nationPage.locator('.nation-hierarchy img').evaluateAll(imgs => imgs.map(img => img.offsetWidth));
-  assert(nationIconWidths[0] > nationIconWidths[1] * 2);
+  const standardIconWidth = await nationPage.locator('#cat-resource_management .add-icon').evaluate(icon => icon.offsetWidth);
+  assert.equal(nationIconWidths[0], standardIconWidth);
+  assert(nationIconWidths[0] > nationIconWidths[1]);
   const share = await nationPage.evaluate(() => HVShare.encode(HV.loadAnswers()));
   await visit(nationPage,'shared.html#r='+share);
   assert.equal(await nationPage.locator('.nation-primary strong').textContent(),'Civic Nationalism');

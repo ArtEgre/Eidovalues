@@ -69,7 +69,6 @@
 .nation-value-icon { width: 44px; height: 44px; flex: none; object-fit: contain; border-radius: 50%; }
 .nation-value-text { display: grid; min-width: 0; overflow-wrap: anywhere; }
 .nation-primary-value .nation-value-face { flex-direction: column; }
-.nation-primary-value .nation-value-icon { width: min(135px, 100%); height: auto; aspect-ratio: 1; }
 .nation-value details { margin-top: .35rem; }
 .nation-value summary, .nation-other > summary, .nation-review-entry > summary { cursor: pointer; min-height: 44px; align-content: center; }
 .nation-value details button { min-height: 44px; white-space: normal; max-width: 100%; }
